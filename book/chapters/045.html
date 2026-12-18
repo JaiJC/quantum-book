@@ -7,7 +7,7 @@
   <h2>Small pushes over time</h2>
   <p>Let a weak, possibly time-dependent term {{tex:V(t)}} act on a system whose states {{tex:|n\rangle}} you know. Write the state as {{tex:\sum_n c_n(t)e^{-iE_nt/\hbar}|n\rangle}}, so that the known phases are taken out and the coefficients change only because of {{tex:V}}. This is the <em>interaction picture</em>, halfway between Schrödinger’s and Heisenberg’s (Chapter 31). To first order, starting in state {{tex:i}}:</p>
   <div class="eq">{{texd:c_f(t) = -\frac{i}{\hbar}\int_0^t \langle f|V(t')|i\rangle\, e^{i\omega_{fi}t'}\,dt'}}</div>
-  <p>with {{tex:\omega_{fi} = (E_f - E_i)/\hbar}}. Iterating gives an infinite series, the <em>Dyson series</em>, which in Part Five becomes the expansion behind every Feynman diagram.</p>
+  <p>with {{tex:\omega_{fi} = (E_f - E_i)/\hbar}}. Iterating gives an infinite series, the <em>Dyson series</em>, which in Part Two (Chapter 62) becomes the expansion behind every Feynman diagram.</p>
 </section>
 
 <section class="beat" data-beat="2">
@@ -27,7 +27,7 @@
 <section class="beat" data-beat="4">
   <h2>Einstein’s three processes</h2>
   <p>In 1916 and 1917, before quantum mechanics existed, Einstein showed that atoms in thermal radiation must do three things: absorb light, emit when light stimulates them, and emit spontaneously. Requiring Planck’s law (Chapter 22) fixed the ratio of the spontaneous rate {{tex:A}} to the stimulated coefficient {{tex:B}}, {{tex:A/B = \hbar\omega^3/\pi^2c^3}}. Stimulated emission, which copies the incoming photon exactly, is the principle of the laser.</p>
-  <p>The golden rule gives {{tex:A}} directly once light is quantized (Part Five): {{tex:A = \frac{4\alpha\omega^3}{3c^2}|\langle f|\mathbf r|i\rangle|^2}}. For hydrogen’s 2p state this is {{tex:6.27\times10^8}} per second, a lifetime of 1.60 ns, which matches measurement.</p>
+  <p>The golden rule gives {{tex:A}} directly once light is quantized (Chapter 66): {{tex:A = \frac{4\alpha\omega^3}{3c^2}|\langle f|\mathbf r|i\rangle|^2}}. For hydrogen’s 2p state this is {{tex:6.27\times10^8}} per second, a lifetime of 1.60 ns, which matches measurement.</p>
   <!--predict--><div class="predict"><span class="pk">Predict first</span><p>Hydrogen’s 2p state lives 1.6 ns. Its 2s state cannot drop to 1s by emitting one photon. How long does it live? <button type="button" class="v" data-pick="pr:a">about the same, a nanosecond</button>, <button type="button" class="v" data-pick="pr:b">about 0.12 seconds</button> or <button type="button" class="v" data-pick="pr:c">for ever</button></p><p class="hint" data-if-nopick="pr">Choose before you scroll on.</p><p class="pfb" data-if-pick="pr:a" hidden><span class="no">Not quite.</span> One-photon decay is forbidden for 2s. Now check it on the plate.</p><p class="pfb" data-if-pick="pr:b" hidden><span class="ok">Right.</span> It must emit two photons at once, which is a hundred million times slower. Now check it on the plate.</p><p class="pfb" data-if-pick="pr:c" hidden><span class="no">Not quite.</span> Two-photon decay still gets it down eventually. Now check it on the plate.</p></div><!--/predict-->
 </section>
 
