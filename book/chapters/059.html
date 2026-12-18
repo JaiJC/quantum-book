@@ -32,7 +32,7 @@
 
 <section class="beat" data-beat="5">
   <h2>When energy is not conserved</h2>
-  <p>The theorem works both ways: no symmetry, no guarantee. An expanding universe is not the same today as tomorrow, and light crossing it loses energy. The cosmic microwave background was released when the universe was 1,100 times smaller; each photon then carried about 0.26 eV and now carries about a thousandth of that. Where did the energy go? Nowhere: in an expanding spacetime there is in general no conserved total energy to account for. Energy is still conserved locally, {{tex:\nabla_\mu T^{\mu\nu} = 0}}, but a global total needs a time symmetry that the universe does not have. <span class="tag">Established</span>, though how to phrase it is a matter of taste.</p>
+  <p>The theorem works both ways: no symmetry, no guarantee. An expanding universe is not the same today as tomorrow, and light crossing it loses energy. The cosmic microwave background was released when the universe was 1,100 times smaller; the radiation’s characteristic photon energy {{tex:k_BT}} was then about 0.26 eV, and every photon has since lost all but about a thousandth of its energy. Where did the energy go? Nowhere: in an expanding spacetime there is in general no conserved total energy to account for. Energy is still conserved locally, {{tex:\nabla_\mu T^{\mu\nu} = 0}}, but a global total needs a time symmetry that the universe does not have. <span class="tag">Established</span>, though how to phrase it is a matter of taste.</p>
 </section>
 
 <section class="beat" data-beat="6">
@@ -44,8 +44,8 @@
   <div class="qa"><div class="q">Which symmetry gives electric-charge conservation?<span class="tap">tap</span></div><div class="a">Invariance under a global change of phase of the charged fields.</div></div>
   <div class="qa"><div class="q">Why does light lose energy crossing an expanding universe?<span class="tap">tap</span></div><div class="a">The expanding spacetime has no time-translation symmetry, so there is no conserved global energy.</div></div>
   <div class="x-std" style="margin-top:1.4rem">
-    <p><em>And one to work out.</em> A CMB photon had 0.26 eV when the universe was 1,101 times smaller than now. What is its energy today, in meV?</p>
-    <form class="calc" data-answer="0.236" data-tol="0.005" data-ok="Yes: 0.26/1101 eV ≈ 0.24 meV, typical of today’s 2.7 K radiation." data-hint="Divide 0.26 eV by 1101, then convert to meV."><span>E =</span><input inputmode="decimal" autocomplete="off" placeholder="0.000" aria-label="Energy in meV"><span>meV</span><button type="submit">check</button></form>
+    <p><em>And one to work out.</em> A CMB photon had 0.26 eV (about {{tex:k_BT}} at the time) when the universe was 1,101 times smaller than now. What is its energy today, in meV?</p>
+    <form class="calc" data-answer="0.236" data-tol="0.005" data-ok="Yes: 0.26/1101 eV ≈ 0.24 meV, which is {{tex:k_BT}} for today’s 2.7 K radiation." data-hint="Divide 0.26 eV by 1101, then convert to meV."><span>E =</span><input inputmode="decimal" autocomplete="off" placeholder="0.000" aria-label="Energy in meV"><span>meV</span><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
   <p class="sources">Sources: E. Noether, Nachr. Ges. Wiss. Göttingen, 235 (1918); English translation by M. A. Tavel, Transport Theory Stat. Phys. 1, 186 (1971). M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 3. S. M. Carroll, Spacetime and Geometry, ch. 8. Checked by code: L_z constant for ε = 0; for ε = 0.2, L_z runs 0.70 → −0.74 over t = 30 while energy stays 0.845 to six figures; CMB photon 0.236 meV.</p>
