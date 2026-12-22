@@ -49,7 +49,7 @@
     <form class="calc" data-answer="1048576" data-tol="1" data-ok="Yes: 2²⁰ = 1,048,576." data-hint="QV = 2ⁿ."><span>QV =</span><input inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Quantum volume"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: A. W. Cross et al., Phys. Rev. A 100, 032328 (2019). D. C. McKay et al., arXiv:2311.05933 (layer fidelity). Y. Kim et al., Nature 618, 500 (2023). J. Tindall et al., PRX Quantum 5, 010308 (2024). T. Begušić, J. Gray and G. K.-L. Chan, Sci. Adv. 10, eadk4321 (2024). DARPA Quantum Benchmarking Initiative, Stage B selection (November 2025). Last checked 18 November 2026.</p>
+  <p class="sources">Sources: A. W. Cross et al., Phys. Rev. A 100, 032328 (2019). D. C. McKay et al., arXiv:2311.05933 (layer fidelity). Y. Kim et al., Nature 618, 500 (2023). J. Tindall et al., PRX Quantum 5, 010308 (2024). T. Begušić, J. Gray and G. K.-L. Chan, Sci. Adv. 10, eadk4321 (2024). DARPA Quantum Benchmarking Initiative, Stage B selection (November 2025). J. Tindall et al., Science 392, 868 (2026) (D-Wave lattices). P. Bermejo and M. Cerezo, arXiv:2612.17283, and M. Cárdenes Wuttig et al., arXiv:2612.25068 (2026), preprints (Quantum Echoes). Last checked 22 December 2026.</p>
 </section>
 
 
@@ -61,7 +61,7 @@
 <script>
 (function () {
   var beat = 0, Q = ["task defined", "verifiable", "best classical baseline", "approximate-sim cost", "independent attempts", "useful", "open data", "scales with size", "no hidden cost", "independent of PR"];
-  var S = { syc: [2, 1, 0, 0, 2, 0, 2, 1, 2, 1], ibm: [2, 1, 0, 0, 2, 1, 2, 1, 1, 1], dw: [2, 1, 1, 1, 2, 1, 2, 1, 2, 1], echo: [2, 2, 1, 1, 1, 1, 2, 1, 2, 1] }, N = { syc: "Sycamore 2019: random circuits, spoofed classically by 2022", ibm: "IBM 2023: utility experiment, simulated classically within weeks", dw: "D-Wave 2025: spin dynamics, tensor-network rebuttals contested", echo: "Quantum Echoes 2025: verifiable OTOC, independent checks pending" };
+  var S = { syc: [2, 1, 0, 0, 2, 0, 2, 1, 2, 1], ibm: [2, 1, 0, 0, 2, 1, 2, 1, 1, 1], dw: [2, 1, 1, 1, 2, 1, 2, 1, 2, 1], echo: [2, 2, 1, 1, 2, 1, 2, 1, 2, 1] }, N = { syc: "Sycamore 2019: random circuits, spoofed classically by 2022", ibm: "IBM 2023: utility experiment, simulated classically within weeks", dw: "D-Wave 2025: spin dynamics, partly matched classically (Science 2026)", echo: "Quantum Echoes 2025: verifiable OTOC, classical challenges Dec 2026" };
   Book.plate({
     init: function () {},
     beat: function (i) { beat = i; },
