@@ -5,7 +5,7 @@
 
 <section class="beat" data-beat="1">
   <h2>The exponential wall</h2>
-  <p>A state of {{tex:n}} qubits has {{tex:2^n}} complex amplitudes. At 16 bytes each, set {{tex:n =}} <span class="tangle" data-var="n" data-min="10" data-max="80" data-step="1" data-value="30" data-px="5"><button type="button" data-de="-1" aria-label="Fewer">‹</button><span class="num" role="slider" tabindex="0" aria-label="Qubits">30</span><button type="button" data-de="1" aria-label="More">›</button></span>. Thirty qubits fit in a laptop’s memory; around fifty fill the largest supercomputers; eighty exceed every computer that could be built. Classical methods escape the wall only when the state has special structure: little entanglement (tensor networks), a positive sign structure (quantum Monte Carlo), or weak correlation (density functional theory). Many important problems have none of these. <span class="tag">Established</span></p>
+  <p>A state of {{tex:n}} qubits has {{tex:2^n}} complex amplitudes. At 16 bytes each, set {{tex:n =}} <span class="tangle" data-var="n" data-min="10" data-max="80" data-step="1" data-value="30" data-px="5"><button type="button" data-de="-1" aria-label="Fewer">‹</button><span class="num" role="slider" tabindex="0" aria-label="Qubits">30</span><button type="button" data-de="1" aria-label="More">›</button></span>. Thirty qubits fit in a laptop’s memory; around fifty fill the largest supercomputers; eighty need more bytes than all the data storage in the world. Classical methods escape the wall only when the state has special structure: little entanglement (tensor networks), a positive sign structure (quantum Monte Carlo), or weak correlation (density functional theory). Many important problems have none of these. <span class="tag">Established</span></p>
 </section>
 
 <section class="beat" data-beat="2">
@@ -17,7 +17,7 @@
 <section class="beat" data-beat="3">
   <h2>A taste: the Hubbard model</h2>
   <p>The Fermi–Hubbard model, electrons hopping on a lattice and paying energy {{tex:U}} to share a site, may hold the secret of high-temperature superconductors and is beyond exact classical solution at large sizes. On an 8-site ring, start a spin-up and a spin-down electron on the same site, with {{tex:U =}} <span class="tangle" data-var="U" data-min="0" data-max="12" data-step="0.5" data-dec="1" data-value="8" data-px="6"><button type="button" data-de="-1" aria-label="Less">‹</button><span class="num" role="slider" tabindex="0" aria-label="U">8.0</span><button type="button" data-de="1" aria-label="More">›</button></span> (in units of the hopping). At {{tex:U = 0}} they spread independently and the double occupancy falls to about 0.2. At {{tex:U = 8}} it stays near 0.9: energy conservation forbids the pair from breaking up, so it moves as a bound “doublon” despite <em>repulsion</em>. Cold-atom experiments observed such repulsively bound pairs in 2006.</p>
-  <p>The current frontier: in October 2025 Google reported in <em>Nature</em> a measurement of an out-of-time-order correlator, a probe of how information scrambles, on 65 qubits, estimated at 13,000 times faster than the best classical simulation and checkable on another quantum device. Independent assessment of the classical cost is pending. <span class="tag">Debated</span></p>
+  <p>The current frontier: in October 2025 Google reported in <em>Nature</em> a measurement of an out-of-time-order correlator, a probe of how information scrambles, on 65 qubits, estimated at 13,000 times faster than the best classical simulation and checkable on another quantum device. In December 2026 two groups posted preprints reporting classical simulations of these experiments with far smaller resources; they are not yet peer-reviewed, and how well they hold up in the hardest cases is still open. <span class="tag">Debated</span></p>
 </section>
 
 <section class="beat" data-beat="4">
@@ -33,7 +33,7 @@
     <form class="calc" data-answer="17.18" data-tol="0.1" data-ok="Yes: 2³⁰ × 16 ≈ 17.2 GB. Each added qubit doubles it; 50 qubits need 18 petabytes." data-hint="2³⁰ ≈ 1.074 × 10⁹."><span>GB ≈</span><input inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Gigabytes"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: R. P. Feynman, Int. J. Theor. Phys. 21, 467 (1982). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014). K. Winkler et al., Nature 441, 853 (2006). Google Quantum AI and collaborators, Nature (October 2025), “Quantum Echoes”. Checked by code: two-particle Hubbard on an 8-ring, double occupancy 0.26, 0.20, 0.25, 0.18 at t = 1, 2, 4, 8 for U = 0; 0.89, 0.90, 0.94, 0.90 for U = 8.</p>
+  <p class="sources">Sources: R. P. Feynman, Int. J. Theor. Phys. 21, 467 (1982). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014). K. Winkler et al., Nature 441, 853 (2006). Google Quantum AI and collaborators, Nature (October 2025), “Quantum Echoes”. P. Bermejo and M. Cerezo, arXiv:2612.17283 (2026), preprint. M. Cárdenes Wuttig et al., arXiv:2612.25068 (2026), preprint. Checked by code: two-particle Hubbard on an 8-ring, double occupancy 0.26, 0.20, 0.25, 0.18 at t = 1, 2, 4, 8 for U = 0; 0.89, 0.90, 0.94, 0.90 for U = 8.</p>
 </section>
 
 <script type="plate">

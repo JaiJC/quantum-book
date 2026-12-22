@@ -1,5 +1,5 @@
 <section class="beat" data-beat="0">
-  <p class="drop">Your phone’s radio, the motor in a lift, the generator at a power station and the magnet of an MRI scanner are all explained by four equations written down in the 1860s by James Clerk Maxwell. They describe two fields filling space, the electric field {{tex:\mathbf E}} and the magnetic field {{tex:\mathbf B}}, how charges and currents create them, and how each field drives the other.</p>
+  <p class="drop">Your phone’s radio, the motor in a lift, the generator at a power station and the magnet of an MRI scanner are all explained by four equations. James Clerk Maxwell published their content in the 1860s, in a longer form; Oliver Heaviside condensed them into these four in the 1880s. They describe two fields filling space, the electric field {{tex:\mathbf E}} and the magnetic field {{tex:\mathbf B}}, how charges and currents create them, and how each field drives the other.</p>
   <p>We will build the equations one experiment at a time, using the divergence and curl of Chapter 3.</p>
 </section>
 
@@ -12,7 +12,7 @@
 
 <section class="beat" data-beat="2">
   <h2>No magnetic charges</h2>
-  <p>Cut a bar magnet in half and you get two smaller magnets, never a lone north pole. Magnetic field lines always close on themselves, so as many leave any surface as enter it:</p>
+  <p>Cut a bar magnet in half and you get two smaller magnets, never a lone north pole. Magnetic field lines never begin or end, so as many leave any surface as enter it:</p>
   <div class="eq">{{texd:\nabla\cdot\mathbf B = 0}}</div>
   <p>Searches for magnetic monopoles continue, and none has been found. <span class="tag">Established</span></p>
 </section>
@@ -27,13 +27,13 @@
   <h2>Changing magnetism makes electricity</h2>
   <p>Michael Faraday found in 1831 that a <em>changing</em> magnetic field drives a current in a loop of wire. The voltage around the loop equals the rate of change of the magnetic flux through it, with a minus sign that makes the induced current oppose the change:</p>
   <div class="eq">{{texd:\oint\mathbf E\cdot d\mathbf l = -\frac{d\Phi_B}{dt} \quad\Longleftrightarrow\quad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t}}}</div>
-  <p><button type="button" class="v" data-act="push">Push the magnet through the coil</button>. The meter kicks one way as it enters and the other as it leaves, and does nothing while the magnet sits still. Every generator on Earth works this way. <span class="tag">Established</span></p>
+  <p><button type="button" class="v" data-act="push">Push the magnet through the coil</button>. The meter kicks one way as it enters and the other as it leaves, and does nothing while the magnet sits still. Almost every power-station generator works this way. <span class="tag">Established</span></p>
 </section>
 
 <section class="beat" data-beat="5">
   <h2>Maxwell’s missing piece</h2>
   <p>Ampère’s law has a flaw. Charge a capacitor: current flows in the wire but not across the gap between the plates. A loop around the wire sees current; a surface bulging through the gap, with the same edge, sees none. The law gives two answers for one loop.</p>
-  <p>Maxwell repaired it in 1865 by adding a term: a <em>changing electric field</em> counts as current. In the gap the electric field grows as charge piles up, and this <em>displacement current</em> exactly matches the current in the wire:</p>
+  <p>Maxwell repaired it in the early 1860s by adding a term: a <em>changing electric field</em> counts as current. In the gap the electric field grows as charge piles up, and this <em>displacement current</em> exactly matches the current in the wire:</p>
   <div class="eq">{{texd:\nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}}}</div>
   <p>It looks like bookkeeping. In the next chapter it will make light.</p>
   <div class="note x-deep"><span class="mark">Deeper</span>Take the divergence of Ampère’s original law: {{tex:\nabla\cdot(\nabla\times\mathbf B) = 0}}, so it would force {{tex:\nabla\cdot\mathbf J = 0}} always. But charge conservation says {{tex:\nabla\cdot\mathbf J = -\partial\rho/\partial t}}, which is not zero while a capacitor charges. Adding {{tex:\varepsilon_0\partial\mathbf E/\partial t}} and using Gauss’s law, {{tex:\nabla\cdot(\varepsilon_0\partial_t\mathbf E) = \partial_t\rho}}, makes the two sides agree. The continuity equation {{tex:\partial_t\rho + \nabla\cdot\mathbf J = 0}} is built into Maxwell’s equations.</div>

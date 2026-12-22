@@ -1,5 +1,5 @@
 <section class="beat" data-beat="0">
-  <p class="drop">A theorist writes {{tex:|\mathcal M|^2}} on a blackboard. Two years later, an experiment at the Large Hadron Collider reports a few hundred events in a narrow bump. Between the two lies a short chain of formulas: integrate over the ways the products can fly apart, divide by how fast the beams approach, and multiply by how many collisions the machine delivers. This chapter is that chain, and at the end of it you will predict how long a muon lives.</p>
+  <p class="drop">A theorist writes {{tex:|\mathcal M|^2}} on a blackboard. Years later, an experiment at the Large Hadron Collider reports a few hundred events in a narrow bump. Between the two lies a short chain of formulas: integrate over the ways the products can fly apart, divide by how fast the beams approach, and multiply by how many collisions the machine delivers. This chapter is that chain. Along the way you will see how the muon’s lifetime fixes the strength of the weak force, and how that one number then predicts how long the tau lepton lives.</p>
   <p>On the plate: collision rates at the LHC for processes from the commonplace to the rare.</p>
 </section>
 
@@ -12,10 +12,11 @@
 </section>
 
 <section class="beat" data-beat="2">
-  <h2>The muon’s lifetime, predicted</h2>
+  <h2>The muon’s lifetime and Fermi’s constant</h2>
   <p>A muon decays to an electron and two neutrinos through the weak force. Treating the force as a contact interaction with Fermi’s constant {{tex:G_F = 1.166\times10^{-5}}} GeV⁻², the three-body phase space integral gives</p>
   <div class="eq">{{texd:\Gamma_\mu = \frac{G_F^2\,m_\mu^5}{192\pi^3}}}</div>
-  <p>With {{tex:m_\mu = 105.66}} MeV this is {{tex:3.01\times10^{-19}}} GeV, a lifetime of 2.187 microseconds. The measured value is 2.197 µs. The half-percent gap is filled by QED corrections and the electron’s mass. The fifth power of the mass is worth noticing: a particle twice as heavy decays 32 times faster. The tau lepton, 17 times heavier, lives about {{tex:17^5}} times shorter, less a correction for its extra decay routes.</p>
+  <p>With {{tex:m_\mu = 105.66}} MeV this is {{tex:3.01\times10^{-19}}} GeV, a lifetime of 2.187 microseconds, against the measured 2.197 µs. Do not read this as a prediction of the muon’s lifetime. It runs the other way: {{tex:G_F}} is <em>defined</em> and measured through this very formula, with QED corrections and the electron’s mass included, using the measured muon lifetime as input. Put those corrections back in (together they lengthen the lifetime by about 0.44%) and you recover 2.197 µs by construction. The calculation is a consistency check of the bookkeeping, not a test of the theory. <span class="tag">Established</span></p>
+  <p>The test comes next. Once {{tex:G_F}} is fixed by the muon, the same constant must describe every other weak decay. The fifth power of the mass is worth noticing: a particle twice as heavy decays 32 times faster. The tau lepton is 16.8 times heavier than the muon, so its decay to an electron and two neutrinos should be {{tex:16.8^5 \approx 1.35\times10^6}} times faster than the muon’s. That channel is only 17.8% of the tau’s decays, because the tau is heavy enough to decay to a muon or to quarks as well. Together these give a tau lifetime of {{tex:2.197\ \mu\text{s}\times 0.178/1.35\times10^{6} \approx 291}} fs. The measured value is 290.3 fs. That agreement is a genuine prediction: it tests that the weak force couples to the tau exactly as it does to the muon. <span class="tag">Established</span></p>
 </section>
 
 <section class="beat" data-beat="3">
@@ -33,7 +34,7 @@
 
 <section class="beat" data-beat="5">
   <h2>What you now have</h2>
-  <p>Decay rates and the two-body formula, the muon lifetime from {{tex:G_F}}, cross sections and {{tex:d\sigma/d\Omega = |\mathcal M|^2/64\pi^2s}}, Mandelstam variables, and luminosity with event rates.</p>
+  <p>Decay rates and the two-body formula, how the muon lifetime fixes {{tex:G_F}} and {{tex:G_F}} then predicts the tau lifetime, cross sections and {{tex:d\sigma/d\Omega = |\mathcal M|^2/64\pi^2s}}, Mandelstam variables, and luminosity with event rates.</p>
   <p class="ornament">· · ·</p>
   <p><em>Three questions to carry with you.</em></p>
   <div class="qa"><div class="q">Why does the muon lifetime depend on m⁵?<span class="tap">tap</span></div><div class="a">G_F² has dimension mass⁻⁴, so the only way to make a rate is G_F² m⁵.</div></div>
@@ -44,7 +45,7 @@
     <form class="calc" data-answer="200000" data-tol="1000" data-ok="Yes: 2×10³⁴ × 10⁻³⁶ × 10⁷ = 2×10⁵ events, an integrated luminosity of 200 fb⁻¹." data-hint="Multiply all three numbers."><span>N =</span><input inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Events"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: M. Thomson, Modern Particle Physics (2013), ch. 3. Particle Data Group, Review of Particle Physics, kinematics and cross-section reviews. LHC Higgs Working Group cross sections (≈ 60 pb at 13.6 TeV). Checked by code: G_F² m_μ⁵/(192π³) = 3.009×10⁻¹⁹ GeV → τ = 2.187 µs (measured 2.197 µs); 2×10³⁴ × 1 pb × 10⁷ s = 2×10⁵.</p>
+  <p class="sources">Sources: M. Thomson, Modern Particle Physics (2013), ch. 3. Particle Data Group, Review of Particle Physics, kinematics and cross-section reviews. LHC Higgs Working Group cross sections (≈ 60 pb at 13.6 TeV). Checked by code: G_F² m_μ⁵/(192π³) = 3.009×10⁻¹⁹ GeV → τ = 2.187 µs at tree level; with the electron-mass phase-space factor (0.99981) and the first-order QED factor 1 + (α/2π)(25/4 − π²) = 0.99580, τ = 2.197 µs, the measured value, as it must be since G_F is extracted this way; τ_τ ≈ τ_μ (m_μ/m_τ)⁵ × B(τ → eνν̄) = 2.197 µs / 1.345×10⁶ × 0.1782 = 291 fs (PDG: 290.3 fs); 2×10³⁴ × 1 pb × 10⁷ s = 2×10⁵.</p>
 </section>
 
 <script type="plate">
@@ -57,7 +58,7 @@
     beat: function (i) { beat = i; },
     set: function (n, v) { V[n] = v; },
     caption: function () { return ["Event rates at the LHC.", "A two-body decay at rest.", "Muon decay rate ∝ m⁵.", "s, t and u for 2 → 2.", "Events per second, by process.", "From |𝓜|² to events."][beat]; },
-    readout: function () { if (beat === 4 || beat === 0) { var p = PR[Book.state.picks.p || "H"], r = V.L * 1e34 * p[1] * 1e-36; return p[0] + " · σ ≈ " + fmt(p[1]) + " pb · " + fmt(r) + " per second · " + fmt(r * 1e7) + " per year"; } if (beat === 2) return "τ_μ = 2.187 µs predicted · 2.197 µs measured"; return ""; },
+    readout: function () { if (beat === 4 || beat === 0) { var p = PR[Book.state.picks.p || "H"], r = V.L * 1e34 * p[1] * 1e-36; return p[0] + " · σ ≈ " + fmt(p[1]) + " pb · " + fmt(r) + " per second · " + fmt(r * 1e7) + " per year"; } if (beat === 2) return "τ_μ: 2.187 µs at tree level · 2.197 µs with corrections, which fix G_F"; return ""; },
     draw: function (k, now) {
       var W = k.W, H = k.H, c = k.ctx, A, cx = W / 2, cy = H / 2;
       if (beat === 0 || beat === 4 || beat === 5) {

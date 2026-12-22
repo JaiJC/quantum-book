@@ -1,5 +1,5 @@
 <section class="beat" data-beat="0">
-  <p class="drop">The variational quantum eigensolver (Chapter 122) has computed the ground-state energy of H₂ on almost every quantum processor ever built. Reaching chemical accuracy for H₂ is easy. What is hard is the next step up: every added electron multiplies the number of Hamiltonian terms to measure, and the shots needed per term. This chapter runs a complete VQE on H₂ in the book’s simulator, with realistic shot noise, and shows where the cost goes.</p>
+  <p class="drop">The variational quantum eigensolver (Chapter 122) has computed the ground-state energy of H₂ on many different quantum processors. Reaching chemical accuracy for H₂ is easy. What is hard is the next step up: the number of Hamiltonian terms to measure grows roughly as the fourth power of the number of orbitals, and the total number of shots climbs with it. This chapter runs a complete VQE on H₂ in the book’s simulator, with realistic shot noise, and shows where the cost goes.</p>
   <p>On the plate: the H₂ dissociation curve, exact and estimated by VQE.</p>
 </section>
 
@@ -16,7 +16,7 @@
 
 <section class="beat" data-beat="3">
   <h2>Grouping, mitigation, and the scaling problem</h2>
-  <p>Pauli terms that commute qubit by qubit can be measured together, reducing the number of distinct circuits several-fold; factorizing the Hamiltonian into low-rank pieces reduces it further. Error mitigation (Chapter 152) removes some hardware bias at extra sampling cost. Still, Jérôme Gonthier and colleagues estimated in 2022 that measuring the energy of modest molecules such as methane or ethanol to chemical accuracy would take on the order of days per energy evaluation on current hardware, and an optimization needs thousands of evaluations. VQE on small molecules is a solved demonstration; at scale, measurement cost, noise and trainability together make advantage unlikely without error correction. <span class="tag">Established</span> for small molecules; <span class="tag">Debated</span> at scale.</p>
+  <p>Pauli terms that commute qubit by qubit can be measured together, reducing the number of distinct circuits several-fold; factorizing the Hamiltonian into low-rank pieces reduces it further. Error mitigation (Chapter 152) removes some hardware bias at extra sampling cost. Still, Jérôme Gonthier and colleagues estimated in 2022 that, even under optimistic assumptions, a single energy evaluation to chemical accuracy would take about 1.9 days for methane and 71 days for ethanol, and an optimization needs thousands of evaluations. VQE on small molecules is a solved demonstration; at scale, measurement cost, noise and trainability together make advantage unlikely without error correction. <span class="tag">Established</span> for small molecules; <span class="tag">Debated</span> at scale.</p>
 </section>
 
 <section class="beat" data-beat="4">

@@ -40,7 +40,7 @@ assert np.allclose(s.probs(), [0.5, 0, 0, 0.5])   <span class="cm"># Bell state<
 
 <section class="beat" data-beat="3">
   <h2>A stabilizer simulator</h2>
-  <p>For Clifford circuits, track the {{tex:n}} stabilizer generators instead of amplitudes (Chapter 108). Scott Aaronson and Daniel Gottesman’s 2004 tableau stores each generator as {{tex:2n}} bits plus a sign; H, S and CNOT update columns by simple XOR rules, and measurement uses Gaussian elimination over bits, at a cost of {{tex:O(n^2)}} per measurement. Build it, and test: prepare GHZ on 1,000 qubits, measure qubit 0, and check that all the others agree. Cross-check small random Clifford circuits against your state-vector simulator, amplitude by amplitude. Craig Gidney’s Stim is the production-grade version used throughout error-correction research. <span class="tag">Established</span></p>
+  <p>For Clifford circuits, track the {{tex:n}} stabilizer generators instead of amplitudes (Chapter 108). Scott Aaronson and Daniel Gottesman’s 2004 tableau stores each generator as {{tex:2n}} bits plus a sign, together with {{tex:n}} extra “destabilizer” rows. H, S and CNOT update columns by simple XOR rules. The extra rows let a measurement avoid Gaussian elimination, so it costs only {{tex:O(n^2)}}. Build it, and test: prepare GHZ on 1,000 qubits, measure qubit 0, and check that all the others agree. Cross-check small random Clifford circuits against your state-vector simulator, amplitude by amplitude, allowing for an overall phase that the tableau does not track. Craig Gidney’s Stim is the production-grade version used throughout error-correction research. <span class="tag">Established</span></p>
 </section>
 
 <section class="beat" data-beat="4">
@@ -49,7 +49,7 @@ assert np.allclose(s.probs(), [0.5, 0, 0, 0.5])   <span class="cm"># Bell state<
   <p class="ornament">· · ·</p>
   <p><em>Three questions to carry with you.</em></p>
   <div class="qa"><div class="q">How does a single-qubit gate act on the state tensor?<span class="tap">tap</span></div><div class="a">By contracting its 2 × 2 matrix with that qubit’s axis.</div></div>
-  <div class="qa"><div class="q">Why can a stabilizer simulator handle 1,000 qubits?<span class="tap">tap</span></div><div class="a">It stores n generators of 2n bits each, not 2ⁿ amplitudes.</div></div>
+  <div class="qa"><div class="q">Why can a stabilizer simulator handle 1,000 qubits?<span class="tap">tap</span></div><div class="a">It stores about 2n rows of 2n bits each, not 2ⁿ amplitudes.</div></div>
   <div class="qa"><div class="q">What is the commonest bug when comparing with Qiskit?<span class="tap">tap</span></div><div class="a">Bit order: Qiskit writes qubit 0 as the rightmost character.</div></div>
   <div class="x-std" style="margin-top:1.4rem">
     <p><em>And one to work out.</em> How many complex amplitudes does a 20-qubit state vector hold?</p>

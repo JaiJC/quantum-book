@@ -471,7 +471,7 @@
     "title": "Cross sections and decay rates",
     "hook": "How does a number on a blackboard become a count of events at the LHC?",
     "pre": "Feynman diagrams; Scattering theory",
-    "plan": "- **Prerequisites:** Feynman diagrams; Scattering theory\n- **Objectives:**\n  - Integrate over phase space.\n  - Derive the formulas for \u03c3 and \u0393.\n  - Use Mandelstam variables.\n  - Use luminosity.\n- **Hook:** How does a number on a blackboard become a count of events at the LHC?\n- **Simulation:** A luminosity \u00d7 cross-section event-rate calculator.\n- **Problems:**\n  - Two-body decay rates.\n  - The muon lifetime from G_F: 2.187 \u00b5s at tree level \u2713, against 2.197 \u00b5s measured.\n- **Sources:** Thomson, *Modern Particle Physics*; PDG kinematics review."
+    "plan": "- **Prerequisites:** Feynman diagrams; Scattering theory\n- **Objectives:**\n  - Integrate over phase space.\n  - Derive the formulas for \u03c3 and \u0393.\n  - Use Mandelstam variables.\n  - Use luminosity.\n- **Hook:** How does a number on a blackboard become a count of events at the LHC?\n- **Simulation:** A luminosity \u00d7 cross-section event-rate calculator.\n- **Problems:**\n  - Two-body decay rates.\n  - The muon lifetime from G_F: 2.187 \u00b5s at tree level \u2713, against 2.197 \u00b5s measured (G_F is itself extracted from the muon lifetime, so this is a consistency check; the tau lifetime is the real prediction).\n- **Sources:** Thomson, *Modern Particle Physics*; PDG kinematics review."
    },
    {
     "n": 66,
@@ -504,9 +504,9 @@
    {
     "n": 70,
     "title": "Renormalization",
-    "hook": "The electron's charge depends on how closely you look: 1/137 at long range, about 1/128 at the Z mass.",
+    "hook": "The electron's effective charge depends on how closely you look: 1/137 at long range, about 1/128 at the Z mass.",
     "pre": "Loops and divergences",
-    "plan": "- **Prerequisites:** Loops and divergences\n- **Objectives:**\n  - Use counterterms and renormalization conditions.\n  - Explain the running of \u03b1.\n  - Explain what renormalizability means in the modern effective-field-theory view.\n- **Hook:** The electron's charge depends on how closely you look: 1/137 at long range, about 1/128 at the Z mass.\n- **Simulation:** A running-\u03b1 plot with measured points overlaid.\n- **Problems:** The one-loop QED \u03b2-function, the Landau pole estimate.\n- **Experiments and sources:** \u03b1(m_Z) from LEP; the PDG review."
+    "plan": "- **Prerequisites:** Loops and divergences\n- **Objectives:**\n  - Use counterterms and renormalization conditions.\n  - Explain the running of \u03b1.\n  - Explain what renormalizability means in the modern effective-field-theory view.\n- **Hook:** The electron's effective charge depends on how closely you look: 1/137 at long range, about 1/128 at the Z mass.\n- **Simulation:** A running-\u03b1 plot with measured points overlaid.\n- **Problems:** The one-loop QED \u03b2-function, the Landau pole estimate.\n- **Experiments and sources:** \u03b1(m_Z) from e+e\u2212 \u2192 hadrons data; the PDG review."
    },
    {
     "n": 71,

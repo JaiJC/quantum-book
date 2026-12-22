@@ -18,7 +18,7 @@
 <section class="beat" data-beat="3">
   <h2>Why BQP ⊆ PSPACE: sum over paths</h2>
   <p>An output amplitude is a sum over all paths through the circuit, like Feynman’s path integral (Chapter 53). With {{tex:T}} = <span class="tangle" data-var="T" data-min="1" data-max="40" data-step="1" data-value="10" data-px="6"><button type="button" data-de="-1" aria-label="Fewer">‹</button><span class="num" role="slider" tabindex="0" aria-label="Hadamards">10</span><button type="button" data-de="1" aria-label="More">›</button></span> Hadamard gates, there are {{tex:2^T}} paths, each contributing {{tex:\pm2^{-T/2}}}. A classical computer can add them one at a time, reusing the same memory: exponential time, but only polynomial space. Counting positive versus negative paths is exactly what PP machines do, which gives BQP ⊆ PP.</p>
-  <p><strong>QMA</strong> is the quantum analogue of NP: a quantum verifier checks a quantum proof (a “witness” state). <strong>QCMA</strong> allows only classical proofs. Whether QMA = QCMA is open; Scott Aaronson and Greg Kuperberg separated them relative to a quantum oracle in 2007, and separations relative to classical oracles are still only partial. Chapter 129 shows the local Hamiltonian problem is complete for QMA.</p>
+  <p><strong>QMA</strong> is the quantum analogue of NP: a quantum verifier checks a quantum proof (a “witness” state). <strong>QCMA</strong> allows only classical proofs. Whether QMA = QCMA is open; Scott Aaronson and Greg Kuperberg separated them relative to a quantum oracle in 2007, and in 2025 John Bostanci, Jonas Haferkamp, Chinmay Nirkhe and Mark Zhandry separated them relative to a classical one. Chapter 129 shows the local Hamiltonian problem is complete for QMA.</p>
 </section>
 
 <section class="beat" data-beat="4">
@@ -34,7 +34,7 @@
     <form class="calc" data-answer="1048576" data-tol="1" data-ok="Yes: 2²⁰ = 1,048,576, each adding ±2⁻¹⁰ to some amplitude." data-hint="Each Hadamard doubles the paths."><span>paths =</span><input inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Paths"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). L. M. Adleman, J. DeMarrais and M.-D. A. Huang, SIAM J. Comput. 26, 1524 (1997). J. Watrous, “Quantum computational complexity”, arXiv:0804.3401 (2008). R. Raz and A. Tal, Proc. 51st ACM STOC (2019). S. Aaronson and G. Kuperberg, Theory Comput. 3, 129 (2007). A. Kitaev, A. Shen and M. Vyalyi, Classical and Quantum Computation (AMS, 2002).</p>
+  <p class="sources">Sources: E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). L. M. Adleman, J. DeMarrais and M.-D. A. Huang, SIAM J. Comput. 26, 1524 (1997). J. Watrous, “Quantum computational complexity”, arXiv:0804.3401 (2008). R. Raz and A. Tal, Proc. 51st ACM STOC (2019). S. Aaronson and G. Kuperberg, Theory Comput. 3, 129 (2007). J. Bostanci, J. Haferkamp, C. Nirkhe and M. Zhandry, arXiv:2511.09551 (2025). A. Kitaev, A. Shen and M. Vyalyi, Classical and Quantum Computation (AMS, 2002).</p>
 </section>
 
 <script type="plate">
