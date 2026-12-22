@@ -174,6 +174,8 @@ To deploy your own copy, `site/` is a plain static folder that any static host c
 cd site && vercel deploy --prod
 ```
 
+The live site deploys itself: the Vercel project is connected to this repository with its root directory set to `site`, so each push to `main` publishes the files in `site/` as they are. Vercel does not run the build, so run `npm run build` and commit `site/` together with any chapter you change. To deploy the live site by hand, run `vercel deploy --prod` from the top folder of the repository, not from `site/`.
+
 ---
 
 ## How a chapter works
