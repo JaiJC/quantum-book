@@ -20,7 +20,7 @@
 <section class="beat" data-beat="3">
   <h2>Driving and resonance</h2>
   <p>Now push the oscillator back and forth at a frequency {{tex:\omega}} of your choosing: <span class="tangle" data-var="w" data-min="0.2" data-max="2" data-step="0.01" data-dec="2" data-value="0.6" data-px="3"><button type="button" data-de="-1" aria-label="Lower">‹</button><span class="num" role="slider" tabindex="0" aria-label="Drive frequency">0.60</span><button type="button" data-de="1" aria-label="Higher">›</button></span>. Near the natural frequency the swings grow large. That is <em>resonance</em>.</p>
-  <p>How sharp the peak is depends on the friction. The <em>quality factor</em> {{tex:Q = \omega_0/\gamma}} counts roughly how many swings the oscillator makes before its energy fades, and the width of the peak is about {{tex:\omega_0/Q}}. With your friction setting, {{tex:Q}} = <span class="live" id="Q">5</span>.</p>
+  <p>How sharp the peak is depends on the friction. The <em>quality factor</em> {{tex:Q = \omega_0/\gamma}} counts roughly how many swings the oscillator makes before its motion has almost died away, and the width of the peak is about {{tex:\omega_0/Q}}. With your friction setting, {{tex:Q}} = <span class="live" id="Q">5</span>.</p>
   <div class="note x-deep"><span class="mark">Deeper</span>Try {{tex:x = A\cos(\omega t - \delta)}} in {{tex:\ddot x + \gamma\dot x + \omega_0^2 x = F\cos\omega t}}. The amplitude is {{tex:A = F/\sqrt{(\omega_0^2-\omega^2)^2 + \gamma^2\omega^2}}}. The energy {{tex:\propto A^2}} falls to half its peak value at {{tex:\omega \approx \omega_0 \pm \gamma/2}}, so the full width is {{tex:\gamma = \omega_0/Q}}.</div>
 </section>
 
@@ -43,7 +43,7 @@
   <p>Exponential decay, oscillation with friction, resonance and its sharpness, a picture of motion as a path in the phase plane, and a healthy suspicion of naive numerical methods.</p>
   <p class="ornament">· · ·</p>
   <p><em>Three questions to carry with you.</em></p>
-  <div class="qa"><div class="q">What does the quality factor Q tell you?<span class="tap">tap</span></div><div class="a">Roughly how many oscillations happen before the energy fades, and how sharp the resonance peak is: its width is about ω₀/Q.</div></div>
+  <div class="qa"><div class="q">What does the quality factor Q tell you?<span class="tap">tap</span></div><div class="a">Roughly how many oscillations happen before the motion has almost died away, and how sharp the resonance peak is: its width is about ω₀/Q.</div></div>
   <div class="qa"><div class="q">Why did the Tacoma Narrows Bridge fail, if not by resonance?<span class="tap">tap</span></div><div class="a">Aerodynamic flutter: the bridge’s own motion changed the airflow so that the wind fed energy in, which acts like negative damping.</div></div>
   <div class="qa"><div class="q">What goes wrong with Euler’s method for a frictionless oscillator?<span class="tap">tap</span></div><div class="a">Each step adds energy, so the orbit spirals outward instead of closing.</div></div>
   <div class="x-std" style="margin-top:1.4rem">

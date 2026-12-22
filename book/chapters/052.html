@@ -13,8 +13,8 @@
 
 <section class="beat" data-beat="2">
   <h2>How fast</h2>
-  <p>Let the environment keep interacting, so the angles grow with time. For many weak interactions, {{tex:\cos^N}} becomes a falling Gaussian or exponential: the coherence dies at a rate set by how much information each collision carries and how often collisions happen. For a distance {{tex:\Delta x}} between two positions of an object, smaller than the wavelength of what hits it, the rate is {{tex:\Lambda\,\Delta x^2}}, where {{tex:\Lambda}} counts scattering strength.</p>
-  <p>Choose an environment for a dust grain 10 µm across, superposed over its own size: <button type="button" class="v" data-pick="env:cmb">only the cosmic microwave background</button>, <button type="button" class="v" data-pick="env:sun">sunlight</button>, <button type="button" class="v" data-pick="env:vac">laboratory vacuum</button> or <button type="button" class="v" data-pick="env:air">air</button>. The estimates, from Erich Joos and Dieter Zeh’s 1985 analysis, range from about a second in deep space to {{tex:10^{-26}}} seconds in air. They are orders of magnitude, but the conclusion is robust: macroscopic superpositions are destroyed far faster than anything could notice them.</p>
+  <p>Let the environment keep interacting, so the angles grow with time. For many weak interactions, {{tex:\cos^N}} becomes a falling Gaussian or exponential: the coherence dies at a rate set by how much information each collision carries and how often collisions happen. For a distance {{tex:\Delta x}} between two positions of an object, smaller than the wavelength of what hits it, the rate is {{tex:\Lambda\,\Delta x^2}}, where {{tex:\Lambda}} counts scattering strength. Once {{tex:\Delta x}} is larger than that wavelength, a single hit tells the two positions apart, and the rate stops growing: it is simply the number of hits per second.</p>
+  <p>Choose an environment for a dust grain 10 µm across, superposed over its own size: <button type="button" class="v" data-pick="env:cmb">only the cosmic microwave background</button>, <button type="button" class="v" data-pick="env:sun">sunlight</button>, <button type="button" class="v" data-pick="env:vac">laboratory vacuum</button> or <button type="button" class="v" data-pick="env:air">air</button>. The estimates follow Erich Joos and Dieter Zeh’s 1985 analysis. Microwaves are longer than the grain, so in deep space the first rule applies and the superposition lasts about a second. Light and gas molecules have much shorter wavelengths, so every hit counts: about {{tex:10^{-12}}} seconds in sunlight and {{tex:10^{-18}}} in air. They are orders of magnitude, but the conclusion is robust: in any ordinary setting, such superpositions are destroyed far faster than anything could notice them.</p>
 </section>
 
 <section class="beat" data-beat="3">
@@ -47,13 +47,14 @@
     <form class="calc" data-answer="0.4995" data-tol="0.005" data-ok="Yes: 0.9659²⁰ ≈ 0.50. Each qubit learns very little; twenty together halve the coherence." data-alt="0.0003~Use the half-angle: cos(15°), not cos(30°)." data-hint="cos 15° ≈ 0.9659; raise it to the 20th power."><span>fraction =</span><input inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Fraction"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985). W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003). M. Schlosshauer, Decoherence and the Quantum-to-Classical Transition (2007), with its table of decoherence rates. M. Brune et al., Phys. Rev. Lett. 77, 4887 (1996). K. Hornberger et al., Phys. Rev. Lett. 90, 160401 (2003). Checked by code: exact N-qubit dephasing model gives |ρ₀₁| = ½cos^N(ε/2); cos²⁰(15°) = 0.4995.</p>
+  <p class="sources">Sources: E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985). W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003). M. Schlosshauer, Decoherence and the Quantum-to-Classical Transition (2007), with its table of decoherence rates. M. Brune et al., Phys. Rev. Lett. 77, 4887 (1996). K. Hornberger et al., Phys. Rev. Lett. 90, 160401 (2003). Checked by code: exact N-qubit dephasing model gives |ρ₀₁| = ½cos^N(ε/2); cos²⁰(15°) = 0.4995; hit rates on a 10 µm sphere (cross-section 7.9×10⁻⁷ cm²): air 9×10¹⁷ s⁻¹, gas at 10⁶ molecules per cm³ 4×10⁴ s⁻¹ (thermal radiation from the walls ignored), sunlight (6×10¹⁷ photons per cm² per s) 5×10¹¹ s⁻¹; cosmic background Λ ≈ 10⁶ cm⁻² s⁻¹ gives 1 s⁻¹.</p>
 </section>
 
 <script type="plate">
 (function () {
   var beat = 0, V = { N: 20, eps: 30 };
-  var ENV = { cmb: ["cosmic background only", 1e6], sun: ["sunlight", 1e21], vac: ["lab vacuum", 1e23], air: ["air", 1e32] };
+  /* decoherence rate, per second: Λ Δx² for the cosmic background, the hit rate for the rest */
+  var ENV = { cmb: ["cosmic background only", 1, "rate Λ Δx²"], sun: ["sunlight", 5e11, "one hit is enough"], vac: ["lab vacuum, gas only", 4e4, "one hit is enough"], air: ["air", 9e17, "one hit is enough"] };
   function coh() { return Math.pow(Math.cos(V.eps * Math.PI / 360), V.N); }
   Book.plate({
     init: function (k, st) { for (var n in st.vals) V[n] = st.vals[n]; },
@@ -62,7 +63,7 @@
     caption: function () { return ["A superposed object in a gas.", "Interference fringes left after the environment acts.", "Decoherence time for a 10 µm dust grain.", "Einselection: z states survive, x states shrink.", "Fringe visibility against gas pressure (illustrative).", "Diagonal is not the same as decided.", "Decoherence."][beat]; },
     readout: function () {
       if (beat === 1) return "coherence left " + (100 * coh()).toFixed(1) + "% · fringe visibility " + coh().toFixed(3);
-      if (beat === 2) { var e = ENV[Book.state.picks.env || "air"], tau = 1 / (e[1] * 1e-6); return e[0] + " · Λ ≈ 10^" + Math.round(Math.log10(e[1])) + " cm⁻² s⁻¹ · τ ≈ 10^" + Math.round(Math.log10(tau)) + " s"; }
+      if (beat === 2) { var e = ENV[Book.state.picks.env || "air"], tau = 1 / e[1]; return "τ ≈ 10^" + Math.round(Math.log10(tau)) + " s · " + e[2]; }
       return "";
     },
     draw: function (k, now) {
@@ -85,9 +86,9 @@
         return;
       }
       if (beat === 2) {
-        A = k.axes(W * 0.22, H * 0.06, W * 0.72, H * 0.82, [-30, 2], [0, 5], { xl: "log₁₀ decoherence time, s" });
+        A = k.axes(W * 0.22, H * 0.06, W * 0.72, H * 0.82, [-20, 2], [0, 5], { xl: "log₁₀ decoherence time, s" });
         var keys = ["cmb", "sun", "vac", "air"], sel = Book.state.picks.env || "air";
-        keys.forEach(function (key, j) { var lt = Math.log10(1 / (ENV[key][1] * 1e-6)), y = A.Y(4.2 - j * 1.1), on = key === sel; k.rr(A.X(-30), y - 10, A.X(lt) - A.X(-30), 20, 4, on ? "#ffb547" : "rgba(255,181,71,.25)"); k.text(ENV[key][0], A.X(-30) - 8, y + 4, { size: 11, align: "right", color: on ? "#ece6da" : "#7c766b" }); });
+        keys.forEach(function (key, j) { var lt = Math.log10(1 / ENV[key][1]), y = A.Y(4.2 - j * 1.1), on = key === sel; k.rr(A.X(-20), y - 10, A.X(lt) - A.X(-20), 20, 4, on ? "#ffb547" : "rgba(255,181,71,.25)"); k.text(ENV[key][0], A.X(-20) - 8, y + 4, { size: 11, align: "right", color: on ? "#ece6da" : "#7c766b" }); });
         k.line(A.X(0), A.Y(0), A.X(0), A.Y(5), "rgba(236,230,218,.3)", 1, [3, 4]); k.text("1 s", A.X(0), A.Y(5) + 12, { size: 11, color: "#7c766b" });
         return;
       }

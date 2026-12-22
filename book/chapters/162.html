@@ -38,13 +38,14 @@
 <script type="plate">
 (function () {
   var beat = 0, V = { d: 0.5, V: 0.5 }, hb = 1.054571817e-34, eV = 1.602176634e-19, M = { e: 9.109e-31, h: 1.67262e-27, d: 3.3436e-27 };
-  function T() { var m = M[Book.state.picks.p || "h"], k = Math.sqrt(2 * m * V.V * eV) / hb; return Math.exp(-2 * k * V.d * 1e-10); }
+  function T() { var m = M[Book.state.picks.p || "h"], k = Math.sqrt(2 * m * V.V * eV) / hb; return -2 * k * V.d * 1e-10 / Math.LN10; } /* log10 T, so thick barriers do not underflow */
+  function sci(l) { var e = Math.floor(l), m = (Math.pow(10, l - e)).toFixed(2); if (m === "10.00") { m = "1.00"; e++; } return m + "e" + (e < 0 ? "" : "+") + e; }
   var eff = [["long-lived excitonic coherence, photosynthesis", -13.5, -12, 1], ["electron tunnelling, proteins", -13, -15, 0], ["proton tunnelling, enzymes", -12.5, -14, 0], ["radical-pair spin dynamics", -5.7, -6.3, 0], ["coherence in neurons (Orch-OR)", -13, -1.6, 1], ["vision: retinal isomerization", -13, -13.7, 0]];
   Book.plate({
     init: function () {},
     beat: function (i) { beat = i; },
     caption: function () { return ["Decoherence time vs coherence time needed.", "Below the diagonal: survives.", "Tunnelling probability through a barrier.", "Spin: tiny energy, weak coupling, long coherence.", "What survives at room temperature."][beat]; },
-    readout: function () { if (beat === 2) { var t = T(); return ({ e: "electron", h: "proton", d: "deuteron" })[Book.state.picks.p || "h"] + " · " + V.d.toFixed(1) + " Å · " + V.V.toFixed(2) + " eV · T ≈ " + t.toExponential(2) + " (log₁₀ " + Math.log10(t).toFixed(2) + ")"; } if (beat === 3) return "Zeeman energy in 50 µT ≈ 2 × 10⁻⁷ k_BT · radical-pair spin coherence: ~µs"; return ""; },
+    readout: function () { if (beat === 2) { var t = T(); return ({ e: "electron", h: "proton", d: "deuteron" })[Book.state.picks.p || "h"] + " · " + V.d.toFixed(1) + " Å · " + V.V.toFixed(2) + " eV · T ≈ " + sci(t) + " (log₁₀ " + t.toFixed(2) + ")"; } if (beat === 3) return "Zeeman energy in 50 µT ≈ 2 × 10⁻⁷ k_BT · radical-pair spin coherence: ~µs"; return ""; },
     set: function (n, v) { V[n] = v; },
     draw: function (k, now) {
       var W = k.W, H = k.H, A;

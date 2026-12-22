@@ -70,7 +70,7 @@
    {
     "n": 10,
     "title": "Probability and statistics",
-    "hook": "How sure must physicists be to announce a new particle? 5\u03c3 is about 1 in 3.5 million (computed: p = 2.87\u00d710\u207b\u2077 \u2713).",
+    "hook": "How sure must physicists be to announce a new particle? 5\u03c3 is about 1 in 3.5 million (p = 2.87\u00d710\u207b\u2077).",
     "pre": "Calculus refresher",
     "plan": "- **Prerequisites:** Calculus refresher\n- **Objectives:**\n  - Compute expectation and variance.\n  - Use the binomial, Poisson and Gaussian distributions.\n  - State the central limit theorem.\n  - Apply Bayes' theorem and likelihood.\n  - Convert \u03c3 into a p-value.\n- **Hook:** How sure must physicists be to announce a new particle? 5\u03c3 is about 1 in 3.5 million (computed: p = 2.87\u00d710\u207b\u2077 \u2713).\n- **Simulation:**\n  - A Galton board showing the central limit theorem.\n  - A Bayesian medical-test calculator showing the base-rate trap.\n- **Problem themes:** Poisson counting in a detector, the false positives of a diagnostic test, least-squares fitting.\n- **Key sources:** Blitzstein & Hwang, *Introduction to Probability*; Sivia & Skilling, *Data Analysis*; the PDG statistics review"
    },
@@ -112,7 +112,7 @@
    {
     "n": 16,
     "title": "Electromagnetism II: light as a wave",
-    "hook": "Classical physics says a hydrogen atom collapses in about 1.6\u00d710\u207b\u00b9\u00b9 s (computed \u2713). It doesn't, and that is how Part 1 begins.",
+    "hook": "Classical physics says a hydrogen atom collapses in about 1.6\u00d710\u207b\u00b9\u00b9 s. It doesn't, and that is how Part 1 begins.",
     "pre": "Electromagnetism I; Classical waves and optics",
     "plan": "- **Prerequisites:** Electromagnetism I; Classical waves and optics\n- **Objectives:**\n  - Derive the wave equation and c = 1/\u221a(\u03bc\u2080\u03b5\u2080) (checked against exact SI c \u2713).\n  - Use the Poynting vector and radiation pressure.\n  - Apply the Larmor formula.\n  - Explain gauge freedom.\n- **Hook:** Classical physics says a hydrogen atom collapses in about 1.6\u00d710\u207b\u00b9\u00b9 s (computed \u2713). It doesn't, and that is how Part 1 begins.\n- **Simulation:**\n  - A 3D plane wave showing E and B.\n  - The radiation pattern of a dipole.\n  - A timer for the classical atom spiraling in.\n- **Problem themes:** the intensity of sunlight, solar sails, gauge transformations.\n- **Experiments:**\n  - Weber\u2013Kohlrausch (1856)\n  - Fizeau (1849)\n  - Hertz (1887\u201388)\n- **Key sources:** Griffiths \u2713; Jackson (Deep level)"
    },
@@ -154,7 +154,7 @@
    {
     "n": 21,
     "title": "The crisis in classical physics",
-    "hook": "By classical physics, every atom in your body should have collapsed about 1.6\u00d710\u207b\u00b9\u00b9 s after it formed (computed \u2713).",
+    "hook": "By classical physics, every atom in your body should have collapsed about 1.6\u00d710\u207b\u00b9\u00b9 s after it formed.",
     "pre": "Electromagnetism II: light as a wave; Statistical mechanics; Special relativity",
     "plan": "- **Prerequisites:** Electromagnetism II: light as a wave; Statistical mechanics; Special relativity\n- **Objectives:**\n  - Name the five classical failures: blackbody radiation, the photoelectric effect, line spectra, atomic stability, and heat capacity.\n  - Compute the classical collapse time of an atom.\n  - Explain the low-temperature failure of Dulong\u2013Petit.\n  - Separate what classical physics got right from what it got wrong.\n- **Hook:** By classical physics, every atom in your body should have collapsed about 1.6\u00d710\u207b\u00b9\u00b9 s after it formed (computed \u2713).\n- **Simulation:** A \"crisis dashboard\": four classical predictions plotted against real data.\n- **Problems:**\n  - The Larmor collapse time.\n  - Why atomic size can't be built from classical constants alone (you need h).\n  - The Rayleigh\u2013Jeans divergence.\n- **Sources:**\n  - Kelvin, \"Nineteenth-century clouds\" (1901).\n  - Pais, *Inward Bound*.\n  - Kragh, *Quantum Generations*."
    },
@@ -364,7 +364,7 @@
    {
     "n": 51,
     "title": "Bell's theorem and the experiments",
-    "hook": "In a two-player game, no classical strategy wins more than 75% of the time. Entangled players win 85.4% \u2713.",
+    "hook": "In a two-player game, no classical strategy wins more than 75% of the time. Entangled players win 85.4%.",
     "pre": "Entanglement and the EPR paradox",
     "plan": "- **Prerequisites:** Entanglement and the EPR paradox\n- **Objectives:**\n  - Derive CHSH from local realism.\n  - Derive the quantum maximum 2\u221a2 (Tsirelson).\n  - Explain the locality, detection and freedom-of-choice loopholes.\n  - State what Bell's theorem rules out and what it doesn't. Bohmian mechanics survives. Superdeterminism is labeled DEBATED.\n- **Hook:** In a two-player game, no classical strategy wins more than 75% of the time. Entangled players win 85.4% \u2713.\n- **Simulation:** A playable CHSH game. Design your own local strategy, then play against an entangled pair. S is shown with finite-sample error bars.\n- **Problems:**\n  - Derive CHSH.\n  - Tsirelson's bound from operator norms.\n  - The GHZ paradox.\n- **Experiments and sources:**\n  - Bell (1964).\n  - CHSH (1969).\n  - Freedman & Clauser (1972).\n  - Aspect (1982).\n  - The 2015 loophole-free tests:\n    - Hensen et al., *Nature* 526:682 \u2713: S = 2.42 \u00b1 0.20.\n    - Giustina et al., *PRL* 115:250401 \u2713.\n    - Shalm et al., *PRL* 115:250402 \u2713.\n  - The 2022 Nobel Prize (Aspect, Clauser, Zeilinger)."
    },
@@ -525,7 +525,7 @@
    {
     "n": 73,
     "title": "Lie groups and representations",
-    "hook": "The particle \"zoo\" turned out to be the multiplication table of SU(3).",
+    "hook": "The particle \"zoo\" turned out to be a set of representations of SU(3).",
     "pre": "Symmetry and group theory basics; Angular momentum",
     "plan": "- **Prerequisites:** Symmetry and group theory basics; Angular momentum\n- **Objectives:**\n  - Use Lie algebras and structure constants.\n  - Work with the representations of SU(2) and SU(3).\n  - Use Casimir operators.\n  - Explain the Lorentz group as SU(2)\u00d7SU(2) (Weyl spinors).\n- **Hook:** The particle \"zoo\" turned out to be the multiplication table of SU(3).\n- **Simulation:** An interactive weight-diagram explorer for SU(3) (3, 3\u0304, 8, 10).\n- **Problems:**\n  - Gell-Mann matrix commutators (code-checked).\n  - Decompose 3\u22973\u0304 = 8\u22951.\n- **Sources:** Georgi, *Lie Algebras in Particle Physics*; Zee, *Group Theory in a Nutshell for Physicists*."
    },
@@ -567,7 +567,7 @@
    {
     "n": 79,
     "title": "Asymptotic freedom and confinement",
-    "hook": "Quarks are free when close together and locked in forever when pulled apart. Proving the second part is worth $1 million.",
+    "hook": "Quarks are free when close together and locked in forever when pulled apart. A closely related question, the mass gap, is worth $1 million.",
     "pre": "Quantum chromodynamics; The renormalization group",
     "plan": "- **Prerequisites:** Quantum chromodynamics; The renormalization group\n- **Objectives:**\n  - Derive the one-loop \u03b2-function of QCD (b\u2080 = 11 \u2212 2n_f/3, which is 23/3 for n_f = 5 \u2713).\n  - Use \u039b_QCD.\n  - Understand confinement: lattice evidence and the open Millennium problem.\n- **Hook:** Quarks are free when close together and locked in forever when pulled apart. Proving the second part is worth $1 million.\n- **Simulation:** The running \u03b1_s, and a flux tube that snaps into new quark pairs.\n- **Problems:** The running of \u03b1_s; lattice string tension.\n- **Experiments and sources:**\n  - Gross & Wilczek (1973); Politzer (1973).\n  - Wilson (1974): lattice gauge theory.\n  - Clay Millennium Prize: Yang\u2013Mills existence and mass gap."
    },
@@ -616,7 +616,7 @@
    {
     "n": 86,
     "title": "Accelerator physics",
-    "hook": "Why does LEP lose 3.5 GeV per turn but the LHC only about 6 keV \u2713?",
+    "hook": "Why does LEP lose 3.4 GeV per turn but the LHC only about 6 keV?",
     "pre": "Special relativity; Electromagnetism I",
     "plan": "- **Prerequisites:** Special relativity; Electromagnetism I\n- **Objectives:**\n  - Use betatron motion and the optics of focusing magnets.\n  - Calculate synchrotron radiation loss.\n  - Explain luminosity.\n  - Explain the choice between circular and linear colliders.\n- **Hook:** Why does LEP lose 3.5 GeV per turn but the LHC only about 6 keV \u2713?\n- **Simulation:** A ring designer with energy, radius and particle-type sliders that computes the synchrotron loss.\n- **Problems:** U\u2080 \u221d E\u2074/(\u03c1m\u2074); luminosity from bunch parameters.\n- **Status sources:**\n  - \ud83d\udd52 Run 3 ended in mid-2026 \u2713, Long Shutdown 3 is under way, and HL-LHC beams are targeted for about mid-2030 \u2713.\n  - \ud83d\udd52 The 2026 European Strategy names FCC-ee as the preferred next collider \u2713. The go/no-go decision is expected around 2028.\n- **Further sources:** Wilson, *An Introduction to Particle Accelerators*."
    },
@@ -630,7 +630,7 @@
    {
     "n": 88,
     "title": "Collider data analysis and statistics (5 sigma, look-elsewhere effect)",
-    "hook": "Why 5\u03c3? Because physicists got burned many times at 3\u03c3 (p = 1.35\u00d710\u207b\u00b3 \u2713).",
+    "hook": "Why 5\u03c3? Because physicists got burned many times at 3\u03c3 (p = 1.35\u00d710\u207b\u00b3).",
     "pre": "Detectors; Probability and statistics",
     "plan": "- **Prerequisites:** Detectors; Probability and statistics\n- **Objectives:**\n  - Use likelihoods and profile likelihoods.\n  - Use CLs.\n  - Convert between \u03c3 and p.\n  - Correct for the look-elsewhere effect.\n  - Use blinding.\n- **Hook:** Why 5\u03c3? Because physicists got burned many times at 3\u03c3 (p = 1.35\u00d710\u207b\u00b3 \u2713).\n- **Simulation:** A bump-hunting simulator on a mass spectrum. Look in enough places and you'll \"discover\" noise.\n- **Problems:** The Asimov approximation; compute global versus local significance.\n- **Sources:**\n  - Cowan, Cranmer, Gross & Vitells (2011): asymptotic formulas.\n  - Gross & Vitells (2010): look-elsewhere effect.\n  - The PDG statistics review.\n  - The 750 GeV diphoton excess (2015\u201316) as a cautionary case."
    },
@@ -1120,7 +1120,7 @@
    {
     "n": 153,
     "title": "Quantum networks, repeaters, and distributed computing",
-    "hook": "After 1,000 km of fiber, 1 photon in 10\u00b2\u2070 survives \u2713. Repeaters are the only way through.",
+    "hook": "After 1,000 km of fiber, 1 photon in 10\u00b2\u2070 survives. Repeaters are the only way through.",
     "pre": "Programming practice; Superdense coding and teleportation; Entanglement theory",
     "plan": "- **Prerequisites:** Programming practice; Superdense coding and teleportation; Entanglement theory\n- **Objectives:**\n  - Explain why amplifiers can't be used.\n  - Design repeaters using entanglement swapping and purification.\n  - Use quantum memories.\n  - Explain heralded entanglement.\n  - Explain distributed gates.\n- **Hook:** After 1,000 km of fiber, 1 photon in 10\u00b2\u2070 survives \u2713. Repeaters are the only way through.\n- **Simulation:** A repeater-chain planner where you place nodes and see the rate against distance.\n- **Problems:** Rates for the DLCZ repeater scheme; purification yield; the fidelity of a teleported gate.\n- **Sources and status:**\n  - Briegel et al. (1998); Duan et al. (2001): DLCZ.\n  - Main et al., *Nature* 638:383 (2025) \u2713: a distributed Grover search between 2 ion modules, with a teleported CZ gate at 86% fidelity.\n  - \ud83d\udd52 India's NQM \u2713: a 1,000 km secure-communication network built with QNu Labs."
    },
@@ -1148,7 +1148,7 @@
    {
     "n": 156,
     "title": "Biophysics foundations: molecules, forces, water",
-    "hook": "Life runs at kT = 26.7 meV \u2713, about 2.6 kJ/mol. Any quantum effect in biology must survive constant thermal jostling at that scale.",
+    "hook": "Life runs at kT = 26.7 meV, about 2.6 kJ/mol. Any quantum effect in biology must survive constant thermal jostling at that scale.",
     "pre": "Statistical mechanics; Electromagnetism I; Identical particles",
     "plan": "- **Prerequisites:** Statistical mechanics; Electromagnetism I; Identical particles\n- **Objectives:**\n  - Know the energy scales of life.\n  - Explain covalent bonds, hydrogen bonds, van der Waals forces and the hydrophobic effect.\n  - Explain electrostatic screening (Debye length).\n  - Explain why water is unusual.\n- **Hook:** Life runs at kT = 26.7 meV \u2713, about 2.6 kJ/mol. Any quantum effect in biology must survive constant thermal jostling at that scale.\n- **Simulation:** An energy-scale ladder, from kT through hydrogen bonds and covalent bonds to visible photons (2.48 eV at 500 nm \u2713), plus a Debye-screening slider.\n- **Problems:** Debye length in saline; free energy of hydrogen bonds; Boltzmann populations.\n- **Sources:** Phillips, Kondev & Theriot, *Physical Biology of the Cell*; Nelson, *Biological Physics*."
    },
@@ -1344,7 +1344,7 @@
    {
     "n": 183,
     "title": "Why classical computers struggle: the exponential wall in molecular simulation",
-    "hook": "FeMoco's 76-orbital, 113-electron active space has about 4\u00d710\u00b3\u2075 configurations \u2713. Yet classical approximations have not given up.",
+    "hook": "FeMoco's 76-orbital, 113-electron active space has about 4\u00d710\u00b3\u2075 configurations. Yet classical approximations have not given up.",
     "pre": "The map; Quantum chemistry; Density functional theory",
     "plan": "- **Prerequisites:** The map; Quantum chemistry; Density functional theory\n- **Objectives:**\n  - Count the full configuration-interaction (FCI) dimension.\n  - Know the cost scaling of the main methods: HF N\u2074, CCSD(T) N\u2077, DMRG, AFQMC.\n  - Find where each method fails.\n  - Know that classical heuristics often succeed anyway.\n- **Hook:** FeMoco's 76-orbital, 113-electron active space has about 4\u00d710\u00b3\u2075 configurations \u2713. Yet classical approximations have not given up.\n- **Simulation:** Plot FCI dimension against active-space size, with a \"laptop / supercomputer / universe\" wall.\n- **Problems:**\n  - CAS(54e,54o) gives 3.8\u00d710\u00b3\u2070 \u2713.\n  - The cost of CCSD(T) for a 100-atom molecule.\n- **Critique:** Lee et al. (2023) \u2713 argue an exponential advantage is unlikely for generic chemistry.\n- **Status:** The classical wall is ESTABLISHED. Whether quantum computers get past it with an advantage is DEBATED."
    },
@@ -1386,7 +1386,7 @@
    {
     "n": 189,
     "title": "Resource estimation: how many qubits and gates real problems need",
-    "hook": "FeMoco's Toffoli count fell from about 10\u00b9\u2074 to about 5\u00d710\u2079 in four years \u2713. How?",
+    "hook": "FeMoco's Toffoli count fell from about 10\u00b9\u2074 to about 5\u00d710\u2079 in four years. How?",
     "pre": "Phase estimation for chemistry; Resource estimation (Part 3D)",
     "plan": "- **Prerequisites:** Phase estimation for chemistry; Resource estimation (Part 3D)\n- **Objectives:**\n  - Run the estimation pipeline on a chemistry problem.\n  - Track how estimates have fallen over time.\n  - Do a sensitivity analysis.\n- **Hook:** FeMoco's Toffoli count fell from about 10\u00b9\u2074 to about 5\u00d710\u2079 in four years \u2713. How?\n- **Simulation:** An estimate-history timeline, plus a calculator that reproduces each published estimate.\n- **Problems:** Recompute the Lee 2021 tensor-hypercontraction logical counts (2,142 logical qubits, 5.3\u00d710\u2079 Toffoli gates \u2713).\n- **Status:** The estimates are ESTABLISHED as calculations. The hardware is SPECULATIVE until built."
    },
@@ -1407,7 +1407,7 @@
    {
     "n": 192,
     "title": "Drug binding and docking: where quantum helps and where classical wins",
-    "hook": "A 1.36 kcal/mol error changes predicted binding affinity by 10\u00d7 \u2713. Where does that error come from?",
+    "hook": "A 1.36 kcal/mol error changes predicted binding affinity by 10\u00d7. Where does that error come from?",
     "pre": "P450 case study; QM/MM methods",
     "plan": "- **Prerequisites:** P450 case study; QM/MM methods\n- **Reasoning chain:**\n  - Biology question: how strongly does a drug bind its target?\n  - Classical status: free-energy perturbation and docking are already good. Most errors come from sampling and force fields, not electronic structure.\n  - Quantum role: QM/MM embedding for metal sites and covalent inhibitors.\n  - Blunt et al. \u2713: an error-corrected machine is needed for the ibrutinib case.\n- **Hook:** A 1.36 kcal/mol error changes predicted binding affinity by 10\u00d7 \u2713. Where does that error come from?\n- **Simulation:** An error-budget pie chart for a binding prediction, split into sampling, force field, electronic structure and solvation.\n- **Critique:** Santagati et al. \u2713: if quantum advantage only covers strongly correlated systems, the impact on drug design may be limited.\n- **Status:** DEBATED, leaning classical for most targets."
    },
@@ -1526,7 +1526,7 @@
    {
     "n": 208,
     "title": "Reading and critiquing a research paper",
-    "hook": "Annotate a real paper (for example Robledo-Moreno 2025 \u2713 or Xu 2021 \u2713) with claims, evidence, controls and overreach",
+    "hook": "Annotate a real paper (for example Robledo-Moreno 2025 or Xu 2021) with claims, evidence, controls and overreach",
     "pre": "",
     "plan": "What you do: Annotate a real paper (for example Robledo-Moreno 2025 \u2713 or Xu 2021 \u2713) with claims, evidence, controls and overreach\nGraded against: A referee-report rubric and a model report"
    },
@@ -1561,14 +1561,14 @@
    {
     "n": 213,
     "title": "Debate: quantum advantage and quantum biology",
-    "hook": "Make the case for and against: the Quantum Echoes claim \u2713, the D-Wave dispute \u2713, photosynthesis coherence \u2713, the robin compass \u2713",
+    "hook": "Make the case for and against: the Quantum Echoes claim, the D-Wave dispute, photosynthesis coherence, the robin compass",
     "pre": "",
     "plan": "What you do: Make the case for and against: the Quantum Echoes claim \u2713, the D-Wave dispute \u2713, photosynthesis coherence \u2713, the robin compass \u2713\nGraded against: Evidence-weighting rubric"
    },
    {
     "n": 214,
     "title": "Feasibility critique of a published quantum-for-biology claim",
-    "hook": "Full audit of one claim (for example the KRAS paper \u2713 or the cat-qubit FeMoco estimate \u2713) with re-derived resource numbers and the best classical comparison",
+    "hook": "Full audit of one claim (for example the KRAS paper or the cat-qubit FeMoco estimate) with re-derived resource numbers and the best classical comparison",
     "pre": "",
     "plan": "What you do: Full audit of one claim (for example the KRAS paper \u2713 or the cat-qubit FeMoco estimate \u2713) with re-derived resource numbers and the best classical comparison\nGraded against: The Ch 180 checklist plus a resource re-derivation"
    }
