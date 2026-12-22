@@ -6,7 +6,7 @@
 <section class="beat" data-beat="1">
   <h2>Three laws</h2>
   <p>A body keeps moving in a straight line at steady speed unless a force acts. A force changes its momentum at a rate equal to the force, {{tex:\mathbf F = d\mathbf p/dt}}. And forces come in pairs: if A pushes B, B pushes A equally hard the other way.</p>
-  <p>Gravity between two masses pulls with {{tex:F = GMm/r^2}}. Henry Cavendish measured the constant {{tex:G}} in 1798 with a torsion balance in a shed, and so, in effect, weighed the Earth: he got a density 5.45 times that of water, close to today’s 5.51. <span class="tag">Established</span></p>
+  <p>Gravity between two masses pulls with {{tex:F = GMm/r^2}}. In 1798 Henry Cavendish measured the tiny pull between lead balls with a torsion balance in a shed, and so, in effect, weighed the Earth: he reported a density 5.48 times that of water (5.45 once a slip in his arithmetic is corrected), close to today’s 5.51. His result is equivalent to a value for {{tex:G}}, though he never wrote it that way. <span class="tag">Established</span></p>
   <!--predict--><div class="predict"><span class="pk">Predict first</span><p>Launch a planet at 1.5 times the speed for a circular orbit. What path does it take? <button type="button" class="v" data-pick="pr:a">a wider ellipse</button>, <button type="button" class="v" data-pick="pr:b">it escapes and never returns</button> or <button type="button" class="v" data-pick="pr:c">it spirals into the Sun</button></p><p class="hint" data-if-nopick="pr">Choose before you scroll on.</p><p class="pfb" data-if-pick="pr:a" hidden><span class="no">Not quite.</span> Up to about 1.41 times it would; 1.5 is beyond that. Now check it on the plate.</p><p class="pfb" data-if-pick="pr:b" hidden><span class="ok">Right.</span> Above √2 ≈ 1.41 times circular speed the orbit opens into a hyperbola. Now check it on the plate.</p><p class="pfb" data-if-pick="pr:c" hidden><span class="no">Not quite.</span> Without friction, energy is conserved, and here there is too much of it to stay bound. Now check it on the plate.</p></div><!--/predict-->
 </section>
 
@@ -26,13 +26,13 @@
   <h2>Why an ellipse</h2>
   <p>With energy and angular momentum both fixed, the distance {{tex:r}} can be found as a function of the angle. The result is the equation of a conic section:</p>
   <div class="eq">{{texd:r(\theta) = \frac{\ell}{1 + e\cos\theta}, \qquad \ell = \frac{L^2}{GMm^2}}}</div>
-  <p>The eccentricity {{tex:e}} is set by the energy: {{tex:e = 0}} is a circle, {{tex:e < 1}} an ellipse, {{tex:e = 1}} a parabola, {{tex:e > 1}} a hyperbola. An ellipse is what you get from an inverse-square force and nothing else. A force falling as {{tex:1/r^3}}, for instance, would make most orbits spiral in or fly away.</p>
+  <p>The eccentricity {{tex:e}} is set by the energy: {{tex:e = 0}} is a circle, {{tex:e < 1}} an ellipse, {{tex:e = 1}} a parabola, {{tex:e > 1}} a hyperbola. An ellipse with the Sun at one focus is the signature of an inverse-square force. (A spring-like force also gives ellipses, but centred on the point of attraction.) A force falling as {{tex:1/r^3}}, for instance, would make most orbits spiral in or fly away.</p>
   <div class="note x-deep"><span class="mark">Deeper</span>Substitute {{tex:u = 1/r}}. Using {{tex:L = mr^2\dot\theta}} to replace time by angle, Newton’s radial equation becomes {{tex:d^2u/d\theta^2 + u = GMm^2/L^2}}: a simple oscillator equation in {{tex:\theta}}, whose solution is {{tex:u = (1 + e\cos\theta)/\ell}}.</div>
 </section>
 
 <section class="beat" data-beat="5">
   <h2>Kepler’s third law</h2>
-  <p>For any orbit, the square of the period is proportional to the cube of the average distance:</p>
+  <p>For any orbit, the square of the period is proportional to the cube of the average distance {{tex:a}}, meaning half the ellipse’s long axis:</p>
   <div class="eq">{{texd:T^2 = \frac{4\pi^2}{GM}\,a^3}}</div>
   <p>Put in the Sun’s mass and Earth’s distance and you get 365.25 days. Mars, 1.52 times further out, takes {{tex:1.52^{3/2} = 1.88}} years. Set an orbit size of <span class="tangle" data-var="a" data-min="0.3" data-max="10" data-step="0.1" data-dec="1" data-value="1.5" data-unit="AU" data-px="4"><button type="button" data-de="-1" aria-label="Smaller">‹</button><span class="num" role="slider" tabindex="0" aria-label="Orbit size">1.5 AU</span><button type="button" data-de="1" aria-label="Larger">›</button></span> and its year is <span class="live" id="per">1.84 years</span>.</p>
 </section>
