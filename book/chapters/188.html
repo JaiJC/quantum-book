@@ -5,7 +5,7 @@
 
 <section class="beat" data-beat="1">
   <h2>Qubitization and factorized Hamiltonians</h2>
-  <p>Modern chemistry algorithms do not Trotterize. They <em>block-encode</em> the Hamiltonian (Chapter 119) as a linear combination of unitaries, {{tex:H = \sum_\ell c_\ell U_\ell}}, and build a “qubitized” walk operator whose eigenphases are {{tex:\arccos(E_k/\lambda)}}, where {{tex:\lambda = \sum|c_\ell|}} is the Hamiltonian’s 1-norm. Phase estimation on the walk needs about {{tex:\pi\lambda/(2\varepsilon)}} steps for energy precision {{tex:\varepsilon}}. So the cost is driven by {{tex:\lambda}}, and much of the progress since 2017 came from rewriting the Coulomb tensor to shrink it: single factorization, double factorization (Mario Motta, Joonho Lee and colleagues; Vera von Burg and colleagues, 2021) and tensor hypercontraction (Joonho Lee, Dominic Berry and colleagues, 2021). <span class="tag">Established</span></p>
+  <p>Modern chemistry algorithms do not Trotterize. They <em>block-encode</em> the Hamiltonian (Chapter 119) as a linear combination of unitaries, {{tex:H = \sum_\ell c_\ell U_\ell}}, and build a “qubitized” walk operator whose eigenphases are {{tex:\arccos(E_k/\lambda)}}, where {{tex:\lambda = \sum|c_\ell|}} is the Hamiltonian’s 1-norm. Phase estimation on the walk needs about {{tex:\pi\lambda/(2\varepsilon)}} steps for energy precision {{tex:\varepsilon}}. So the cost is driven by {{tex:\lambda}}, and much of the progress since 2017 came from rewriting the Coulomb tensor to shrink it: single factorization, double factorization (Mario Motta, Garnet Chan and colleagues; Vera von Burg and colleagues; both published in 2021) and tensor hypercontraction (Joonho Lee, Dominic Berry and colleagues, 2021). <span class="tag">Established</span></p>
   <!--predict--><div class="predict"><span class="pk">Predict first</span><p>Your starting state overlaps the true ground state with amplitude 0.3. About how many phase-estimation runs to see the ground state once? <button type="button" class="v" data-pick="pr:a">1</button>, <button type="button" class="v" data-pick="pr:b">about 3</button> or <button type="button" class="v" data-pick="pr:c">about 11</button></p><p class="hint" data-if-nopick="pr">Choose before you scroll on.</p><p class="pfb" data-if-pick="pr:a" hidden><span class="no">Not quite.</span> Each run succeeds only with probability |γ₀|². Now check it on the plate.</p><p class="pfb" data-if-pick="pr:b" hidden><span class="no">Not quite.</span> That would need |γ₀| ≈ 0.58. Now check it on the plate.</p><p class="pfb" data-if-pick="pr:c" hidden><span class="ok">Right.</span> 1/0.3² ≈ 11. Small overlaps become very costly. Now check it on the plate.</p></div><!--/predict-->
 </section>
 
@@ -16,7 +16,7 @@
 
 <section class="beat" data-beat="3">
   <h2>Cost comparison</h2>
-  <p>For FeMoco, the published logical cost fell as factorizations improved: Markus Reiher and colleagues’ 2017 Trotter-based estimate needed of order {{tex:10^{14}}} T gates; Lee and colleagues’ 2021 tensor-hypercontraction estimate needed about {{tex:5.3\times10^9}} Toffoli gates and 2,142 logical qubits. Chapter 189 traces these numbers and turns them into physical hardware. The algorithmic side is mature; state preparation and hardware are the open pieces. <span class="tag">Established</span> for the algorithm; <span class="tag">Debated</span> for state preparation at scale.</p>
+  <p>For FeMoco, the published logical cost fell as factorizations improved: Markus Reiher and colleagues’ 2017 Trotter-based estimate needed of order {{tex:10^{14}}} T gates; Lee and colleagues’ 2021 tensor-hypercontraction estimate needed about {{tex:5.3\times10^9}} Toffoli gates and 2,142 logical qubits for the same 54-orbital model. Chapter 189 traces these numbers and turns them into physical hardware. The algorithmic side is mature; state preparation and hardware are the open pieces. <span class="tag">Established</span> for the algorithm; <span class="tag">Debated</span> for state preparation at scale.</p>
 </section>
 
 <section class="beat" data-beat="4">
@@ -32,7 +32,7 @@
     <form class="calc" data-answer="11.1" data-tol="0.2" data-ok="Yes: 1/0.09 ≈ 11." data-hint="1 / 0.3²."><span>runs ≈</span><input inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Runs"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: G. H. Low and I. L. Chuang, Quantum 3, 163 (2019). D. W. Berry et al., Quantum 3, 208 (2019). V. von Burg et al., Phys. Rev. Research 3, 033055 (2021). J. Lee et al., PRX Quantum 2, 030305 (2021). M. Reiher et al., Proc. Natl Acad. Sci. USA 114, 7555 (2017). S. Lee et al., Nat. Commun. 14, 1952 (2023).</p>
+  <p class="sources">Sources: G. H. Low and I. L. Chuang, Quantum 3, 163 (2019). D. W. Berry et al., Quantum 3, 208 (2019). M. Motta et al., npj Quantum Inf. 7, 83 (2021). V. von Burg et al., Phys. Rev. Research 3, 033055 (2021). J. Lee et al., PRX Quantum 2, 030305 (2021). M. Reiher et al., Proc. Natl Acad. Sci. USA 114, 7555 (2017). S. Lee et al., Nat. Commun. 14, 1952 (2023).</p>
 </section>
 
 <script type="plate">
