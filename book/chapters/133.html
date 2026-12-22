@@ -18,7 +18,7 @@
 <section class="beat" data-beat="3">
   <h2>Signatures, standards, and broken candidates</h2>
   <p><strong>ML-DSA</strong> (Dilithium, FIPS 204) is a lattice signature. <strong>SLH-DSA</strong> (SPHINCS+, FIPS 205) relies only on hash functions, descendants of Leslie Lamport’s 1979 one-time signature: publish hashes of 256 pairs of secret strings, and sign by revealing one string from each pair according to the message’s hash bits. <button type="button" class="v" data-act="sign">Sign a message</button> with a 16-bit toy. Hash-based signatures are large but rest on the most conservative assumption in cryptography. NIST chose the code-based <strong>HQC</strong> as a backup key exchange in March 2025; FN-DSA (Falcon, FIPS 206) is in draft. NIST IR 8547, final on 27 October 2026, deprecates RSA and elliptic-curve cryptography at 112-bit security after 2030 and disallows them after 2035.</p>
-  <p>Humility is built in. In 2022 Ward Beullens broke Rainbow, a finalist signature, in a weekend on a laptop, and Wouter Castryck and Thomas Decru broke SIKE, an isogeny-based finalist, in about an hour on a single core, using mathematics from 1997. Neither break was quantum. That is why standards come with diverse backups. <span class="tag">Established</span></p>
+  <p>Humility is built in. In 2022 Ward Beullens broke Rainbow, a finalist signature, in a weekend on a laptop, and Wouter Castryck and Thomas Decru broke SIKE, an isogeny-based candidate still in the running, in about an hour on a single core, using mathematics from 1997. Neither break was quantum. That is why standards come with diverse backups. <span class="tag">Established</span></p>
 </section>
 
 <section class="beat" data-beat="4">

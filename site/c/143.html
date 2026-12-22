@@ -15,7 +15,7 @@
 <article class="text">
 <header class="opener"><div class="num">143</div><div class="part">Part Three · D · Error correction and fault tolerance</div><h1>Resource estimation: from algorithm to physical qubits</h1></header>
 <section class="beat" data-beat="0">
-  <p class="drop">How many qubits does it take to break RSA-2048? In 2012 the estimate was about a billion. In 2019 Craig Gidney and Martin Ekerå brought it to 20 million, running for 8 hours. In May 2025 Gidney brought it below one million, running for under a week. The hardware assumptions barely changed. The savings came from arithmetic, compilation and error-correction tricks, and you can trace every factor with a short chain of reasoning. Resource estimation is the skill of turning an algorithm into a bill of materials.</p>
+  <p class="drop">How many qubits does it take to break RSA-2048? In 2012 the estimate was about a billion. In 2019 Craig Gidney and Martin Ekerå brought it to 20 million, running for 8 hours. In May 2025 Gidney brought it below one million, running for under a week. A February 2026 preprint from Iceberg Quantum claims under 100,000, using quantum LDPC codes that need long-range connections. The assumed error rates and cycle times barely changed. The savings came from arithmetic, compilation and error-correction tricks, and you can trace every factor with a short chain of reasoning. Resource estimation is the skill of turning an algorithm into a bill of materials.</p>
   <p>On the plate: a resource estimator. Its defaults are Gidney’s 2025 assumptions.</p>
 </section>
 
@@ -49,7 +49,7 @@
     <form class="calc" data-answer="-14" data-tol="0.05" data-ok="Yes: 0.1 × (0.1)¹³ = 10⁻¹⁴ per logical qubit per round." data-hint="(d + 1)/2 = 13."><span>log₁₀ p_L =</span><input inputmode="decimal" autocomplete="off" placeholder="0" aria-label="log10 pL"><button type="submit">check</button></form>
     <div class="fb" aria-live="polite"></div>
   </div>
-  <p class="sources">Sources: C. Gidney and M. Ekerå, Quantum 5, 433 (2021). C. Gidney, arXiv:2505.15917 (2025). M. E. Beverland et al., arXiv:2211.07629 (2022). A. M. Dalzell et al., arXiv:2310.03011 (2023). J. Lee et al., PRX Quantum 2, 030305 (2021). Checked by code: the plate’s model gives d = 31, 1.21 million qubits and 2.3 days for the default inputs with dense storage.</p>
+  <p class="sources">Sources: C. Gidney and M. Ekerå, Quantum 5, 433 (2021). C. Gidney, arXiv:2505.15917 (2025). Iceberg Quantum, “The Pinnacle Architecture”, arXiv:2602.11457 (2026). M. E. Beverland et al., arXiv:2211.07629 (2022). A. M. Dalzell et al., arXiv:2310.03011 (2023). J. Lee et al., PRX Quantum 2, 030305 (2021). Checked by code: the plate’s model gives d = 31, 1.21 million qubits and 2.3 days for the default inputs with dense storage.</p>
 </section>
 
 
