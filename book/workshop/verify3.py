@@ -123,4 +123,31 @@ e3 = (rs**2+ms[2]**2-ms[3]**2)/(2*rs); pf = math.sqrt(e3**2-ms[2]**2); p3 = np.a
 # 66
 dd_, ep_ = 1.0, 0.02; fn = lambda q_: np.exp(-ep_*q_)*(q_**2/ep_+2*q_/ep_**2+2/ep_**3)/(2*math.pi); nr = np.arange(0, 6000)*math.pi/dd_; f_ = fn(nr); ok("66 Casimir energy", near(f_.sum()-f_[0]/2 - (6/ep_**4)/(2*math.pi)*dd_/math.pi, -math.pi**2/720, 1e-2))
 dv = symbols("dv", positive=True); ok("66 pressure and ball", simplify(-diff(-pi**2/(720*dv**3), dv) + pi**2/(240*dv**4)) == 0)
+# 67
+G0 = kr(s3, one); G5 = [G0] + [G0*q_ for q_ in al3]; mt = [1,-1,-1,-1]
+sl = lambda P_: sum((mt[i]*P_[i]*G5[i] for i in range(4)), zeros(4)); cth = symbols("cth", real=True); sth = symbols("sth", real=True)
+pa, pb, pc_, pd = [1,0,0,1], [1,0,0,-1], [1,sth,0,cth], [1,-sth,0,-cth]
+T1 = [[(sl(pb)*G5[i]*sl(pa)*G5[j]).trace() for j in range(4)] for i in range(4)]; T2 = [[(sl(pc_)*G5[i]*sl(pd)*G5[j]).trace() for j in range(4)] for i in range(4)]
+tot = expand(sum(mt[i]*mt[j]*T1[i][j]*T2[i][j] for i in range(4) for j in range(4))/4/16); ok("67 trace gives e^4(1+cos^2)", simplify(tot.subs(sth**2, 1-cth**2) - (1+cth**2)) == 0)
+thx = symbols("thx", real=True); ok("67 current product", simplify(Matrix([1,I,0]).dot(Matrix([cos(thx),-I,-sin(thx)])) - 1 - cos(thx)) == 0)
+ok("67 solid angle", simplify(sp.integrate((1+cos(thx)**2)*sin(thx)*2*pi, (thx,0,pi)) - 16*pi/3) == 0)
+psi, A1, A2 = sp.Function("psi")(x,y), sp.Function("A1")(x,y), sp.Function("A2")(x,y); ec = symbols("e_c"); Dx = lambda u_: diff(u_,x)+I*ec*A1*u_; Dy = lambda u_: diff(u_,y)+I*ec*A2*u_
+ok("67 commutator of D", simplify(expand(Dx(Dy(psi))-Dy(Dx(psi)) - I*ec*(diff(A2,x)-diff(A1,y))*psi)) == 0)
+# 68
+eps_ = 1.7; Ei, th_ = eps_, 0.9; Eo = Ei/(1+eps_*(1-math.cos(th_))); pe = np.array([Ei-Eo*math.cos(th_), -Eo*math.sin(th_)]); ok("68 Compton energy", near(1+Ei-Eo, math.sqrt(1+pe@pe)))
+KN = lambda e_, c_: (lambda P_: .5*P_**2*(P_+1/P_-1+c_**2))(1/(1+e_*(1-c_))); tot_ = lambda e_: quad(lambda c_: KN(e_, c_), -1, 1, 20001)*2*math.pi*0.079408
+ok("68 totals", near(tot_(1e-9), .6652, 1e-3) and near(tot_(1000/510.999), .2112, 1e-3) and near(tot_(1e4/510.999), .0510, 1e-2))
+ok("68 backward at high energy", near(KN(1e5, -1)*4*1e5, 1, 1e-3)); ff, fg = symbols("ff fg", real=True); ok("68 identical electrons", expand(R(3,4)*(ff-fg)**2+R(1,4)*(ff+fg)**2 - ff**2-fg**2+ff*fg) == 0)
+# 69
+kk_, LL = symbols("kk_ LL", positive=True); F69 = (sp.log(kk_**2+m**2)+m**2/(kk_**2+m**2))/2; ok("69 loop integral", simplify(diff(F69, kk_) - kk_**3/(kk_**2+m**2)**2) == 0)
+ok("69 large cutoff", sp.limit(F69.subs(kk_, LL)-F69.subs(kk_, 0)-sp.log(LL/m), LL, oo) == -R(1,2)); Af, Bf_ = symbols("Af Bf_", positive=True)
+ok("69 Feynman trick", simplify(diff(-1/((Af-Bf_)*(Bf_+x*(Af-Bf_))), x) - 1/(Bf_+x*(Af-Bf_))**2) == 0 and simplify((1/Bf_-1/Af)/(Af-Bf_)-1/(Af*Bf_)) == 0)
+# 71
+KK = symbols("KK", positive=True); ok("71 decimation, two forms", simplify(((sp.cosh(2*KK)-1)/(sp.cosh(2*KK)+1) - sp.tanh(KK)**2).rewrite(exp)) == 0)
+ring = lambda K_, N_, r_: (lambda T_: (np.trace(np.diag([1,-1])@np.linalg.matrix_power(T_, r_)@np.diag([1,-1])@np.linalg.matrix_power(T_, N_-r_))/np.trace(np.linalg.matrix_power(T_, N_))))(np.array([[math.exp(K_), math.exp(-K_)],[math.exp(-K_), math.exp(K_)]]))
+ok("71 chain correlation", near(ring(.6, 200, 5), math.tanh(.6)**5)); ks = .3; 
+from scipy.optimize import brentq
+ks = brentq(lambda q_: .5*math.log(math.cosh(4*q_))-q_, .1, 1); ok("71 tipping point and exponent", near(ks, .30469, 1e-4) and near(math.log(2)/math.log(2*math.tanh(4*ks)), 1.338, 1e-3))
+# 72
+zz = symbols("zz", positive=True); ok("72 Schwinger integral", sp.integrate(simplify((1-zz)*2*zz*(1-zz)/(1-zz)**2), (zz,0,1)) == 1)
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

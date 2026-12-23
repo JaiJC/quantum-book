@@ -1,0 +1,169 @@
+# Squinting as a method
+
+Take a photograph, blur it, shrink it, and ask: does the new picture follow the same rules as the old one? Do it again and again. This simple game explains boiling water, magnets, and why quantum field theory works. Here you play it with pencil and paper.
+
+You need the Ising model of Chapter 19: spins $s = \pm1$ in a row or a grid, with weight $e^{K\sum ss'}$, where $K = J/k_BT$.
+
+## Derivation 1: remove every second spin
+
+### Pick one spin to remove
+
+Spin $s$ stands between $s_1$ and $s_3$. Add up its two values:
+
+$$\sum_{s=\pm1}e^{Ks(s_1+s_3)} = 2\cosh K(s_1+s_3)$$
+
+### Ask for the same form
+
+You want this to be $C\,e^{K's_1s_3}$, a direct link between the neighbours that remain. There are only two cases:
+
+- $s_1 = s_3$: $\;2\cosh2K = C\,e^{K'}$.
+- $s_1 = -s_3$: $\;2 = C\,e^{-K'}$.
+
+### Divide
+
+$$e^{2K'} = \cosh2K$$
+
+With a little algebra this is the same as
+
+$$\tanh K' = \tanh^2K$$
+
+> A row of people whispers a message. Remove every second person and let the rest whisper directly. The message gets through less well, and the new "whispering strength" is $K'$.
+
+### Follow it
+
+$\tanh K$ is less than 1, so squaring makes it smaller. Every step weakens the link. In the end there is none: a chain never orders, at any temperature above zero.
+
+## Derivation 2: how far a spin can see
+
+### Correlate two spins
+
+In a chain, each link passes on a factor $\tanh K$. So spins $r$ apart have
+
+$$\langle s_0s_r\rangle = (\tanh K)^r = e^{-r/\xi}, \qquad \xi = -\frac{1}{\ln\tanh K}$$
+
+### Check the game
+
+After one step the spacing has doubled, so $\xi$ in new units should be half as large. Indeed
+
+$$\xi' = -\frac1{\ln\tanh^2K} = \frac\xi2$$
+
+The real distance has not changed. Only the ruler has.
+
+## Derivation 3: two dimensions and a tipping point
+
+### Try the same on a square grid
+
+Removing spins now creates links of new kinds, and you must approximate. A simple way is due to Migdal and Kadanoff. First move half of the links onto their neighbours, which doubles their strength. Then remove spins as before:
+
+$$K' = \tfrac12\ln\cosh4K$$
+
+### Look for a point that stays
+
+For small $K$, $K'\approx4K^2$, which is smaller. For large $K$, $K'\approx2K-\tfrac12\ln2$, which is larger. Between them is a value $K^*$ that does not move. That is the critical point.
+
+@viz rgflow Start anywhere and follow the steps. In one dimension you always slide to zero. In two dimensions there is a tipping point, and you fall to one side or the other.
+
+> A ball on the top of a hill. A breath decides which valley it ends in, and from far away you see only two outcomes: magnet or no magnet.
+
+## Derivation 4: the slope gives the exponent
+
+### Stand close to the tipping point
+
+Let $K = K^*+\delta$. After one step, in which lengths shrink by $b = 2$,
+
+$$\delta' = \Lambda\,\delta, \qquad \Lambda = \left.\frac{dK'}{dK}\right|_{K^*} = b^{\,y}$$
+
+### Count the steps
+
+You need $n$ steps until $\Lambda^n\delta\approx1$. During them all lengths shrink by $b^n$. So the correlation length at the start was
+
+$$\xi\approx b^n = \left(\frac1\delta\right)^{1/y}$$
+
+### Read off the exponent
+
+$$\xi\propto|T-T_c|^{-\nu}, \qquad \nu = \frac1y = \frac{\ln b}{\ln\Lambda}$$
+
+> The exponent comes from the steepness of the hilltop and from nothing else. Not from the kind of atom, and not from the shape of the crystal. That is why water and magnets can share it.
+
+? Where are all the details of water in this? || They decide where on the hill you start, which sets the boiling point and pressure. They do not decide the shape of the hilltop.
+
+## Problems
+
+@problem warm One step
+A chain has $\tanh K = 0.80$. What is $\tanh K'$ after one step?
+@answer $\tanh K' =$ | 0.64 | 0.005 |
+@verify 0.64
+@hint
+Square it.
+@solution
+$0.80^2 = 0.64$.
+@plain
+In the next steps it is 0.41, 0.17 and 0.03. The order fades faster and faster.
+
+@problem warm How far does order reach?
+For $\tanh K = 0.90$, what is $\xi$, in units of the spacing?
+@answer $\xi =$ | 9.49 | 0.07 |
+@verify -1/log(0.9)
+@hint
+$\xi = -1/\ln0.90$.
+@solution
+$1/0.10536 = 9.49$.
+@plain
+Spins ten places apart still tend to agree. Fifty places apart they know nothing of each other.
+
+@problem core How many blurs?
+A cold chain has $\tanh K = 0.99$. How many steps does it take until $\tanh K$ is below 0.5?
+@answer steps | 7 | 0.2 |
+@verify ceil(log(log(0.5)/log(0.99))/log(2))
+@hint
+After $n$ steps it is $0.99^{2^n}$.
+@solution
+You need $2^n > \dfrac{\ln0.5}{\ln0.99} = 69$. Since $2^6 = 64$ and $2^7 = 128$, the answer is 7.
+@plain
+Seven steps shrink lengths 128 times, and the order reached about 100 spacings. The game measures that distance for you.
+
+@problem core Find the tipping point
+Solve $K = \tfrac12\ln\cosh4K$ for the value that is not zero. Three decimal places are enough.
+@answer $K^* =$ | 0.305 | 0.002 |
+@verify (()=>{let a=.1,b=1;for(let i=0;i<60;i++){const m=(a+b)/2;Math.log(Math.cosh(4*m))/2>m?b=m:a=m}return a})()
+@hint
+Try 0.30 and 0.31. Which side does each move to?
+@solution
+At 0.30: $\tfrac12\ln\cosh1.20 = 0.297$, which is lower. At 0.31: $\tfrac12\ln\cosh1.24 = 0.314$, which is higher. In between, 0.305 stays.
+@plain
+The exact value for the square grid is 0.4407. The rough method finds a tipping point where one exists, though not at quite the right place.
+
+@problem core The exponent
+At $K^* = 0.3047$ the slope is $2\tanh4K^*$. What is $\nu = \dfrac{\ln2}{\ln(\text{slope})}$?
+@answer $\nu =$ | 1.34 | 0.02 |
+@verify log(2)/log(2*tanh(4*0.30469))
+@hint
+$\tanh1.219 = 0.839$.
+@solution
+$$\nu = \frac{0.6931}{\ln1.679} = \frac{0.6931}{0.518} = 1.34$$
+@plain
+The exact answer is 1. A crude blur gives 1.34. Better ways of blurring come much closer, and the idea stays the same.
+
+@problem core A detail that fades
+In four dimensions a $\phi^6$ interaction shrinks as $b^{-2}$ when you look from $b$ times further away. By what factor has it shrunk at $b = 10$?
+@answer factor | 0.01 | 0.0001 |
+@verify 10**(-2)
+@hint
+$10^{-2}$.
+@solution
+$0.01$.
+@plain
+That is why the Standard Model has no such terms. They may exist at tiny distances, but from where we stand they have faded.
+
+@problem stretch Tuning a real magnet
+In three dimensions the exponent is $\nu = 0.630$. How many times longer is $\xi$ when the temperature is 0.01% from the critical point than when it is 1% away?
+@answer factor | 18.2 | 0.2 |
+@verify 100**0.63
+@hint
+$\xi\propto|T-T_c|^{-\nu}$, and the distance is 100 times smaller.
+@solution
+$100^{0.630} = e^{0.630\times4.605} = e^{2.901} = 18.2$.
+@plain
+Near enough to the point, the patches in a fluid become as large as the wavelength of light, and a clear liquid turns milky. This is called critical opalescence.
+
+@sources L. P. Kadanoff, Physics 2, 263 (1966). K. G. Wilson, Phys. Rev. B 4, 3174 (1971). L. Onsager, Phys. Rev. 65, 117 (1944), for the exact square grid. A. A. Migdal (1975) and L. P. Kadanoff, Ann. Phys. 100, 359 (1976).

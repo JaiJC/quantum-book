@@ -1,0 +1,161 @@
+# The charge that depends on how close you look
+
+The electron's charge is one of the best-known numbers in science. And yet its value depends on the distance at which you measure it. You will derive how it changes, find where the theory would break, and see why a "bad" theory can be perfectly good.
+
+You need the vacuum loop of Chapter 69, $\Pi = \dfrac{\alpha}{3\pi}\ln\dfrac{Q^2}{m^2}$, for $Q\gg m$.
+
+## Derivation 1: add up all the bubbles
+
+### One bubble
+
+A photon passes between two charges. On the way it may turn into an electron–positron pair and back. This changes the strength from $\alpha$ to $\alpha(1+\Pi)$.
+
+### Many bubbles in a row
+
+Two bubbles give $\Pi^2$, three give $\Pi^3$. It is a geometric series:
+
+$$\alpha(Q) = \alpha\left(1+\Pi+\Pi^2+\cdots\right) = \frac{\alpha}{1-\Pi}$$
+
+### Turn it upside down
+
+$$\frac1{\alpha(Q)} = \frac1\alpha-\frac{2}{3\pi}\ln\frac Qm$$
+
+The inverse strength falls along a straight line, if you plot it against $\ln Q$.
+
+> Put a charge in water and the water molecules turn towards it and hide part of it. Empty space does the same with short-lived pairs. Come closer and there is less hiding.
+
+## Derivation 2: every charged particle helps
+
+### Add the others
+
+Each kind of charged particle has its own loop. The loop has two ends, so it counts with the square of the charge $q_f$, and quarks come in $N_c = 3$ colours:
+
+$$\frac1{\alpha(Q)} = \frac1\alpha-\frac{2}{3\pi}\sum_fN_cq_f^2\,\ln\frac Q{m_f}$$
+
+Only particles lighter than $Q$ take part.
+
+### Show that the starting point does not matter
+
+Subtract the formula at two energies, with no new particle between them:
+
+$$\frac1{\alpha(Q_2)}-\frac1{\alpha(Q_1)} = -\frac{2}{3\pi}\sum_fN_cq_f^2\,\ln\frac{Q_2}{Q_1}$$
+
+The masses have gone. You can start from any energy at which somebody has measured.
+
+> A road map does not need to show where the road begins. From any town you can say how far it is to the next.
+
+## Derivation 3: where the line hits zero
+
+### Follow it to the end
+
+With the electron alone, $\dfrac1{\alpha(Q)} = 0$ when
+
+$$\ln\frac{Q}{m} = \frac{3\pi}{2\alpha} = 645.8$$
+
+There the strength would be infinite. This is the Landau pole.
+
+### Judge it
+
+$e^{645.8}$ is about $10^{280}$. The whole visible universe is only about $10^{62}$ Planck lengths wide. Long before that, something else must take over.
+
+## Derivation 4: why "bad" theories work
+
+### Look at a heavy messenger from far away
+
+Exchange of a particle of mass $M$ gives $\dfrac{g^2}{M^2+Q^2}$. For $Q\ll M$ expand:
+
+$$\frac{g^2}{M^2+Q^2} = \frac{g^2}{M^2}\left(1-\frac{Q^2}{M^2}+\frac{Q^4}{M^4}-\cdots\right)$$
+
+### Read it
+
+The first term is a contact force with one number, $g^2/M^2$. This is Fermi's theory. The next terms are small as long as $Q\ll M$.
+
+@viz lowen The amber curve is the true exchange. The grey one is the low-energy series with the number of terms you choose. It is superb below M and useless above.
+
+> A satellite photo shows a city as a grey spot. That is not wrong. It is right at that resolution. The first small mismatch tells you at what scale the streets will appear.
+
+? What does this say about gravity? || Einstein's theory, treated in this way, works well as a quantum theory at low energy. Its corrections are of size $Q^2/M_\text{Planck}^2$, far too small to be seen. It tells you that something new must come near the Planck energy, but not what.
+
+## Problems
+
+@problem warm How much stronger?
+$1/\alpha$ is 137.036 at low energy and 127.95 at the mass of the Z. By how many percent is the force stronger there?
+@answer increase | 7.10 | 0.06 | %
+@verify (137.036/127.95-1)*100
+@hint
+Divide the two numbers.
+@solution
+$137.036/127.95 = 1.0710$.
+@plain
+This is not a tiny theoretical effect. Without it, the measurements at the Z would be badly wrong.
+
+@problem warm When does Fermi's theory fail?
+How large is the first correction, $Q^2/M^2$, for $Q = 5.0$ GeV and $M = 80.4$ GeV, in percent?
+@answer correction | 0.387 | 0.003 | %
+@verify 25/80.4**2*100
+@hint
+$25/6464$.
+@solution
+$25/6464 = 0.00387$.
+@plain
+At the energy of a decaying b quark, the contact theory is still right to better than half a percent.
+
+@problem core The electron's own share
+By how much does the electron loop alone lower $1/\alpha$ between zero energy and the Z mass, 91,188 MeV? Use $\dfrac{2}{3\pi}\ln\dfrac{Q}{m}$.
+@answer drop | 2.57 | 0.02 |
+@verify 2/(3*PI)*log(91188/0.51099895)
+@hint
+$\ln(91\,188/0.511) = 12.09$.
+@solution
+$0.2122\times12.09 = 2.57$.
+@plain
+The full drop is about 9. Heavier particles start later but there are many of them, and quarks count three times.
+
+@problem core All three charged leptons
+Add the muon, 105.66 MeV, and the tau, 1776.9 MeV. What is the total drop from the three?
+@answer drop | 4.84 | 0.03 |
+@verify 2/(3*PI)*(log(91188/0.51099895)+log(91188/105.6583755)+log(91188/1776.93))
+@hint
+The logarithms are 12.09, 6.76 and 3.94.
+@solution
+$0.2122\times22.79 = 4.84$.
+@plain
+The remaining part comes from quarks. For light quarks this simple formula cannot be trusted, and physicists use measured data instead.
+
+@problem core The pole
+With the electron alone, how many powers of ten above the electron's mass is the Landau pole?
+@answer powers of ten | 280.5 | 0.6 |
+@verify 137.035999*3*PI/2/log(10)
+@alt 645.8~That is the natural logarithm. Divide by ln 10.
+@hint
+$\log_{10}x = \dfrac{\ln x}{2.3026}$.
+@solution
+$645.8/2.3026 = 280.5$.
+@plain
+A flaw that far away has never kept an engineer awake. But it does tell a theorist that the theory cannot be the last word.
+
+@problem core From one town to the next
+Between 10 GeV and 100 GeV, three leptons and five quarks take part: $\sum N_cq_f^2 = 3+\tfrac{11}3 = 6.667$. If $1/\alpha = 130.0$ at 10 GeV, what is it at 100 GeV?
+@answer $1/\alpha =$ | 126.7 | 0.3 |
+@verify 130-2/(3*PI)*(20/3)*log(10)
+@hint
+$\ln10 = 2.303$.
+@solution
+$$\begin{aligned}&130.0-0.2122\times6.667\times2.303\\ &= 126.7\end{aligned}$$
+@plain
+You needed no masses and no loop integral. A line, a slope and one known point were enough.
+
+@problem stretch Seen in hydrogen
+The electron in an s state is sometimes so close to the proton that it feels more than the usual charge. This lowers its energy by $\dfrac{4}{15\pi}\,\dfrac{\alpha^5mc^2}{n^3}$. How large is it for $n = 2$, in MHz?
+@answer shift | 27.1 | 0.2 | MHz
+@verify 4/(15*PI*8)*(1/137.035999)**5*510998.95*e/h/1e6
+@hint
+$\alpha^5mc^2 = 1.057\times10^{-5}$ eV, and $h = 4.1357\times10^{-15}$ eV s.
+@solution
+$$\frac{4}{377.0}\times1.057\times10^{-5} = 1.122\times10^{-7}\ \text{eV}$$
+
+Divide by $h$: 27.1 MHz.
+@plain
+The Lamb shift is about 1058 MHz and is measured far more precisely than 27 MHz. If empty space did not hide charge, theory and experiment would disagree.
+
+@sources E. A. Uehling, Phys. Rev. 48, 55 (1935). K. G. Wilson and J. Kogut, Phys. Rep. 12, 75 (1974). Particle Data Group, electroweak review, for 1/α at the Z mass.

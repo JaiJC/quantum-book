@@ -1,0 +1,181 @@
+# Light from a demand for freedom
+
+You are free to choose where on a circle the angle zero is. Suppose you may choose it separately at every point of space. It sounds harmless. Here you will see that this freedom cannot exist without light, and then you will compute the first real process of the theory.
+
+You need the Dirac equation (Chapter 57), the phase symmetry of Chapter 59, and the formula $\dfrac{d\sigma}{d\Omega} = \dfrac{|\mathcal M|^2}{64\pi^2s}$ from Chapter 65.
+
+## Derivation 1: the field you are forced to add
+
+### Turn the phase everywhere by the same angle
+
+$\psi\to e^{i\alpha}\psi$. In $\bar\psi(i\gamma^\mu\partial_\mu-m)\psi$ the two phases cancel. Nothing changes.
+
+### Now let the angle depend on the place
+
+$$\partial_\mu\left(e^{i\alpha(x)}\psi\right) = e^{i\alpha}\left(\partial_\mu + i\,\partial_\mu\alpha\right)\psi$$
+
+An extra term appears. A derivative compares neighbouring points, and you have just turned them by different angles.
+
+### Repair it
+
+Add a field to the derivative whose only job is to absorb that term:
+
+$$D_\mu = \partial_\mu + ieA_\mu, \qquad A_\mu\to A_\mu - \frac1e\,\partial_\mu\alpha$$
+
+### Check
+
+$$\begin{aligned}D_\mu\psi &\to e^{i\alpha}\left(\partial_\mu + i\partial_\mu\alpha + ieA_\mu - i\partial_\mu\alpha\right)\psi\\ &= e^{i\alpha}D_\mu\psi\end{aligned}$$
+
+The extra terms cancel. $\bar\psi(i\gamma^\mu D_\mu-m)\psi$ does not change at all.
+
+> Every town sets its own clock. To compare events in two towns you need a table of the time differences. The field $A_\mu$ is that table, and it turns out that ripples can run through the table. They are light.
+
+## Derivation 2: what the new field may do
+
+### Look for something that does not depend on the choice
+
+Apply $D$ in two directions, in both orders, and subtract:
+
+$$(D_\mu D_\nu - D_\nu D_\mu)\psi = ie\left(\partial_\mu A_\nu - \partial_\nu A_\mu\right)\psi$$
+
+All derivatives of $\psi$ cancel. What stays is $F_{\mu\nu}$, the electric and magnetic fields.
+
+### Build an energy from it
+
+The simplest allowed term is $-\tfrac14F_{\mu\nu}F^{\mu\nu}$. That is Maxwell's theory.
+
+### Try a mass
+
+$m^2A_\mu A^\mu$ changes when $A_\mu$ shifts, so it is forbidden. The photon must have no mass.
+
+> The freedom to set clocks forbids the photon a mass. So light never tires, and the electric force reaches across the universe.
+
+## Derivation 3: electron and positron make muons
+
+### Draw the only picture
+
+Electron and positron meet and become a photon with $q^2 = s$. The photon becomes a muon and an antimuon:
+
+$$\mathcal M = \frac{e^2}{s}\;j_e\cdot j_\mu$$
+
+### Find the electron's current
+
+At high energy each particle spins either along or against its motion. Electron and positron must spin the same way in space to make a spin-1 photon. For one of the two choices, the spinors of Chapter 57 give a current that turns around the beam:
+
+$$\mathbf j_e = \sqrt s\,(1,\,i,\,0)$$
+
+### Turn it for the muons
+
+The muons leave at an angle $\theta$. Their current is the same arrow, tilted by $\theta$, and complex conjugated:
+
+$$\mathbf j_\mu = \sqrt s\,(\cos\theta,\,-i,\,-\sin\theta)$$
+
+### Multiply
+
+$$\mathbf j_e\cdot\mathbf j_\mu = s\,(\cos\theta + 1)$$
+
+So the size of this amplitude is $e^2(1+\cos\theta)$. If the muons spin the other way, it is $e^2(1-\cos\theta)$.
+
+### Average and add
+
+There are four possible pairs of incoming spins, but only two do anything. Each leads to two outgoing choices:
+
+$$\begin{aligned}\overline{|\mathcal M|^2} &= \tfrac14\,e^4\left[2(1+\cos\theta)^2 + 2(1-\cos\theta)^2\right]\\ &= e^4(1+\cos^2\theta)\end{aligned}$$
+
+### Put in the flux
+
+With $e^2 = 4\pi\alpha$,
+
+$$\frac{d\sigma}{d\Omega} = \frac{\alpha^2}{4s}(1+\cos^2\theta)$$
+
+### Add up all directions
+
+$\displaystyle\int(1+\cos^2\theta)\,d\Omega = \frac{16\pi}{3}$, so $\sigma = \dfrac{4\pi\alpha^2}{3s}$.
+
+@viz muons Two dances of spin, each lopsided. Together they give the symmetric amber shape. Turn the angle and watch the shares change.
+
+? Why do muons rarely fly out sideways? || The photon spins along the beam. Muons flying sideways would carry spin along their own line, and only part of that points along the beam. So the amplitude is smaller there.
+
+## Problems
+
+@problem warm How much must A shift?
+Somebody turns the phase by $\alpha(x) = 3x$. The charge is $e = 0.30$. By how much must $A_x$ change?
+@answer shift | -10 | 0.1 |
+@verify -3/0.3
+@alt 10~Check the sign: A becomes A minus the slope over e.
+@hint
+$A\to A-\dfrac1e\,\dfrac{d\alpha}{dx}$.
+@solution
+$-3/0.30 = -10$.
+@plain
+Such a shift makes no electric or magnetic field. Nothing that you can measure has happened.
+
+@problem warm A muon factory
+What is the cross section for $e^+e^-\to\mu^+\mu^-$ at $\sqrt s = 10.58$ GeV, in nb? Use $86.8\ \text{nb}/s$ with $s$ in GeV².
+@answer $\sigma =$ | 0.775 | 0.006 | nb
+@verify 86.8/10.58**2
+@hint
+$s = 10.58^2 = 111.9$.
+@solution
+$86.8/111.9 = 0.775$ nb.
+@plain
+At this energy the machines in Japan and California made huge numbers of B mesons, and muon pairs came along as a well-known ruler.
+
+@problem core Straight or sideways
+How many times more often do the muons go along the beam ($\theta = 0$) than at right angles to it, per unit of solid angle?
+@answer ratio | 2 | 0.02 |
+@verify 2/1
+@hint
+$1+\cos^2\theta$ at 0° and at 90°.
+@solution
+$2/1 = 2$.
+@plain
+Particles without spin would give $\sin^2\theta$: nothing along the beam at all. The shape tells you the spin of what was made.
+
+@problem core Counting colours
+Quarks are made in the same way, with charges $\tfrac23$ or $-\tfrac13$ and in three colours. At 20 GeV five kinds (u, d, s, c, b) can appear. What is the rate of quark pairs divided by that of muon pairs?
+@answer $R =$ | 3.667 | 0.02 |
+@verify 3*(2*4/9+3/9)
+@alt 1.222~Did you count the three colours?
+@hint
+The rate goes with the square of the charge.
+@solution
+$$3\left(2\times\tfrac49 + 3\times\tfrac19\right) = \tfrac{11}{3} = 3.67$$
+@plain
+Measurements lie slightly above this, by a few percent that the strong force explains. Without colour the theory would be three times too low. This is how colour was counted.
+
+@problem core Inside the barrel
+A detector sees only $|\cos\theta| < 0.5$. What fraction of the muon pairs can it catch?
+@answer fraction | 0.406 | 0.003 |
+@verify (1+2*0.125/3)/(8/3)
+@alt 0.5~That would be right if all directions were equally likely.
+@hint
+Integrate $1+c^2$ over $c = \cos\theta$ from $-0.5$ to $0.5$, and divide by the integral from $-1$ to 1.
+@solution
+$$\frac{1 + \tfrac{2\times0.125}{3}}{2+\tfrac23} = \frac{1.0833}{2.6667} = 0.406$$
+@plain
+Every experiment must make such a correction for the places where it cannot look. If you know the shape, you can.
+
+@problem core How far does light's force reach?
+Experiments say that a photon mass, if there is one, is below $10^{-18}$ eV. What range $\hbar c/m$ does that limit correspond to, in units of the Earth–Sun distance ($1.496\times10^{11}$ m)?
+@answer range | 1.32 | 0.01 | Earth–Sun distances
+@verify 1.973269804e-7/1e-18/1.495978707e11
+@hint
+$\hbar c = 1.973\times10^{-7}$ eV m.
+@solution
+$$\frac{1.973\times10^{-7}}{10^{-18}} = 1.97\times10^{11}\ \text{m}$$
+@plain
+So magnetic fields have been checked over distances like that of the Solar System. The limit comes from watching the Sun's magnetic wind.
+
+@problem stretch Near the threshold
+When the muon's mass $m$ matters, the cross section gets the factor $\sqrt{1-\tfrac{4m^2}{s}}\left(1+\tfrac{2m^2}{s}\right)$. How large is it at $\sqrt s = 0.250$ GeV, with $m = 0.10566$ GeV?
+@answer factor | 0.725 | 0.004 |
+@verify sqrt(1-4*0.1056584**2/0.0625)*(1+2*0.1056584**2/0.0625)
+@hint
+$4m^2/s = 0.7145$.
+@solution
+$$\sqrt{0.2855}\times1.3572 = 0.5344\times1.3572 = 0.725$$
+@plain
+The root is the speed of the muons: no room, no rate. The bracket partly makes up for it, so the full rate is reached soon after the threshold.
+
+@sources R. P. Feynman, QED: The Strange Theory of Light and Matter (1985). M. E. Peskin and D. V. Schroeder, ch. 5. Photon mass limit, 10⁻¹⁸ eV: Particle Data Group.
