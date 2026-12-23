@@ -1,0 +1,200 @@
+# Taking the square root of relativity
+
+Dirac asked for one small thing: an equation with only a first derivative in time. You will follow that request step by step and watch spin, the strength of the electron's magnet and antimatter fall out, although nobody asked for them.
+
+You need the Pauli matrices from Chapter 40, especially $\sigma_i\sigma_j = \delta_{ij} + i\epsilon_{ijk}\sigma_k$. Units are $\hbar = c = 1$.
+
+## Derivation 1: the square root
+
+### Say what you want
+
+Look for an energy that is linear in momentum,
+
+$$H = \alpha_xp_x + \alpha_yp_y + \alpha_zp_z + \beta m$$
+
+and whose square is $p^2 + m^2$.
+
+### Try it with one direction
+
+$$\begin{aligned}(\alpha p + \beta m)^2 &= \alpha^2p^2 + \beta^2m^2\\ &\quad + (\alpha\beta + \beta\alpha)\,pm\end{aligned}$$
+
+You need $\alpha^2 = 1$, $\beta^2 = 1$ and $\alpha\beta + \beta\alpha = 0$.
+
+### See that numbers cannot do it
+
+For ordinary numbers $\alpha\beta + \beta\alpha = 2\alpha\beta$, which is zero only if one of them is zero. But matrices can anticommute. The Pauli matrices do: $\sigma_x\sigma_z = -\sigma_z\sigma_x$.
+
+> Asking for $\sqrt{p^2+m^2}$ without a square root sign is like asking for a number whose square is $-1$. You do not give up. You enlarge what you mean by "number".
+
+### Count how many you need
+
+Three directions and a mass need *four* objects that all anticommute. There are only three Pauli matrices, and no fourth 2 × 2 matrix anticommutes with all of them. In 3 × 3 it fails too. In 4 × 4 it works:
+
+$$\alpha_i = \begin{pmatrix}0&\sigma_i\\ \sigma_i&0\end{pmatrix}, \qquad \beta = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+
+Each entry is itself a 2 × 2 block.
+
+### Check one pair
+
+$$\alpha_i\beta = \begin{pmatrix}0&-\sigma_i\\ \sigma_i&0\end{pmatrix} = -\beta\alpha_i$$
+
+So the wavefunction must have four components.
+
+? Why not 3 × 3? || If $\alpha\beta = -\beta\alpha$ and both square to 1, then $\text{Tr}\,\beta = 0$. A matrix that squares to 1 has eigenvalues $\pm1$, so a zero trace needs equally many of each. The size must be even.
+
+## Derivation 2: the four solutions
+
+### Split the four components into two pairs
+
+Call the upper pair $\varphi$ and the lower pair $\chi$. Then $H\psi = E\psi$ says
+
+$$\begin{aligned}(E - m)\varphi &= (\boldsymbol\sigma\cdot\mathbf p)\,\chi\\ (E + m)\chi &= (\boldsymbol\sigma\cdot\mathbf p)\,\varphi\end{aligned}$$
+
+### Solve the second for the lower pair
+
+$$\chi = \frac{\boldsymbol\sigma\cdot\mathbf p}{E+m}\,\varphi$$
+
+### Put it back
+
+Since $(\boldsymbol\sigma\cdot\mathbf p)^2 = p^2$, the first line becomes $(E-m)(E+m) = p^2$. The energy rule is back, with both signs.
+
+### Count
+
+For each sign of $E$, two independent choices of $\varphi$ or $\chi$ remain, spin up and spin down. That makes four.
+
+@viz spinor For a slow electron the lower pair is almost empty, and two components are enough. Near light speed the two pairs are equally full.
+
+> The lower pair is a whisper at everyday speeds. That is why Schrödinger's equation worked so well with only one component, and Pauli's with two.
+
+## Derivation 3: spin is not optional
+
+### Test the orbital angular momentum
+
+Is $L_z = xp_y - yp_x$ conserved? Use $[p_x, x] = -i$:
+
+$$[H, L_z] = -i(\alpha_xp_y - \alpha_yp_x)$$
+
+It is not zero. A free particle in empty space seems to lose angular momentum!
+
+### Look for the missing part
+
+Try $\Sigma_z$, the matrix with $\sigma_z$ in both diagonal blocks. From $[\sigma_x,\sigma_z] = -2i\sigma_y$ and $[\sigma_y,\sigma_z] = 2i\sigma_x$,
+
+$$[H, \tfrac12\Sigma_z] = +i(\alpha_xp_y - \alpha_yp_x)$$
+
+### Add them
+
+$$[H, L_z + \tfrac12\Sigma_z] = 0$$
+
+The electron must carry an extra angular momentum of $\pm\tfrac12$. That is spin.
+
+> The books did not balance, so a hidden account had to exist. Dirac's equation tells you its exact size.
+
+## Derivation 4: the magnet is twice as strong
+
+### Switch on a magnetic field
+
+Replace $\mathbf p$ by $\boldsymbol\pi = \mathbf p - q\mathbf A$. For a slow particle $E\approx m$, so $\chi\approx\dfrac{\boldsymbol\sigma\cdot\boldsymbol\pi}{2m}\varphi$, and the energy above the rest energy is
+
+$$\varepsilon\,\varphi = \frac{(\boldsymbol\sigma\cdot\boldsymbol\pi)^2}{2m}\,\varphi$$
+
+### Square with care
+
+$$(\boldsymbol\sigma\cdot\boldsymbol\pi)^2 = \boldsymbol\pi^2 + i\boldsymbol\sigma\cdot(\boldsymbol\pi\times\boldsymbol\pi)$$
+
+An arrow crossed with itself is normally zero. Here $\mathbf p$ acts on $\mathbf A$ and leaves $\boldsymbol\pi\times\boldsymbol\pi = iq\mathbf B$. So
+
+$$\varepsilon = \frac{\boldsymbol\pi^2}{2m} - \frac{q}{2m}\,\boldsymbol\sigma\cdot\mathbf B$$
+
+### Compare with the definition of g
+
+The spin is $\mathbf S = \tfrac12\boldsymbol\sigma$. So the last term is $-\dfrac{q}{2m}\,2\,\mathbf S\cdot\mathbf B$, and
+
+$$g = 2$$
+
+> A spinning charged ball would give 1. Before 1928 the 2 was put in by hand because experiments demanded it. Here it comes from one rule, $\sigma_i\sigma_j = \delta_{ij} + i\epsilon_{ijk}\sigma_k$.
+
+## Problems
+
+@problem warm Squaring a slash
+The matrix $\gamma^\mu p_\mu$ squares to $(E^2 - |\mathbf p|^2)$ times the identity. What is that number for $E = 5$ and $|\mathbf p| = 4$?
+@answer square | 9 | 0.05 |
+@verify 25-16
+@alt 41~The space part comes with a minus sign.
+@hint
+Only the metric matters: $+$ for time and $-$ for space.
+@solution
+$25 - 16 = 9$, so the mass is 3.
+@plain
+The Dirac matrices are built so that squaring them does relativity's arithmetic.
+
+@problem warm The colour of creation
+A photon needs at least $2mc^2 = 1.022$ MeV to make an electron and a positron near a nucleus. What wavelength is that, in pm?
+@answer $\lambda =$ | 1.213 | 0.01 | pm
+@verify hc/1.02199790e6*1e3
+@hint
+$\lambda = hc/E$, with $hc = 1239.84$ eV nm.
+@solution
+$$\frac{1239.84}{1.022\times10^6} = 1.213\times10^{-3}\ \text{nm}$$
+@plain
+This is about a hundredth of the size of an atom. Such gamma rays come from some radioactive nuclei, and doctors use the reverse process in PET scans.
+
+@problem core How full is the lower pair?
+An electron has $p = m$. What share of the state sits in the lower two components? The share is $\dfrac{s^2}{1+s^2}$ with $s = \dfrac{p}{E+m}$.
+@answer share | 0.146 | 0.002 |
+@verify (1/(sqrt(2)+1))**2/(1+(1/(sqrt(2)+1))**2)
+@hint
+$E = \sqrt2\,m$, so $s = 1/(\sqrt2+1)$.
+@solution
+$$s = 0.4142, \qquad \frac{0.1716}{1.1716} = 0.146$$
+@plain
+This electron moves at 71% of light's speed. Set the slider of the picture to 1 and check.
+
+@problem core And in hydrogen?
+The electron in hydrogen moves at about $\alpha = 1/137$ of light's speed. What is the share of the lower pair there, about $\alpha^2/4$, in units of $10^{-5}$?
+@answer share | 1.33 | 0.02 | × 10⁻⁵
+@verify (1/137.036)**2/4*1e5
+@hint
+For slow motion $s\approx\dfrac{p}{2m} = \dfrac{v}{2}$.
+@solution
+$$\frac{1}{4\times137.04^2} = 1.33\times10^{-5}$$
+@plain
+This tiny share is the size of the fine structure, compared with the main energies. Relativity is a small spice in light atoms.
+
+@problem core Flipping an electron
+With $g = 2$, the energy to turn an electron's spin over in a field $B$ is $\dfrac{e\hbar B}{m}$. What frequency does that match in a field of 1.00 T, in GHz?
+@answer frequency | 28.0 | 0.2 | GHz
+@verify e/(2*PI*me)/1e9
+@alt 14.0~That would be the answer for g = 1.
+@hint
+$f = \dfrac{\Delta E}{h} = \dfrac{eB}{2\pi m}$.
+@solution
+$$\frac{1.602\times10^{-19}}{2\pi\times9.109\times10^{-31}} = 2.80\times10^{10}\ \text{Hz}$$
+@plain
+These are microwaves. Chemists use them to find unpaired electrons, a method called electron spin resonance.
+
+@problem core Anderson's evidence
+After crossing the lead plate, Anderson's track had field times radius equal to 0.075 T m. Its momentum is $p = 299.8\times0.075$ MeV. If it had been a *proton*, what would its kinetic energy have been, in MeV?
+@answer $K =$ | 0.269 | 0.004 | MeV
+@verify sqrt((299.792458*0.075)**2+938.27209**2)-938.27209
+@alt 22.5~That is close to the energy of a very light particle with this momentum. A proton is heavy, so use p²/2m.
+@hint
+$p = 22.5$ MeV is small next to 938 MeV, so $K = p^2/2m$.
+@solution
+$$K = \frac{22.5^2}{2\times938.3} = 0.27\ \text{MeV}$$
+@plain
+A proton this slow stops after a few millimetres of air. The track went on for at least ten times as far as that. So the particle was positive, and far lighter than a proton.
+
+@problem stretch The innermost electron of uranium
+For one electron around a point nucleus of charge $Z$, Dirac's equation gives a lowest energy $E = m\sqrt{1 - (Z\alpha)^2}$. What is the binding energy $m - E$ for $Z = 92$, in keV? Use $m = 511.0$ keV and $\alpha = 1/137.04$.
+@answer binding | 132.3 | 0.6 | keV
+@verify 510.99895*(1-sqrt(1-(92/137.035999)**2))
+@alt 115.2~That is Schrödinger's answer, 13.6 Z² eV. Use the square-root formula.
+@hint
+$Z\alpha = 0.6714$.
+@solution
+$$\begin{aligned}\sqrt{1-0.4507} &= 0.7411\\[4pt] 511.0\times0.2589 &= 132.3\ \text{keV}\end{aligned}$$
+@plain
+Schrödinger's equation says 115 keV, 13% too little. For heavy atoms relativity is not a small spice any more. The measured value is slightly below 132.3, mainly because a real nucleus is not a point.
+
+@sources P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928). C. D. Anderson, The Positive Electron, Phys. Rev. 43, 491 (1933), for the track, the field times radius and the comparison with a proton.

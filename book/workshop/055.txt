@@ -1,0 +1,198 @@
+# Why one particle is never enough
+
+Quantum mechanics alone lets you follow one electron for ever. Relativity alone lets you follow one rocket for ever. Put the two together and you cannot follow one particle any more. Here you will see exactly where it breaks, in three short derivations.
+
+You need the energy rule $E^2 = p^2 + m^2$ from Chapter 17 and plane waves from Chapter 30. From here on $\hbar = c = 1$. To get back to laboratory units, use $\hbar c = 197.327$ MeV fm.
+
+> Setting $c = 1$ is like measuring distance in "minutes of walking". You have not lost anything. You have agreed to use one ruler for two things.
+
+## Derivation 1: the number every observer agrees on
+
+### Watch from a moving train
+
+If you move at speed $v$ along $x$, energy and momentum mix. With $\gamma = 1/\sqrt{1-v^2}$,
+
+$$E' = \gamma(E - vp), \qquad p' = \gamma(p - vE)$$
+
+### Square and subtract
+
+$$\begin{aligned}E'^2 - p'^2 &= \gamma^2\left[(E-vp)^2 - (p-vE)^2\right]\\[4pt] &= \gamma^2(1-v^2)(E^2 - p^2)\\[4pt] &= E^2 - p^2\end{aligned}$$
+
+The cross terms $-2vEp$ cancel. What is left is the same for everybody.
+
+### Name it
+
+For a particle at rest $p = 0$, so the shared number is the rest energy squared, $m^2$:
+
+$$E^2 - p^2 = m^2$$
+
+> Turn a stick around and its shadows on two walls change, but its length does not. Energy and momentum are the shadows. Mass is the length.
+
+### Read off the speed
+
+A particle at rest, seen from a train, has $E = \gamma m$ and $p = \gamma mv$ up to a sign. Divide: $v = p/E$. It is always below 1.
+
+### Take the square root
+
+$$E = \pm\sqrt{p^2 + m^2}$$
+
+Ordinary physics throws the minus sign away. The next derivation shows what that costs.
+
+## Derivation 2: keep only positive energy, and causality leaks
+
+### Start the particle at one point
+
+A particle at the origin contains every momentum equally. Each wave turns at its own rate $E = \sqrt{p^2+m^2}$. In one dimension the amplitude to be at $x$ at time $t$ is
+
+$$A(x,t) = \int\frac{dp}{2\pi}\,e^{ipx - iEt}$$
+
+### Write it with a friendlier sum
+
+Define
+
+$$D(x,t) = \int\frac{dp}{2\pi}\,\frac{1}{2E}\,e^{ipx-iEt}$$
+
+One time derivative of $D$ brings down $-iE$, so $A = 2i\,\partial_tD$. If $D$ leaks, so does $A$.
+
+### See that D is the same for every observer
+
+The piece $dp/2E$ looks odd, but it is what remains of a fair sum over all energies and momenta that obey the mass rule:
+
+$$\int dE\,dp\;\delta(E^2-p^2-m^2) \;\to\; \int\frac{dp}{2E}$$
+
+The left side has no favourite observer, and neither has $px - Et$. So $D$ can depend only on $t^2 - x^2$.
+
+### Go outside the light cone
+
+There $x > t$, and some moving observer sees the two events at the same moment, a distance $s = \sqrt{x^2-t^2}$ apart. So
+
+$$D = \int\frac{dp}{2\pi}\,\frac{e^{ips}}{2\sqrt{p^2+m^2}}$$
+
+### Find its size
+
+Move the path of integration up in the complex plane, $p\to p + i\eta$. This is allowed until the square root vanishes, at $\eta = m$. The exponential gains a factor $e^{-\eta s}$. So the answer shrinks like
+
+$$D\sim e^{-ms}$$
+
+That is small. It is not zero.
+
+> The particle has a tiny chance to arrive before light could. The chance fades within about one Compton wavelength $1/m$, but "tiny" is not good enough. Relativity demands zero.
+
+### See the cure
+
+Because $D$ outside the cone depends only on $s$, it is the same for a trip from here to there and for a trip from there to here. A theory in which one is *subtracted* from the other gets exactly zero. The second trip belongs to the antiparticle. Chapter 60 does this subtraction.
+
+? Why does the trick fail inside the light cone, as it should? || Inside, one event is truly earlier for every observer. The two trips are then different, and their difference is not zero. Signals slower than light are allowed.
+
+## Derivation 3: what a tight squeeze buys
+
+### Squeeze
+
+Uncertainty gives a momentum of at least about $p = \dfrac{1}{2\Delta x}$.
+
+### Work out the energy cost
+
+The cost above the rest energy is $K = \sqrt{p^2+m^2} - m$.
+
+### Ask when it can pay for a pair
+
+A new electron and its antiparticle cost $2m$. Set $K = 2m$:
+
+$$\sqrt{p^2+m^2} = 3m \;\Rightarrow\; p = \sqrt8\,m$$
+
+### Turn that into a size
+
+$$\Delta x = \frac{1}{2\sqrt8\,m} = 0.177\times\frac{\hbar}{mc}$$
+
+For an electron that is 68 fm.
+
+@viz confine Squeeze the electron. Once the amber curve is above the red line, the squeeze has paid for a new pair.
+
+> Try to trap one wasp by shrinking the jar and you end up with three wasps. The number 68 fm is only an estimate, since "spread" can be defined in several ways. The scale is not an estimate: it is set by the mass.
+
+## Problems
+
+@problem warm A length from a mass
+The W boson has a mass of 80.4 GeV. What length is $\hbar c/m$, in units of $10^{-3}$ fm?
+@answer length | 2.454 | 0.02 | × 10⁻³ fm
+@verify hbarc/80400*1e3
+@hint
+80.4 GeV is 80,400 MeV.
+@solution
+$$\frac{197.327}{80\,400} = 2.454\times10^{-3}\ \text{fm}$$
+@plain
+That is a few hundred times smaller than a proton. The weak force can reach only this far, which is why it seems weak in daily life.
+
+@problem warm A time from an energy
+A particle has an energy spread of 1.00 MeV. How long does it live, $\hbar/\Gamma$, in units of $10^{-22}$ s?
+@answer time | 6.58 | 0.05 | × 10⁻²² s
+@verify hbar/(1e6*e)/1e-22
+@hint
+Divide $\hbar c$ by the energy to get a length, and then by $c = 3.00\times10^{23}$ fm/s.
+@solution
+$$\frac{197.327\ \text{fm}}{2.998\times10^{23}\ \text{fm/s}} = 6.58\times10^{-22}\ \text{s}$$
+@plain
+One conversion constant turns energies into lengths, and the speed of light turns lengths into times. That is all of natural units.
+
+@problem core How fast is it?
+A particle has mass 3 and energy 5, in natural units. What is its speed as a fraction of light's?
+@answer $v =$ | 0.8 | 0.005 |
+@verify sqrt(25-9)/5
+@alt 0.6~That is m/E. You need p/E.
+@hint
+Find $p$ from $E^2 = p^2+m^2$ first.
+@solution
+$p = \sqrt{25-9} = 4$, so $v = p/E = 4/5 = 0.8$.
+@plain
+Two numbers, energy and mass, fix everything about how a free particle moves.
+
+@problem core The mass of two photons
+Two photons of 1.00 MeV each fly off at right angles. Photons have no mass. What is the mass $\sqrt{E^2 - |\mathbf p|^2}$ of the pair, in MeV?
+@answer mass | 1.414 | 0.01 | MeV
+@verify sqrt(4-2)
+@alt 0~Each photon is massless, but the pair is not. Add the momenta as arrows first.
+@hint
+The total energy is 2. The momenta are arrows at right angles, so their sum has length $\sqrt2$.
+@solution
+$$m = \sqrt{2^2 - (\sqrt2)^2} = \sqrt2 = 1.414\ \text{MeV}$$
+@plain
+Mass does not simply add up. This is how colliders find particles that die at once: they measure the products and compute the mass of the group.
+
+@problem core Making an antiproton
+Fire a proton at a proton at rest. To make an extra proton and antiproton, the invariant mass must reach $4m$. With $m = 0.93827$ GeV, what kinetic energy must the moving proton have, in GeV?
+@answer $K =$ | 5.63 | 0.04 | GeV
+@verify 6*0.93827209
+@alt 1.877~You counted only the rest energy of the new pair. The four particles must also keep moving to conserve momentum.
+@hint
+The total energy is $E + m$ and the total momentum is $p$. Work out $(E+m)^2 - p^2$.
+@solution
+$$\begin{aligned}(E+m)^2 - p^2 &= 2m^2 + 2mE\\[4pt] 2m^2 + 2mE &= 16m^2\\[4pt] E &= 7m\end{aligned}$$
+
+So $K = E - m = 6m = 5.63$ GeV.
+@plain
+You pay three times the rest energy of the new pair, because most of the energy goes into motion that cannot be stopped. Machines that collide two beams head-on avoid that waste.
+
+@problem core Squeezing a proton
+Use the estimate of Derivation 3 for a proton, $mc^2 = 938.27$ MeV. At what $\Delta x$ can the squeeze pay for a proton and an antiproton? Answer in fm.
+@answer $\Delta x =$ | 0.0372 | 0.0004 | fm
+@verify hbarc/938.27209/(2*sqrt(8))
+@hint
+$\Delta x = \dfrac{1}{2\sqrt8}\,\dfrac{\hbar c}{mc^2}$.
+@solution
+$$\frac{0.2103}{5.657} = 0.0372\ \text{fm}$$
+@plain
+A proton in a nucleus has about 2 fm of room. That is why nuclear physics can count protons and neutrons without worrying.
+
+@problem stretch How big is the leak?
+An electron starts at one point. Consider an event 2000 fm away, when light has gone only 1200 fm. By roughly what factor $e^{-ms}$ is the leak reduced? Use $\hbar/mc = 386.16$ fm.
+@answer factor | 0.0159 | 0.0003 |
+@verify exp(-1600/386.159)
+@alt 0.1259~You used the distance beyond the cone, 800 fm. The invariant distance is needed.
+@hint
+$s = \sqrt{2000^2 - 1200^2}$.
+@solution
+$$s = 1600\ \text{fm}, \qquad e^{-1600/386.16} = e^{-4.143} = 0.0159$$
+@plain
+For a one-particle theory this is a real violation of causality. It is the price of throwing away the negative-energy half of the mathematics.
+
+@sources M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 2. Particle masses: Particle Data Group and CODATA 2022.

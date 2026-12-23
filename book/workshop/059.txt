@@ -1,0 +1,176 @@
+# Symmetry in, conservation law out
+
+If moving your laboratory one metre to the left changes nothing, momentum is conserved. If waiting an hour changes nothing, energy is conserved. Emmy Noether proved why. The proof is only a few lines long, and you will do it twice: for a particle and for a field.
+
+You need the Euler–Lagrange equation, in the forms of Chapters 12 and 58.
+
+## Derivation 1: the theorem for a particle
+
+### State the symmetry
+
+A particle has the Lagrangian $L(q,\dot q)$. Suppose a small shift $q\to q + \epsilon\,\delta q$ leaves $L$ unchanged.
+
+### Work out the change anyway
+
+$$0 = \delta L = \frac{\partial L}{\partial q}\,\delta q + \frac{\partial L}{\partial\dot q}\,\delta\dot q$$
+
+### Use the equation of motion
+
+Along a real motion $\dfrac{\partial L}{\partial q} = \dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}$. Put that in, and call $p = \dfrac{\partial L}{\partial\dot q}$:
+
+$$0 = \dot p\,\delta q + p\,\delta\dot q = \frac{d}{dt}(p\,\delta q)$$
+
+### Read it
+
+$Q = p\,\delta q$ never changes. With several coordinates, add them up: $Q = \sum p_i\,\delta q_i$.
+
+> The symmetry says "the change is nothing". The equation of motion says "the change is the rate of something". So the rate of something is nothing.
+
+### Try it on two symmetries
+
+- Shift along $x$: $\delta x = 1$, so $Q = p_x$. Momentum.
+- Turn about $z$: $\delta x = -y$ and $\delta y = x$, so $Q = xp_y - yp_x = L_z$. Angular momentum.
+
+## Derivation 2: break it and watch
+
+### Squash a round bowl
+
+Take $V = \tfrac12[(1+\varepsilon)x^2 + y^2]$ with unit mass. The forces are $-(1+\varepsilon)x$ and $-y$.
+
+### Compute the rate of change
+
+$$\begin{aligned}\dot L_z &= x\,\dot p_y - y\,\dot p_x\\ &= -xy + (1+\varepsilon)xy = \varepsilon\,xy\end{aligned}$$
+
+If the bowl is round, $\varepsilon = 0$, the rate is zero. If not, you know exactly how fast the angular momentum changes.
+
+@viz bowl The amber line is angular momentum and the white one is energy. Squash the bowl and only the amber one starts to swing, because the bowl still looks the same at every time.
+
+? What would you have to do to the bowl to spoil energy conservation? || Make it change with time, for instance by squeezing it slowly while the ball rolls. Then your hand does work on the ball.
+
+## Derivation 3: energy
+
+### Try the same with time
+
+Suppose $L$ does not mention $t$ itself. It still changes, because $q$ and $\dot q$ do:
+
+$$\dot L = \frac{\partial L}{\partial q}\,\dot q + \frac{\partial L}{\partial\dot q}\,\ddot q = \dot p\,\dot q + p\,\ddot q = \frac{d}{dt}(p\dot q)$$
+
+### Collect
+
+$$\frac{d}{dt}\left(p\,\dot q - L\right) = 0$$
+
+For $L = \tfrac12m\dot q^2 - V$ this is $\tfrac12m\dot q^2 + V$. It is the energy.
+
+> Energy is the thing that stays the same because the rules stay the same. If gravity were weaker on Tuesdays, you could lift water on Tuesday, drop it on Wednesday, and run a power station for nothing.
+
+## Derivation 4: the theorem for a field
+
+### Let the change be a total derivative
+
+For a field, allow $\delta\mathcal L = \partial_\mu K^\mu$. Such a term adds only something at the edges.
+
+### Repeat the same three lines
+
+$$\begin{aligned}\delta\mathcal L &= \frac{\partial\mathcal L}{\partial\phi}\,\delta\phi + \frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\,\partial_\mu\delta\phi\\[4pt] &= \partial_\mu\left[\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\,\delta\phi\right]\end{aligned}$$
+
+The second line uses the field equation of Chapter 58.
+
+### Set the two equal
+
+$$\partial_\mu j^\mu = 0, \qquad j^\mu = \frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\,\delta\phi - K^\mu$$
+
+### Use it on a phase
+
+For a complex field with $\mathcal L = |\partial\phi|^2 - m^2|\phi|^2$, turn the phase: $\delta\phi = i\phi$ and $\delta\phi^* = -i\phi^*$. Then
+
+$$j^\mu = i(\phi\,\partial^\mu\phi^* - \phi^*\partial^\mu\phi)$$
+
+Up to an overall sign, which you may choose, it is the current of Chapter 56. Electric charge is conserved because nobody can see the overall phase.
+
+> For a particle the conserved thing is a number. For a field it is a flow. Charge cannot vanish here and appear on the Moon. It has to travel there.
+
+## Problems
+
+@problem warm A squashed bowl
+In the bowl of Derivation 2 with $\varepsilon = 0.2$, the ball is at $x = 2$, $y = 3$. How fast is $L_z$ changing?
+@answer $\dot L_z =$ | 1.2 | 0.01 |
+@verify 0.2*2*3
+@hint
+$\dot L_z = \varepsilon xy$.
+@solution
+$0.2\times2\times3 = 1.2$.
+@plain
+The speed of the ball does not matter. Only its place and the lopsidedness of the bowl do.
+
+@problem warm Leaking charge
+A box holds 10 C. A steady current of 2.0 A flows out of it for 3.0 s, and nothing else crosses the walls. What charge is left, in C?
+@answer charge | 4 | 0.05 | C
+@verify 10-2*3
+@hint
+This is $\dot\rho + \nabla\cdot\mathbf j = 0$, added up over the box.
+@solution
+$10 - 2.0\times3.0 = 4.0$ C.
+@plain
+A conserved current is a promise about every box you can draw, however small.
+
+@problem core A tilted valley
+A potential depends only on the combination $2x - y$. A particle has $p_x = 3$ and $p_y = 4$. What is the value of the conserved combination, scaled so that it starts with $p_x$?
+@answer $Q =$ | 11 | 0.1 |
+@verify 3+2*4
+@alt 2~That is 2pₓ − p_y, the direction in which the force acts. You need the direction along the valley.
+@hint
+Which shift leaves $2x - y$ unchanged? Try $\delta x = 1$, $\delta y = 2$.
+@solution
+$2\times1 - 2 = 0$, so the shift $(1,2)$ is a symmetry. Then
+
+$$Q = p_x\,\delta x + p_y\,\delta y = 3 + 2\times4 = 11$$
+@plain
+You did not need to know the force, or how the particle moves. The symmetry was enough.
+
+@problem core Energy at one point
+A real scalar field with $m = 1$ has, at some point, $\phi = 3$, $\dot\phi = 2$ and slope $\phi' = 1$. What is the energy density $T^{00}$ there?
+@answer $T^{00} =$ | 7 | 0.05 |
+@verify 0.5*(4+1+9)
+@alt -3~That is the Lagrangian density. The energy has plus signs throughout.
+@hint
+$T^{00} = \dot\phi^2 - \mathcal L$.
+@solution
+$\mathcal L = \tfrac12(4 - 1 - 9) = -3$, so $T^{00} = 4 + 3 = 7$.
+@plain
+It costs energy to have a field move, bend or simply be there. All three costs are positive.
+
+@problem core Momentum of a wave
+The average momentum density of a wave divided by its average energy density is $k/\omega$. For $k = 3$ and $m = 4$, what is it?
+@answer ratio | 0.6 | 0.005 |
+@verify 3/5
+@hint
+$\omega = \sqrt{k^2+m^2}$.
+@solution
+$3/\sqrt{9+16} = 0.6$.
+@plain
+For a particle, momentum over energy is its speed. The wave already behaves like a stream of particles of mass 4, before any quantum theory.
+
+@problem core A spring that stiffens
+A ball on a spring has energy $\tfrac12p^2 + \tfrac12kx^2$. At the moment when $x = 2$, the stiffness jumps from 1 to 3. By how much does the energy grow?
+@answer increase | 4 | 0.05 |
+@verify 0.5*(3-1)*4
+@hint
+Neither $x$ nor $p$ can jump. Only $k$ does.
+@solution
+$\tfrac12(3-1)\times2^2 = 4$.
+@plain
+The rules changed at one moment, so energy was not conserved at that moment. Before and after, it was. The extra came from whatever stiffened the spring.
+
+@problem stretch A screw symmetry
+A particle moves near a long corkscrew. Nothing changes if you turn it by an angle $\theta$ and at the same time move it along the axis by $b\theta$, with $b = 0.50$ m. Its momentum $p_z$ goes up by 4.0 kg m/s. By how much does $L_z$ change, in kg m²/s?
+@answer $\Delta L_z =$ | -2 | 0.03 | kg m²/s
+@verify -0.5*4
+@alt 0~Neither is conserved alone. Only the combination is.
+@hint
+Add the two symmetries: $Q = L_z + b\,p_z$.
+@solution
+$$\begin{aligned}\Delta L_z &= -b\,\Delta p_z\\ &= -0.50\times4.0 = -2.0\end{aligned}$$
+@plain
+A nut on a thread cannot move along without turning. Neither symmetry survives alone, but their combination does, and so does one conserved quantity.
+
+@sources E. Noether, Nachr. Ges. Wiss. Göttingen, 235 (1918); English translation by M. A. Tavel, Transport Theory Stat. Phys. 1, 186 (1971).

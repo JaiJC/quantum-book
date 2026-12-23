@@ -1,0 +1,199 @@
+# From a row of beads to a field
+
+A field sounds abstract. It is not. It is what a row of beads on springs becomes when you stop being able to see the beads. You will make that step yourself, and then find the one rule that gives the equation of every field in physics.
+
+You need Newton's law, the Lagrangian $L = $ kinetic $-$ potential from Chapter 12, and integration by parts.
+
+## Derivation 1: let the beads disappear
+
+### Write Newton's law for one bead
+
+Beads of mass $M$ sit a distance $a$ apart, joined by springs of stiffness $\kappa$. Bead $i$ is displaced by $q_i$. Each neighbour pulls:
+
+$$M\ddot q_i = \kappa(q_{i+1} - q_i) - \kappa(q_i - q_{i-1})$$
+
+### Read the right side as a curvature
+
+Let $q_i = \phi(x)$ be a smooth curve. Then
+
+$$\phi(x+a) - 2\phi(x) + \phi(x-a) \approx a^2\,\frac{\partial^2\phi}{\partial x^2}$$
+
+A bead halfway between its neighbours feels nothing. Only a bend makes a force.
+
+### Shrink the spacing
+
+Divide by $a$. Keep the mass per length $\mu = M/a$ and the tension $T = \kappa a$ fixed:
+
+$$\mu\,\ddot\phi = T\,\phi''$$
+
+This is the wave equation, with speed $\sqrt{T/\mu}$.
+
+> From far away a crowd doing "the wave" in a stadium looks smooth. Nobody travels round the stadium. The pattern does.
+
+## Derivation 2: what a mass does
+
+### Tie each bead to the ground
+
+Add a spring $-M\omega_0^2q_i$ to each bead, and try a wave $q_j = \cos(kaj - \omega t)$. The two neighbours together give $2\cos(ka)\,q_j$. So
+
+$$\omega^2 = \omega_0^2 + \frac{2\kappa}{M}(1-\cos ka)$$
+
+### Use a half-angle
+
+$1 - \cos ka = 2\sin^2(ka/2)$:
+
+$$\omega^2 = \omega_0^2 + \frac{4\kappa}{M}\sin^2\frac{ka}{2}$$
+
+### Look at long waves
+
+For small $ka$ the sine is $ka/2$:
+
+$$\omega^2 = \omega_0^2 + c^2k^2, \qquad c^2 = \frac{\kappa a^2}{M}$$
+
+Compare $E^2 = m^2 + p^2$. The ground springs are the mass.
+
+@viz chain The grey curve is the smooth field and the amber one is the real chain. They part only when the wave is a few beads long.
+
+> A massless field is a rope lying loose: the longest wave costs almost nothing. A massive field is a rope tied to the floor at every point. Even lifting the whole rope at once takes a minimum effort, and that effort is the mass.
+
+? If space were really made of tiny beads, how would we know? || Waves with a length close to the spacing would travel at a slightly wrong speed. Astronomers have searched for this with gamma rays from far away and have found no effect so far.
+
+## Derivation 3: one rule for every field
+
+### Replace the sum by an integral
+
+The Lagrangian is a sum over beads. It becomes $L = \displaystyle\int\mathcal L\,dx$, and the action is $S = \displaystyle\int\mathcal L\,dx\,dt$.
+
+### Nudge the field
+
+Change $\phi$ to $\phi + \eta$, where $\eta$ is small and vanishes at the edges. To first order
+
+$$\delta S = \int\left[\frac{\partial\mathcal L}{\partial\phi}\,\eta + \frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\,\partial_\mu\eta\right]d^4x$$
+
+### Move the derivative
+
+Integrate the second term by parts. The edge term vanishes:
+
+$$\delta S = \int\left[\frac{\partial\mathcal L}{\partial\phi} - \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\right]\eta\,d^4x$$
+
+### Demand zero for every nudge
+
+The nudge may be a small bump at any place. So the bracket must vanish everywhere:
+
+$$\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)} = \frac{\partial\mathcal L}{\partial\phi}$$
+
+### Use it
+
+For $\mathcal L = \tfrac12\dot\phi^2 - \tfrac12(\nabla\phi)^2 - \tfrac12m^2\phi^2$ the pieces are $\dot\phi$, $-\nabla\phi$ and $-m^2\phi$:
+
+$$\ddot\phi - \nabla^2\phi = -m^2\phi$$
+
+That is the Klein–Gordon equation of Chapter 56.
+
+> Write down one line, turn the handle, and out comes the equation of motion. The rest of particle physics is the search for the right line.
+
+## Derivation 4: Gauss's law from the same handle
+
+### Write light's Lagrangian
+
+In terms of the fields of Chapter 15, and in units where the constants are 1,
+
+$$\mathcal L = \tfrac12\mathbf E^2 - \tfrac12\mathbf B^2 - \rho\,\Phi + \mathbf j\cdot\mathbf A$$
+
+with $\mathbf E = -\nabla\Phi - \dot{\mathbf A}$ and $\mathbf B = \nabla\times\mathbf A$.
+
+### Vary the potential Φ
+
+Only $\mathbf E$ and $\rho\Phi$ contain it:
+
+$$\frac{\partial\mathcal L}{\partial(\nabla\Phi)} = -\mathbf E, \qquad \frac{\partial\mathcal L}{\partial\Phi} = -\rho$$
+
+### Turn the handle
+
+$-\nabla\cdot\mathbf E = -\rho$, which is Gauss's law, $\nabla\cdot\mathbf E = \rho$. Varying $\mathbf A$ gives Ampère's law with Maxwell's extra term. The other two laws hold automatically, because of how $\mathbf E$ and $\mathbf B$ are built from $\Phi$ and $\mathbf A$.
+
+## Problems
+
+@problem warm A guitar string
+A string has tension 80 N and mass per length 0.0050 kg/m. How fast do waves run along it, in m/s?
+@answer speed | 126.5 | 1 | m/s
+@verify sqrt(80/0.005)
+@hint
+$\sqrt{T/\mu}$.
+@solution
+$\sqrt{80/0.0050} = \sqrt{16\,000} = 126.5$ m/s.
+@plain
+Tighter strings are faster and sound higher. Heavier ones are slower and sound lower.
+
+@problem warm The highest note
+A chain without ground springs has $\kappa = 100$ N/m and $M = 0.010$ kg. What is its highest possible frequency $\omega$, in rad/s?
+@answer $\omega =$ | 200 | 1 | rad/s
+@verify 2*sqrt(100/0.01)
+@hint
+The sine can be at most 1.
+@solution
+$\omega = 2\sqrt{\kappa/M} = 2\times100 = 200$ rad/s. Neighbouring beads then move in opposite directions.
+@plain
+A smooth string has no highest note. A row of atoms does, and this limits the vibrations of a crystal.
+
+@problem core How wrong is the smooth picture?
+A wave on the same kind of chain is four beads long, so $ka = \pi/2$. What is the true frequency divided by the smooth field's $ck$?
+@answer ratio | 0.900 | 0.004 |
+@verify 2*sin(PI/4)/(PI/2)
+@hint
+True: $2\sqrt{\kappa/M}\,\sin(ka/2)$. Smooth: $\sqrt{\kappa/M}\;ka$.
+@solution
+$$\frac{2\sin(\pi/4)}{\pi/2} = \frac{1.4142}{1.5708} = 0.900$$
+@plain
+Even with only four beads in a wave the smooth field is wrong by only 10%. With forty it is wrong by about 0.1%.
+
+@problem core The lowest note of the electron field
+The lowest frequency of a field is $\omega_0 = mc^2/\hbar$. What is it for the electron field, in units of $10^{20}$ rad/s?
+@answer $\omega_0 =$ | 7.76 | 0.05 | × 10²⁰ rad/s
+@verify me*c*c/hbar/1e20
+@hint
+$mc^2 = 8.187\times10^{-14}$ J.
+@solution
+$$\frac{8.187\times10^{-14}}{1.0546\times10^{-34}} = 7.76\times10^{20}$$
+@plain
+You cannot make the electron field ring below this note. That is why light, however bright, cannot make electrons unless each photon or group of photons has enough energy.
+
+@problem core Energy in a wave
+A wave $\phi = A\cos(kx - \omega t)$ has $A = 2$, $k = 3$ and $m = 4$, in natural units. The energy density is $\tfrac12\dot\phi^2 + \tfrac12\phi'^2 + \tfrac12m^2\phi^2$. What is its average?
+@answer average | 50 | 0.5 |
+@verify 0.25*4*(25+9+16)
+@alt 100~The average of sin² or cos² is 1/2.
+@hint
+$\omega = 5$. Each square averages to $\tfrac12A^2$ times its factor.
+@solution
+$$\tfrac14A^2(\omega^2 + k^2 + m^2) = \tfrac14\times4\times50 = 50$$
+
+Because $\omega^2 = k^2+m^2$, this is $\tfrac12\omega^2A^2$.
+@plain
+Double the height of the wave and the energy grows four times. Quantum theory will add that this energy comes in lumps of size $\omega$.
+
+@problem core A field that pushes itself
+Add $-\dfrac{\lambda}{24}\phi^4$ to the scalar $\mathcal L$. For a field that is the same everywhere in space, with $m = 1$, $\lambda = 0.6$ and $\phi = 2$, what is $\ddot\phi$?
+@answer $\ddot\phi =$ | -2.8 | 0.02 |
+@verify -2-0.6*8/6
+@alt -2~You left out the new term, −λφ³/6.
+@hint
+The rule gives $\ddot\phi = -m^2\phi - \tfrac16\lambda\phi^3$.
+@solution
+$$-2 - \frac{0.6\times8}{6} = -2 - 0.8 = -2.8$$
+@plain
+The extra term means that two waves no longer pass through each other untouched. That is an interaction, and Chapter 62 is about nothing else.
+
+@problem stretch The speed of a message
+A chain has $a = 1$, $\kappa/M = 1$ and ground springs $\omega_0 = 1$. A packet has $k = \pi/2$. How fast does it travel, $d\omega/dk$?
+@answer speed | 0.577 | 0.004 |
+@verify 1/sqrt(3)
+@alt 1.103~That is ω/k, the speed of the crests. The packet moves at dω/dk.
+@hint
+Differentiate $\omega^2 = 1 + 2(1-\cos k)$: $2\omega\,\omega' = 2\sin k$.
+@solution
+$$\omega = \sqrt{1+2} = \sqrt3, \qquad \omega' = \frac{\sin(\pi/2)}{\sqrt3} = 0.577$$
+@plain
+The smooth field would give $k/\omega = 0.84$. At the very top of the curve, $k = \pi$, the packet stands still.
+
+@sources H. Goldstein, C. Poole and J. Safko, Classical Mechanics, ch. 13. D. Tong, Lectures on Quantum Field Theory, ch. 1.
