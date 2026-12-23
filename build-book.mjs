@@ -2,10 +2,12 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import katex from "katex";
+import { workshop } from "./build-workshop.mjs";
 
 const OUT = "site";
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT + "/c", { recursive: true });
+fs.mkdirSync(OUT + "/w", { recursive: true });
 fs.mkdirSync(OUT + "/icons", { recursive: true });
 for (const f of fs.readdirSync("book/icons")) fs.copyFileSync("book/icons/" + f, OUT + "/icons/" + f);
 fs.writeFileSync(OUT + "/.gitignore", ".vercel\n");
@@ -40,7 +42,7 @@ kcss = kcss.replace(/src:url\(fonts\/([^)]+?\.woff2)\) format\("woff2"\)[^;}]*/g
   `src:url(data:font/woff2;base64,${fs.readFileSync("node_modules/katex/dist/fonts/" + f).toString("base64")}) format("woff2")`);
 fs.writeFileSync(OUT + "/katex.css", kcss);
 fs.writeFileSync(OUT + "/book.css", fs.readFileSync("book/book.css", "utf8"));
-fs.writeFileSync(OUT + "/engine.js", fs.readFileSync("book/engine.js", "utf8"));
+for (const f of ["engine.js", "workshop.js"]) fs.writeFileSync(OUT + "/" + f, fs.readFileSync("book/" + f, "utf8"));
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">`;
@@ -55,9 +57,14 @@ const HEAD = (title, rel) => `<!doctype html>
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style></head>`;
 const SW = rel => `<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("${rel}sw.js").catch(function(){})});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});</script>`;
 
-const files = ["./", "index.html", "book.css", "engine.js", "katex.css", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+const files = ["./", "index.html", "book.css", "engine.js", "workshop.js", "katex.css", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+
+// workshops: one per chapter that has book/workshop/NNN.txt
+const shops = new Map(fs.readdirSync("book/workshop").filter(f => /^\d{3}\.txt$/.test(f)).sort().map(f => [+f.slice(0, 3), workshop("book/workshop/" + f, +f.slice(0, 3))]));
 
 // chapters
+const isExam = n => n === 209;
+const shopCard = n => isExam(n) && shops.has(n) ? `<a class="shop" href="../w/${pad(n)}.html"><span class="k">Practice exam</span><span class="t">${esc(shops.get(n).title)}</span><span class="d">A model answer with the marks shown, and ${shops.get(n).problems} mixed problems with full solutions. Do this first.</span></a>` : shops.has(n) ? `<a class="shop" href="../w/${pad(n)}.html"><span class="k">Workshop</span><span class="t">${esc(shops.get(n).title)}</span><span class="d">The derivation with no steps skipped, and ${shops.get(n).problems} problems with full solutions.</span></a>` : "";
 const order = flat.filter(c => written.has(c.n));
 for (const c of order) {
   const src = fs.readFileSync(`book/chapters/${pad(c.n)}.html`, "utf8");
@@ -75,6 +82,7 @@ for (const c of order) {
 <article class="text">
 <header class="opener"><div class="num">${c.n}</div><div class="part">${esc(c.part.label)} · ${esc(c.part.name)}</div><h1>${inl(c.title)}</h1></header>
 ${body}
+${shopCard(c.n)}
 ${teaser}
 ${nav}
 </article></div>
@@ -86,15 +94,32 @@ ${SW("../")}
   files.push(`c/${pad(c.n)}.html`);
 }
 
+const shopList = [...shops.keys()];
+for (const [n, w] of shops) {
+  const c = flat.find(x => x.n === n), i = shopList.indexOf(n), pv = shopList[i - 1], nx = shopList[i + 1];
+  fs.writeFileSync(`${OUT}/w/${pad(n)}.html`, `${HEAD(`Workshop ${n}. ${w.title}`, "../")}
+<body class="ws" data-ch="${n}" data-problems="${w.problems}">
+<header class="run" role="banner"><a class="home" href="../index.html" aria-label="Contents">☰</a><div class="t"><b>${n}</b> &nbsp;·&nbsp; workshop</div><span class="score" id="score"></span><div class="prog" id="bar"></div></header>
+<main class="shoppage">
+<header class="opener"><div class="part">${isExam(n) ? "Practice exam" : "Workshop"} · Chapter ${n}</div><h1>${esc(w.title)}</h1><p class="back"><a class="v" href="../c/${pad(n)}.html">Back to the chapter: ${esc(c.title)}</a></p></header>
+${w.html}
+<nav class="chnav">${pv ? `<a href="${pad(pv)}.html">← Workshop ${pv}</a>` : "<span></span>"}<a href="../c/${pad(n)}.html">Chapter ${n}</a>${nx ? `<a href="${pad(nx)}.html">${isExam(nx) ? "Practice exam" : `Workshop ${nx}`} →</a>` : "<span></span>"}</nav>
+</main>
+<script src="../engine.js"></script><script src="../workshop.js"></script>
+${SW("../")}
+</body></html>`);
+  files.push(`w/${pad(n)}.html`);
+}
+
 // library
 const lib = `${HEAD("Quantum", "")}
 <body class="library">
 <header class="run" role="banner"><div class="t"><b>Quantum</b> &nbsp;·&nbsp; contents</div><div class="prog" id="bar"></div></header>
 <main class="lib">
-<div class="cover"><div class="k">An interactive book</div><h1>Quantum</h1><p class="sub">From the first wave to the frontier of physics, computing and life. ${flat.length} chapters, ${written.size} ready.</p>${fs.readFileSync("book/hero.html","utf8")}<a class="cont" id="cont" href="c/${pad(order[0] ? order[0].n : 1)}.html">Begin reading</a><div class="who"><h3>Who this is for</h3><p>Readers who already have first-year university maths and want to learn quantum mechanics properly, all the way to quantum field theory, quantum computing and quantum biology. It was written with engineers, chemists and life scientists with a quantitative background in mind, and suits physics students who want a second pass.</p><h3>What you need first</h3><p>Comfort with derivatives and integrals of one variable, vectors and matrices, and school-level trigonometry and complex numbers. Part 0 (Chapters 2–21) is a fast refresher of the maths and classical physics the rest relies on. It is not a first course: if calculus or linear algebra is new to you, learn those first, then come back.</p><h3>How to read it</h3><p>Read the parts in order. Every chapter asks you to <em>Predict first</em>: answer before you scroll on, then test your answer on the simulation. The <em>Aa</em> button sets the depth: <em>Intuition</em> keeps the story and hides most equations. Every claim is labelled Established, Debated or Speculative.</p></div></div>
+<div class="cover"><div class="k">An interactive book</div><h1>Quantum</h1><p class="sub">From the first wave to the frontier of physics, computing and life. ${flat.length} chapters, ${written.size} ready.</p>${fs.readFileSync("book/hero.html","utf8")}<a class="cont" id="cont" href="c/${pad(order[0] ? order[0].n : 1)}.html">Begin reading</a><div class="who"><h3>Who this is for</h3><p>Readers who already have first-year university maths and want to learn quantum mechanics properly, all the way to quantum field theory, quantum computing and quantum biology. It was written with engineers, chemists and life scientists with a quantitative background in mind, and suits physics students who want a second pass.</p><h3>What you need first</h3><p>Comfort with derivatives and integrals of one variable, vectors and matrices, and school-level trigonometry and complex numbers. Part 0 (Chapters 1–20) is a fast refresher of the maths and classical physics the rest relies on. It is not a first course: if calculus or linear algebra is new to you, learn those first, then come back.</p><h3>How to read it</h3><p>Read the parts in order. Every chapter asks you to <em>Predict first</em>: answer before you scroll on, then test your answer on the simulation. The <em>Aa</em> button sets the depth: <em>Intuition</em> keeps the story and hides most equations. Every claim is labelled Established, Debated or Speculative.</p></div></div>
 ${toc.map(p => `<section class="part"><div class="pl">${esc(p.label)}</div><h2 class="pn">${esc(p.name)}</h2><ol>
 ${p.chapters.map(c => written.has(c.n)
-  ? `<li class="ready" data-n="${c.n}"><a href="c/${pad(c.n)}.html"><span class="n">${c.n}</span><span class="tt">${inl(c.title)}</span><span class="hk">${inl(c.hook)}</span></a></li>`
+  ? `<li class="ready" data-n="${c.n}"><a href="c/${pad(c.n)}.html"><span class="n">${c.n}</span><span class="tt">${inl(c.title)}</span><span class="hk">${inl(c.hook)}</span></a>${shops.has(c.n) ? `<a class="wl" href="w/${pad(c.n)}.html">${isExam(c.n) ? "Practice exam:" : "Workshop: derivation and"} ${shops.get(c.n).problems} problems</a>` : ""}</li>`
   : `<li data-n="${c.n}"><span class="n">${c.n}</span><span class="tt">${inl(c.title)}</span><span class="hk">${inl(c.hook)}</span></li>`).join("\n")}
 </ol></section>`).join("\n")}
 <footer class="lic">Text and exercises: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> · Code: MIT · <a href="https://github.com/JaiJC/quantum-book">Source on GitHub</a></footer>
@@ -122,4 +147,4 @@ if(u.origin!==location.origin)return;
 if(r.mode==="navigate"){e.respondWith(fetch(r).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(r,cp));return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match("index.html"))));return}
 e.respondWith(caches.match(r,{ignoreSearch:true}).then(h=>h||fetch(r).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(r,cp));return x})))});`);
 fs.writeFileSync(OUT + "/vercel.json", JSON.stringify({ headers: [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] }, { source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] }, null, 2));
-console.log(`site/: ${written.size} chapters written of ${flat.length}; cache ${ver}`);
+console.log(`site/: ${written.size} chapters written of ${flat.length}; cache ${ver}; ${shops.size} workshops, ${[...shops.values()].reduce((a, w) => a + w.checked, 0)} answers recomputed`);

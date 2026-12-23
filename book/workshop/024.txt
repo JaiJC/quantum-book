@@ -1,0 +1,158 @@
+# Bohr's atom, step by step
+
+Bohr's model is wrong in detail and right in its energies. It is worth working through because it shows how one quantum rule, added to school physics, gives the whole hydrogen spectrum.
+
+You need the force on something moving in a circle, $mv^2/r$. The combination $e^2/4\pi\varepsilon_0$ appears so often that we use its value, 1.44 eV nm (or 1.44 MeV fm).
+
+## Derivation 1: how big is a nucleus?
+
+### Fire a particle straight at it
+
+An alpha particle with energy $K$ and charge $2e$ heads directly for a nucleus of charge $Ze$. As it climbs the electric hill it slows down. At the closest point, all its motion energy has become electrical energy:
+
+$$K = \frac{2Ze^2}{4\pi\varepsilon_0d}$$
+
+### Solve for the distance
+
+$$d = \frac{2Z\times1.44\ \text{MeV fm}}{K}$$
+
+Rutherford's alphas bounced as if the nucleus were a point, even at this distance. So the nucleus is smaller than $d$.
+
+> Roll a ball up a hill of known shape. How far it gets tells you what lies below that point: nothing but hill.
+
+## Derivation 2: the allowed orbits
+
+### Balance the forces
+
+The electric pull keeps the electron in its circle:
+
+$$\frac{mv^2}{r} = \frac{e^2}{4\pi\varepsilon_0r^2} \;\Rightarrow\; mv^2 = \frac{e^2}{4\pi\varepsilon_0r}$$
+
+Any radius would do. Classical physics has nothing more to say.
+
+### Add one quantum rule
+
+Bohr's rule is that angular momentum comes in whole units of $\hbar$: $mvr = n\hbar$. De Broglie later gave a reason. If the electron is a wave, it must join up with itself after one trip round:
+
+$$2\pi r = n\lambda = \frac{nh}{mv} \;\Rightarrow\; mvr = n\hbar$$
+
+@viz ring A wave wrapped round an orbit. Only a whole number of wavelengths makes it meet itself.
+
+### Solve the two equations together
+
+From the rule, $v = n\hbar/mr$. Put it into the force equation:
+
+$$\frac{n^2\hbar^2}{mr^2} = \frac{e^2}{4\pi\varepsilon_0r} \;\Rightarrow\; r_n = n^2\,\frac{4\pi\varepsilon_0\hbar^2}{me^2} = n^2a_0$$
+
+### Find the energy
+
+The motion energy is half the size of the electrical energy, from the force equation. So
+
+$$\begin{aligned}E &= \tfrac12mv^2 - \frac{e^2}{4\pi\varepsilon_0r} = -\frac{e^2}{8\pi\varepsilon_0r}\\[6pt] E_n &= -\frac{1.44\ \text{eV nm}}{2\times0.0529\ \text{nm}}\,\frac{1}{n^2} = -\frac{13.6\ \text{eV}}{n^2}\end{aligned}$$
+
+> Negative energy means trapped. The electron owes 13.6 eV, and you must pay that debt to set it free.
+
+? What part of Bohr's picture did later quantum mechanics keep, and what did it drop? || It kept the energies and the length a₀. It dropped the orbits: the electron has no path, and the ground state has zero angular momentum, not ħ.
+
+## Derivation 3: the nucleus moves too
+
+### Share the motion
+
+The electron and the nucleus both circle their common balance point. The mathematics of two bodies becomes that of one body with the *reduced* mass
+
+$$\mu = \frac{m_eM}{m_e + M} = \frac{m_e}{1 + m_e/M}$$
+
+### Follow it through
+
+The energy is proportional to the mass, so every level shrinks by the factor $1/(1 + m_e/M)$. For ordinary hydrogen that is 1 part in 1837. For heavy hydrogen it is 1 part in 3671. Their lines are therefore slightly different.
+
+> Two skaters holding hands and spinning both move, even if one is much heavier. Harold Urey found heavy hydrogen in 1931 by spotting this tiny difference in colour.
+
+## Problems
+
+@problem warm Close, but not touching
+A 5 MeV alpha particle heads straight for a gold nucleus ($Z = 79$). How close does it get, in fm?
+@answer $d =$ | 45.5 | 0.4 | fm
+@verify 2*79*1.44/5
+@alt 22.8~The alpha particle has charge 2.
+@hint
+$d = 2Z\times1.44/K$.
+@solution
+$$d = \frac{2\times79\times1.44}{5} = 45.5\ \text{fm}$$
+
+Gold's actual radius is about 7 fm, so this alpha never touches it.
+@plain
+The atom is about 300,000 fm across. Rutherford had shown that its heavy core is thousands of times smaller.
+
+@problem warm A swollen atom
+How big is the radius of the $n = 4$ orbit, in nanometres?
+@answer $r_4 =$ | 0.847 | 0.006 | nm
+@verify 16*a0*1e9
+@alt 0.212~The radius grows as n², not n.
+@hint
+$r_n = n^2\times0.0529$ nm.
+@solution
+$$r_4 = 16\times0.0529 = 0.847\ \text{nm}$$
+@plain
+Exciting an atom inflates it. At n = 100 it would be as big as a small bacterium.
+
+@problem core How fast is the electron?
+In the lowest orbit, what is the electron's speed as a fraction of the speed of light? Give $c/v$.
+@answer $c/v =$ | 137 | 0.7 |
+@verify c*4*PI*8.8541878e-12*hbar/e**2
+@hint
+From the two equations, $v = \dfrac{e^2}{4\pi\varepsilon_0\hbar}$. Multiply top and bottom by $c$: $\dfrac vc = \dfrac{1.44\ \text{eV nm}}{197.3\ \text{eV nm}}$.
+@solution
+$$\frac cv = \frac{\hbar c}{e^2/4\pi\varepsilon_0} = \frac{197.3}{1.44} = 137$$
+@plain
+This is the fine-structure constant, 1/137. It says how strong electricity is, and it explains why relativity is only a small correction in hydrogen.
+
+@problem core Helium's disguise
+A helium ion (one electron, $Z = 2$) falls from $n = 4$ to $n = 3$. What wavelength does it emit, in nm? Use $hc = 1240$ eV nm and 13.606 eV.
+@answer $\lambda =$ | 469 | 1.5 | nm
+@verify hc/(4*Ry*(1/9-1/16))
+@alt 1875~That is hydrogen. For Z = 2 all energies are four times larger.
+@hint
+$\Delta E = 13.606\times Z^2\left(\tfrac19 - \tfrac1{16}\right)$.
+@solution
+$$\begin{aligned}\Delta E &= 54.42\times\left(\tfrac19 - \tfrac1{16}\right) = 2.646\ \text{eV}\\[6pt] \lambda &= \frac{1240}{2.646} = 469\ \text{nm}\end{aligned}$$
+@plain
+This blue line is seen in very hot stars. It shows that helium there has lost an electron, so it also works as a thermometer.
+
+@problem core The end of the series
+Lines that end on $n = 2$ crowd together towards a shortest wavelength. What is it, in nm?
+@answer $\lambda =$ | 364.5 | 1.5 | nm
+@verify hc/(Ry/4)
+@alt 91.1~That is for lines ending on n = 1.
+@hint
+The biggest fall is from $n = \infty$, where $E = 0$.
+@solution
+$$\lambda = \frac{1240}{13.606/4} = 364.5\ \text{nm}$$
+@plain
+Shorter light than this can rip the electron right out of the n = 2 level. Astronomers see it as a sudden drop in starlight.
+
+@problem core Heavy hydrogen's line
+The red line of ordinary hydrogen is at 656.28 nm. Heavy hydrogen's nucleus is twice as heavy. By how much is its line shifted, in nm? Use $m_e/M = 1/1836.2$ and $1/3670.5$.
+@answer shift | 0.179 | 0.002 | nm
+@verify 656.28*(1-(1+1/3670.5)/(1+1/1836.15))
+@hint
+The wavelength is proportional to $1 + m_e/M$.
+@solution
+$$\begin{aligned}\Delta\lambda &= 656.28\times\left(\frac{1}{1836.2} - \frac{1}{3670.5}\right)\\[6pt] &= 656.28\times2.722\times10^{-4} = 0.179\ \text{nm}\end{aligned}$$
+
+Heavy hydrogen's line is slightly bluer.
+@plain
+One extra neutron, sitting in the nucleus, changes the colour by 3 parts in 10,000. A good spectrometer sees it easily.
+
+@problem stretch Where the old physics returns
+Classical physics says that an electron circling $\nu$ times a second should emit light of frequency $\nu$. Bohr says it emits $(E_n - E_{n-1})/h$. The orbit frequency is $\nu = 2|E_1|/hn^3$. For $n = 100$, what is Bohr's frequency divided by the classical one?
+@answer ratio | 1.015 | 0.002 |
+@verify (1/99**2-1/100**2)*100**3/2
+@hint
+$\text{ratio} = \dfrac{n^3}{2}\left(\dfrac{1}{(n-1)^2} - \dfrac{1}{n^2}\right)$.
+@solution
+$$\frac{100^3}{2}\left(\frac{1}{9801} - \frac{1}{10000}\right) = 5\times10^5\times2.030\times10^{-6} = 1.015$$
+
+For $n = 2$ the ratio is 3, a complete disagreement. For $n = 10000$ it is 1.00015.
+@plain
+For large atoms the quantum answer slides into the classical one. Bohr called this the correspondence principle and used it as his guide.

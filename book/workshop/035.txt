@@ -1,0 +1,175 @@
+# The oscillator, solved as an equation
+
+The ladder method of Chapter 36 is quick and clever. This workshop does the same problem the long way, as a wave that must fit in a bowl. You will see exactly why most energies are impossible.
+
+You need to substitute one variable for another in a derivative, and to be patient with a power series.
+
+## Derivation 1: from the equation to the ladder
+
+### Clean up the equation
+
+$$-\frac{\hbar^2}{2m}\psi'' + \tfrac12m\omega^2x^2\psi = E\psi$$
+
+Measure length in units of $x_0 = \sqrt{\hbar/m\omega}$, so $y = x/x_0$. Measure energy in units of $\tfrac12\hbar\omega$, so $\varepsilon = 2E/\hbar\omega$. Every constant disappears:
+
+$$\psi'' = (y^2 - \varepsilon)\,\psi$$
+
+### See what happens far away
+
+For large $y$, $\varepsilon$ hardly matters and $\psi''\approx y^2\psi$. Two functions nearly satisfy this: $e^{-y^2/2}$ and $e^{+y^2/2}$. Only the first can be a probability. So write
+
+$$\psi = h(y)\,e^{-y^2/2}$$
+
+> Peel off the part you already know. What is left, h, should be something simpler.
+
+### Find the equation for what is left
+
+Differentiate twice, with $\psi' = (h' - yh)e^{-y^2/2}$, and collect terms:
+
+$$h'' - 2yh' + (\varepsilon - 1)h = 0$$
+
+### Try a power series
+
+Let $h = \sum a_ky^k$. The coefficient of $y^k$ must vanish on its own:
+
+$$(k+2)(k+1)\,a_{k+2} = (2k + 1 - \varepsilon)\,a_k$$
+
+Each number gives the next but one.
+
+### Notice the trouble
+
+For large $k$, $a_{k+2}/a_k\approx2/k$. The series for $e^{y^2}$ has the same ratio. So if the series goes on for ever, $h$ grows like $e^{y^2}$, and $\psi$ grows like $e^{+y^2/2}$. The forbidden solution has sneaked back in.
+
+### Make the series stop
+
+The only escape is for some coefficient to be zero. That needs $2n + 1 - \varepsilon = 0$ for some whole number $n$:
+
+$$\varepsilon = 2n + 1 \;\Rightarrow\; E_n = \left(n + \tfrac12\right)\hbar\omega$$
+
+> Nobody put in "quantization". We asked only that the wave should die away on both sides. Almost every energy fails that test, and the ones that pass are evenly spaced.
+
+## Derivation 2: where the particle spends its time
+
+### Do the classical sum
+
+A classical particle is most likely found where it moves slowly. The time spent in $dx$ is $dx/v$, and half a swing takes $\pi/\omega$. With $v = \omega\sqrt{A^2 - x^2}$,
+
+$$P_\text{cl}(x)\,dx = \frac{dx/v}{\pi/\omega} \;\Rightarrow\; P_\text{cl} = \frac{1}{\pi\sqrt{A^2 - x^2}}$$
+
+### Compare
+
+@viz corr At $n = 0$ the two curves disagree completely. Raise $n$ and average over the wiggles by eye. The classical curve appears.
+
+## Derivation 3: a molecule is two masses on one spring
+
+### Reduce two bodies to one
+
+If atoms of mass $m_1$ and $m_2$ are joined by a spring $k$, their separation behaves as one particle of mass
+
+$$\mu = \frac{m_1m_2}{m_1 + m_2}, \qquad \omega = \sqrt{\frac k\mu}$$
+
+### Swap an isotope
+
+Chemistry depends on electrons, so a heavier isotope has the same $k$. Only $\mu$ changes, and
+
+$$\frac{\omega_2}{\omega_1} = \sqrt{\frac{\mu_1}{\mu_2}}$$
+
+### Let the spring break
+
+A real bond weakens as it stretches. A good approximation is
+
+$$E_n = \hbar\omega\left(n + \tfrac12\right) - \hbar\omega x_e\left(n + \tfrac12\right)^2$$
+
+with $x_e$ a small number. The rungs get closer together and finally run out, and the molecule falls apart.
+
+? Why can a molecule never be completely still, even at absolute zero? || Its lowest energy is ½ħω. Sitting still at one exact separation would break the uncertainty principle.
+
+## Problems
+
+@problem warm Reading the ladder
+An oscillator has levels 0.30 eV apart. What is the energy of $n = 3$, in eV?
+@answer $E_3 =$ | 1.05 | 0.01 | eV
+@verify 3.5*0.30
+@alt 0.90~Do not forget the ½.
+@hint
+$E_n = (n + \tfrac12)\hbar\omega$.
+@solution
+$$E_3 = 3.5\times0.30 = 1.05\ \text{eV}$$
+@plain
+The missing half-step at the bottom is real energy. It changes how strongly molecules are bound.
+
+@problem warm What a photon carries away
+That oscillator drops from $n = 3$ to $n = 2$ and emits light. What is the wavelength, in µm? Use $hc = 1.240$ eV µm.
+@answer $\lambda =$ | 4.13 | 0.04 | µm
+@verify hc/1000/0.30
+@hint
+The energy given out is one step, 0.30 eV.
+@solution
+$$\lambda = \frac{1.240}{0.30} = 4.13\ \mu\text{m}$$
+
+The answer is the same for any step down by one.
+@plain
+Vibrating molecules emit and absorb infrared. That is why carbon dioxide traps heat, and how scientists identify a gas from a distance.
+
+@problem core How stiff is a bond?
+Carbon monoxide absorbs at 2143 cm⁻¹, so $\omega = 4.04\times10^{14}$ rad/s. Its reduced mass is $1.139\times10^{-26}$ kg. What is the spring constant, in N/m?
+@answer $k =$ | 1857 | 15 | N/m
+@verify 1.139e-26*(2*PI*c*214300)**2
+@hint
+$k = \mu\omega^2$.
+@solution
+$$k = 1.139\times10^{-26}\times(4.037\times10^{14})^2 = 1857\ \text{N/m}$$
+@plain
+Hang 2 kg on a spring this stiff and it stretches by about a centimetre. Here it joins just two atoms, by one of the strongest bonds known.
+
+@problem core Heavier hydrogen chloride
+HCl vibrates at 2886 cm⁻¹. Replace the hydrogen (1.008 u) by deuterium (2.014 u), with chlorine at 34.97 u. What is the new frequency, in cm⁻¹, assuming a perfect spring?
+@answer frequency | 2070 | 8 | cm⁻¹
+@verify 2886*sqrt((1.008*34.97/(1.008+34.97))/(2.014*34.97/(2.014+34.97)))
+@hint
+$\mu = 0.9798$ u and $1.9043$ u.
+@solution
+$$2886\times\sqrt{\frac{0.9798}{1.9043}} = 2886\times0.7173 = 2070\ \text{cm}^{-1}$$
+
+The measured value is 2091. The difference comes from the spring not being perfect.
+@plain
+Changing the weight changes the note, just as a heavier string on a guitar plays lower. Chemists use this to track atoms through a reaction.
+
+@problem core Leaking past the edge
+In the ground state, the classical particle would turn back at $y = 1$. The chance of finding the quantum particle beyond that, on either side, is $1 - \text{erf}(1)$, with $\text{erf}(1) = 0.8427$. What is it, as a percentage?
+@answer chance | 15.7 | 0.2 | %
+@verify (1-0.8427007929)*100
+@hint
+Subtract from one.
+@solution
+$$1 - 0.8427 = 0.157$$
+
+Why $y=1$: the energy $\tfrac12\hbar\omega$ equals $\tfrac12m\omega^2x^2$ at $x = \sqrt{\hbar/m\omega} = x_0$.
+@plain
+About one time in six, the particle is somewhere it does not have the energy to be. The bowl's walls are soft for waves.
+
+@problem core The series that stops
+Use $a_{k+2} = \dfrac{2k + 1 - \varepsilon}{(k+2)(k+1)}\,a_k$ for the level $n = 2$. Starting from $a_0 = 1$, what is $a_2$?
+@answer $a_2 =$ | -2 | 0.02 |
+@verify (1-5)/2
+@hint
+For $n = 2$, $\varepsilon = 5$.
+@solution
+$$a_2 = \frac{1 - 5}{2} = -2, \qquad a_4 = \frac{5 - 5}{12}a_2 = 0$$
+
+So $h = 1 - 2y^2$. It is zero at $y = \pm0.71$, giving two nodes, as level 2 should have.
+@plain
+This is the Hermite polynomial H₂, apart from an overall factor. You have just built it by hand.
+
+@problem stretch How many rungs before it breaks?
+For H₂, $\hbar\omega = 4401$ cm⁻¹ and $\hbar\omega x_e = 121.3$ cm⁻¹. Using the formula with the correction, what is the highest $n$ before the spacing would become negative?
+@answer $n =$ | 17 | 0.4 |
+@verify floor(4401/(2*121.3)-0.5)
+@hint
+$E_n$ is largest where $n + \tfrac12 = \dfrac{1}{2x_e}$.
+@solution
+$$n + \tfrac12 = \frac{4401}{2\times121.3} = 18.14 \;\Rightarrow\; n = 17$$
+
+The real molecule has levels only up to $n = 14$. The formula is an approximation that is poor near the top.
+@plain
+A perfect spring has endless rungs. A real bond has about fifteen, and then you have two separate atoms.

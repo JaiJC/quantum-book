@@ -1,0 +1,156 @@
+# Adding angular momenta, by hand
+
+Two spins together make either one or zero, and never anything in between. You will see how to find that out by counting, how to build the states, and how the same method explains the splitting of spectral lines.
+
+You need the size of a step down from Chapter 39:
+
+$$\begin{aligned}J_-|j,m\rangle &= c\,\hbar\,|j,m-1\rangle\\[6pt] c &= \sqrt{j(j+1) - m(m-1)}\end{aligned}$$
+
+## Derivation 1: which totals are possible
+
+### Add the shadows
+
+The shadows on the $z$ axis simply add: $M = m_1 + m_2$. So count how many ways there are to make each $M$.
+
+@viz combine Each block is one combination. A complete ladder with total $J$ needs one block in every column from $-J$ to $J$. Peel off the widest row, then the next.
+
+### Peel off the ladders
+
+For two spins of one half, the columns $M = 1, 0, -1$ have $1, 2, 1$ blocks. A ladder with $J = 1$ uses one from each. One block is left at $M = 0$, which is a ladder with $J = 0$.
+
+In general, $J$ runs from $j_1 + j_2$ down to $|j_1 - j_2|$ in steps of one.
+
+### Check that nothing is lost
+
+$$\sum_J(2J + 1) = (2j_1 + 1)(2j_2 + 1)$$
+
+For two halves: $3 + 1 = 4 = 2\times2$.
+
+> You have the same set of cards, sorted in a different way. Before, you sorted by what each spin does. Now you sort by what they do together.
+
+## Derivation 2: building the states
+
+### Start at the top
+
+There is only one way to have $M = 1$: $|1,1\rangle = |{\uparrow\uparrow}\rangle$.
+
+### Step down
+
+The lowering operator acts on each spin in turn, $J_- = J_-^{(1)} + J_-^{(2)}$. On the left, use the step size for $j = 1$. On the right, for $j = \tfrac12$ the step size is 1:
+
+$$\sqrt2\,|1,0\rangle = |{\downarrow\uparrow}\rangle + |{\uparrow\downarrow}\rangle$$
+
+### Find the one left over
+
+The other state with $M = 0$ must be perpendicular to this. Change the sign:
+
+$$|0,0\rangle = \tfrac{1}{\sqrt2}\left(|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle\right)$$
+
+> The three shared states do not change if you swap the spins. The lonely one changes sign. That sign decides which electrons may share an orbital, and so it runs all of chemistry.
+
+## Derivation 3: spin meets orbit
+
+### Turn a dot product into squares
+
+An energy proportional to $\mathbf L\cdot\mathbf S$ looks awkward, because it mixes components. But
+
+$$J^2 = (\mathbf L + \mathbf S)^2 = L^2 + S^2 + 2\,\mathbf L\cdot\mathbf S$$
+
+So $\mathbf L\cdot\mathbf S = \tfrac12(J^2 - L^2 - S^2)$, and each square is just a number:
+
+$$\langle\mathbf L\cdot\mathbf S\rangle = \frac{\hbar^2}{2}\left[j(j+1) - \ell(\ell+1) - s(s+1)\right]$$
+
+### Try it on a p electron
+
+With $\ell = 1$, $s = \tfrac12$: for $j = \tfrac32$ it gives $+\tfrac12\hbar^2$. For $j = \tfrac12$ it gives $-\hbar^2$.
+
+### Check that the average has not moved
+
+There are 4 states with $j = \tfrac32$ and 2 with $j = \tfrac12$: $4\times\tfrac12 + 2\times(-1) = 0$. The level splits about its own centre.
+
+? Why must the weighted average be zero? || L·S treats every direction alike, so averaged over all the ways the two arrows can be arranged, positive and negative cases cancel.
+
+## Problems
+
+@problem warm Two and a half
+$j_1 = 2$ and $j_2 = \tfrac12$ combine. How many states are there altogether?
+@answer number | 10 | 0.1 |
+@verify 5*2
+@hint
+$(2j_1 + 1)(2j_2 + 1)$.
+@solution
+$5\times2 = 10$. They sort into $J = \tfrac52$ (6 states) and $J = \tfrac32$ (4 states).
+@plain
+These are the two levels of a d electron. Such levels come in close pairs, and so do the spectral lines they give.
+
+@problem warm Three possible totals
+What is the largest total $J$ from two spins of 1?
+@answer $J =$ | 2 | 0.05 |
+@verify 1+1
+@hint
+$j_1 + j_2$.
+@solution
+$J = 2, 1, 0$, with $5 + 3 + 1 = 9 = 3\times3$ states.
+@plain
+Two spin-1 atoms combine this way when they collide, and pairs with different totals push on each other with different strengths.
+
+@problem core Spins that attract
+Two spins have energy $H = \dfrac{A}{\hbar^2}\,\mathbf S_1\cdot\mathbf S_2$ with $A = 8.0$ µeV. What is the energy of the triplet minus that of the singlet, in µeV?
+@answer difference | 8.0 | 0.08 | µeV
+@verify 8.0*(0.25+0.75)
+@hint
+$\mathbf S_1\cdot\mathbf S_2 = \tfrac12(S^2 - \tfrac32\hbar^2)$. Work it out for $S = 1$ and $S = 0$.
+@solution
+Triplet: $\tfrac12(2 - \tfrac32) = \tfrac14$. Singlet: $\tfrac12(0 - \tfrac32) = -\tfrac34$. The difference is $A$.
+@plain
+In hydrogen the electron and proton spins do this, with a splitting of 5.87 µeV. The light it gives has a wavelength of 21 cm, and it maps the gas in our galaxy.
+
+@problem core Hydrogen's radio line
+Hydrogen's triplet lies 5.874 µeV above its singlet. What is the frequency of the light, in MHz?
+@answer $f =$ | 1420 | 6 | MHz
+@verify 5.8743e-6*e/h/1e6
+@hint
+$f = E/h$, with $h = 4.136\times10^{-15}$ eV s.
+@solution
+$$f = \frac{5.874\times10^{-6}}{4.136\times10^{-15}} = 1.420\times10^9\ \text{Hz}$$
+@plain
+The Pioneer plaques and the Voyager record covers carry a drawing of this very jump. It serves as a unit of time that any physicist, anywhere, could recognize.
+
+@problem core Sodium's yellow pair
+Sodium's two yellow lines come from $j = \tfrac32$ and $j = \tfrac12$ levels that are 2.13 meV apart. If the splitting energy is $\dfrac{A}{\hbar^2}\,\mathbf L\cdot\mathbf S$, what is $A$, in meV?
+@answer $A =$ | 1.42 | 0.02 | meV
+@verify 2.13/1.5
+@hint
+The two values of $\mathbf L\cdot\mathbf S/\hbar^2$ are $\tfrac12$ and $-1$.
+@solution
+$$A\left(\tfrac12 - (-1)\right) = 1.5A = 2.13 \;\Rightarrow\; A = 1.42\ \text{meV}$$
+@plain
+Look at a yellow street lamp through a good spectroscope and you see two lines. You are seeing the electron's spin.
+
+@problem core Which mixture?
+A spin-1 and a spin-½ combine to $|\tfrac32,\tfrac12\rangle = a\,|0,{\uparrow}\rangle + b\,|1,{\downarrow}\rangle$. What is the probability $a^2$ that the spin-½ is up?
+@answer $a^2 =$ | 0.667 | 0.004 |
+@verify 2/3
+@alt 0.333~Check which step size goes with which spin.
+@hint
+Lower $|\tfrac32,\tfrac32\rangle = |1,{\uparrow}\rangle$. The step for $j = \tfrac32$ is $\sqrt3$, for spin 1 it is $\sqrt2$, and for spin ½ it is 1.
+@solution
+$$\sqrt3\,|\tfrac32,\tfrac12\rangle = \sqrt2\,|0,{\uparrow}\rangle + |1,{\downarrow}\rangle$$
+
+So $a^2 = \tfrac23$ and $b^2 = \tfrac13$.
+@plain
+These numbers are called Clebsch–Gordan coefficients. Tables of them exist, but now you know you could make your own.
+
+@problem stretch Three spins
+Three spin-½ particles combine. How many separate ladders with total $J = \tfrac12$ appear?
+@answer number | 2 | 0.05 |
+@verify (8-4)/2
+@alt 1~Add the third spin to both the triplet and the singlet.
+@hint
+Two spins give 1 and 0. Now add another ½ to each.
+@solution
+$1\otimes\tfrac12$ gives $\tfrac32$ and $\tfrac12$. $0\otimes\tfrac12$ gives $\tfrac12$. So $J = \tfrac12$ appears twice.
+
+Count: $4 + 2 + 2 = 8 = 2^3$.
+@plain
+Three quarks in a proton have to choose among these. The two different ways of making ½ are the reason the proton's structure is subtle.

@@ -168,3 +168,56 @@ pre.code .cm { color: #7c766b; }
 
 .lic { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font: 400 .72rem var(--mono); color: var(--muted); letter-spacing: .04em; }
 .lic a { color: var(--ink2); }
+
+/* workshop pages: derivations and problems */
+.shop { display: block; margin: 2.6rem 0 0; padding: 1.1rem 1.2rem; border: 1px solid var(--amber-line); border-radius: 10px; background: var(--amber-dim); text-decoration: none; }
+.shop .k, .shop .t, .shop .d { display: block; }
+.shop .k { font: 400 .7rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+.shop .t { font: italic 400 1.4rem/1.25 var(--serif); margin: .2em 0; }
+.shop .d { font-size: .9em; line-height: 1.5; color: var(--ink2); }
+.part li.ready a.wl { display: inline-block; padding: 0 0 .7rem; margin-left: 3.8rem; font-size: .86rem; color: var(--amber); }
+.shoppage { max-width: calc(38rem + 48px); margin: 0 auto; padding: var(--head) 24px 20vh; }
+.ws .run .score { color: var(--amber); letter-spacing: .06em; white-space: nowrap; }
+.ws .opener .part { margin-top: 0; }
+.ws .opener { padding: 7vh 0 2vh; }
+.ws .back { margin-top: 1rem; font-size: .92em; text-align: left; }
+.ws p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.ws p + p { text-indent: 0; margin-top: 0; }
+.ws h2 { font: italic 400 1.75rem/1.2 var(--serif); font-variant-caps: normal; letter-spacing: 0; color: var(--ink); text-align: left; margin: 4.5rem 0 1.2rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.ws h2::before { content: none; }
+.ws h3 { font: 500 1.08rem/1.35 var(--serif); margin: 0 0 .7rem; color: var(--ink); }
+.ws ul { padding-left: 1.2em; margin: 0 0 1.1em; }
+.ws li { margin-bottom: .35em; }
+.ws li::marker { color: var(--amber); }
+.xr { text-decoration-color: var(--amber-line); text-underline-offset: 3px; }
+.nb { white-space: nowrap; }
+.step { position: relative; padding: .2rem 0 1rem 2.6rem; border-left: 1px solid var(--rule); margin-left: .8rem; }
+.step .sn { position: absolute; left: -.85rem; top: .05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid var(--amber); background: #000; color: var(--amber); font: 500 .8rem/1.6rem var(--mono); text-align: center; }
+.plain { background: var(--amber-dim); border-radius: 8px; padding: .7rem 1rem; margin: 0 0 1.2em; font-size: .92em; line-height: 1.55; }
+.plain p { margin: 0; }
+.plain .mark { font: 400 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: .25em; }
+.ws details { margin: 0 0 1em; }
+.ws summary { cursor: pointer; color: var(--amber); font-style: italic; padding: .25em 0; }
+.ws summary:focus-visible { outline: 1px solid var(--amber); outline-offset: 3px; }
+.ws details[open] > summary { margin-bottom: .5em; }
+.ask { border: 1px dashed var(--amber-line); border-radius: 8px; padding: .4rem .9rem; font-size: .95em; }
+.ask summary::before { content: "Pause: "; font: 400 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ask p { margin-bottom: .5em; }
+.prob { border: 1px solid var(--rule); border-radius: 12px; padding: 1.1rem 1.2rem .5rem; margin: 0 0 1.4rem; }
+.prob.done { border-color: var(--amber-line); }
+.prob .ph { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; margin-bottom: .6rem; }
+.prob .ph h3 { flex: 1 1 12rem; margin: 0; }
+.prob .pn { font: 500 .95rem var(--mono); color: var(--amber); }
+.prob.done .pn::after { content: " ✓"; }
+.lv { font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.lv.stretch { color: var(--red, #e0735a); }
+.prob .fb:empty { min-height: 0; }
+.prob .fb { margin-bottom: .5em; }
+.viz { margin: 1.4rem 0 1.8rem; border: 1px solid var(--rule); border-radius: 10px; padding: .8rem; }
+.viz canvas { width: 100%; height: 262px; display: block; }
+.viz .ctl label { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr 4.6rem; align-items: center; gap: .7rem; font-size: .85em; color: var(--ink2); min-height: 40px; }
+.viz .ctl output { font: 500 .8rem var(--mono); color: var(--amber); text-align: right; }
+.viz input[type=range] { width: 100%; min-width: 0; height: 32px; accent-color: var(--amber); background: transparent; }
+.viz .rd { font: 400 .78rem/1.5 var(--mono); color: var(--amber); min-height: 1.5em; margin: .3rem 0; }
+.viz figcaption { font-size: .85em; line-height: 1.5; color: var(--ink2); }
+@media (max-width: 520px) { .step { padding-left: 1.5rem; } .prob { padding: 1rem .9rem .4rem; } .viz { padding: .6rem; } .viz .ctl label { grid-template-columns: 1fr auto; gap: 0 .7rem; } .viz .ctl label input { grid-column: 1 / -1; grid-row: 2; } .ws h2 { font-size: 1.5rem; } }

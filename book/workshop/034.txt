@@ -1,0 +1,218 @@
+# Tunnelling, solved exactly
+
+A particle meets a wall it does not have the energy to climb. Sometimes it is found on the other side. Here you will calculate exactly how often, and see why the answer falls so steeply with thickness.
+
+You need complex numbers and the functions $\cosh y = \tfrac12(e^y + e^{-y})$ and $\sinh y = \tfrac12(e^y - e^{-y})$. Each is the derivative of the other.
+
+## Derivation 1: through the barrier
+
+### Set up three regions
+
+The barrier has height $V_0$ and runs from $x = 0$ to $x = L$. The particle has energy $E < V_0$. Outside, the solutions are waves. Inside, they are exponentials:
+
+$$k = \frac{\sqrt{2mE}}{\hbar}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$$
+
+> Outside, the curve bends towards the axis and makes ripples. Inside the barrier it bends away, so it can only sag or climb. There are no ripples in there.
+
+### Say what comes in and what goes out
+
+- Left: an incoming wave and a reflected wave, $\psi = Ae^{ikx} + Be^{-ikx}$.
+- Right: only an outgoing wave, $\psi = Fe^{ik(x-L)}$. Nothing arrives from the far right.
+
+The chance of getting through is $T = |F|^2/|A|^2$. The speeds are the same on both sides, so comparing sizes is enough.
+
+### Start from the far side
+
+This is the trick that keeps the algebra short. At $x = L$, the outgoing wave has height $F$ and slope $ikF$. Inside the barrier, the solution with that height and that slope at $x = L$ is
+
+$$\psi(x) = F\left[\cosh\kappa(x-L) + \frac{ik}{\kappa}\sinh\kappa(x-L)\right]$$
+
+Check it: at $x = L$, $\cosh0 = 1$ and $\sinh0 = 0$, so the height is $F$. The slope is $\kappa F[0 + \tfrac{ik}{\kappa}\cdot1] = ikF$. Both match.
+
+? Why use cosh and sinh instead of exponentials? || They come with a ready-made height and slope at the point where you start: cosh has height 1 and slope 0, and sinh has height 0 and slope 1. That lets you write down the matching solution at sight.
+
+### Walk back to the front face
+
+At $x = 0$, using $\cosh(-y) = \cosh y$ and $\sinh(-y) = -\sinh y$:
+
+$$\psi(0) = F\left[\cosh\kappa L - \frac{ik}{\kappa}\sinh\kappa L\right]$$
+
+$$\psi'(0) = F\left[-\kappa\sinh\kappa L + ik\cosh\kappa L\right]$$
+
+### Join it to the waves on the left
+
+On the left, the height at $x = 0$ is $A + B$ and the slope is $ik(A - B)$. We want $A$. Add the height to the slope divided by $ik$, and $B$ cancels:
+
+$$2A = \psi(0) + \frac{\psi'(0)}{ik} = F\left[2\cosh\kappa L + i\left(\frac\kappa k - \frac k\kappa\right)\sinh\kappa L\right]$$
+
+We used $-\kappa/ik = i\kappa/k$.
+
+### Take the size squared
+
+For a complex number the size squared is real part squared plus imaginary part squared:
+
+$$\frac{|A|^2}{|F|^2} = \cosh^2\kappa L + \frac14\left(\frac\kappa k - \frac k\kappa\right)^2\sinh^2\kappa L$$
+
+### Simplify
+
+Replace $\cosh^2$ by $1 + \sinh^2$. Then use $1 + \tfrac14(r - \tfrac1r)^2 = \tfrac14(r + \tfrac1r)^2$ with $r = \kappa/k$:
+
+$$\frac{|A|^2}{|F|^2} = 1 + \frac14\left(\frac\kappa k + \frac k\kappa\right)^2\sinh^2\kappa L$$
+
+Finally, $\dfrac\kappa k + \dfrac k\kappa = \dfrac{\kappa^2 + k^2}{k\kappa} = \dfrac{V_0}{\sqrt{E(V_0 - E)}}$, which gives
+
+$$T = \left[1 + \frac{V_0^2\,\sinh^2\kappa L}{4E(V_0 - E)}\right]^{-1}$$
+
+This is exact. We made no approximation anywhere.
+
+@viz barrier The exact wave, drawn from the formulas above. Thicken the barrier. On the left you see reflection and interference, inside it a fading curve, and on the right the small part that gets through.
+
+> The wave does not stop dead at the wall, because its height and slope have to join up smoothly. It fades instead. If the wall ends before the fading is finished, what is left becomes a travelling wave again.
+
+## Derivation 2: the rule of thumb for thick barriers
+
+### See which part wins
+
+When $\kappa L$ is much larger than 1, $e^{-\kappa L}$ is tiny and $\sinh\kappa L \approx \tfrac12e^{\kappa L}$. So $\sinh^2\kappa L \approx \tfrac14e^{2\kappa L}$, and the 1 in the bracket no longer matters:
+
+$$T \approx \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\kappa L}$$
+
+### Read it
+
+The front factor is an ordinary number, at most 4. The exponential does everything important. The 2 is there because probability is the *square* of an amplitude that fades as $e^{-\kappa L}$.
+
+### Test it on numbers
+
+An electron facing a wall 4 eV higher than its energy has $\kappa = 5.12\times\sqrt4 = 10.2\ \text{nm}^{-1}$. For each extra 0.1 nm, less than the width of one atom, the chance falls by $e^{-2.05} = 0.13$.
+
+> One atom's width of extra gap cuts the current by a factor of about eight or more. That is how a scanning tunnelling microscope can feel single atoms.
+
+## Derivation 3: a step that reflects from below
+
+Now give the particle more than enough energy, and let the potential drop or rise by a single step. A classical ball would always carry on. A wave does not.
+
+### Match at the step
+
+On the left the wave has $k_1$, on the right $k_2$:
+
+$$A + B = C, \qquad k_1(A - B) = k_2C$$
+
+### Solve for the reflected part
+
+Substitute the first into the second and collect terms:
+
+$$\frac BA = \frac{k_1 - k_2}{k_1 + k_2}, \qquad R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$$
+
+> Light reflects a little from a clean window even though glass is transparent. It is the same formula and the same reason: the wave has to change its wavelength suddenly.
+
+## Problems
+
+Use $\sqrt{2m\times1\ \text{eV}}/\hbar = 5.123\ \text{nm}^{-1}$ for electrons.
+
+@problem warm How fast does it fade?
+An electron meets a barrier 2.25 eV above its energy. Find $\kappa$.
+@answer $\kappa =$ | 7.68 | 0.05 | per nm
+@verify kap*sqrt(2.25)
+@alt 11.5~κ goes as the square root of the energy gap.
+@hint
+$\kappa = 5.123\times\sqrt{V_0 - E}$, with the energy gap in eV.
+@solution
+$$\kappa = 5.123\times\sqrt{2.25} = 5.123\times1.5 = 7.68\ \text{nm}^{-1}$$
+
+The amplitude falls to $1/e$ in $1/\kappa = 0.13$ nm.
+@plain
+Inside a wall, an electron's wave fades over about the width of an atom.
+
+@problem warm One more atom of gap
+The gap in a tunnelling microscope is set by a barrier 4 eV above the electron's energy. The tip rises by 0.05 nm. By what factor is the current multiplied?
+@answer factor | 0.359 | 0.004 |
+@verify exp(-2*kap*2*0.05)
+@alt 0.599~That is the amplitude. The current follows the probability, so square it.
+@hint
+The current goes as $e^{-2\kappa d}$. Only the *change* in $d$ matters.
+@solution
+$$\begin{aligned}\kappa &= 5.123\times2 = 10.25\ \text{nm}^{-1}\\[6pt]e^{-2\times10.25\times0.05} &= e^{-1.025} = 0.359\end{aligned}$$
+@plain
+A movement of a quarter of an atom's width cuts the current by nearly two thirds. That is easy to measure, so the microscope can sense very tiny bumps.
+
+@problem core The exact answer
+An electron with $E = 1$ eV meets a barrier with $V_0 = 2$ eV and $L = 0.5$ nm. Find $T$ from the exact formula, as a percentage.
+@answer $T =$ | 2.35 | 0.03 | %
+@verify 100/(1+sinh(kap*0.5)**2)
+@alt 0.595~That is e^(−2κL) alone. Include the factor in front, or use the exact formula.
+@hint
+Here $E = V_0 - E$, so $V_0^2/4E(V_0 - E) = 1$ and $T = 1/\cosh^2\kappa L$.
+@solution
+$\kappa L = 5.123\times0.5 = 2.562$, and $\cosh2.562 = 6.52$. So
+
+$$T = \frac{1}{(6.52)^2} = 0.0235 = 2.35\%$$
+@plain
+About one electron in 43 appears on the far side of a wall it could never climb.
+
+@problem core How good is the rule of thumb?
+For the same barrier, what does the thick-barrier formula give, as a percentage?
+@answer $T\approx$ | 2.38 | 0.02 | %
+@verify 100*4*exp(-2*kap*0.5)
+@alt 0.595~Include the factor 16E(V₀ − E)/V₀² = 4.
+@hint
+The front factor is $16\times1\times1/2^2 = 4$.
+@solution
+$$T\approx4\,e^{-5.123} = 4\times0.00596 = 0.0238 = 2.38\%$$
+
+The exact answer was 2.35%, so the rule is good to about 1% even at $\kappa L = 2.6$.
+@plain
+The simple exponential is nearly always good enough. The exact formula matters only for very thin or very low barriers.
+
+@problem core Electron versus proton
+In the same barrier, a proton's $\kappa$ is larger than an electron's by the square root of the mass ratio, 1836. If the electron's factor $e^{-2\kappa L}$ is $10^{-2}$, the proton's is $10^{-N}$. Find $N$.
+@answer $N =$ | 85.7 | 0.5 |
+@verify 2*sqrt(mp/me)
+@alt 1836~κ depends on the square root of the mass.
+@hint
+Multiplying $\kappa$ by 42.8 multiplies the whole exponent by 42.8.
+@solution
+$$\sqrt{1836} = 42.85, \qquad \left(10^{-2}\right)^{42.85} = 10^{-85.7}$$
+@plain
+Heavier particles tunnel very much less. That is why electrons tunnel across nanometres, protons only across tiny distances inside molecules, and cricket balls never.
+
+@problem core Reflection without a wall
+Electrons with 2 eV of energy move onto a step 1 eV high. What percentage reflects?
+@answer $R =$ | 2.94 | 0.03 | %
+@verify 100*((1-sqrt(0.5))/(1+sqrt(0.5)))**2
+@alt 17.2~That is the amplitude. Square it.
+@hint
+After the step the kinetic energy is 1 eV, so $k_2/k_1 = \sqrt{1/2} = 0.707$.
+@solution
+$$R = \left(\frac{1 - 0.707}{1 + 0.707}\right)^2 = (0.1716)^2 = 0.0294$$
+
+A step *down* by the same ratio reflects exactly as much, because swapping $k_1$ and $k_2$ only changes the sign inside the square.
+@plain
+A ball rolling off a small ledge never bounces back. A quantum particle sometimes does.
+
+@problem stretch Perfect transmission
+Above a barrier, the same formula holds with $\sinh\kappa L$ replaced by $\sin qL$, where $q = \sqrt{2m(E - V_0)}/\hbar$. For a barrier 1 nm wide, how far above the top must an electron's energy be for the first perfect transmission, in eV?
+@answer $E - V_0 =$ | 0.376 | 0.004 | eV
+@verify box
+@alt 1.504~Half a wavelength is enough: qL = π.
+@hint
+$T = 1$ when $\sin qL = 0$. The first case after zero is $qL = \pi$.
+@solution
+$$E - V_0 = \frac{\hbar^2q^2}{2m} = \frac{\hbar^2\pi^2}{2mL^2} = \frac{h^2}{8mL^2} = 0.376\ \text{eV}$$
+
+This is exactly the ground-state energy of a 1 nm box. The wave fits a whole number of half-wavelengths over the barrier, and the reflections from its two faces cancel.
+@plain
+Anti-reflection coatings on spectacles use the same idea. Two reflections, arranged to cancel, leave nothing to bounce back.
+
+@problem stretch Stacking barriers
+A barrier with $\kappa L = 3$ and $E = V_0/2$ has transmission $T_1$. A barrier twice as thick has transmission $T_2$. Find $T_1/T_2$ from the exact formula.
+@answer $T_1/T_2 =$ | 401 | 4 |
+@verify (cosh(6)/cosh(3))**2
+@alt 20.1~That is the ratio of the amplitudes. Square it.
+@hint
+At $E = V_0/2$, $T = 1/\cosh^2\kappa L$.
+@solution
+$$\frac{T_1}{T_2} = \left(\frac{\cosh6}{\cosh3}\right)^2 = \left(\frac{201.7}{10.07}\right)^2 = 401$$
+
+The rule of thumb gives $e^{6} = 403$.
+@plain
+Doubling the thickness does not halve the chance. Here it divides it by 400. Exponentials are unforgiving, and that is why radioactive lifetimes range from microseconds to billions of years.

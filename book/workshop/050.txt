@@ -1,0 +1,158 @@
+# Entanglement, measured and tested
+
+"Spooky action at a distance" makes a good headline. This workshop does the quiet work: how to tell whether two things are entangled, how much, and why the effect can never carry a message.
+
+You need the density matrix and the partial trace from Chapter 49.
+
+## Derivation 1: is it entangled?
+
+### Write down the general state
+
+Two qubits have four amplitudes:
+
+$$|\Psi\rangle = a|00\rangle + b|01\rangle + c|10\rangle + d|11\rangle$$
+
+### Ask whether it splits
+
+If each qubit has its own state, then
+
+$$\begin{aligned}|\Psi\rangle &= (\alpha|0\rangle + \beta|1\rangle)(\gamma|0\rangle + \delta|1\rangle)\\[4pt] &= \alpha\gamma|00\rangle + \alpha\delta|01\rangle + \beta\gamma|10\rangle + \beta\delta|11\rangle\end{aligned}$$
+
+Multiply the outer pair and the inner pair: $ad = \alpha\gamma\beta\delta$ and $bc = \alpha\delta\beta\gamma$. They are the same. So
+
+$$ad - bc = 0 \quad\text{if it splits}$$
+
+The reverse is true too. If $ad - bc\ne0$, the state is entangled.
+
+> Four numbers, one subtraction. If the answer is zero, each particle has a story of its own. If not, there is only one story, about both.
+
+### Turn it into a scale
+
+The number $C = 2|ad - bc|$ is called the *concurrence*. It runs from 0 for no entanglement to 1 for the most possible.
+
+## Derivation 2: the Schmidt form
+
+### Look for the best pair of bases
+
+The amplitudes form a matrix $M = \begin{pmatrix}a&b\\c&d\end{pmatrix}$. Every matrix can be written $M = U D V$, where $U$ and $V$ only turn the axes and $D$ is diagonal with entries that are not negative. (This is the singular value decomposition.)
+
+### Read it as physics
+
+Turning Alice's axes by $U$ and Bob's by $V$ leaves just two terms:
+
+$$|\Psi\rangle = \sqrt{\lambda_1}\,|a_1\rangle|b_1\rangle + \sqrt{\lambda_2}\,|a_2\rangle|b_2\rangle$$
+
+### Find the weights
+
+The weights are the eigenvalues of $\rho_A$. They add up to 1, and their product is $\det\rho_A = |ad - bc|^2 = C^2/4$. So
+
+$$\lambda = \tfrac12\left(1\pm\sqrt{1 - C^2}\right)$$
+
+### Count it in bits
+
+The entropy $-\lambda_1\log_2\lambda_1 - \lambda_2\log_2\lambda_2$ says how much is unknown about one half alone.
+
+@viz ent For $\cos\theta|00\rangle + \sin\theta|11\rangle$. Equal weights give the most entanglement: one full bit.
+
+## Derivation 3: why it carries no message
+
+### Let Bob do something
+
+Bob applies any operation $U$ to his half. Alice's matrix is a sum over Bob's states. Changing Bob's basis by $U$ replaces $M$ by $MU^T$, so
+
+$$\rho_A = MM^\dagger \;\to\; MU^TU^*M^\dagger = MM^\dagger$$
+
+Nothing changed.
+
+### Let Bob measure
+
+If he measures and gets result $k$ with probability $p_k$, Alice's state becomes $\rho_k$. But she does not know $k$. Her description is the average $\sum p_k\rho_k$, which is again $\rho_A$.
+
+> Bob can open his envelope whenever he likes. Alice's envelope looks exactly the same to her until Bob phones, and phone calls do not beat light.
+
+? When Bob measures, does Alice's particle change? || Different interpretations give different answers. But all of them agree that nothing Alice can observe changes.
+
+## Problems
+
+@problem warm Entangled or not?
+Find the concurrence of $\tfrac12\left(|00\rangle + |01\rangle + |10\rangle + |11\rangle\right)$.
+@answer $C =$ | 0 | 0.005 |
+@verify 2*(0.25-0.25)
+@hint
+$ad - bc$ with all four equal to $\tfrac12$.
+@solution
+$ad - bc = \tfrac14 - \tfrac14 = 0$. The state is $|+\rangle|+\rangle$: two separate qubits.
+@plain
+A long sum of terms is not a sign of entanglement. Always do the subtraction.
+
+@problem warm Change one sign
+Now find the concurrence of $\tfrac12\left(|00\rangle + |01\rangle + |10\rangle - |11\rangle\right)$.
+@answer $C =$ | 1 | 0.01 |
+@verify 2*abs(-0.25-0.25)
+@hint
+Now $d = -\tfrac12$.
+@solution
+$$C = 2\left|-\tfrac14 - \tfrac14\right| = 1$$
+@plain
+One minus sign took the pair from strangers to as entangled as can be. This is what a controlled-Z gate does in a quantum computer.
+
+@problem core How much is it?
+A pair has Schmidt weights 0.9 and 0.1. How many bits of entanglement does it have?
+@answer bits | 0.469 | 0.004 |
+@verify -(0.9*Math.log2(0.9)+0.1*Math.log2(0.1))
+@hint
+$\log_2 0.9 = -0.152$ and $\log_2 0.1 = -3.322$.
+@solution
+$$0.9\times0.152 + 0.1\times3.322 = 0.137 + 0.332 = 0.469$$
+@plain
+From many such weak pairs you can distil fewer perfect ones, at a rate of about 47 for every 100.
+
+@problem core Weights from a messy state
+A state has $a = 0.8$, $b = 0$, $c = 0.36$, $d = 0.48$. What is its larger Schmidt weight?
+@answer $\lambda_1 =$ | 0.820 | 0.004 |
+@verify 0.5*(1+sqrt(1-(2*0.8*0.48)**2))
+@hint
+Check the length first: $0.64 + 0.1296 + 0.2304 = 1$. Then $C = 2\times0.8\times0.48$.
+@solution
+$$\begin{aligned}C &= 0.768\\[6pt] \lambda_1 &= \tfrac12\left(1 + \sqrt{1 - 0.590}\right)\\[6pt] &= \tfrac12(1 + 0.640) = 0.820\end{aligned}$$
+@plain
+You never had to find the special bases. One number, C, contained the answer.
+
+@problem core Alike in every direction
+For the singlet $\tfrac{1}{\sqrt2}(|01\rangle - |10\rangle)$, Alice finds "up" along an axis. Bob measures along an axis 60° away. What is the chance that he also finds "up"?
+@answer $P =$ | 0.25 | 0.003 |
+@verify sin(PI/6)**2
+@alt 0.75~The singlet gives opposite results at equal angles.
+@hint
+After Alice's result, Bob's spin is described as "down" along her axis. The angle between that and his "up" is 120°.
+@solution
+$$P = \cos^2\frac{120^\circ}{2} = \sin^2 30^\circ = 0.25$$
+@plain
+At 0° they always disagree and at 180° they always agree. In between, the pattern is a smooth curve, and the exact shape of that curve is what Bell tested.
+
+@problem core Alice sees nothing
+The pair is $\sqrt{0.8}|00\rangle + \sqrt{0.2}|11\rangle$. Bob measures in the $|\pm\rangle$ basis but does not tell Alice the result. What is Alice's chance of finding 0 afterwards?
+@answer $P =$ | 0.8 | 0.005 |
+@verify 0.8
+@hint
+Bob's two results are equally likely. They leave Alice in $\sqrt{0.8}|0\rangle\pm\sqrt{0.2}|1\rangle$.
+@solution
+In both cases her chance of 0 is 0.8. The average is $\tfrac12(0.8) + \tfrac12(0.8) = 0.8$, the same as before.
+
+What Bob's result decides is the sign, and she cannot see that without his help.
+@plain
+Bob's choice is written into how the two lists of results compare, never into either list alone.
+
+@problem stretch Sharing among three
+Three qubits are in $\tfrac{1}{\sqrt2}(|000\rangle + |111\rangle)$. Throw the third one away. What is the size of the off-diagonal number between $|00\rangle$ and $|11\rangle$ in the state of the first two?
+@answer number | 0 | 0.005 |
+@verify 0
+@alt 0.5~That would be so if the pair were still entangled. The third qubit remembers which branch it is.
+@hint
+When you trace out the third, the term $|000\rangle\langle111|$ is multiplied by $\langle1|0\rangle$.
+@solution
+$$\rho_{12} = \tfrac12|00\rangle\langle00| + \tfrac12|11\rangle\langle11|$$
+
+There is no coherence. This is an ordinary mixture of "both 0" and "both 1", without any entanglement.
+@plain
+If you lose one of the three, the other two have only an ordinary agreement. The environment does this to everything, and the next chapters show the result.

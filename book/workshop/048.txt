@@ -1,0 +1,165 @@
+# Learning by throwing things
+
+You cannot see a nucleus. You can throw something at it and watch where it goes. This workshop shows how the pattern of the bounces reveals the size and shape of the target.
+
+You need the Fourier transform (Chapter 6) and the partial waves of Chapter 37. For most problems we use $\hbar c = 197.3$ MeV fm.
+
+## Derivation 1: the Born approximation
+
+### Say what "scattered" means
+
+Far from the target there is the original wave and a wave spreading out from the centre:
+
+$$\psi \to e^{ikz} + f(\theta)\,\frac{e^{ikr}}{r}$$
+
+The outgoing flow through a patch of area $r^2d\Omega$ is proportional to $|f|^2d\Omega$. So $\dfrac{d\sigma}{d\Omega} = |f(\theta)|^2$.
+
+### Treat the target as many tiny sources
+
+If the potential is weak, the wave inside is almost the original one. Each point $\mathbf r'$ of the target sends out a small ripple, in proportion to $V(\mathbf r')$ and to the wave arriving there, $e^{i\mathbf k\cdot\mathbf r'}$.
+
+### Add the ripples with their phases
+
+A ripple leaving in the direction $\mathbf k'$ from the point $\mathbf r'$ has a head start $e^{-i\mathbf k'\cdot\mathbf r'}$. With $\mathbf q = \mathbf k' - \mathbf k$,
+
+$$f = -\frac{m}{2\pi\hbar^2}\int e^{-i\mathbf q\cdot\mathbf r}\,V(\mathbf r)\,d^3r$$
+
+> It is the double slit again, with every point of the target acting as a slit. The pattern on the screen is the Fourier transform of the target.
+
+### Find the size of q
+
+$k$ and $k'$ have the same length and the angle between them is $\theta$. Half of $q$ is the short side of a right-angled triangle, so $q = 2k\sin(\theta/2)$. Big angles and high energies mean large $q$, and large $q$ sees fine detail.
+
+### Do the angles for a round target
+
+$$\int e^{-i\mathbf q\cdot\mathbf r}\,V\,d^3r = \frac{4\pi}q\int_0^\infty V(r)\,r\sin(qr)\,dr$$
+
+### Try a screened electric force
+
+For $V = \dfrac{A}{r}e^{-\mu r}$ the integral is $\displaystyle\int_0^\infty e^{-\mu r}\sin(qr)\,dr = \frac{q}{q^2 + \mu^2}$, so
+
+$$f = -\frac{2mA}{\hbar^2}\,\frac{1}{q^2 + \mu^2}$$
+
+Without screening, $|f|^2\propto1/\sin^4(\theta/2)$. That is Rutherford's formula.
+
+## Derivation 2: phase shifts
+
+### Look at one partial wave
+
+For $\ell = 0$, $u = r\psi$ obeys the equation of a particle on a line. With no target, $u = \sin kr$. With one, the wave outside is still a sine of the same wavelength, but shifted:
+
+$$u = \sin(kr + \delta_0)$$
+
+@viz pshift The faint wave has no target. The amber wave has been through one, and comes out shifted. Far away, that shift is all you can ever know about the target.
+
+### Split into in and out
+
+$\sin(kr + \delta)$ is an incoming wave minus an outgoing wave multiplied by $e^{2i\delta}$. The incoming part must be the same as without the target. So the extra outgoing wave is
+
+$$f_0 = \frac{e^{2i\delta_0} - 1}{2ik} = \frac{e^{i\delta_0}\sin\delta_0}{k}$$
+
+### Square and add over all directions
+
+$$\sigma_0 = 4\pi|f_0|^2 = \frac{4\pi}{k^2}\sin^2\delta_0$$
+
+For each $\ell$ there are $2\ell+1$ channels, which gives the general formula.
+
+> The target cannot create or destroy particles. All it can do is hold the wave back or hurry it along.
+
+## Derivation 3: a hard ball
+
+### Find the shift
+
+The wave must be zero at $r = a$: $\sin(ka + \delta_0) = 0$, so $\delta_0 = -ka$.
+
+### Take low energy
+
+$$\sigma = \frac{4\pi}{k^2}\sin^2ka \to 4\pi a^2$$
+
+Four times the area of the shadow. A long wave feels the whole surface of the ball, not just its outline.
+
+? Why do only ℓ = 0 waves matter at low energy? || A particle with angular momentum ℓħ passes at a distance of about ℓ/k. When k is small, that is far outside the target, so it misses.
+
+## Problems
+
+@problem warm How many hit?
+A target has cross section 2.0 barns ($2.0\times10^{-24}\ \text{cm}^2$). A foil has $5\times10^{22}$ such nuclei per cm³ and is 0.1 mm thick. What fraction of a beam is scattered?
+@answer fraction | 0.001 | 0.00001 |
+@verify 2e-24*5e22*0.01
+@hint
+$\sigma\times n\times\text{thickness}$, all in cm.
+@solution
+$$2.0\times10^{-24}\times5\times10^{22}\times0.01 = 10^{-3}$$
+@plain
+Add up the target areas you see looking through the foil. They cover one thousandth of it.
+
+@problem warm How fine can you see?
+An electron of 200 MeV scatters at 60°. What is $q$, in fm⁻¹? (At this energy $k = E/\hbar c$.)
+@answer $q =$ | 1.014 | 0.01 | fm⁻¹
+@verify 2*200/hbarc*0.5
+@hint
+$k = 200/197.3 = 1.014$, and $q = 2k\sin30^\circ$.
+@solution
+$$q = 2\times1.014\times0.5 = 1.014\ \text{fm}^{-1}$$
+@plain
+Details of about 1/q, one femtometre, can be seen. That is the size of a proton, and it is why such machines were built.
+
+@problem core Rutherford's bounces
+How many times more alpha particles are scattered into a small detector at 60° than at 120°?
+@answer ratio | 9 | 0.1 |
+@verify (sin(PI/3)/sin(PI/6))**4
+@hint
+$\dfrac{\sin^4 60^\circ}{\sin^4 30^\circ}$.
+@solution
+$$\left(\frac{0.8660}{0.5}\right)^4 = (\sqrt3)^4 = 9$$
+@plain
+Geiger and Marsden counted flashes in the dark at many angles and found this pattern. A tiny, hard, charged centre was the only explanation.
+
+@problem core The range of a force
+For $V\propto e^{-\mu r}/r$, at what value of $q/\mu$ does $|f|^2$ fall to one quarter of its value at $q = 0$?
+@answer $q/\mu =$ | 1 | 0.01 |
+@verify sqrt(2-1)
+@alt 1.732~That is where f itself is a quarter. Here it is |f|².
+@hint
+$|f|^2\propto\dfrac{1}{(q^2 + \mu^2)^2}$.
+@solution
+$$\left(\frac{\mu^2}{q^2 + \mu^2}\right)^2 = \tfrac14 \;\Rightarrow\; q^2 + \mu^2 = 2\mu^2 \;\Rightarrow\; q = \mu$$
+@plain
+Watch where the pattern starts to fall, and you have measured how far the force reaches. You did not have to go there with a ruler.
+
+@problem core The size of a nucleus
+Electrons scattered from a ball of charge of radius $R$ show the first dark ring where $qR = 4.493$. For electrons of 420 MeV on oxygen this is near 45°. What is $R$, in fm?
+@answer $R =$ | 2.76 | 0.03 | fm
+@verify 4.4934/(2*420/hbarc*sin(22.5*PI/180))
+@hint
+$k = \dfrac{420}{197.3} = 2.129$, and $q = 2k\sin22.5^\circ = 1.629\ \text{fm}^{-1}$.
+@solution
+$$R = \frac{4.493}{1.629} = 2.76\ \text{fm}$$
+
+A real nucleus has a soft edge, so this simple ball gives only a rough figure. The measured root-mean-square radius of oxygen is 2.70 fm, which corresponds to a ball of about 3.5 fm.
+@plain
+The pattern is like the rings round a street lamp in mist: the smaller the droplets, the wider the rings. Robert Hofstadter won a Nobel Prize for this.
+
+@problem core The most a wave can scatter
+Slow neutrons have $\ell = 0$ only. What is the largest possible cross section at an energy of 1.0 eV, in megabarns? Use $\dfrac{\hbar^2}{2m_n} = 2.072\times10^{-5}$ eV nm², and 1 barn $= 10^{-10}$ nm².
+@answer $\sigma_\text{max} =$ | 2.60 | 0.03 | Mb
+@verify 4*PI*hbar**2/(2*1.674927e-27*e)/1e-28/1e6
+@hint
+$\sin^2\delta = 1$, so $\sigma = 4\pi/k^2$ with $1/k^2 = 2.072\times10^{-5}$ nm².
+@solution
+$$\begin{aligned}\sigma &= 4\pi\times2.072\times10^{-5} = 2.60\times10^{-4}\ \text{nm}^2\\[4pt] &= 2.60\times10^6\ \text{barns}\end{aligned}$$
+@plain
+A nucleus covers about one barn. A slow neutron's wave is so wide that, when conditions are right, the nucleus acts as if it were millions of times larger.
+
+@problem stretch The vanishing target
+A square well of radius $a$ becomes nearly invisible to slow particles when $\tan Ka = Ka$, with $K$ the wavenumber inside. The smallest solution is $Ka = 4.493$. How deep must the well be for an electron with $a = 0.2$ nm, in eV? Use $\hbar^2/2m_e = 0.0381$ eV nm².
+@answer $V_0 =$ | 19.2 | 0.2 | eV
+@verify 4.4934**2*hbar**2/(2*me*4e-20)/e
+@hint
+At low energy $V_0 = \dfrac{\hbar^2K^2}{2m}$.
+@solution
+$$V_0 = 0.0381\times\left(\frac{4.493}{0.2}\right)^2 = 19.2\ \text{eV}$$
+
+Where the condition comes from: at the edge, the wave outside is $\sin(kr + \delta)\approx k(r - a_s)$, a straight line crossing zero at $a_s$. Matching slope over value gives $a_s = a - \dfrac{\tan Ka}{K}$, and nothing is scattered when $a_s = 0$.
+@plain
+The well pulls in exactly enough extra wave that the outside looks untouched. The same idea lies behind argon gas letting slow electrons through.

@@ -1,0 +1,163 @@
+# The proof of Bell's theorem, and a way to check it
+
+Bell's theorem says that no theory of a certain sensible kind can match nature. The proof needs only adding and multiplying ±1. It may be the deepest result you can prove on the back of an envelope.
+
+You need averages, and the singlet state from Chapter 41.
+
+## Derivation 1: the limit for any local plan
+
+### Say what "local and fixed" means
+
+Suppose the pair carries some shared information $\lambda$, of any kind at all. Alice's result depends on her setting and on $\lambda$. Bob's depends on his setting and on $\lambda$. Neither depends on the other's setting. Results are $\pm1$:
+
+$$A_0, A_1, B_0, B_1 = \pm1 \quad\text{for each }\lambda$$
+
+### Make one combination
+
+$$\begin{aligned}s &= A_0B_0 + A_0B_1 + A_1B_0 - A_1B_1\\[6pt] &= A_0(B_0 + B_1) + A_1(B_0 - B_1)\end{aligned}$$
+
+### Notice the trick
+
+$B_0$ and $B_1$ are either equal or opposite. If equal, the second bracket is 0 and the first is $\pm2$. If opposite, it is the other way round. Either way, $s = \pm2$.
+
+### Average
+
+The average of numbers that are each $\pm2$ lies between $-2$ and $2$:
+
+$$|S| \le 2$$
+
+> No physics went in. We used only that each particle has an answer ready for each question, and that the answer does not depend on what is asked far away.
+
+## Derivation 2: what quantum mechanics predicts
+
+### Find the correlation of a singlet
+
+Alice measures along $\mathbf a$ and Bob along $\mathbf b$, with angle $\theta$ between them. Suppose Alice finds $+1$. Then Bob's spin is opposite to $\mathbf a$, and from Chapter 27 his average result is $-\cos\theta$. If Alice finds $-1$, his average is $+\cos\theta$. Either way the product averages to
+
+$$\langle AB\rangle = -\cos\theta$$
+
+As in Chapter 51, let Bob flip his answers. Then $E = \cos\theta$.
+
+### Put in the angles
+
+Alice uses $2\theta$ for question 0 and $0$ for question 1. Bob uses $\theta$ and $3\theta$. The angles between them are $\theta, \theta, \theta$ and $3\theta$:
+
+$$S = 3\cos\theta - \cos3\theta$$
+
+### Find the best angle
+
+$$\frac{dS}{d\theta} = -3\sin\theta + 3\sin3\theta = 0 \;\Rightarrow\; \sin3\theta = \sin\theta \;\Rightarrow\; \theta = 45^\circ$$
+
+$$S = \frac{3}{\sqrt2} + \frac{1}{\sqrt2} = 2\sqrt2 = 2.83$$
+
+@viz chsh Move the angle and find where quantum mechanics beats every plan.
+
+> The three questions where the players should agree are asked at close angles, so they nearly always do. The one where they should differ is asked at a wide angle.
+
+? At θ = 0 the correlations are perfect, yet S is only 2. Why does perfect agreement not break the limit? || If everything always agrees, a plan of "always answer +1" does the same. Only the shape of the curve at in-between angles is beyond any plan.
+
+## Derivation 3: why not more?
+
+### Use operators in place of numbers
+
+Let $\mathcal S = A_0(B_0 + B_1) + A_1(B_0 - B_1)$, where each operator squares to 1 and Alice's commute with Bob's. Then
+
+$$\mathcal S^2 = 4 - [A_0,A_1][B_0,B_1]$$
+
+### See the classical limit appear
+
+If either player's two measurements commute, the last term is zero and $\mathcal S^2 = 4$, so $|S|\le2$. Beating the limit needs *both* players to use measurements that do not commute.
+
+### Bound the rest
+
+A commutator of two operators of size 1 has size at most 2. So $\mathcal S^2\le4 + 4 = 8$ and $|S|\le2\sqrt2$.
+
+> The strange non-commuting of quantum measurements, which seemed a nuisance, is precisely the resource that wins the game.
+
+## Problems
+
+@problem warm Try a plan
+A plan has $A_0 = 1$, $A_1 = -1$, $B_0 = 1$, $B_1 = 1$. What is $s$?
+@answer $s =$ | 2 | 0.02 |
+@verify 1*(1+1)+(-1)*(1-1)
+@hint
+$A_0(B_0 + B_1) + A_1(B_0 - B_1)$.
+@solution
+$$1\times2 + (-1)\times0 = 2$$
+
+Try any of the sixteen plans. You always get $+2$ or $-2$.
+@plain
+Checking all sixteen by hand is a complete proof. Few deep theorems can be verified in five minutes.
+
+@problem warm An honest coin
+In the best quantum strategy, how often does Alice, looking at her own results alone, see $+1$? Answer as a probability.
+@answer $P =$ | 0.5 | 0.005 |
+@verify 0.5
+@hint
+Her half of a singlet has $\rho_A = \tfrac12\mathbb 1$.
+@solution
+Always ½, whatever she or Bob chooses to measure.
+@plain
+The magic shows only when the two lists are put side by side. That is why it cannot send messages.
+
+@problem core Not quite the best angle
+You set $\theta = 30^\circ$. What is $S$?
+@answer $S =$ | 2.598 | 0.015 |
+@verify 3*cos(PI/6)-cos(PI/2)
+@hint
+$\cos90^\circ = 0$.
+@solution
+$$S = 3\cos30^\circ - \cos90^\circ = 2.598$$
+@plain
+You do not need perfect alignment. A wide range of angles beats the limit, which helped the early experiments.
+
+@problem core How good must the pairs be?
+Noise replaces the singlet by random junk a fraction $1 - V$ of the time, so $S = 2\sqrt2\,V$. What is the smallest $V$ that still beats 2?
+@answer $V =$ | 0.707 | 0.005 |
+@verify 1/sqrt(2)
+@hint
+$2\sqrt2\,V = 2$.
+@solution
+$$V = \frac{1}{\sqrt2} = 0.707$$
+@plain
+With pairs less than 71% pure, this test sees nothing special, even though the pairs may still be entangled.
+
+@problem core Counting real data
+In a run, one pair of settings gives 850 results that agree and 150 that differ. What is $E$?
+@answer $E =$ | 0.70 | 0.007 |
+@verify (850-150)/1000
+@alt 0.85~That is the fraction that agree. E counts disagreements as −1.
+@hint
+$E = \dfrac{N_\text{same} - N_\text{different}}{N}$.
+@solution
+$$E = \frac{850 - 150}{1000} = 0.70$$
+
+This is close to $\cos45^\circ = 0.707$.
+@plain
+If all four settings look like this, with a minus sign on the last, S = 2.8. That is how an experimenter gets the famous number.
+
+@problem core How sure are you?
+In 2015 the Delft group measured $S = 2.42\pm0.20$. How many standard errors is that above 2?
+@answer number | 2.1 | 0.05 |
+@verify 0.42/0.20
+@hint
+Divide the excess by the error.
+@solution
+$$\frac{2.42 - 2}{0.20} = 2.1$$
+
+Their own careful analysis gave a chance of at most 0.039 that a local plan would do so well.
+@plain
+Two standard errors is a hint, not a triumph. Other groups that year used photons, collected far more data, and left no reasonable doubt.
+
+@problem stretch Three players, no statistics
+Three players share the state with $\langle XYY\rangle = \langle YXY\rangle = \langle YYX\rangle = -1$ and $\langle XXX\rangle = +1$. Suppose each particle carried ready answers $x_i, y_i = \pm1$. What would $x_1x_2x_3$ have to be?
+@answer $x_1x_2x_3 =$ | -1 | 0.02 |
+@verify (-1)*(-1)*(-1)
+@hint
+Multiply the first three conditions together. Each $y_i$ appears twice.
+@solution
+$$(x_1y_2y_3)(y_1x_2y_3)(y_1y_2x_3) = x_1x_2x_3\,(y_1y_2y_3)^2 = x_1x_2x_3$$
+
+The left side is $(-1)^3 = -1$. But quantum mechanics says $+1$, every single time.
+@plain
+Here there are no inequalities and no averages. One run is enough for a flat contradiction. This is the argument of Greenberger, Horne and Zeilinger.

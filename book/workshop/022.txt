@@ -1,0 +1,171 @@
+# Planck's law from counting
+
+Planck's law needs just two ingredients: how many ways light can vibrate in a box, and how much energy each way holds. You will count the first and average the second.
+
+You need the sum of a geometric series, $1 + r + r^2 + \cdots = \dfrac{1}{1-r}$.
+
+## Derivation 1: counting the ways light can fit
+
+### Fit waves in a cube
+
+In a box of side $L$, a standing wave must fit a whole number of half-wavelengths in each direction. So the wave is labelled by three whole numbers $(n_x, n_y, n_z)$, and
+
+$$f = \frac{c}{2L}\sqrt{n_x^2 + n_y^2 + n_z^2}$$
+
+### Turn counting into a volume
+
+Plot each wave as a dot at $(n_x,n_y,n_z)$. The dots fill space with one dot per unit cube. All waves with frequency below $f$ lie inside a sphere of radius $\rho = 2Lf/c$.
+
+Only positive numbers count, so we want one eighth of the sphere. And each wave can shake in two directions, so we double it:
+
+$$N = 2\times\frac18\times\frac43\pi\rho^3 = \frac{8\pi L^3f^3}{3c^3}$$
+
+> Counting grains of sand one by one is hopeless. If they are evenly spread, measure the volume of the bucket instead.
+
+### Ask how many lie near one frequency
+
+Differentiate, and divide by the volume $L^3$:
+
+$$g(f) = \frac{8\pi f^2}{c^3}$$
+
+There are ever more ways to vibrate at higher frequency. If each held $k_BT$, as classical physics says, the total would be infinite.
+
+## Derivation 2: the average energy when it comes in lumps
+
+### Weight each number of lumps
+
+A vibration may hold $0, 1, 2, \dots$ lumps of size $\varepsilon = hf$. The chance of $n$ lumps is proportional to $e^{-n\varepsilon/k_BT} = r^n$, with $r = e^{-\varepsilon/k_BT}$.
+
+### Add up the weights
+
+$$Z = 1 + r + r^2 + \cdots = \frac{1}{1-r}$$
+
+### Average the number of lumps
+
+We need $\sum nr^n$. Differentiate the series term by term: $\sum nr^{n-1} = \dfrac{1}{(1-r)^2}$. Multiply by $r$ and divide by $Z$:
+
+$$\langle n\rangle = \frac{r/(1-r)^2}{1/(1-r)} = \frac{r}{1-r} = \frac{1}{e^{hf/k_BT} - 1}$$
+
+So the average energy is
+
+$$\langle E\rangle = \frac{hf}{e^{hf/k_BT} - 1}$$
+
+@viz lumps Each bar is an allowed energy, and its height is its weight. With tiny lumps the bars fill the curve and you recover the classical answer. With large lumps, nearly all the weight sits at zero.
+
+### Test the two extremes
+
+For small lumps, $e^y\approx1+y$ gives $\langle E\rangle\approx k_BT$, the classical answer. For large lumps, $\langle E\rangle\approx hf\,e^{-hf/k_BT}$, which is almost nothing.
+
+> High-frequency light is too expensive. Heat offers small change, and one lump of ultraviolet costs a fortune, so those vibrations stay empty. The catastrophe never happens.
+
+## Derivation 3: putting it together
+
+### Multiply
+
+$$u(f) = g(f)\,\langle E\rangle = \frac{8\pi hf^3}{c^3}\,\frac{1}{e^{hf/k_BT} - 1}$$
+
+@viz planck Amber is Planck and red is the classical law. They agree at low frequency. Heat the oven and watch the peak move into the visible.
+
+### Find the total
+
+Substitute $x = hf/k_BT$. All the temperature comes outside the integral:
+
+$$\int_0^\infty u\,df = \frac{8\pi(k_BT)^4}{h^3c^3}\int_0^\infty\frac{x^3dx}{e^x-1} = \frac{8\pi^5(k_BT)^4}{15h^3c^3}$$
+
+The integral is the pure number $\pi^4/15$. So the total grows as $T^4$.
+
+### Find the peak
+
+The shape depends only on $x$, so the peak sits at a fixed $x$. If the temperature doubles, the peak frequency doubles. That is Wien's law.
+
+? Why do hotter things look bluer? || The peak frequency rises in proportion to temperature, so more of the glow lies at the blue end.
+
+## Problems
+
+@problem warm One lump, one kT
+For a vibration with $hf = k_BT$, what is the average energy in units of $k_BT$?
+@answer $\langle E\rangle/k_BT =$ | 0.582 | 0.004 |
+@verify 1/(E-1)
+@alt 1~That is the classical answer. Put x = 1 into x/(eˣ − 1).
+@hint
+$\dfrac{x}{e^x-1}$ with $x = 1$.
+@solution
+$$\frac{1}{e - 1} = \frac{1}{1.718} = 0.582$$
+@plain
+Even when a lump costs only one kT, the vibration already holds a good deal less than its classical share.
+
+@problem warm Your own glow
+You are at about 310 K. At what wavelength do you glow most brightly, in micrometres? Use $\lambda T = 2898$ µm K.
+@answer $\lambda =$ | 9.35 | 0.06 | µm
+@verify 2897.772/310
+@hint
+Divide.
+@solution
+$$\lambda = \frac{2898}{310} = 9.35\ \mu\text{m}$$
+
+This is in the infrared, about 17 times longer than green light.
+@plain
+You shine all the time, in a colour that no eye can see. Thermal cameras are built for this wavelength.
+
+@problem core Frozen out
+For a vibration with $hf = 10\,k_BT$, what fraction of its classical share does it hold? Answer in units of $10^{-4}$.
+@answer fraction | 4.54 | 0.04 | × 10⁻⁴
+@verify 10/(exp(10)-1)*1e4
+@alt 0.454~Do not forget the factor x = 10 on top.
+@hint
+$\dfrac{x}{e^x-1}$ with $x = 10$ and $e^{10} = 22026$.
+@solution
+$$\frac{10}{22025} = 4.54\times10^{-4}$$
+@plain
+Ten times the price means over two thousand times less energy. Exponentials close the door firmly.
+
+@problem core How many ways can green light fit?
+How many light vibrations with wavelengths between 500 and 501 nm fit in one cubic centimetre? The number per volume is $8\pi\,\Delta\lambda/\lambda^4$. Answer in units of $10^{11}$.
+@answer number | 4.02 | 0.04 | × 10¹¹
+@verify 8*PI*1e-6*1e-9/(5e-7)**4/1e11
+@hint
+Work in metres: $V = 10^{-6}\ \text{m}^3$, $\lambda = 5\times10^{-7}$ m, $\Delta\lambda = 10^{-9}$ m.
+@solution
+$$N = \frac{8\pi\times10^{-6}\times10^{-9}}{(5\times10^{-7})^4} = \frac{2.513\times10^{-14}}{6.25\times10^{-26}} = 4.02\times10^{11}$$
+
+To get the formula from $g(f)$, use $f = c/\lambda$, so $df = c\,d\lambda/\lambda^2$.
+@plain
+A sugar-cube of empty space has hundreds of billions of ways to hold that sliver of green. Smooth, continuous formulas work because the numbers are so large.
+
+@problem core The brightness of the Sun's skin
+Each square metre of a hot surface radiates $\sigma T^4$ with $\sigma = 5.670\times10^{-8}\ \text{W m}^{-2}\text{K}^{-4}$. The Sun's surface is at 5772 K. How many megawatts leave each square metre?
+@answer power | 62.9 | 0.5 | MW
+@verify 5.670374e-8*5772**4/1e6
+@hint
+$5772^4 = 1.110\times10^{15}$.
+@solution
+$$5.670\times10^{-8}\times1.110\times10^{15} = 6.29\times10^7\ \text{W} = 62.9\ \text{MW}$$
+@plain
+One square metre of the Sun could power a small town. By the time it reaches us the light has spread out nearly fifty thousand times.
+
+@problem core A slightly hotter filament
+A filament's temperature rises by 10%. By what factor does its total glow increase?
+@answer factor | 1.464 | 0.01 |
+@verify 1.1**4
+@hint
+The total goes as $T^4$.
+@solution
+$$(1.1)^4 = 1.464$$
+@plain
+A tenth more temperature gives nearly half as much light again. That is why measuring brightness is a sensitive way to take a temperature.
+
+@problem stretch Finding the peak
+Show that $u(f)$ is largest where $x = 3(1 - e^{-x})$, and solve it by guessing, putting your guess into the right-hand side, and repeating. What is $x$?
+@answer $x =$ | 2.821 | 0.006 |
+@verify (function(){var x=3;for(var i=0;i<60;i++)x=3*(1-exp(-x));return x})()
+@alt 3~That is a good first guess. Now put it into the right-hand side and repeat.
+@hint
+Set the derivative of $x^3/(e^x-1)$ to zero: $3x^2(e^x-1) = x^3e^x$.
+@solution
+Divide by $x^2e^x$: $3(1 - e^{-x}) = x$. Start with $x = 3$:
+
+$$3\to2.851\to2.827\to2.822\to2.821$$
+
+So the peak frequency is $f = 2.821\,k_BT/h$.
+@plain
+Feeding an answer back into its own equation is called iteration. When it settles down, you have found the solution. Computers solve quantum problems this way every day.

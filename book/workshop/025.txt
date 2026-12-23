@@ -1,0 +1,164 @@
+# The double slit, calculated
+
+The most famous experiment in quantum physics needs only arrows and a little geometry. You will predict where the stripes fall, how they fade, and why looking destroys them.
+
+You need $e^{i\phi} = \cos\phi + i\sin\phi$ and the geometric series.
+
+## Derivation 1: the stripes
+
+### Measure the extra distance
+
+Two narrow slits are a distance $d$ apart. Look at a far-away point in the direction $\theta$. The two paths are nearly parallel, and one is longer by
+
+$$\Delta = d\sin\theta$$
+
+### Turn distance into angle
+
+A wave turns through a full circle for each wavelength it travels. So the arrow from the farther slit lags by
+
+$$\phi = 2\pi\,\frac{d\sin\theta}{\lambda}$$
+
+### Add the two arrows and square
+
+With one slit alone, let the intensity be $I_1$. With both,
+
+$$I = I_1\left|1 + e^{i\phi}\right|^2 = I_1(2 + 2\cos\phi) = 4I_1\cos^2\frac\phi2$$
+
+The last step is $1 + \cos\phi = 2\cos^2(\phi/2)$.
+
+### Read off the pattern
+
+It is brightest when $\phi$ is a multiple of $2\pi$, so when $d\sin\theta = m\lambda$. On a screen at distance $D$, where $\sin\theta\approx y/D$, the stripes are spaced by
+
+$$\Delta y = \frac{\lambda D}{d}$$
+
+> Two people walk to the same meeting point, each spinning an arrow as they go. If they arrive with arrows pointing the same way, there is agreement. If the arrows point opposite ways, they cancel, and nobody is ever found there.
+
+## Derivation 2: real slits have width
+
+### Split one slit into many
+
+A slit of width $a$ is a row of tiny slits. Add their arrows. As the number of pieces grows, the sum becomes an integral over the slit:
+
+$$\psi\propto\int_{-a/2}^{a/2}e^{2\pi i\,x\sin\theta/\lambda}\,dx = a\,\frac{\sin\beta}{\beta}, \qquad \beta = \frac{\pi a\sin\theta}{\lambda}$$
+
+### Find where it is dark
+
+$\sin\beta = 0$ while $\beta\ne0$ first happens at $\beta = \pi$, so at $\sin\theta = \lambda/a$. There the arrows from across the slit point in every direction equally and add to nothing.
+
+### Combine the two effects
+
+$$I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2\cos^2\frac{\pi d\sin\theta}{\lambda}$$
+
+@viz slits The fine stripes come from having two slits. The faint envelope comes from the width of each. Narrow the slits and the envelope spreads.
+
+? Making a slit narrower spreads the beam wider. Which principle is this? || The uncertainty principle. A narrow slit fixes the sideways position better, so the sideways momentum must spread.
+
+## Derivation 3: why looking kills the stripes
+
+### Attach a marker
+
+Suppose something records which slit was used. When the particle goes through slit 1, the marker ends in state $|m_1\rangle$; for slit 2, $|m_2\rangle$. The whole state is
+
+$$\psi_1|m_1\rangle + \psi_2|m_2\rangle$$
+
+### Square it
+
+$$P = |\psi_1|^2 + |\psi_2|^2 + 2\,\mathrm{Re}\left(\psi_1^*\psi_2\,\langle m_1|m_2\rangle\right)$$
+
+The interference term is multiplied by the overlap of the marker states.
+
+### Look at the extremes
+
+If the marker did not notice anything, $\langle m_1|m_2\rangle = 1$ and the stripes are perfect. If the two marker states are completely different, the overlap is 0 and the stripes vanish.
+
+> Nobody has to read the marker. It is enough that the information exists somewhere. A half-reliable marker leaves half-strength stripes.
+
+## Problems
+
+@problem warm Stripes on the screen
+Electrons with wavelength 50 pm pass through slits 272 nm apart. The screen is 0.24 m away. How far apart are the stripes, in micrometres?
+@answer $\Delta y =$ | 44.1 | 0.4 | µm
+@verify 50e-12*0.24/272e-9*1e6
+@hint
+$\Delta y = \lambda D/d$, with everything in metres.
+@solution
+$$\Delta y = \frac{50\times10^{-12}\times0.24}{272\times10^{-9}} = 4.41\times10^{-5}\ \text{m} = 44.1\ \mu\text{m}$$
+@plain
+That is about half the width of a hair. It is why the electron double slit was so much harder to do than Young's experiment with light.
+
+@problem warm A quarter turn
+At one point on the screen the two arrows are 90° apart. How many times brighter is it than with one slit alone?
+@answer times | 2 | 0.02 |
+@verify 4*cos(PI/4)**2
+@hint
+$2 + 2\cos\phi$.
+@solution
+$$2 + 2\cos90^\circ = 2$$
+
+At this angle the two waves neither help nor hinder each other, so the chances simply add.
+@plain
+Interference is on at some points and off at others. Here, common sense happens to be right.
+
+@problem core Electrons on nickel
+In 1927 Davisson and Germer fired 54 eV electrons at a nickel crystal with rows of atoms 0.215 nm apart. At what angle, in degrees, should the first bright spot appear? Use $\lambda = 1.226/\sqrt{E}$ nm.
+@answer angle | 50.9 | 0.5 | °
+@verify asin(1.2264/sqrt(54)/0.215)*180/PI
+@hint
+$d\sin\theta = \lambda$.
+@solution
+$$\begin{aligned}\lambda &= \frac{1.226}{\sqrt{54}} = 0.1668\ \text{nm}\\[6pt] \sin\theta &= \frac{0.1668}{0.215} = 0.776\\[6pt] \theta &= 50.9^\circ\end{aligned}$$
+
+They saw the peak at 50°. The electrons speed up a little on entering the metal, which accounts for the small difference.
+@plain
+This was among the first clear proofs that electrons are waves. Davisson shared a Nobel Prize for it.
+
+@problem core A football made of carbon
+A C₆₀ molecule has mass $1.196\times10^{-24}$ kg and moves at 220 m/s. What is its wavelength, in picometres?
+@answer $\lambda =$ | 2.52 | 0.02 | pm
+@verify h/(1.19564e-24*220)*1e12
+@hint
+$\lambda = h/mv$.
+@solution
+$$\lambda = \frac{6.626\times10^{-34}}{1.196\times10^{-24}\times220} = 2.52\times10^{-12}\ \text{m}$$
+
+The molecule itself is about 700 pm across, nearly 300 times bigger than its wave.
+@plain
+Large molecules interfere too, and experiments have shown it. Nothing in the theory says where quantum behaviour should stop.
+
+@problem core The missing stripe
+The slits are 4 times farther apart than they are wide ($d = 4a$). Which bright stripe, counting from the centre, is missing?
+@answer number | 4 | 0.1 |
+@verify 4
+@hint
+A stripe vanishes when it falls on the first dark point of the envelope: $d\sin\theta = m\lambda$ and $a\sin\theta = \lambda$ together.
+@solution
+Divide one by the other: $m = d/a = 4$. The fourth stripe on each side lands exactly where each slit sends nothing.
+@plain
+Try d = 6 and a = 1.5 in the diagram. Where the envelope touches zero, there is a gap in the stripes.
+
+@problem core Fading stripes
+One slit is partly covered, so its amplitude is half that of the other. The visibility of the stripes is $\dfrac{I_\text{max} - I_\text{min}}{I_\text{max} + I_\text{min}}$. What is it?
+@answer visibility | 0.8 | 0.008 |
+@verify (1.5**2-0.5**2)/(1.5**2+0.5**2)
+@alt 0.5~That is the ratio of amplitudes. Add and subtract them, then square.
+@hint
+The largest amplitude is $1 + \tfrac12$ and the smallest is $1 - \tfrac12$.
+@solution
+$$I_\text{max} = 2.25, \quad I_\text{min} = 0.25, \quad \frac{2.25 - 0.25}{2.25 + 0.25} = 0.8$$
+@plain
+A slit that lets through only a quarter as many particles still makes stripes at 80% strength. Amplitudes are more generous than probabilities.
+
+@problem stretch A leaky detector
+A which-slit marker is imperfect: its two states have overlap $\langle m_1|m_2\rangle = 0.6$. You try to tell which slit was used by the best possible measurement of the marker. The visibility $V$ and your ability to tell $D$ obey $V^2 + D^2 = 1$. What is $D$?
+@answer $D =$ | 0.8 | 0.008 |
+@verify sqrt(1-0.36)
+@alt 0.4~It is the squares that add up to one.
+@hint
+With equal slits, the visibility equals the overlap.
+@solution
+$$D = \sqrt{1 - 0.6^2} = 0.8$$
+
+Your guess would be right $\tfrac12(1 + D) = 90\%$ of the time, and stripes of 60% strength would still be there.
+@plain
+Wave and particle are not a strict either-or. You can have some of each, and this equation says exactly how much.

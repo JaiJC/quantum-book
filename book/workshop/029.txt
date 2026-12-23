@@ -1,0 +1,269 @@
+# Why order matters: building momentum and [x, p]
+
+Two of the most-used facts in quantum mechanics are $\hat p = -i\hbar\,\partial/\partial x$ and $[\hat x,\hat p] = i\hbar$. Books often just state them. Here you will build both from one simple question: what does it mean to move something?
+
+You need the Taylor series, the product rule and complex exponentials.
+
+## Derivation 1: momentum is the thing that moves you
+
+### Shift a function to the right
+
+Take a wavefunction $\psi(x)$ and slide it to the right by a small distance $a$. The new function is $\psi(x - a)$.
+
+> The minus sign looks wrong but is right. The new curve at the point x has the height the old curve had a step *behind* x. If the old peak was at 0, the new peak is where x − a = 0, which is x = a.
+
+### Rewrite the shift using slopes
+
+Taylor's theorem says that you can find a function's value nearby from its slope, its curvature and so on:
+
+$$\psi(x - a) = \psi(x) - a\,\psi'(x) + \frac{a^2}{2}\,\psi''(x) - \cdots$$
+
+For a tiny step, the first two terms are enough: $\psi(x - a) \approx \psi(x) - a\,\psi'(x)$.
+
+@viz shift The faint curve is the start, the white curve is properly shifted, and the amber dashes are built only from derivatives at the original place. Add Taylor terms and watch the dashes find the white curve. *Derivatives know how to move things.*
+
+### See the exponential hiding there
+
+Write $D$ for "take the derivative". The Taylor series becomes
+
+$$\psi(x - a) = \left(1 - aD + \frac{(aD)^2}{2!} - \frac{(aD)^3}{3!} + \cdots\right)\psi = e^{-aD}\,\psi$$
+
+This is the series for $e^{-y}$ with $y$ replaced by the instruction $aD$. An exponential of an operator *means* this series. So $D$ is the engine of shifting: a big shift is many tiny ones, one after another.
+
+### Ask what D gives for a wave of known momentum
+
+De Broglie says that a particle with momentum $p$ is a wave $e^{ikx}$ with $p = \hbar k$ (Chapter 25). Take its derivative:
+
+$$D\,e^{ikx} = ik\,e^{ikx}$$
+
+We want an operator that gives back the momentum $\hbar k$. Multiply by $-i\hbar$:
+
+$$-i\hbar\,D\,e^{ikx} = -i\hbar\,(ik)\,e^{ikx} = \hbar k\,e^{ikx}$$
+
+because $-i\times i = 1$. So
+
+$$\hat p = -i\hbar\frac{\partial}{\partial x}$$
+
+> A wave with more ripples per metre has steeper slopes. Measuring the slope measures the ripples, and ripples per metre are momentum. The factor −iħ converts the units and removes the i.
+
+### Check that measurements come out real
+
+A measurable quantity needs real averages. For wavefunctions that vanish far away, integrate by parts:
+
+$$\begin{aligned}\int\phi^*\left(-i\hbar\,\psi'\right)dx &= \Big[-i\hbar\,\phi^*\psi\Big]_{-\infty}^{\infty} + i\hbar\int\phi^{*\prime}\psi\,dx\\[6pt]&= \int\left(-i\hbar\,\phi'\right)^*\psi\,dx\end{aligned}$$
+
+The boundary term is zero. So $\hat p$ can act on either side with the same result, which is what *Hermitian* means, and Hermitian operators have real averages.
+
+? What would go wrong with D on its own, without the −iħ? || Integrating by parts would leave a minus sign: D acting on the left equals −D acting on the right. Its averages would be purely imaginary, so it could not be a measurable quantity.
+
+## Derivation 2: the commutator of x and p
+
+### Follow a test function
+
+Operators are instructions, and it is easy to go wrong if you write them with nothing to act on. So let both orders act on some function $\psi$.
+
+First $\hat p$, then $\hat x$. Reading right to left, take the slope and then multiply by $x$:
+
+$$\hat x\,\hat p\,\psi = -i\hbar\,x\,\psi'$$
+
+First $\hat x$, then $\hat p$. Multiply by $x$, then take the slope of the *product*:
+
+$$\hat p\,\hat x\,\psi = -i\hbar\,(x\psi)' = -i\hbar\,\psi - i\hbar\,x\,\psi'$$
+
+### Subtract
+
+$$\left(\hat x\hat p - \hat p\hat x\right)\psi = -i\hbar\,x\psi' + i\hbar\,\psi + i\hbar\,x\psi' = i\hbar\,\psi$$
+
+This holds for every $\psi$, so we may drop it:
+
+$$[\hat x,\hat p] = i\hbar$$
+
+> When you multiply by x first, the slope has something extra to notice: x itself is changing. That extra piece is one copy of ψ. The whole of quantum uncertainty grows from this one leftover term of the product rule.
+
+@viz order Top row: take the slope, then multiply by x. Bottom row: multiply by x, then take the slope. Whatever power you start with, the bottom row ends up with exactly one more copy.
+
+## Derivation 3: two rules that save you pages
+
+### The product rule for commutators
+
+For any operators,
+
+$$[A, BC] = [A,B]\,C + B\,[A,C]$$
+
+To prove it, write out the right-hand side: $ABC - BAC + BAC - BCA$. The middle two cancel, leaving $ABC - BCA$.
+
+> It works just like the product rule for derivatives: act on the first factor and leave the second alone, then the other way round. The only new thing is that you must keep the order of the letters.
+
+### Use it to climb the powers of p
+
+$$[\hat x,\hat p^2] = [\hat x,\hat p]\,\hat p + \hat p\,[\hat x,\hat p] = 2i\hbar\,\hat p$$
+
+Each extra $\hat p$ adds one more term, so in general
+
+$$[\hat x,\hat p^n] = i\hbar\,n\,\hat p^{\,n-1}, \qquad [\hat p, f(\hat x)] = -i\hbar\,f'(\hat x)$$
+
+The second follows from the test-function method: $-i\hbar(f\psi)' + i\hbar f\psi' = -i\hbar f'\psi$.
+
+? In words, what does the commutator with p do to a function of x? || It differentiates it, up to the factor −iħ. Commuting with x does the same to a function of p, up to the factor iħ.
+
+## Derivation 4: angular momentum
+
+Classically $L_x = yp_z - zp_y$ and $L_y = zp_x - xp_z$. Turn each letter into an operator. Different directions do not interfere with each other: $[\hat x,\hat p_y] = 0$, and so on.
+
+### Expand and throw away the zeros
+
+There are four pairings. A pairing is zero unless it contains a coordinate *and its own* momentum. The pair $[yp_z, xp_z]$ is zero, and so is $[zp_y, zp_x]$. Two survive:
+
+$$[L_x, L_y] = [yp_z,\,zp_x] + [zp_y,\,xp_z]$$
+
+### Pull out the bystanders
+
+In the first, $y$ and $p_x$ commute with everything else, so they step outside. In the second, $x$ and $p_y$ do:
+
+$$[L_x, L_y] = y\,[p_z, z]\,p_x + x\,[z, p_z]\,p_y = -i\hbar\,yp_x + i\hbar\,xp_y$$
+
+### Recognize the answer
+
+$$[L_x, L_y] = i\hbar\left(xp_y - yp_x\right) = i\hbar\,L_z$$
+
+> Turn a book a quarter-turn about one axis and then about another. Now do it in the other order. The book ends up facing a different way. This equation is the quantum version of that experiment.
+
+## Derivation 5: multiplying exponentials (BCH)
+
+This one is a step harder. We want $e^Ae^B$ when $[A,B] = c$ and $c$ commutes with both.
+
+### Put in a dial
+
+Let $F(s) = e^{sA}e^{sB}$. At $s = 0$ it is 1; at $s = 1$ it is what we want. Differentiate, keeping the order:
+
+$$F'(s) = A\,e^{sA}e^{sB} + e^{sA}B\,e^{sB} = \left(A + e^{sA}Be^{-sA}\right)F(s)$$
+
+In the second term we slipped in $e^{-sA}e^{sA} = 1$.
+
+### Find what the sandwich does
+
+Let $G(s) = e^{sA}Be^{-sA}$. Its derivative is $e^{sA}[A,B]e^{-sA} = c$, a constant. So $G(s) = B + sc$.
+
+### Solve the simple equation left over
+
+$$F'(s) = \left(A + B + sc\right)F(s) \;\Rightarrow\; F(s) = e^{s(A+B) + s^2c/2}$$
+
+This is allowed because $c$ commutes with $A + B$, so everything in the bracket behaves like ordinary numbers. Set $s = 1$:
+
+$$e^Ae^B = e^{A + B + \frac12[A,B]}$$
+
+> Swap the order and the sign of the last term flips. So e^A e^B and e^B e^A differ by a factor e^[A,B]. For shifts and pushes, that factor is a pure phase.
+
+## Problems
+
+@problem warm Reading off a momentum
+A particle has $\psi = e^{ikx}$ with $k = 5\ \text{nm}^{-1}$. What momentum will be measured? Answer in units of $10^{-25}$ kg m/s.
+@answer $p =$ | 5.27 | 0.04 | × 10⁻²⁵ kg m/s
+@verify hbar*5e9/1e-25
+@alt 33.1~That uses h instead of ħ.
+@hint
+Apply $-i\hbar\,\partial/\partial x$ and read off the number in front. Convert $k$ to $5\times10^9\ \text{m}^{-1}$.
+@solution
+$$\hat p\,e^{ikx} = \hbar k\,e^{ikx}$$
+
+$$\begin{aligned}p &= 1.055\times10^{-34}\times5\times10^9\\[6pt]&= 5.27\times10^{-25}\ \text{kg m/s}\end{aligned}$$
+
+The function came back unchanged apart from a number, so it is an eigenstate, and the result is certain every time.
+@plain
+This wave has one perfectly definite momentum. The price is that it stretches everywhere, so its position is completely undecided.
+
+@problem warm A commutator with a square
+$[\hat p,\hat x^2] = c\,i\hbar\,\hat x$. What is the number $c$?
+@answer $c =$ | -2 | 0.01 |
+@verify -2
+@alt 2~The size is right. Check the sign: [p, x] = −iħ.
+@hint
+Use $[A,BC] = [A,B]C + B[A,C]$ with $[\hat p,\hat x] = -i\hbar$.
+@solution
+$$[\hat p,\hat x\hat x] = [\hat p,\hat x]\hat x + \hat x[\hat p,\hat x] = -i\hbar\hat x - i\hbar\hat x = -2i\hbar\,\hat x$$
+
+This agrees with the rule $[\hat p,f(\hat x)] = -i\hbar f'(\hat x)$ for $f = x^2$.
+@plain
+Commuting with p differentiates. The derivative of x² is 2x, and the −iħ comes along for the ride.
+
+@problem warm How good is one Taylor term?
+Estimate $\sin(0.9)$ (radians) by shifting $\sin x$ from $x = 1$ with $a = 0.1$ and using only $\psi - a\psi'$. What do you get, to four decimals?
+@answer estimate | 0.7874 | 0.0002 |
+@verify sin(1)-0.1*cos(1)
+@alt 0.7833~That is the exact sin 0.9. What does the two-term estimate give?
+@hint
+$\psi(1) = \sin 1 = 0.8415$ and $\psi'(1) = \cos1 = 0.5403$, with the calculator in radians.
+@solution
+$$\sin(0.9) \approx 0.8415 - 0.1\times0.5403 = 0.7874$$
+
+The exact value is 0.7833. The error, 0.004, matches the first term we ignored: $\tfrac{a^2}{2}\psi'' = -0.005\times0.84 = -0.0042$.
+@plain
+The error shrinks as the *square* of the step. Halve the step and you make a quarter of the error, which is why many tiny shifts add up to a perfect big one.
+
+@problem core Three momenta
+$[\hat x,\hat p^3] = c\,i\hbar\,\hat p^2$. Find $c$ by using the product rule, without quoting the general formula.
+@answer $c =$ | 3 | 0.01 |
+@verify 3
+@hint
+Write $\hat p^3 = \hat p\cdot\hat p^2$ and use $[\hat x,\hat p^2] = 2i\hbar\hat p$.
+@solution
+$$[\hat x,\hat p\,\hat p^2] = [\hat x,\hat p]\,\hat p^2 + \hat p\,[\hat x,\hat p^2] = i\hbar\,\hat p^2 + 2i\hbar\,\hat p^2 = 3i\hbar\,\hat p^2$$
+@plain
+There are three places where x can pass a p, and each pass costs one iħ.
+
+@problem core Pauli matrices
+With $\sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $\sigma_y = \begin{pmatrix}0&-i\\i&0\end{pmatrix}$, the commutator is $[\sigma_x,\sigma_y] = c\,i\,\sigma_z$, where $\sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$. What is $c$?
+@answer $c =$ | 2 | 0.01 |
+@verify 2
+@alt 1~That is the product σxσy = iσz alone. The commutator subtracts σyσx, which is −iσz.
+@hint
+Work out both products. Row times column, one entry at a time.
+@solution
+$$\sigma_x\sigma_y = \begin{pmatrix}i&0\\0&-i\end{pmatrix} = i\sigma_z, \qquad \sigma_y\sigma_x = \begin{pmatrix}-i&0\\0&i\end{pmatrix} = -i\sigma_z$$
+
+Subtracting gives $2i\sigma_z$. With $S = \tfrac\hbar2\sigma$, this becomes $[S_x,S_y] = \tfrac{\hbar^2}{4}\,2i\sigma_z = i\hbar S_z$, exactly the pattern of Derivation 4.
+@plain
+Spin obeys the same algebra as ordinary rotation, even though nothing is spinning in space. That shared algebra is why it is called angular momentum.
+
+@problem core Which numbers can come out?
+A measurable quantity is represented by $A = \begin{pmatrix}1&-2i\\2i&1\end{pmatrix}$. What is the largest value a measurement can give?
+@answer largest | 3 | 0.01 |
+@verify 1+2
+@alt 1~That is the diagonal entry, which is an average. Find the eigenvalues.
+@hint
+Results are eigenvalues. Solve $\det(A - \lambda) = 0$, with care: $(-2i)(2i) = 4$.
+@solution
+$$(1-\lambda)^2 - (-2i)(2i) = (1-\lambda)^2 - 4 = 0 \;\Rightarrow\; \lambda = 1\pm2$$
+
+The possible results are 3 and −1. Both are real, as they must be, because $A$ equals its own conjugate transpose.
+@plain
+The matrix is full of i's, yet every measurement gives an ordinary number. That is the whole point of requiring Hermitian matrices.
+
+@problem core Repairing x times p
+The product $\hat x\hat p$ is not Hermitian, so it cannot be a measurable quantity. The repaired version is $\tfrac12(\hat x\hat p + \hat p\hat x)$. It equals $\hat x\hat p + c\,i\hbar$. What is $c$?
+@answer $c =$ | -0.5 | 0.005 |
+@verify -1/2
+@alt 0.5~Check the sign: px = xp − iħ.
+@hint
+Use $\hat p\hat x = \hat x\hat p - i\hbar$.
+@solution
+$$\tfrac12\left(\hat x\hat p + \hat x\hat p - i\hbar\right) = \hat x\hat p - \tfrac12i\hbar$$
+
+To see that $\hat x\hat p$ fails on its own: $(\hat x\hat p)^\dagger = \hat p^\dagger\hat x^\dagger = \hat p\hat x$, which is different from $\hat x\hat p$.
+@plain
+In classical physics xp and px are the same thing. In quantum physics you have to choose, and averaging the two orders is the fair choice.
+
+@problem stretch The phase you cannot avoid
+Shift a particle by $a = 0.5$ nm and give it a momentum kick with $p_0/\hbar = 4\ \text{nm}^{-1}$. Doing these in the other order gives the same state times a phase. How big is that phase, in degrees?
+@answer phase | 114.6 | 0.6 | °
+@verify 0.5*4*180/PI
+@alt 2~That is in radians. Convert to degrees.
+@alt 57.3~BCH gives half the commutator for each order. The two orders differ by the whole of it.
+@hint
+The shift is $e^{A}$ with $A = -ia\hat p/\hbar$ and the kick is $e^{B}$ with $B = ip_0\hat x/\hbar$. The two orders differ by a factor $e^{[A,B]}$.
+@solution
+$$[A,B] = \frac{(-ia)(ip_0)}{\hbar^2}[\hat p,\hat x] = \frac{ap_0}{\hbar^2}\,(-i\hbar) = -\frac{i\,ap_0}{\hbar}$$
+
+The factor is $e^{-iap_0/\hbar}$, a pure phase of size $0.5\times4 = 2$ radians, or $114.6°$.
+@plain
+One particle on its own cannot reveal this phase. Send a particle down two routes that do the operations in opposite orders, bring the routes together, and the phase shows up as interference.

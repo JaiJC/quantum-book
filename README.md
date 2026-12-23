@@ -235,6 +235,20 @@ The engine also provides shared simulators that plates reuse:
 
 ---
 
+## Workshops
+
+A workshop is a second page for a core chapter: the full derivation, hands-on diagrams, and graded problems with worked solutions. Each is a text file, `book/workshop/NNN.txt`, built to `site/w/NNN.html` and linked from its chapter and the contents page.
+
+- `# Title`, `## Section`, `### Step` (steps number themselves).
+- `$…$` is inline maths. A paragraph starting and ending with `$$` is displayed maths.
+- `> text` is an "In plain words" box. `? question || answer` is a tap-to-open check.
+- `@viz name caption` places a diagram defined in `book/workshop.js`.
+- `@problem warm|core|stretch Title` starts a problem. It needs `@answer label | value | tolerance | unit`, `@verify formula`, `@hint`, `@solution` and `@plain`. `@alt value~message` explains a common mistake.
+
+The build recomputes every answer from its `@verify` formula and stops if they disagree. `python3 book/workshop/verify.py` and `verify2.py` (need `sympy` and `numpy`) check key steps of the derivations. `209.txt` is a practice exam: the same format, with its own label.
+
+---
+
 ## Contributing
 
 Contributions are welcome, especially corrections from people who know the physics. The book's value depends on being right, so the rules are mostly about checking.

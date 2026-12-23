@@ -1,0 +1,240 @@
+# The ladder: solving a spring with algebra alone
+
+The quantum spring can be solved without tackling a differential equation head-on. Two operators, one that climbs and one that descends, do all the work. The same trick later describes light, sound in crystals and every particle field, so it repays the effort.
+
+You need just one fact, $[\hat x,\hat p] = i\hbar$, from Chapter 29.
+
+## Derivation 1: factor the energy
+
+### Clean up the units
+
+The energy of a spring is $H = \dfrac{\hat p^2}{2m} + \dfrac12m\omega^2\hat x^2$. Measure position and momentum in the spring's own natural units:
+
+$$X = \sqrt{\frac{m\omega}{\hbar}}\,\hat x, \qquad P = \frac{\hat p}{\sqrt{m\hbar\omega}}$$
+
+Then
+
+$$H = \tfrac12\hbar\omega\left(X^2 + P^2\right), \qquad [X,P] = i$$
+
+Check the second:
+
+$$\begin{aligned}[X,P] &= \sqrt{\dfrac{m\omega}{\hbar}}\cdot\dfrac{1}{\sqrt{m\hbar\omega}}\,[\hat x,\hat p]\\[6pt]&= \dfrac1\hbar\,i\hbar = i\end{aligned}$$
+
+> Changing units is like measuring a cricket pitch in chains and not in millimetres. The physics is the same, and the numbers become friendly.
+
+### Try to factor it like ordinary algebra
+
+For numbers, $X^2 + P^2 = (X - iP)(X + iP)$. Define
+
+$$a = \frac{X + iP}{\sqrt2}, \qquad a^\dagger = \frac{X - iP}{\sqrt2}$$
+
+### Multiply out, keeping the order
+
+$$a^\dagger a = \tfrac12(X - iP)(X + iP) = \tfrac12\left(X^2 + P^2 + iXP - iPX\right)$$
+
+The last two terms are $i[X,P] = i\cdot i = -1$. So
+
+$$a^\dagger a = \tfrac12\left(X^2 + P^2\right) - \tfrac12$$
+
+For ordinary numbers those cross terms would cancel. Here they leave $-\tfrac12$, and that is where zero-point energy comes from.
+
+### Write the energy
+
+$$H = \hbar\omega\left(a^\dagger a + \tfrac12\right)$$
+
+### Find how a and a† fail to commute
+
+The other order gives $+\tfrac12$ in place of $-\tfrac12$. Subtracting,
+
+$$[a, a^\dagger] = aa^\dagger - a^\dagger a = 1$$
+
+Keep this one. Everything below follows from it.
+
+## Derivation 2: why there is a ladder
+
+### Name the counting operator
+
+Let $N = a^\dagger a$. Suppose some state $|n\rangle$ has $N|n\rangle = n|n\rangle$. We do not yet know what values $n$ can take.
+
+### Step up
+
+What is $N$ for the state $a^\dagger|n\rangle$? Swap the inner pair using $aa^\dagger = a^\dagger a + 1$:
+
+$$N a^\dagger|n\rangle = a^\dagger\left(aa^\dagger\right)|n\rangle = a^\dagger\left(a^\dagger a + 1\right)|n\rangle = (n + 1)\,a^\dagger|n\rangle$$
+
+So $a^\dagger$ takes a state with value $n$ and makes one with value $n + 1$.
+
+### Step down
+
+In the same way, $N\,a|n\rangle = (n - 1)\,a|n\rangle$.
+
+> Think of a† as "add one packet of energy" and a as "take one away". The proof used nothing about springs, only the rule that the two orders differ by one.
+
+### Find the bottom rung
+
+The length squared of the state $a|n\rangle$ cannot be negative:
+
+$$\langle n|a^\dagger a|n\rangle = n \ge 0$$
+
+But we can keep stepping down: $n - 1$, $n - 2$, and so on. If $n$ were 2.5, we would reach $-0.5$, which is forbidden. The only escape is to land exactly on zero. There the length of $a|0\rangle$ is zero, so $a|0\rangle = 0$ and the ladder stops.
+
+So $n$ must be a whole number: $0, 1, 2, \dots$
+
+### Read off the energies
+
+$$E_n = \hbar\omega\left(n + \tfrac12\right)$$
+
+@viz ladder Climb and descend. The wave gains one hump per rung. Notice the numbers √(n+1) and √n, which come next.
+
+? Where did the differential equation go? || Into the commutator. The rule [x, p] = iħ already contains the fact that p is a derivative, and the energies follow from that rule alone.
+
+## Derivation 3: the square roots
+
+### Set the lengths
+
+$a^\dagger|n\rangle$ is some multiple of $|n+1\rangle$, so write $a^\dagger|n\rangle = c\,|n+1\rangle$. Take the length squared of both sides:
+
+$$|c|^2 = \langle n|aa^\dagger|n\rangle = \langle n|\left(a^\dagger a + 1\right)|n\rangle = n + 1$$
+
+So, choosing $c$ to be positive,
+
+$$a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad a|n\rangle = \sqrt n\,|n-1\rangle$$
+
+> The fuller the ladder, the stronger the push upwards. With n packets of light already there, adding another becomes n + 1 times as likely. That is the principle of the laser.
+
+## Derivation 4: the shape of the lowest state
+
+### Turn a|0⟩ = 0 into an equation
+
+In natural units, $P$ acts as $-i\,d/dX$, so $iP = d/dX$ and
+
+$$a\,\phi_0 = \frac{1}{\sqrt2}\left(X + \frac{d}{dX}\right)\phi_0 = 0 \;\Rightarrow\; \phi_0' = -X\,\phi_0$$
+
+### Solve it
+
+Separate and integrate: $\ln\phi_0 = -X^2/2 + \text{constant}$. So
+
+$$\phi_0(X) = \pi^{-1/4}\,e^{-X^2/2}$$
+
+The factor in front makes the total probability one, using $\int e^{-X^2}dX = \sqrt\pi$.
+
+### Climb to the next state
+
+Apply $a^\dagger = \tfrac{1}{\sqrt2}\left(X - \tfrac{d}{dX}\right)$. The derivative of $e^{-X^2/2}$ is $-Xe^{-X^2/2}$, so the two terms add:
+
+$$\phi_1 = \frac{1}{\sqrt2}\left(X + X\right)\phi_0 = \sqrt2\,X\,\phi_0$$
+
+Differentiation alone builds every higher state. There is no new equation to solve.
+
+## Problems
+
+@problem warm Up one rung
+$a^\dagger|3\rangle = c\,|4\rangle$. What is $c$?
+@answer $c =$ | 2 | 0.01 |
+@verify sqrt(4)
+@alt 1.732~That is √3, for stepping down from 3.
+@hint
+Going up from $n$ gives $\sqrt{n+1}$.
+@solution
+$$a^\dagger|3\rangle = \sqrt{3+1}\,|4\rangle = 2\,|4\rangle$$
+@plain
+The number under the root is always the label of the higher of the two rungs.
+
+@problem warm The energy you cannot remove
+A hydrogen molecule vibrates with $\hbar\omega \approx 0.54$ eV. What is its zero-point energy, in eV?
+@answer $E_0 =$ | 0.27 | 0.003 | eV
+@verify 0.54/2
+@hint
+Put $n = 0$ in $E_n = \hbar\omega(n + \tfrac12)$.
+@solution
+$$E_0 = \tfrac12\times0.54 = 0.27\ \text{eV}$$
+
+At room temperature the typical heat energy is only 0.026 eV, about ten times less.
+@plain
+Even at absolute zero the two atoms keep vibrating. This energy is large enough to change how fast chemical reactions go when hydrogen is swapped for heavier deuterium.
+
+@problem core A commutator with two steps
+$[a,(a^\dagger)^2] = c\,a^\dagger$. Find $c$.
+@answer $c =$ | 2 | 0.01 |
+@verify 2
+@hint
+Use the product rule $[A,BC] = [A,B]C + B[A,C]$ with $[a,a^\dagger] = 1$.
+@solution
+$$[a,a^\dagger a^\dagger] = [a,a^\dagger]\,a^\dagger + a^\dagger\,[a,a^\dagger] = a^\dagger + a^\dagger = 2a^\dagger$$
+
+In general $[a,(a^\dagger)^n] = n(a^\dagger)^{n-1}$: commuting with $a$ acts like a derivative.
+@plain
+There are two places where a can meet an a†, and each meeting contributes one.
+
+@problem core Average of x squared
+Find $\langle X^2\rangle$ in the state $|2\rangle$, using $X = (a + a^\dagger)/\sqrt2$.
+@answer $\langle X^2\rangle =$ | 2.5 | 0.02 |
+@verify 2+0.5
+@alt 2~Do not forget the 1 from aa† = N + 1.
+@hint
+Expand $(a + a^\dagger)^2$. Only the terms with one $a$ and one $a^\dagger$ bring you back to the rung you started on.
+@solution
+$$X^2 = \tfrac12\left(a^2 + a^{\dagger2} + aa^\dagger + a^\dagger a\right)$$
+
+The first two terms move you two rungs, so they average to zero. The rest give $aa^\dagger + a^\dagger a = 2N + 1$:
+
+$$\langle X^2\rangle = \tfrac12(2n + 1) = n + \tfrac12 = 2.5$$
+@plain
+You found an average without doing a single integral. Position and momentum share the energy equally, so ⟨P²⟩ has the same value.
+
+@problem core Which jumps are allowed?
+Light shakes an electron through its position, so the strength of a jump depends on $\langle m|X|n\rangle$. Find $\langle1|X|0\rangle$.
+@answer value | 0.7071 | 0.004 |
+@verify 1/sqrt(2)
+@alt 1~Include the 1/√2 in X = (a + a†)/√2.
+@hint
+$a|0\rangle = 0$ and $a^\dagger|0\rangle = |1\rangle$.
+@solution
+$$X|0\rangle = \frac{1}{\sqrt2}\left(0 + |1\rangle\right) \;\Rightarrow\; \langle1|X|0\rangle = \frac{1}{\sqrt2} = 0.707$$
+
+In general $X$ moves you exactly one rung, so $\langle m|X|n\rangle$ is zero unless $m = n\pm1$.
+@plain
+This is a selection rule. A perfectly spring-like molecule absorbs only one colour, because every single-rung jump has the same energy.
+
+@problem core Beyond the turning point
+A classical ball on a spring with energy $\tfrac12\hbar\omega$ could never go beyond $|X| = 1$. What is the probability of finding the quantum ground state beyond it? You may use $\displaystyle\frac{2}{\sqrt\pi}\int_1^\infty e^{-X^2}dX = 0.1573$.
+@answer $P =$ | 0.1573 | 0.001 |
+@verify (function(){var s=0,n=200000,h=9/n;for(var i=0;i<n;i++){var x=1+(i+0.5)*h;s+=exp(-x*x)*h}return 2/sqrt(PI)*s})()
+@alt 0.0786~Count both sides, left and right.
+@hint
+The density is $\phi_0^2 = \pi^{-1/2}e^{-X^2}$. There are two forbidden regions, one on each side.
+@solution
+$$P = 2\int_1^\infty\frac{e^{-X^2}}{\sqrt\pi}\,dX = 0.157$$
+
+The turning point is where all the energy is potential: $\tfrac12X^2 = \tfrac12$, so $X = 1$.
+@plain
+About one time in six, you find the particle where a classical one could never be. This is tunnelling into a soft wall.
+
+@problem stretch The uncertainty on every rung
+Find $\Delta X\,\Delta P$ for the state $|3\rangle$.
+@answer $\Delta X\,\Delta P =$ | 3.5 | 0.03 |
+@verify sqrt(3.5)*sqrt(3.5)
+@hint
+$\langle X\rangle = \langle P\rangle = 0$ on any rung, and $\langle X^2\rangle = \langle P^2\rangle = n + \tfrac12$.
+@solution
+$a$ and $a^\dagger$ each move you off the rung, so $\langle X\rangle = \langle P\rangle = 0$. For the squares, $H = \tfrac12\hbar\omega(X^2 + P^2)$ and both share equally, so each is $n + \tfrac12$. Then
+
+$$\Delta X\,\Delta P = \sqrt{n+\tfrac12}\,\sqrt{n+\tfrac12} = n + \tfrac12 = 3.5$$
+
+In ordinary units this is $3.5\,\hbar$. Only $n = 0$ reaches the limit of $\tfrac12$.
+@plain
+Higher rungs swing wider and move faster. The bottom rung is the quietest a quantum system can be.
+
+@problem stretch Counting photons in laser light
+An ideal laser beam is a state with $a|\alpha\rangle = \alpha|\alpha\rangle$. Its chance of holding $n$ photons is $P_n = e^{-|\alpha|^2}|\alpha|^{2n}/n!$. For $\alpha = 2$, what is the chance of finding exactly 4 photons?
+@answer $P_4 =$ | 0.1954 | 0.002 |
+@verify exp(-4)*256/24
+@alt 0.0902~You used α = 2 as the average. The average number is |α|² = 4.
+@hint
+$|\alpha|^2 = 4$, so $|\alpha|^{2n} = 4^4 = 256$ and $4! = 24$.
+@solution
+$$P_4 = e^{-4}\,\frac{4^4}{4!} = 0.01832\times10.67 = 0.195$$
+
+To see where the formula comes from, write $|\alpha\rangle = \sum c_n|n\rangle$ and apply $a$. Matching coefficients gives $c_{n+1}\sqrt{n+1} = \alpha c_n$, so $c_n = c_0\,\alpha^n/\sqrt{n!}$. Normalizing gives $|c_0|^2 = e^{-|\alpha|^2}$.
+@plain
+Even a perfectly steady laser delivers photons at random. With an average of 4, you see exactly 4 only about a fifth of the time.

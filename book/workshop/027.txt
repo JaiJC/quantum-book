@@ -1,0 +1,160 @@
+# Using the rules
+
+The postulates are the rules of a game. Knowing the rules of chess does not make you a player. This workshop has you play: predict, measure, update and evolve, all with a single spin.
+
+A spin state is just a pair of numbers, $\begin{pmatrix}\alpha\\\beta\end{pmatrix}$, with $|\alpha|^2 + |\beta|^2 = 1$.
+
+## Derivation 1: where cos² comes from
+
+### Write the spin along a tilted axis
+
+For an axis at angle $\theta$ from the vertical, in the x–z plane, Chapter 27 gives the operator
+
+$$\sigma_\theta = \cos\theta\,\sigma_z + \sin\theta\,\sigma_x = \begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$$
+
+### Find the possible results
+
+The results are the eigenvalues, found from the determinant:
+
+$$\begin{aligned}\det(\sigma_\theta - \lambda) &= \lambda^2 - \cos^2\theta - \sin^2\theta\\[6pt] &= \lambda^2 - 1 = 0\end{aligned}$$
+
+So $\lambda = \pm1$, whatever the angle.
+
+### Find the state that gives +1 for certain
+
+We need $\cos\theta\,\alpha + \sin\theta\,\beta = \alpha$. So $\sin\theta\,\beta = (1 - \cos\theta)\,\alpha$. Now use the half-angle formulas $1 - \cos\theta = 2\sin^2\tfrac\theta2$ and $\sin\theta = 2\sin\tfrac\theta2\cos\tfrac\theta2$:
+
+$$\frac\beta\alpha = \frac{\sin(\theta/2)}{\cos(\theta/2)} \;\Rightarrow\; |{+\theta}\rangle = \begin{pmatrix}\cos\frac\theta2\\[2pt]\sin\frac\theta2\end{pmatrix}$$
+
+> The spin turns by θ in space, but the arrow of numbers turns by only half as much. "Up" and "down" are opposite in space, 180° apart, yet their number-arrows are at right angles, 90° apart.
+
+### Apply the Born rule
+
+Prepare a spin at $\alpha$ and measure along $\beta$. The amplitude is the dot product:
+
+$$\cos\tfrac\alpha2\cos\tfrac\beta2 + \sin\tfrac\alpha2\sin\tfrac\beta2 = \cos\frac{\beta-\alpha}{2}$$
+
+Square it, and you have $P(+) = \cos^2\dfrac{\beta-\alpha}{2}$.
+
+@viz basis A state (amber) and a pair of measuring axes. The red shadows are the amplitudes. Their squares always add to one. Remember that angles here are half the angles in space.
+
+## Derivation 2: the average of many measurements
+
+### From probabilities
+
+$$\langle\sigma\rangle = (+1)\,P(+) + (-1)\,P(-) = \cos^2\tfrac\theta2 - \sin^2\tfrac\theta2 = \cos\theta$$
+
+### From the sandwich formula
+
+The same answer comes from $\langle\psi|A|\psi\rangle$. In general, write $|\psi\rangle = \sum c_a|a\rangle$ in the states where $A$ has a definite value $a$. Then
+
+$$\langle\psi|A|\psi\rangle = \sum_a|c_a|^2\,a$$
+
+which is "each result times its chance, added up".
+
+> Each single spin answers only +1 or −1. Yet the average, cos θ, is exactly the shadow of an ordinary arrow. That is how the everyday, classical arrow comes out of yes-or-no answers.
+
+## Derivation 3: why evolution must be unitary
+
+### Demand that chances add up to one, always
+
+If $|\psi\rangle$ becomes $U|\psi\rangle$, its length squared becomes $\langle\psi|U^\dagger U|\psi\rangle$. This must stay 1 for every state, so
+
+$$U^\dagger U = 1$$
+
+### Check the solution of Schrödinger's equation
+
+$U = e^{-iHt/\hbar}$ has $U^\dagger = e^{+iHt/\hbar}$, because $H$ is Hermitian. The two exponents cancel, so $U^\dagger U = 1$. Undoing the evolution is always possible.
+
+? Which of the six rules is not reversible? || Measurement. After you find "up", many different starting states could have led there, so you cannot run it backwards.
+
+## Problems
+
+@problem warm Two filters
+Spins that are up along the vertical meet a filter tilted at 45° that keeps "up". What fraction gets through?
+@answer fraction | 0.854 | 0.005 |
+@verify cos(PI/8)**2
+@alt 0.5~Use half the angle: cos²(22.5°).
+@hint
+$\cos^2(45^\circ/2)$.
+@solution
+$$\cos^2 22.5^\circ = (0.9239)^2 = 0.854$$
+@plain
+For light, a polarizer at 45° passes one half. For spin the angle is halved, so 45° is a gentler test.
+
+@problem warm The average arrow
+A spin is prepared at 120° from the vertical. What is the average of many vertical measurements?
+@answer average | -0.5 | 0.005 |
+@verify cos(2*PI/3)
+@alt 0.25~That is the chance of "up". The average counts "down" as −1.
+@hint
+$\langle\sigma_z\rangle = \cos\theta$.
+@solution
+$$\cos120^\circ = -0.5$$
+
+Check: $0.25\times(+1) + 0.75\times(-1) = -0.5$.
+@plain
+Three times out of four you find "down". The average leans the same way the arrow does.
+
+@problem core Turning a spin by watching it
+Spins start "up" along the vertical. They pass nine filters, each tilted 10° more than the last, ending at 90°. Each keeps "up" along its own axis. What fraction survives all nine?
+@answer fraction | 0.934 | 0.004 |
+@verify cos(5*PI/180)**18
+@alt 0.5~That is for a single filter at 90°.
+@hint
+Each step passes $\cos^2 5^\circ$, and there are nine steps.
+@solution
+$$\left(\cos^2 5^\circ\right)^9 = (0.99240)^9 = 0.934$$
+
+One filter at 90° passes only half. With more and more steps, the fraction approaches 1.
+@plain
+You can lead a spin anywhere by asking it many small questions. It is a close cousin of the quantum Zeno effect, where repeated questions hold a state still.
+
+@problem core Mixture or superposition?
+Box A holds spins all in the state $\tfrac{1}{\sqrt2}(|{\uparrow}\rangle + |{\downarrow}\rangle)$. Box B holds half "up" and half "down" spins. You measure along $x$, at 90°. What is the chance of "up along $x$" from box A minus that from box B?
+@answer difference | 0.5 | 0.005 |
+@verify 1-0.5
+@alt 0~Along z the boxes look the same. Along x they do not.
+@hint
+The state in box A is exactly "up along x".
+@solution
+Box A: $\theta = 90^\circ$ and the filter is at $90^\circ$, so $P = 1$. Box B: each spin has $\cos^2 45^\circ = \tfrac12$. The difference is $\tfrac12$.
+@plain
+Superposition is more than "we do not know which". The two parts have a definite relationship, and the right measurement reveals it.
+
+@problem core How much does it scatter?
+A measurement gives $+1$ with chance 0.8 and $-1$ with chance 0.2. What is the spread $\Delta\sigma$?
+@answer $\Delta\sigma =$ | 0.8 | 0.008 |
+@verify sqrt(1-0.6**2)
+@hint
+$\sigma^2 = 1$ for every result, so $\langle\sigma^2\rangle = 1$.
+@solution
+$$\langle\sigma\rangle = 0.8 - 0.2 = 0.6, \qquad \Delta\sigma = \sqrt{1 - 0.36} = 0.8$$
+@plain
+The spread is zero only when the answer is certain. It is largest when the two results are equally likely.
+
+@problem core A spin in a magnet
+A spin starts "up along $x$" and a vertical field turns it steadily about the vertical. When it has turned through 60°, what is the chance of finding it "up along $x$"?
+@answer $P =$ | 0.75 | 0.005 |
+@verify cos(PI/6)**2
+@alt 0.25~That is the chance of "down along x".
+@hint
+The angle between the spin's direction and $x$ is now 60°. Use the same cos² rule.
+@solution
+$$P = \cos^2\frac{60^\circ}{2} = \cos^2 30^\circ = 0.75$$
+@plain
+Watch this chance rise and fall and you have a clock. Atomic clocks and MRI scanners both rely on it.
+
+@problem stretch Two spins, one answer each
+Two spins are both prepared "up along $x$", independently. You measure both along the vertical. What is the chance that they disagree?
+@answer $P =$ | 0.5 | 0.005 |
+@verify 0.25+0.25
+@alt 0.25~There are two ways to disagree.
+@hint
+The state is the product $\tfrac{1}{\sqrt2}(|{\uparrow}\rangle + |{\downarrow}\rangle)\otimes\tfrac{1}{\sqrt2}(|{\uparrow}\rangle + |{\downarrow}\rangle)$. Multiply it out.
+@solution
+$$\tfrac12\left(|{\uparrow\uparrow}\rangle + |{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle + |{\downarrow\downarrow}\rangle\right)$$
+
+Each has probability $\tfrac14$. The two that disagree add up to $\tfrac12$.
+@plain
+Independent spins behave like two separate coins. Remove two of the four terms and you get an entangled state, where knowing one coin tells you the other.

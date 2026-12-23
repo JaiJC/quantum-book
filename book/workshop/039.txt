@@ -1,0 +1,176 @@
+# Angular momentum from three lines of algebra
+
+Almost everything about angular momentum follows from three commutators. You will find the allowed values, the size of each step, and why some particles must turn round twice to get back to the start.
+
+You need commutators, $[A,B] = AB - BA$, and the ladder idea of Chapter 36.
+
+## Derivation 1: the ladder
+
+### Write down the only input
+
+$$[J_x,J_y] = i\hbar J_z, \quad [J_y,J_z] = i\hbar J_x, \quad [J_z,J_x] = i\hbar J_y$$
+
+These say that turning about $x$ then $y$ is not the same as $y$ then $x$. Try it with a book.
+
+### Find something that commutes with everything
+
+$J^2 = J_x^2 + J_y^2 + J_z^2$ commutes with each component. For example,
+
+$$\begin{aligned}[J_x^2,J_z] &= J_x[J_x,J_z] + [J_x,J_z]J_x\\[4pt] &= -i\hbar(J_xJ_y + J_yJ_x)\end{aligned}$$
+
+and $[J_y^2,J_z]$ gives the same with a plus sign. They cancel. So a state can have a definite $J^2$ and a definite $J_z$ at once.
+
+### Build the ladder operators
+
+Let $J_\pm = J_x\pm iJ_y$. Then
+
+$$[J_z,J_\pm] = \pm\hbar J_\pm$$
+
+### See what they do
+
+Suppose $J_z|m\rangle = m\hbar|m\rangle$. Then
+
+$$J_z\left(J_+|m\rangle\right) = (J_+J_z + \hbar J_+)|m\rangle = (m+1)\hbar\left(J_+|m\rangle\right)$$
+
+So $J_+$ moves up one rung and $J_-$ moves down one.
+
+> The rungs are always exactly ħ apart. Nothing about the size or shape of the object was used.
+
+### Find where it stops
+
+The shadow cannot be longer than the arrow, since $J^2 - J_z^2 = J_x^2 + J_y^2$ cannot be negative. So there is a top rung, $m = j$, where $J_+|j\rangle = 0$. A little algebra gives
+
+$$J_-J_+ = J^2 - J_z^2 - \hbar J_z$$
+
+Apply it to the top rung. The left side is zero, so
+
+$$J^2 = \hbar^2(j^2 + j) = \hbar^2j(j+1)$$
+
+### Count the rungs
+
+By the same argument, the bottom rung is $m = -j$. You get from $-j$ to $j$ in whole steps, so $2j$ is a whole number:
+
+$$j = 0, \tfrac12, 1, \tfrac32, 2, \dots$$
+
+@viz cone Each arrow has the same length but a different shadow on the vertical axis. No arrow ever points straight up.
+
+> We never asked for halves. The algebra offered them, and nature took up the offer: electrons, protons and neutrons all have j = ½.
+
+## Derivation 2: how big each step is
+
+### Measure the length of the new state
+
+$J_+|m\rangle = c\,|m+1\rangle$ for some number $c$. The length squared of the left side is
+
+$$|c|^2 = \langle m|J_-J_+|m\rangle = \hbar^2\left[j(j+1) - m^2 - m\right]$$
+
+So $c = \hbar\sqrt{j(j+1) - m(m+1)}$, and it is zero at the top, as it must be. For $J_-$, change $m(m+1)$ to $m(m-1)$.
+
+### Build a matrix
+
+For $j = \tfrac12$, $c = \hbar$. Using $J_x = \tfrac12(J_+ + J_-)$,
+
+$$J_x = \frac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+
+The Pauli matrix $\sigma_x$ appears without anyone guessing it.
+
+## Derivation 3: turning by a full circle
+
+### Turn a state
+
+Turning by $\alpha$ about the $z$ axis multiplies $|m\rangle$ by $e^{-im\alpha}$. That follows from $e^{-i\alpha J_z/\hbar}$, just as $e^{-iHt/\hbar}$ moves a state in time.
+
+### Go all the way round
+
+With $\alpha = 2\pi$ the factor is $e^{-2\pi im}$. For whole $m$ this is 1. For half-whole $m$ it is $-1$.
+
+? If the whole state is multiplied by −1, can you tell? || Not on its own. But split a beam, turn one half by 360° and recombine it, and the interference pattern shifts. This was seen with neutrons in 1975.
+
+## Problems
+
+@problem warm How many rungs?
+A particle has $j = \tfrac52$. How many values of $J_z$ are possible?
+@answer number | 6 | 0.1 |
+@verify 2*2.5+1
+@alt 5~Count both ends: 2j + 1.
+@hint
+From $-\tfrac52$ to $\tfrac52$ in steps of one.
+@solution
+$-\tfrac52,-\tfrac32,-\tfrac12,\tfrac12,\tfrac32,\tfrac52$: six values.
+@plain
+A Stern–Gerlach magnet would split a beam of such particles into six spots. Counting spots is how you measure j.
+
+@problem warm The tightest cone
+For $j = 1$, what is the angle between the arrow with $m = 1$ and the vertical axis, in degrees?
+@answer angle | 45 | 0.4 | °
+@verify acos(1/sqrt(2))*180/PI
+@hint
+$\cos\theta = \dfrac{m}{\sqrt{j(j+1)}}$.
+@solution
+$$\cos\theta = \frac{1}{\sqrt2} \;\Rightarrow\; \theta = 45^\circ$$
+@plain
+If it pointed straight up, both sideways components would be exactly zero. The commutators do not allow that.
+
+@problem core Stepping down
+For $j = 2$, $J_-|2,1\rangle = c\,\hbar\,|2,0\rangle$. What is $c$?
+@answer $c =$ | 2.449 | 0.015 |
+@verify sqrt(6)
+@alt 2~That is the step from m = 2 to m = 1.
+@hint
+$c = \sqrt{j(j+1) - m(m-1)}$ with $m = 1$.
+@solution
+$$c = \sqrt{6 - 0} = 2.449$$
+
+The four steps down from $m = 2$ are $2, \sqrt6, \sqrt6, 2$.
+@plain
+The steps are largest in the middle of the ladder. These numbers decide how bright different spectral lines are.
+
+@problem core The sideways part
+For the state $|j = 1, m = 0\rangle$, what is $\langle J_x^2\rangle$, in units of $\hbar^2$?
+@answer $\langle J_x^2\rangle =$ | 1 | 0.01 | ħ²
+@verify (1*2-0)/2
+@alt 2~That is J² altogether. It is shared between x and y.
+@hint
+$\langle J_x^2\rangle + \langle J_y^2\rangle = \langle J^2\rangle - \langle J_z^2\rangle$, and the two are equal by symmetry.
+@solution
+$$\langle J_x^2\rangle = \tfrac12\left(1\times2 - 0\right) = 1$$
+@plain
+A zero shadow on z does not mean there is no spin. All of it lies sideways, in no particular direction.
+
+@problem core Check the uncertainty principle
+For angular momentum, $\Delta J_x\,\Delta J_y\ge\tfrac\hbar2|\langle J_z\rangle|$. For the state $|2,2\rangle$, what is $\Delta J_x\,\Delta J_y$ divided by that limit?
+@answer ratio | 1 | 0.01 |
+@verify ((6-4)/2)/(0.5*2)
+@hint
+$\langle J_x\rangle = 0$ and $\langle J_x^2\rangle = \tfrac12(6 - 4) = 1$, in units of $\hbar^2$.
+@solution
+$$\Delta J_x\,\Delta J_y = 1\cdot1 = 1, \qquad \tfrac12\times2 = 1$$
+
+The ratio is exactly 1.
+@plain
+The top rung is as arrow-like as nature allows. For very large j the cone becomes a needle, and you have an ordinary spinning top.
+
+@problem core The turning Earth
+The Earth's spin is $5.86\times10^{33}$ J s. What is the power of ten of its $j$? Give $\log_{10}j$.
+@answer $\log_{10}j =$ | 67.74 | 0.05 |
+@verify log10(5.86e33/hbar)
+@hint
+$j\approx J/\hbar$.
+@solution
+$$j = \frac{5.86\times10^{33}}{1.055\times10^{-34}} = 5.56\times10^{67}$$
+@plain
+With so many rungs, nobody could notice that they are separate steps. Classical physics is the view from very far up the ladder.
+
+@problem stretch A quarter turn, twice as slow
+A spin-½ state is turned by 90° about the $x$ axis, four times in a row. By what number has the state been multiplied at the end?
+@answer factor | -1 | 0.01 |
+@verify cos(PI)
+@alt 1~That would be right for whole-number spin.
+@hint
+For spin ½, a turn by $\alpha$ about $x$ is $\cos\tfrac\alpha2 - i\sigma_x\sin\tfrac\alpha2$. Put $\alpha = 360^\circ$.
+@solution
+$$\cos180^\circ - i\sigma_x\sin180^\circ = -1$$
+
+To derive the formula, expand $e^{-i\alpha\sigma_x/2}$ in powers and use $\sigma_x^2 = 1$: the even powers make a cosine and the odd ones make a sine.
+@plain
+After eight quarter turns, 720°, the state is truly back. Hold a full mug on your palm and turn it under your arm: your arm is only untwisted after two whole turns.

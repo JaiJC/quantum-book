@@ -1,0 +1,156 @@
+# Any pull towards a centre
+
+Atoms, nuclei and quantum dots share one feature: the force depends only on distance from the middle. You will split such a problem into a "which way" part, solved once for all of them, and a "how far" part.
+
+You need spherical coordinates: distance $r$, angle $\theta$ down from the vertical, angle $\phi$ around it.
+
+## Derivation 1: splitting off the directions
+
+### Write the kinetic energy in two parts
+
+In spherical coordinates the kinetic energy has a part that moves outwards and a part that goes round:
+
+$$-\frac{\hbar^2}{2m}\nabla^2\psi = -\frac{\hbar^2}{2m}\frac1r\frac{\partial^2(r\psi)}{\partial r^2} + \frac{\hat L^2}{2mr^2}\,\psi$$
+
+This has the same shape as the classical $\dfrac{p_r^2}{2m} + \dfrac{L^2}{2mr^2}$.
+
+### Try a product
+
+Let $\psi = R(r)\,Y(\theta,\phi)$. The potential does not touch the angles, so all the angle dependence sits in $\hat L^2Y$. It works if $Y$ is an eigenfunction:
+
+$$\hat L^2Y = \hbar^2\ell(\ell+1)\,Y$$
+
+### Go round once
+
+The $\phi$ part is $e^{im\phi}$. After a full circle you are back at the same point, so $e^{2\pi im} = 1$ and $m$ is a whole number. The $\theta$ part stays finite at both poles only if $\ell$ is a whole number with $\ell\ge|m|$.
+
+@viz ylm How likely each direction is, measured from the middle. The number of cones where the particle is never found is $\ell - |m|$.
+
+> Every central problem has the same catalogue of directions. Learn s, p, d and f once, and they serve hydrogen, sodium, nuclei and quantum dots alike.
+
+## Derivation 2: the distance part becomes a line
+
+### Use the clever variable
+
+Set $u(r) = rR(r)$. Since $\dfrac1r\dfrac{d^2(rR)}{dr^2} = \dfrac{u''}{r}$, multiplying the whole equation by $r$ leaves
+
+$$-\frac{\hbar^2}{2m}u'' + \left[V + \frac{\hbar^2\ell(\ell+1)}{2mr^2}\right]u = Eu$$
+
+It looks exactly like a particle on a line.
+
+### Read what u means
+
+The chance of being between $r$ and $r + dr$, in any direction, is $|R|^2r^2dr = |u|^2dr$. So $u$ really is the wavefunction for distance.
+
+### Find what happens at the centre
+
+$R$ must be finite there, so $u(0) = 0$. For small $r$ the ℓ-term wins, and trying $u = r^s$ gives $s(s-1) = \ell(\ell+1)$, so $s = \ell+1$. The wave starts as $R\sim r^\ell$.
+
+> Anything with angular momentum is flung away from the centre. Only ℓ = 0 waves are found at the middle itself.
+
+## Derivation 3: a ball with hard walls
+
+### Take ℓ = 0
+
+Inside a sphere of radius $a$ with $V = 0$, the equation is $u'' = -k^2u$ with $u(0) = 0$ and $u(a) = 0$. That is a box!
+
+$$u = \sin\frac{n\pi r}{a}, \qquad E_n = \frac{\hbar^2\pi^2n^2}{2ma^2}$$
+
+### Take ℓ = 1
+
+The solution that behaves at the centre is
+
+$$u = \frac{\sin kr}{kr} - \cos kr$$
+
+It vanishes at the wall when $\tan ka = ka$. The first solution is $ka = 4.4934$, compared with $\pi$ for $\ell = 0$.
+
+? Which has more energy, the lowest ℓ = 1 state or the second ℓ = 0 state? || The second ℓ = 0 state: ka = 2π = 6.28, against 4.49 for ℓ = 1.
+
+## Problems
+
+@problem warm Counting directions
+How many different states have $\ell = 3$ (ignoring spin)?
+@answer number | 7 | 0.1 |
+@verify 2*3+1
+@hint
+$m$ runs from $-\ell$ to $\ell$.
+@solution
+$m = -3,-2,-1,0,1,2,3$: seven states, $2\ell + 1$.
+@plain
+With two spin states each, an f shell holds 14 electrons. That is why the rare-earth row of the periodic table is 14 elements long.
+
+@problem warm The size of the spin
+For $\ell = 2$, how long is the angular momentum arrow, in units of $\hbar$?
+@answer length | 2.449 | 0.015 | ħ
+@verify sqrt(6)
+@alt 2~That is the largest shadow on the z axis. The arrow itself is longer.
+@hint
+$\sqrt{\ell(\ell+1)}$.
+@solution
+$$\sqrt{2\times3} = 2.449$$
+@plain
+The arrow is always a little longer than its longest shadow, so it can never point exactly along the axis.
+
+@problem core A quantum dot
+An electron with effective mass $0.13\,m_e$ is trapped in a tiny sphere of radius 2.5 nm. What is its lowest energy, in eV?
+@answer $E_1 =$ | 0.463 | 0.005 | eV
+@verify box/(0.13*6.25)
+@hint
+$E = \dfrac{h^2}{8ma^2}$, the same as a line of length $a$. For a free electron and 1 nm this is 0.376 eV.
+@solution
+$$E = \frac{0.376}{0.13\times(2.5)^2} = 0.463\ \text{eV}$$
+@plain
+Shrink the dot and this energy rises, so its glow turns from red to blue. The screens of some televisions use exactly this.
+
+@problem core The next level up
+In the same kind of sphere, what is the energy of the lowest $\ell = 1$ state divided by the lowest $\ell = 0$ state?
+@answer ratio | 2.046 | 0.01 |
+@verify (4.493409/PI)**2
+@alt 4~That is the second ℓ = 0 state.
+@hint
+$E\propto(ka)^2$, with $ka = 4.4934$ and $\pi$.
+@solution
+$$\left(\frac{4.4934}{3.1416}\right)^2 = 2.046$$
+@plain
+Going round costs energy, but less than adding another ripple outwards.
+
+@problem core The lonely direction
+For $Y\propto\cos\theta$ ($\ell = 1$, $m = 0$), what is the probability of finding the particle within 60° of the vertical axis, counting both ends?
+@answer $P =$ | 0.875 | 0.006 |
+@verify 1-0.5**3
+@hint
+With $c = \cos\theta$, $P = \dfrac{\int c^2dc}{\int_{-1}^1c^2dc}$ over $|c|>\tfrac12$. The $\sin\theta$ of the area element has become $dc$.
+@solution
+$$P = \frac{2\int_{1/2}^1c^2dc}{2\int_0^1c^2dc} = 1 - \left(\tfrac12\right)^3 = 0.875$$
+
+Those two cones cover only half of all directions.
+@plain
+A p orbital is strongly lined up with its axis. That is why bonds point in definite directions and molecules have shapes.
+
+@problem core How high is the wall?
+An electron with $\ell = 1$ is 0.1 nm from a nucleus. How big is the centrifugal term, in eV? Use $\hbar^2/2m_e = 0.0381$ eV nm².
+@answer energy | 7.62 | 0.08 | eV
+@verify 2*hbar**2/(2*me*1e-20)/e
+@alt 3.81~ℓ(ℓ+1) = 2.
+@hint
+$\dfrac{\hbar^2\ell(\ell+1)}{2mr^2}$.
+@solution
+$$\frac{0.0381\times2}{0.01} = 7.62\ \text{eV}$$
+
+At 0.01 nm it would be 762 eV.
+@plain
+This steep wall keeps p, d and f electrons away from the nucleus. In a big atom it is why s electrons feel the strongest pull.
+
+@problem stretch Can a shallow ball hold anything?
+On a line, any dip at all holds a particle. In three dimensions, a ball-shaped well of radius $a$ and depth $V_0$ must satisfy $\sqrt{2mV_0}\,a/\hbar>\pi/2$. For an electron and $a = 0.2$ nm, what is the smallest depth, in eV?
+@answer $V_0 =$ | 2.35 | 0.03 | eV
+@verify box/4/0.04
+@alt 9.40~The condition has π/2, not π.
+@hint
+$V_0 = \dfrac{\pi^2}{4}\cdot\dfrac{\hbar^2}{2ma^2}$, which is one quarter of $\dfrac{0.376}{a^2}$.
+@solution
+$$V_0 = \frac14\times\frac{0.376}{0.04} = 2.35\ \text{eV}$$
+
+Why $\pi/2$: inside, $u = \sin kr$ starts at zero. To join a wave that dies away outside, it must have turned over, so $ka$ must pass $\pi/2$.
+@plain
+The rule u(0) = 0 makes a ball like half of a line well that is allowed only the odd states. A weak attraction in 3D may hold nothing, which is why two neutrons do not stick together.

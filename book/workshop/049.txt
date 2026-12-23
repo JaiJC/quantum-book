@@ -1,0 +1,173 @@
+# States you do not fully know
+
+A wavefunction describes a system you know completely. Real systems are noisy, warm, or part of something larger. The density matrix handles them all, and it is less frightening than its name.
+
+You need matrix multiplication and the *trace*, which is just the sum of the diagonal numbers. One fact is used all the time: $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.
+
+## Derivation 1: why a matrix?
+
+### Average over your ignorance
+
+A source gives state $|\psi_1\rangle$ with probability $p_1$, state $|\psi_2\rangle$ with $p_2$, and so on. The average of a measurement $A$ is the average of the averages:
+
+$$\langle A\rangle = \sum_ip_i\,\langle\psi_i|A|\psi_i\rangle$$
+
+### Rewrite each term as a trace
+
+A single number equals its own trace, so we may turn the factors round:
+
+$$\langle\psi|A|\psi\rangle = \mathrm{Tr}\left(\langle\psi|A|\psi\rangle\right) = \mathrm{Tr}\left(|\psi\rangle\langle\psi|\,A\right)$$
+
+### Collect everything about the source
+
+$$\langle A\rangle = \mathrm{Tr}(\rho A), \qquad \rho = \sum_ip_i\,|\psi_i\rangle\langle\psi_i|$$
+
+> All that the source can ever tell you is packed in ρ. Two sources with the same ρ cannot be told apart by any experiment, even if they work in different ways.
+
+### See what the numbers mean
+
+For a single state $\alpha|0\rangle + \beta|1\rangle$,
+
+$$\rho = \begin{pmatrix}|\alpha|^2&\alpha\beta^*\\\alpha^*\beta&|\beta|^2\end{pmatrix}$$
+
+The diagonal holds the probabilities. The off-diagonal numbers, the *coherences*, hold the ability to interfere.
+
+## Derivation 2: the Bloch ball
+
+### Write ρ with Pauli matrices
+
+Any 2×2 Hermitian matrix with trace 1 has the form
+
+$$\rho = \tfrac12\left(1 + \mathbf r\cdot\boldsymbol\sigma\right)$$
+
+for some arrow $\mathbf r$. Its components are the averages: $r_x = \langle\sigma_x\rangle$, and so on.
+
+### Mix two states
+
+The formula is a straight line in $\mathbf r$. So if you mix two states, you average their arrows.
+
+@viz mix Two pure states on the surface and their mixture inside. Mix two opposite arrows equally and nothing is left.
+
+### Measure how pure it is
+
+Multiply out, using $(\mathbf r\cdot\boldsymbol\sigma)^2 = r^2$ and the fact that Pauli matrices have no trace:
+
+$$\mathrm{Tr}\,\rho^2 = \tfrac12\left(1 + r^2\right)$$
+
+A pure state has $r = 1$ and purity 1. The centre has purity ½ and knows nothing.
+
+> Pure states live on the skin of the ball. Every bit of noise pulls you inwards.
+
+## Derivation 3: throwing away half
+
+### Ask only about Alice
+
+Alice and Bob share $|\Psi\rangle = \sum c_{ab}|a\rangle|b\rangle$. For a measurement on Alice's side alone, the states of Bob must match on both sides:
+
+$$\langle A\rangle = \sum_{a,a'}\Big(\sum_bc_{ab}\,c^*_{a'b}\Big)\langle a'|A|a\rangle$$
+
+### Read off her matrix
+
+The bracket is her density matrix, $\rho_A$. Adding up over $b$ is called the *partial trace*.
+
+### Try it on an entangled pair
+
+For $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$, the only non-zero numbers are $c_{00} = c_{11} = \tfrac{1}{\sqrt2}$. So
+
+$$\rho_A = \begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$$
+
+The pair is in a perfectly definite state. Alice's half on its own is complete noise.
+
+> It is like a book torn in half lengthways. Each half is nonsense. The story is in how they fit together.
+
+? Alice has the matrix ½·1. Can she tell whether her particle is half of an entangled pair or came from a random coin toss? || No. Every measurement she makes alone gives the same results in both cases.
+
+## Problems
+
+@problem warm Which box?
+Source A sends $|0\rangle$ or $|1\rangle$ at random. Source B sends $|+\rangle$ or $|-\rangle$ at random. What is the off-diagonal number of $\rho$ for source B?
+@answer number | 0 | 0.005 |
+@verify 0.5*0.5+0.5*(-0.5)
+@hint
+$|+\rangle\langle+|$ has $\tfrac12$ off the diagonal and $|-\rangle\langle-|$ has $-\tfrac12$.
+@solution
+$$\tfrac12\cdot\tfrac12 + \tfrac12\cdot\left(-\tfrac12\right) = 0$$
+
+So both sources have $\rho = \tfrac12\mathbb 1$.
+@plain
+The two machines work differently, but no experiment on the particles can tell you which is which.
+
+@problem warm Reading an average
+$\rho = \begin{pmatrix}0.7&0.2\\0.2&0.3\end{pmatrix}$. What is $\langle\sigma_x\rangle$?
+@answer $\langle\sigma_x\rangle =$ | 0.4 | 0.004 |
+@verify 0.2+0.2
+@alt 0.2~Add both off-diagonal numbers.
+@hint
+$\mathrm{Tr}(\rho\sigma_x)$ is the sum of the two off-diagonal entries.
+@solution
+$$\mathrm{Tr}\left[\begin{pmatrix}0.7&0.2\\0.2&0.3\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\right] = 0.2 + 0.2 = 0.4$$
+
+In the same way $\langle\sigma_z\rangle = 0.7 - 0.3 = 0.4$.
+@plain
+Three averages pin down the whole matrix. Laboratories find an unknown qubit this way and call it tomography.
+
+@problem core How pure is it?
+What is the purity of the state in the last problem?
+@answer purity | 0.66 | 0.005 |
+@verify 0.5*(1+0.16+0.16)
+@hint
+$r^2 = 0.4^2 + 0.4^2$.
+@solution
+$$\tfrac12(1 + 0.32) = 0.66$$
+
+Check directly: $0.7^2 + 0.3^2 + 2\times0.2^2 = 0.66$.
+@plain
+For a qubit the scale runs from ½ to 1, so this one is badly blurred.
+
+@problem core A mixture of tilted spins
+Half of the spins point along $z$ and half along $x$. How long is the Bloch arrow of the mixture?
+@answer length | 0.707 | 0.005 |
+@verify sqrt(0.5)
+@alt 1~That would be a pure state. Average the two arrows.
+@hint
+Average $(0,0,1)$ and $(1,0,0)$.
+@solution
+$$\mathbf r = \left(\tfrac12, 0, \tfrac12\right), \qquad |\mathbf r| = \sqrt{\tfrac14 + \tfrac14} = 0.707$$
+@plain
+The average lies on the straight line between the tips, which cuts through the inside of the ball.
+
+@problem core A spin in warm water
+At temperature $T$, a proton spin has $r = \tanh\dfrac{hf}{2k_BT}$. In a 128 MHz scanner at 310 K, how many extra spins per million point along the field?
+@answer extra | 9.9 | 0.1 | per million
+@verify tanh(h*128e6/(2*kB*310))*1e6
+@hint
+$hf/2k_BT$ is tiny, so $\tanh x\approx x$.
+@solution
+$$\frac{6.626\times10^{-34}\times1.28\times10^8}{2\times1.381\times10^{-23}\times310} = 9.9\times10^{-6}$$
+@plain
+MRI works with a surplus of ten in a million. It works because you contain an enormous number of protons.
+
+@problem core Half of a lopsided pair
+Alice and Bob share $\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$. What is the purity of Alice's state?
+@answer purity | 0.68 | 0.005 |
+@verify 0.64+0.04
+@hint
+$\rho_A = \mathrm{diag}(0.8, 0.2)$.
+@solution
+$$0.8^2 + 0.2^2 = 0.68$$
+@plain
+The purity of one half tells you how strongly the halves are entangled. Purity 1 means they are not entangled at all.
+
+@problem stretch The best guess
+You receive $|0\rangle$ or $|+\rangle$, each with probability ½. The best possible measurement identifies the state with probability $\tfrac12\left(1 + \tfrac12|\mathbf r_1 - \mathbf r_2|\right)$. What is it?
+@answer $P =$ | 0.854 | 0.005 |
+@verify 0.5*(1+sqrt(2)/2)
+@alt 0.75~That is for measuring in the 0/1 basis. You can do better at a slant.
+@hint
+The arrows are $(0,0,1)$ and $(1,0,0)$. The distance between the tips is $\sqrt2$.
+@solution
+$$\tfrac12\left(1 + \frac{\sqrt2}{2}\right) = 0.854$$
+
+To see why: for a measurement along $\mathbf n$, you are right with probability $\tfrac12 + \tfrac14\mathbf n\cdot(\mathbf r_1 - \mathbf r_2)$. That is largest when $\mathbf n$ points along the difference.
+@plain
+States that are not perpendicular can never be told apart for certain. Quantum cryptography is built on that failure.
