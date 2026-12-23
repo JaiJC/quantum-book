@@ -1,0 +1,243 @@
+# Proving the uncertainty principle
+
+You will prove $\Delta x\,\Delta p \ge \hbar/2$ from scratch, find the one shape that reaches the limit, and use the result to work out the size of an atom.
+
+The proof looks grand, but it rests on one fact about arrows: the shadow of an arrow is never longer than the arrow.
+
+## Derivation 1: the shadow rule
+
+### Picture two arrows
+
+For arrows $f$ and $g$ with an angle $\theta$ between them, $f\cdot g = |f||g|\cos\theta$. Since $\cos\theta$ is never bigger than 1 in size,
+
+$$|f|^2\,|g|^2 \ge |f\cdot g|^2$$
+
+@viz cauchy The red bar is the shadow that $g$ casts on $f$. Change the angle. The two sides are equal only when the arrows lie along the same line.
+
+### Prove it for wavefunctions too
+
+Wavefunctions behave like arrows with infinitely many components, and their "dot product" is $\langle f|g\rangle = \int f^*g\,dx$. We should not trust a picture in infinite dimensions, so here is a proof that needs no picture.
+
+Take the part of $g$ that is left after removing its shadow on $f$:
+
+$$|h\rangle = |g\rangle - \frac{\langle f|g\rangle}{\langle f|f\rangle}\,|f\rangle$$
+
+The length squared of anything is zero or more, so $\langle h|h\rangle \ge 0$. Multiply it out. Three of the terms are the same size, one with a plus sign and two with a minus:
+
+$$\langle h|h\rangle = \langle g|g\rangle - \frac{|\langle f|g\rangle|^2}{\langle f|f\rangle} \ge 0$$
+
+Rearranged, this is the **Cauchy–Schwarz inequality**:
+
+$$\langle f|f\rangle\,\langle g|g\rangle \ge |\langle f|g\rangle|^2$$
+
+> Take away the shadow and something is left over. That leftover has a length, and lengths are never negative. That is the entire proof.
+
+## Derivation 2: from arrows to uncertainty
+
+### Turn spreads into lengths
+
+Let $A$ and $B$ be two measurable quantities, with averages $\langle A\rangle$ and $\langle B\rangle$. Define
+
+$$|f\rangle = \left(A - \langle A\rangle\right)|\psi\rangle, \qquad |g\rangle = \left(B - \langle B\rangle\right)|\psi\rangle$$
+
+The length squared of $|f\rangle$ is the average of $(A - \langle A\rangle)^2$, which is exactly the spread squared:
+
+$$\langle f|f\rangle = \langle(A - \langle A\rangle)^2\rangle = \Delta A^2, \qquad \langle g|g\rangle = \Delta B^2$$
+
+We used that $A$ is Hermitian, so it can move from one side of the bracket to the other.
+
+> "Subtract the average, then measure the typical size of what is left" is the definition of a spread. We have just drawn it as an arrow.
+
+### Apply the shadow rule
+
+$$\Delta A^2\,\Delta B^2 \ge |\langle f|g\rangle|^2$$
+
+### Keep only the imaginary part
+
+$\langle f|g\rangle$ is a complex number $z$. Its size squared is $(\mathrm{Re}\,z)^2 + (\mathrm{Im}\,z)^2$, which is at least $(\mathrm{Im}\,z)^2$. And the imaginary part is
+
+$$\mathrm{Im}\,z = \frac{z - z^*}{2i} = \frac{\langle f|g\rangle - \langle g|f\rangle}{2i}$$
+
+### Watch the averages drop out
+
+Multiply out both brackets. The averages are plain numbers, so they appear identically in both and cancel in the subtraction:
+
+$$\langle f|g\rangle - \langle g|f\rangle = \langle AB\rangle - \langle BA\rangle = \langle[A,B]\rangle$$
+
+### Put it together
+
+$$\Delta A\,\Delta B \ge \frac12\left|\langle[A,B]\rangle\right|$$
+
+This is Robertson's relation. For position and momentum, $[\hat x,\hat p] = i\hbar$ (Chapter 29), so
+
+$$\Delta x\,\Delta p \ge \frac{\hbar}{2}$$
+
+? Where in this proof did anyone disturb the particle by measuring it? || Nowhere. We used only the state |ψ⟩ and the fact that the operators do not commute. The limit is a property of the state itself.
+
+## Derivation 3: the shape that reaches the limit
+
+### Find when nothing was lost
+
+We threw away two things: the leftover arrow $|h\rangle$ and the real part of $z$. To lose nothing, $|g\rangle$ must be a multiple of $|f\rangle$, and that multiple must be purely imaginary: $|g\rangle = i\lambda|f\rangle$ with $\lambda$ real.
+
+### Write it as an equation
+
+Choose a particle with $\langle x\rangle = 0$ and $\langle p\rangle = 0$. Then $\hat p\,\psi = i\lambda\,\hat x\,\psi$ becomes
+
+$$-i\hbar\,\psi' = i\lambda x\,\psi \;\Rightarrow\; \psi' = -\frac{\lambda}{\hbar}\,x\,\psi$$
+
+### Solve it
+
+Separate the variables: $\psi'/\psi = -\lambda x/\hbar$. Integrating gives $\ln\psi = -\lambda x^2/2\hbar + \text{constant}$, so
+
+$$\psi(x) \propto e^{-\lambda x^2/2\hbar}$$
+
+This is a Gaussian, the bell curve. We need $\lambda > 0$ so that it fades away at large distances.
+
+> The equation says: the further out you are, the faster the curve falls, in exact proportion. Only a bell curve does that.
+
+## Derivation 4: why atoms have a size
+
+This is an estimate and not a proof, but it is one of the most useful estimates in physics.
+
+### Say what squeezing costs
+
+Hold an electron within a distance $r$ of a proton. Its momentum is then typically at least about $\hbar/r$. The energy of that motion is $p^2/2m = \hbar^2/2mr^2$.
+
+### Add the attraction
+
+$$E(r) = \frac{\hbar^2}{2mr^2} - \frac{e^2}{4\pi\varepsilon_0 r}$$
+
+@viz squeeze Faint: the cost of squeezing. Red: the reward for being close. Amber: the total. Slide the size and find the bottom.
+
+### Find the bottom of the curve
+
+At the lowest point the slope is zero:
+
+$$\frac{dE}{dr} = -\frac{\hbar^2}{mr^3} + \frac{e^2}{4\pi\varepsilon_0r^2} = 0 \;\Rightarrow\; r = \frac{4\pi\varepsilon_0\hbar^2}{me^2} = 0.529\ \text{Å}$$
+
+### Put it back
+
+At this radius the attraction is exactly twice the size of the motion energy, and the total is
+
+$$E = -\frac{\hbar^2}{2mr^2} = -13.6\ \text{eV}$$
+
+The exact match with the true answer is partly luck: we chose "about $\hbar/r$" when a different factor near one was equally reasonable. The method reliably gives the right *scale*. Chapter 38 gets the exact number honestly.
+
+> Close in, the electron would gain energy from the attraction but would have to move much faster. Far out, it gives up the attraction. The atom settles at the best compromise.
+
+## Problems
+
+@problem warm Trapped in an atom
+An electron's position is known to within $\Delta x = 0.1$ nm. What is the smallest possible $\Delta p$, in units of $10^{-25}$ kg m/s?
+@answer $\Delta p =$ | 5.27 | 0.04 | × 10⁻²⁵ kg m/s
+@verify hbar/(2*1e-10)/1e-25
+@alt 10.5~You left out the ½ in ħ/2.
+@hint
+$\Delta p \ge \hbar/(2\Delta x)$ with $\Delta x = 10^{-10}$ m.
+@solution
+$$\Delta p = \frac{1.055\times10^{-34}}{2\times10^{-10}} = 5.27\times10^{-25}\ \text{kg m/s}$$
+
+Dividing by the electron's mass gives a spread of speeds of about 580 km/s.
+@plain
+An electron kept inside an atom cannot be slow. A range of speeds of hundreds of kilometres a second is built in.
+
+@problem warm Why you never notice
+A dust grain of mass $10^{-9}$ kg is located to within one micrometre. What is the smallest spread in its speed, in units of $10^{-20}$ m/s?
+@answer $\Delta v =$ | 5.27 | 0.04 | × 10⁻²⁰ m/s
+@verify hbar/(2*1e-6*1e-9)/1e-20
+@hint
+$\Delta v = \Delta p/m = \hbar/(2m\,\Delta x)$.
+@solution
+$$\Delta v = \frac{1.055\times10^{-34}}{2\times10^{-9}\times10^{-6}} = 5.27\times10^{-20}\ \text{m/s}$$
+
+At that speed the grain would need about 60 years to cross the width of a single atom.
+@plain
+The principle applies to dust, cars and planets. The effect is there, and it is far too small to matter.
+
+@problem core The energy cost of confinement
+Use $\Delta x = 0.1$ nm and the smallest $\Delta p$ to find the least average kinetic energy $\Delta p^2/2m$ of the electron, in eV. You may use $\hbar^2/2m = 0.0381\ \text{eV nm}^2$.
+@answer $E =$ | 0.952 | 0.01 | eV
+@verify hbar**2/(2*me)/(4*1e-20)/e
+@alt 3.81~You used Δp = ħ/Δx. The smallest value is half of that, so the energy is a quarter.
+@hint
+$\dfrac{\Delta p^2}{2m} = \dfrac{\hbar^2}{2m}\cdot\dfrac{1}{4\Delta x^2}$.
+@solution
+$$E = \frac{0.0381}{4\times(0.1)^2} = \frac{0.0381}{0.04} = 0.952\ \text{eV}$$
+
+If the electron is at rest on average, $\langle p^2\rangle = \Delta p^2$, so this really is the lowest average kinetic energy for that spread.
+@plain
+Atoms and molecules involve energies of a few eV because they are a few tenths of a nanometre across. Size sets the energy scale.
+
+@problem core How close does a box get?
+The ground state of a box has $\Delta x = 0.1808\,L$. Its average momentum is zero and $\langle p^2\rangle = (\pi\hbar/L)^2$. Find $\Delta x\,\Delta p$ in units of $\hbar$.
+@answer $\Delta x\,\Delta p/\hbar =$ | 0.568 | 0.003 |
+@verify sqrt(1/12-1/(2*PI*PI))*PI
+@hint
+With $\langle p\rangle = 0$, $\Delta p = \sqrt{\langle p^2\rangle} = \pi\hbar/L$.
+@solution
+$$\Delta x\,\Delta p = 0.1808\,L\times\frac{\pi\hbar}{L} = 0.568\,\hbar$$
+
+This is above the limit of 0.5, as it must be. It is only 14% above, because the hump of a sine wave looks quite like a bell curve.
+@plain
+The box size cancels. Shrinking the box narrows the position and widens the momentum by exactly the same factor.
+
+@problem core Helium with one electron
+Repeat Derivation 4 for a nucleus of charge $Z = 2$ holding one electron. What is the lowest energy, in eV?
+@answer $E =$ | -54.4 | 0.3 | eV
+@verify -4*Ry
+@alt -27.2~The attraction doubles, but the electron also sits closer. Redo the minimum.
+@hint
+The attraction becomes $-Ze^2/4\pi\varepsilon_0r$. Find the new best $r$ before you find the energy.
+@solution
+Setting the slope to zero gives $r = a_0/Z$: twice the pull means half the size. Then
+
+$$E = -\frac{\hbar^2}{2mr^2} = -Z^2\,\frac{\hbar^2}{2ma_0^2} = -4\times13.6 = -54.4\ \text{eV}$$
+
+This matches the measured energy needed to remove the last electron from helium.
+@plain
+One factor of 2 comes from the stronger pull and another from sitting twice as close.
+
+@problem core The restless spring
+A particle on a spring has $E = \dfrac{\Delta p^2}{2m} + \dfrac12m\omega^2\Delta x^2$ when its averages are zero. Take $\Delta p = \hbar/2\Delta x$ and find the lowest possible energy, as a multiple of $\hbar\omega$.
+@answer $E/\hbar\omega =$ | 0.5 | 0.005 |
+@verify 2*sqrt((1/8)*(1/2))
+@alt 0.25~That is one of the two terms. Add both.
+@hint
+Let $s = \Delta x^2$ and minimize $\dfrac{\hbar^2}{8ms} + \dfrac12m\omega^2s$.
+@solution
+Set the slope with respect to $s$ to zero:
+
+$$-\frac{\hbar^2}{8ms^2} + \frac12m\omega^2 = 0 \;\Rightarrow\; s = \frac{\hbar}{2m\omega}$$
+
+Each term is then $\tfrac14\hbar\omega$, and the total is $\tfrac12\hbar\omega$. This time the answer is exact, because the true ground state is a Gaussian, the shape that reaches the limit.
+@plain
+A quantum spring can never be completely still. The leftover motion is called zero-point energy.
+
+@problem core How sharp is a colour?
+The $2p$ state of hydrogen lives for 1.60 ns on average before it emits light. Its natural linewidth is $1/2\pi\tau$. What is it, in MHz?
+@answer width | 99.5 | 0.6 | MHz
+@verify 1/(2*PI*1.6e-9)/1e6
+@alt 625~That is 1/τ. Divide by 2π.
+@hint
+$\tau = 1.60\times10^{-9}$ s and 1 MHz $= 10^6$ Hz.
+@solution
+$$\frac{1}{2\pi\times1.60\times10^{-9}} = 9.95\times10^7\ \text{Hz} = 99.5\ \text{MHz}$$
+
+The light itself has a frequency of about $2.5\times10^{15}$ Hz, so the colour is sharp to about 4 parts in 100 million.
+@plain
+A note played for a short time does not have a perfectly sharp pitch. An atom that shines for only a moment does not have a perfectly sharp colour.
+
+@problem stretch Could an electron live in the nucleus?
+In the 1920s some physicists thought nuclei contained electrons. Take $\Delta x = 1$ fm. The electron would then be so fast that its energy is about $pc$. Estimate $\Delta p\,c$, in MeV, using $\hbar c = 197.3$ MeV fm.
+@answer $\Delta p\,c =$ | 98.7 | 0.6 | MeV
+@verify hbarc/2
+@alt 197.3~Remember the ½ in ħ/2Δx.
+@hint
+$\Delta p\,c = \hbar c/(2\Delta x)$.
+@solution
+$$\Delta p\,c = \frac{197.3\ \text{MeV fm}}{2\times1\ \text{fm}} = 98.7\ \text{MeV}$$
+
+Electrons from beta decay typically have a few MeV or less, and nothing in the nucleus could hold a 100 MeV electron in. For a proton, which is 1,836 times heavier, the same momentum means only about 5 MeV, which nuclear forces can hold.
+@plain
+The electrons that come out of a nucleus were never sitting inside it. They are created at the moment of decay.

@@ -1,0 +1,229 @@
+# The particle in a box, with nothing left out
+
+This is the first quantum problem you can solve completely by hand. Its lesson runs through the whole subject: trap a wave, and only certain energies survive.
+
+You need to know that $\sin$ and $\cos$ are the functions whose second derivative is minus themselves.
+
+## Derivation 1: the infinite well
+
+### Set the scene
+
+The walls are at $x = 0$ and $x = L$. Inside, the potential is zero. Outside, it is infinite, so the particle can never be there and $\phi = 0$.
+
+A wavefunction must not jump. If it did, its slope at the jump would be infinite, and so would its kinetic energy. So $\phi$ must reach zero *at* the walls:
+
+$$\phi(0) = 0, \qquad \phi(L) = 0$$
+
+These are called boundary conditions. They do most of the work.
+
+### Solve inside the box
+
+With $V = 0$, the time-independent equation of Chapter 31 is
+
+$$-\frac{\hbar^2}{2m}\phi'' = E\,\phi \;\Rightarrow\; \phi'' = -k^2\phi, \qquad k = \frac{\sqrt{2mE}}{\hbar}$$
+
+We need a function whose second derivative is minus itself, times $k^2$. The most general one is
+
+$$\phi(x) = A\sin kx + B\cos kx$$
+
+> The equation says: where the wave is above the axis it must bend down, and where it is below it must bend up. A curve that always bends back towards the axis is a wave. More energy means sharper bending, so tighter waves.
+
+### Use the left wall
+
+At $x = 0$: $\phi(0) = A\cdot0 + B\cdot1 = B$. This must be zero, so $B = 0$, and only the sine is left.
+
+### Use the right wall
+
+At $x = L$: $A\sin kL = 0$. If $A = 0$, there is no particle at all. So we need
+
+$$\sin kL = 0 \;\Rightarrow\; kL = n\pi, \qquad n = 1, 2, 3, \dots$$
+
+@viz shoot Start a wave at the left wall and choose its energy freely. It meets the right wall at zero only for special energies. Hunt for them: 1, 4, 9 and 16.
+
+? What about n = 0, and negative n? || n = 0 gives φ = 0 everywhere, so no particle. A negative n only flips the sign of the wave, which is the same physical state.
+
+### Turn k into energy
+
+$$E_n = \frac{\hbar^2k^2}{2m} = \frac{n^2\pi^2\hbar^2}{2mL^2} = \frac{n^2h^2}{8mL^2}$$
+
+The last form uses $\hbar = h/2\pi$.
+
+> Nobody ordered the energy to come in steps. The equation allows any energy. The walls allow only waves that fit, and waves that fit have only certain wavelengths.
+
+### Fix the height
+
+The total probability must be one. As worked out in the workshop for Chapter 26, that gives $A = \sqrt{2/L}$:
+
+$$\phi_n(x) = \sqrt{\frac2L}\,\sin\frac{n\pi x}{L}$$
+
+### Check the answer three ways
+
+- **Units:** $h^2/mL^2$ is (J s)² divided by kg m², which is a joule.
+- **A limit:** as $L\to\infty$ the steps shrink to nothing, and a free particle can have any energy.
+- **The uncertainty principle:** the state $n = 1$ has momentum spread $\pi\hbar/L$ and position spread $0.18L$. Their product is $0.57\hbar$, just above $\hbar/2$.
+
+## Derivation 2: walls you can lean into
+
+Real walls have a finite height. Put the well between $-a$ and $a$. Inside, $V = 0$; outside, $V = V_0$. We look for states with $E < V_0$, which are trapped.
+
+### Solve in each region
+
+Inside, the solutions are waves again, with $k = \sqrt{2mE}/\hbar$. Outside,
+
+$$\phi'' = +\kappa^2\phi, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$$
+
+The sign has flipped, so the solutions are exponentials, $e^{\kappa x}$ and $e^{-\kappa x}$. On the right we keep only $e^{-\kappa x}$, because the other one grows without limit and could never be normalized.
+
+> Outside, the curve bends *away* from the axis. Left alone it would shoot off to infinity. Only one special curve glides down to zero, and we must arrange to land on it.
+
+### Use the symmetry
+
+The well is a mirror image of itself. So each solution is either even, $\cos kx$, or odd, $\sin kx$. This halves the work: get the right-hand edge correct and the left-hand edge takes care of itself.
+
+### Join the pieces smoothly
+
+At $x = a$ both the height and the slope must match. The height must match because the wave cannot jump. The slope must match because a finite wall can only cause a finite bend. For even states:
+
+$$A\cos ka = Ce^{-\kappa a}, \qquad -kA\sin ka = -\kappa Ce^{-\kappa a}$$
+
+Divide the second equation by the first. The unknown heights $A$ and $C$ cancel:
+
+$$k\tan ka = \kappa$$
+
+Odd states give $-k\cot ka = \kappa$ in the same way.
+
+### Tidy up into one picture
+
+Let $z = ka$, and collect all the properties of the well into one number, $z_0 = a\sqrt{2mV_0}/\hbar$. Since $k^2 + \kappa^2 = 2mV_0/\hbar^2$, we have $\kappa a = \sqrt{z_0^2 - z^2}$, and
+
+$$\begin{aligned}z\tan z &= \sqrt{z_0^2 - z^2}\quad\text{(even)}\\[6pt]-z\cot z &= \sqrt{z_0^2 - z^2}\quad\text{(odd)}\end{aligned}$$
+
+No formula gives $z$ directly. But a graph gives every answer at once.
+
+@viz fwell The amber quarter-circle is the right-hand side. The white branches are even states and the grey ones are odd. Each crossing is one allowed energy. Weaken the well: one crossing always survives.
+
+### Count the states
+
+A new branch starts every $\pi/2$ along the axis, and the quarter-circle reaches out to $z_0$. So the number of bound states is $z_0$ divided by $\pi/2$, rounded up. There is always at least one.
+
+## Problems
+
+@problem warm A small box
+An electron is in an infinitely deep box 0.8 nm wide. What wavelength of light lifts it from $n = 1$ to $n = 2$? Use $h^2/8m = 0.376\ \text{eV nm}^2$ and $hc = 1240$ eV nm.
+@answer $\lambda =$ | 703 | 4 | nm
+@verify hc/(3*box/0.64)
+@alt 2110~You used E₁ itself. The jump is E₂ − E₁ = 3E₁.
+@alt 527~The jump is 4E₁ − E₁, not 4E₁.
+@hint
+$E_1 = 0.376/0.8^2$ eV, and the jump is $E_2 - E_1 = 4E_1 - E_1$.
+@solution
+$$E_1 = \frac{0.376}{0.64} = 0.588\ \text{eV}, \qquad \Delta E = 3E_1 = 1.763\ \text{eV}$$
+
+$$\lambda = \frac{hc}{\Delta E} = \frac{1240}{1.763} = 703\ \text{nm}$$
+@plain
+This is deep red light. Molecules about this long absorb visible light for just this reason.
+
+@problem warm A node in the way
+For $n = 2$, what is the probability of finding the particle in the left-hand quarter of the box?
+@answer $P =$ | 0.25 | 0.003 |
+@verify 0.25-sin(PI)/(4*PI)
+@alt 0.0908~That is the answer for n = 1.
+@hint
+Sketch $\sin^2(2\pi x/L)$. It has two identical humps, each symmetric about its own centre.
+@solution
+Each hump holds half the probability. The first hump runs from 0 to $L/2$, and it is symmetric about $L/4$. So the part to the left of $L/4$ is half of a half: $P = \tfrac14$.
+
+The integral agrees: $\int_0^{1/4}(1 - \cos4\pi u)\,du = \tfrac14 - \dfrac{\sin\pi}{4\pi} = \tfrac14$.
+@plain
+A sketch and symmetry replaced a page of algebra. Always look before you integrate.
+
+@problem core A proton in a nucleus
+Treat a nucleus as a one-dimensional box 5 fm wide holding a proton. Find the ground-state energy in MeV. Use $\hbar c = 197.3$ MeV fm and $m_pc^2 = 938.3$ MeV.
+@answer $E_1 =$ | 8.19 | 0.06 | MeV
+@verify (PI*hbarc)**2/(2*938.272*25)
+@hint
+Write $E_1 = \dfrac{\pi^2(\hbar c)^2}{2(mc^2)L^2}$. Multiplying top and bottom by $c^2$ keeps the units tidy.
+@solution
+$$E_1 = \frac{9.870\times(197.3)^2}{2\times938.3\times25} = \frac{3.842\times10^5}{4.692\times10^4} = 8.19\ \text{MeV}$$
+@plain
+Atoms deal in electron-volts and nuclei in millions of electron-volts. The box formula explains why: nuclei are about 100,000 times smaller.
+
+@problem core The colour of a dye
+A dye has 6 mobile electrons on a chain 0.84 nm long. Each level holds two electrons. What wavelength does the box model predict for the first absorption?
+@answer $\lambda =$ | 332 | 2 | nm
+@verify hc/(7*box/0.84**2)
+@alt 775~That is the jump from n = 1 to n = 2. Those levels are already full.
+@hint
+Six electrons fill $n = 1, 2, 3$. The first jump is from $n = 3$ to $n = 4$.
+@solution
+$$\begin{aligned}\Delta E &= (4^2 - 3^2)\,\frac{0.376}{0.84^2} = 7\times0.533 = 3.73\ \text{eV}\\[6pt]\lambda &= \frac{1240}{3.73} = 332\ \text{nm}\end{aligned}$$
+
+In general, $N$ electrons fill up to $n = N/2$, and the jump is $(N/2 + 1)^2 - (N/2)^2 = N + 1$ units.
+@plain
+This is ultraviolet, so this molecule looks colourless. A longer chain moves the absorption into the visible range and gives it a colour.
+
+@problem core Counting states in a real well
+An electron is in a well 5 eV deep and 1 nm wide in total. How many bound states are there? Use $\sqrt{2m\times1\ \text{eV}}/\hbar = 5.12\ \text{nm}^{-1}$.
+@answer number | 4 | 0.1 |
+@verify ceil(0.5*kap*sqrt(5)/(PI/2))
+@alt 8~You used the full width for a. It is the half-width, 0.5 nm.
+@alt 3~Round up, not down.
+@hint
+$z_0 = a\sqrt{2mV_0}/\hbar$ with $a = 0.5$ nm. The square root scales as $\sqrt{V_0}$.
+@solution
+$$z_0 = 0.5\times5.12\times\sqrt5 = 5.73, \qquad \frac{z_0}{\pi/2} = 3.65$$
+
+Rounding up gives 4: two even and two odd. Set $z_0 = 5.7$ in the diagram above to see the four crossings.
+@plain
+An infinite box has endless levels. A real one has a handful, and an electron with more energy than the walls simply leaves.
+
+@problem core When does it look classical?
+A bead of mass 1 mg moves at 1 mm/s in a box 1 cm wide. Roughly what is its quantum number $n$, in units of $10^{22}$?
+@answer $n =$ | 3.02 | 0.03 | × 10²²
+@verify 2*0.01*1e-6*1e-3/h/1e22
+@hint
+Set $\tfrac12mv^2 = n^2h^2/8mL^2$ and solve for $n$. Note that 1 mg $= 10^{-6}$ kg.
+@solution
+$$n = \frac{2Lmv}{h} = \frac{2\times10^{-2}\times10^{-6}\times10^{-3}}{6.626\times10^{-34}} = 3.02\times10^{22}$$
+
+Going up one level changes the energy by a fraction of about $2/n$, or 1 part in $10^{22}$. No instrument could notice.
+@plain
+The steps are still there for a bead. They are so fine that the staircase looks like a ramp.
+
+@problem stretch The box suddenly doubles
+A particle is in the ground state of a box of width $L$. The right wall jumps to $2L$ so fast that the wavefunction has no time to change. What is the chance of finding the particle in the ground state of the *new* box?
+@answer $P =$ | 0.360 | 0.003 |
+@verify 32/(9*PI*PI)
+@alt 0.600~That is the overlap amplitude. Square it.
+@hint
+The amplitude is the overlap of the old shape with the new one:
+
+$$\frac{\sqrt2}{L}\int_0^L\sin\frac{\pi x}{L}\,\sin\frac{\pi x}{2L}\,dx$$
+
+This identity helps:
+
+$$\sin A\sin B = \tfrac12\left[\cos(A-B) - \cos(A+B)\right]$$
+@solution
+With $\theta = \pi x/L$, the overlap is
+
+$$c = \frac{\sqrt2}{\pi}\int_0^\pi\sin\theta\,\sin\tfrac\theta2\,d\theta = \frac{\sqrt2}{2\pi}\int_0^\pi\left(\cos\tfrac\theta2 - \cos\tfrac{3\theta}2\right)d\theta$$
+
+The integrals are $2\sin\tfrac\pi2 = 2$ and $\tfrac23\sin\tfrac{3\pi}2 = -\tfrac23$, so
+
+$$c = \frac{\sqrt2}{2\pi}\left(2 + \tfrac23\right) = \frac{4\sqrt2}{3\pi} = 0.600, \qquad P = c^2 = \frac{32}{9\pi^2} = 0.360$$
+@plain
+The old shape is not a pure state of the new box, so it is a mixture of many. Overlap measures how much of each is in there. This one idea predicts the results of nearly every sudden change in quantum physics.
+
+@problem stretch The push on the walls
+Squeezing the box costs energy, so the particle pushes outward with a force $F = -dE_1/dL$. Find $F$ for an electron in a 1 nm box, in piconewtons.
+@answer $F =$ | 120.5 | 1 | pN
+@verify 2*box*e/1e-9*1e12
+@alt 60.2~The derivative of 1/L² brings down a factor of 2.
+@hint
+$E_1\propto L^{-2}$, so $-dE_1/dL = 2E_1/L$. One eV per nm is $1.602\times10^{-10}$ N.
+@solution
+$$F = \frac{2E_1}{L} = \frac{2\times0.376\ \text{eV}}{1\ \text{nm}} = 0.752\ \text{eV/nm} = 1.205\times10^{-10}\ \text{N}$$
+
+That is 120 pN, more than ten times the force of a typical muscle motor protein.
+@plain
+Part of the reason solid things resist being squashed is this: electrons push back when you give them less room.

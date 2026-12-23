@@ -153,6 +153,8 @@
     Solver: Solver,
     QSim: QSim,
     H2: H2,
+    Kit: Kit,
+    fitEqs: function () { fitEqs(); },
     _tap: function (x, y) { if (P && P.tap) P.tap(x, y, kit); },
     _test: function (now) { kit.clear(); if (P && P.draw) P.draw(kit, now || performance.now()); return { cap: P && P.caption ? P.caption() : "", out: P && P.readout ? P.readout() : "" }; }
   };
@@ -292,5 +294,6 @@
   }
   var fitT = 0; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitEqs, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEqs);
+  if (!$("cv")) return; // workshop pages have no plate; workshop.js runs them
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { start(); fitEqs(); }); else { start(); fitEqs(); }
 })();

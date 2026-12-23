@@ -1,0 +1,233 @@
+# Hydrogen from first principles
+
+This is one of the great successes of quantum mechanics. Take one equation with no adjustable numbers, and out comes the spectrum of hydrogen. It is the longest derivation in Part One, but every step is one you have already met.
+
+The plan: turn a three-dimensional problem into one dimension, see what the wave must look like at both ends, and find that only special energies join the ends together.
+
+## Derivation 1: down to one dimension
+
+### Start from what Chapter 37 gives us
+
+For a force that depends only on distance, the wavefunction splits into a radial part and an angular part. If we write the radial part as $R(r) = u(r)/r$, then $u$ obeys an ordinary one-dimensional equation:
+
+$$-\frac{\hbar^2}{2m}u'' + \left[-\frac{e^2}{4\pi\varepsilon_0r} + \frac{\hbar^2\ell(\ell+1)}{2mr^2}\right]u = E\,u$$
+
+Since $R = u/r$ must stay finite at the nucleus, $u(0) = 0$.
+
+> The first term in the bracket is the pull of the nucleus. The second is the cost of circling: the faster you go round, the harder it is to come in close. It works like a hill in the middle.
+
+@viz veff Red is the pull, grey is the cost of circling, and amber is the total. Raise $\ell$ and watch the hill push the electron outwards.
+
+### Use the atom's own units
+
+Two groups of constants keep appearing. Measure distance in Bohr radii, $\rho = r/a_0$, where $a_0 = 4\pi\varepsilon_0\hbar^2/me^2 = 0.529$ Å. For a bound electron $E$ is negative, so write
+
+$$E = -\frac{\hbar^2\kappa^2}{2ma_0^2} = -13.6\,\kappa^2\ \text{eV}$$
+
+Here $\kappa$ is a positive number we have to find. Multiply the equation by $-2ma_0^2/\hbar^2$. All the constants vanish:
+
+$$\frac{d^2u}{d\rho^2} = \left[\kappa^2 - \frac2\rho + \frac{\ell(\ell+1)}{\rho^2}\right]u$$
+
+? How can you be sure the middle term is exactly 2/ρ? || It started as (2ma₀²/ħ²) · e²/(4πε₀r). The Bohr radius was defined as 4πε₀ħ²/me², so e²m/(4πε₀ħ²) = 1/a₀. The term becomes 2a₀²/(a₀r) = 2a₀/r = 2/ρ.
+
+## Derivation 2: the two ends
+
+### Very far away
+
+When $\rho$ is large, the last two terms fade and $u'' \approx \kappa^2u$. The solutions are $e^{\kappa\rho}$ and $e^{-\kappa\rho}$. A bound electron must not pile up at infinity, so
+
+$$u\sim e^{-\kappa\rho}$$
+
+### Very close in
+
+When $\rho$ is tiny, the $1/\rho^2$ term is the largest, and $u'' \approx \ell(\ell+1)u/\rho^2$. Try a power, $u = \rho^s$. Then $s(s-1) = \ell(\ell+1)$, so $s = \ell+1$ or $s = -\ell$. The second does not vanish at the nucleus, so
+
+$$u\sim\rho^{\ell+1}$$
+
+(For $\ell = 0$ the $1/\rho^2$ term is absent, but the conclusion $u\sim\rho$ still holds, because $u(0) = 0$.)
+
+### Join the ends with an unknown middle
+
+$$u(\rho) = \rho^{\ell+1}\,e^{-\kappa\rho}\,w(\rho)$$
+
+All we did was pull out the parts we understand. What remains, $w$, should be tame.
+
+> It is like restoring a bridge when you know how each bank must look. You draw both ends first and then work out the span.
+
+## Derivation 3: the span, and why energy is quantized
+
+### Find the equation for w
+
+Put this form into the radial equation. The product rule gives several terms. The $\kappa^2$ terms cancel, because the exponential was chosen to make them. The $\ell(\ell+1)/\rho^2$ terms cancel for the same reason. What remains, after dividing by $\rho^{\ell}e^{-\kappa\rho}$, is
+
+$$\rho\,w'' + 2\left(\ell + 1 - \kappa\rho\right)w' + 2\left[1 - \kappa(\ell+1)\right]w = 0$$
+
+### Try a power series
+
+Let $w = c_0 + c_1\rho + c_2\rho^2 + \cdots = \sum c_j\rho^j$. Substitute it and collect everything that multiplies $\rho^j$:
+
+- from $\rho w''$: $(j+1)j\,c_{j+1}$
+- from $2(\ell+1)w'$: $2(\ell+1)(j+1)\,c_{j+1}$
+- from $-2\kappa\rho w'$: $-2\kappa j\,c_j$
+- from the last term: $2[1 - \kappa(\ell+1)]\,c_j$
+
+For the sum to be zero at every $\rho$, each power must vanish separately:
+
+$$c_{j+1} = \frac{2\left[\kappa(j+\ell+1) - 1\right]}{(j+1)(j+2\ell+2)}\,c_j$$
+
+> This is a recipe. Choose the first number, and each number gives you the next. The whole wave follows from one starting value and the energy.
+
+### See the disaster coming
+
+For large $j$ the recipe becomes $c_{j+1}\approx\dfrac{2\kappa}{j}\,c_j$. That is how the series for $e^{2\kappa\rho}$ behaves. So if the series runs for ever, $w$ grows like $e^{2\kappa\rho}$, and
+
+$$u\sim e^{-\kappa\rho}\,e^{2\kappa\rho} = e^{+\kappa\rho}$$
+
+The wave explodes at large distance. This is the growing solution we threw away, sneaking back in.
+
+### Escape
+
+The only way out is for the series to stop. Some coefficient must be zero, and then so are all the later ones. The top of the recipe vanishes when
+
+$$\kappa\,(j + \ell + 1) = 1$$
+
+The number $j + \ell + 1$ is a whole number, at least $\ell + 1$. Call it $n$. Then
+
+$$\kappa = \frac1n, \qquad n = \ell+1,\ \ell+2,\ \dots$$
+
+@viz cutoff The exact radial wave for any trial energy. For almost every value the tail runs away. Set 1/κ to exactly 1, 2, 3 or 4 and it settles. Then raise $\ell$ to 1: the value 1 no longer works.
+
+### Collect the prize
+
+$$E_n = -\frac{\hbar^2}{2ma_0^2}\,\frac{1}{n^2} = -\frac{13.6\ \text{eV}}{n^2}$$
+
+> A piano string has special notes because it is tied down at both ends. The electron is tied down too: it must behave at the nucleus and it must fade away far off. Only special energies manage both.
+
+## Derivation 4: the lowest state, and what it tells you
+
+### Stop the series at once
+
+For $n = 1$ and $\ell = 0$, only $c_0$ survives, so $u = c_0\,\rho e^{-\rho}$. In terms of $r$:
+
+$$u(r) = C\,r\,e^{-r/a_0}$$
+
+### Normalize
+
+Use $\int_0^\infty r^ne^{-br}dr = n!/b^{n+1}$, which comes from integrating by parts $n$ times. With $n = 2$ and $b = 2/a_0$:
+
+$$C^2\int_0^\infty r^2e^{-2r/a_0}dr = C^2\,\frac{2\,a_0^3}{8} = 1 \;\Rightarrow\; C = \frac{2}{a_0^{3/2}}$$
+
+### Find the most likely distance
+
+The chance per unit distance is $u^2\propto r^2e^{-2r/a_0}$. Set its slope to zero:
+
+$$2r - \frac{2r^2}{a_0} = 0 \;\Rightarrow\; r = a_0$$
+
+Bohr's 1913 orbit has turned into the most likely distance in a cloud.
+
+## Problems
+
+@problem warm The red line
+What wavelength of light does hydrogen emit when its electron falls from $n = 3$ to $n = 2$? Use 13.606 eV and $hc = 1239.8$ eV nm.
+@answer $\lambda =$ | 656 | 2 | nm
+@verify hc/(Ry*(1/4-1/9))
+@alt 364.5~That is the limit for a fall from very far out to n = 2.
+@hint
+$\Delta E = 13.606\left(\tfrac14 - \tfrac19\right)$ and $\lambda = hc/\Delta E$.
+@solution
+$$\Delta E = 13.606\times\frac{5}{36} = 1.890\ \text{eV}, \qquad \lambda = \frac{1239.8}{1.890} = 656\ \text{nm}$$
+@plain
+This is the red glow of hydrogen clouds in space. You have just calculated the colour of a nebula.
+
+@problem warm Counting states
+How many different states have $n = 4$? Ignore spin.
+@answer number | 16 | 0.1 |
+@verify 1+3+5+7
+@alt 32~That includes the two spin directions.
+@alt 4~That counts the values of ℓ. Each also has 2ℓ + 1 values of m.
+@hint
+$\ell$ can be 0, 1, 2 or 3, and each $\ell$ has $2\ell+1$ values of $m$.
+@solution
+$$1 + 3 + 5 + 7 = 16 = n^2$$
+
+The first $n$ odd numbers always add up to $n^2$.
+@plain
+With spin there are 32 places. This counting is the start of the shape of the periodic table.
+
+@problem core Where is the gap?
+Use the recipe for $c_{j+1}$ to build the $2s$ state ($n = 2$, $\ell = 0$). At what distance, in Bohr radii, is the electron never found?
+@answer $r/a_0 =$ | 2 | 0.02 |
+@verify 1/(-(2*(0.5*1-1)/(1*2)))
+@hint
+Here $\kappa = \tfrac12$. Work out $c_1/c_0$ with $j = 0$, then find where $w = c_0 + c_1\rho$ is zero.
+@solution
+$$c_1 = \frac{2\left[\tfrac12\cdot1 - 1\right]}{1\cdot2}\,c_0 = -\tfrac12\,c_0$$
+
+The next coefficient has $\tfrac12\cdot2 - 1 = 0$ on top, so the series stops. Then $w = c_0(1 - \rho/2)$, which is zero at $\rho = 2$.
+@plain
+The 2s cloud has an empty spherical shell inside it. The electron can be inside the shell or outside, but never on it. A wave has nodes; a planet does not.
+
+@problem core Inside the Bohr radius
+What is the probability of finding the ground-state electron closer than $a_0$? With $s = 2r/a_0$ you may use $\int s^2e^{-s}ds = -(s^2 + 2s + 2)e^{-s}$.
+@answer $P =$ | 0.323 | 0.003 |
+@verify 1-5*exp(-2)
+@hint
+The probability becomes $P = \tfrac12\int_0^2s^2e^{-s}ds$.
+@solution
+$$\begin{aligned}P &= \int_0^{a_0}\frac{4r^2}{a_0^3}\,e^{-2r/a_0}dr = \frac12\int_0^2s^2e^{-s}ds\\[6pt]&= \frac12\left[2 - 10e^{-2}\right] = 1 - 5e^{-2} = 0.323\end{aligned}$$
+@plain
+Two times out of three, the electron is further out than Bohr's orbit. The orbit marks the peak of the cloud, and the cloud has a long tail.
+
+@problem core Where is the energy?
+For the ground state, find the average potential energy in eV. Use $\left\langle\dfrac1r\right\rangle = \displaystyle\int_0^\infty\frac{u^2}{r}dr$ and $\dfrac{e^2}{4\pi\varepsilon_0a_0} = 27.2$ eV.
+@answer $\langle V\rangle =$ | -27.2 | 0.2 | eV
+@verify -2*Ry
+@alt -18.1~That uses 1/⟨r⟩ = 1/(1.5a₀). The average of 1/r is not one over the average of r.
+@alt -13.6~That is the total energy.
+@hint
+$\int_0^\infty re^{-br}dr = 1/b^2$ with $b = 2/a_0$.
+@solution
+$$\left\langle\frac1r\right\rangle = \frac{4}{a_0^3}\int_0^\infty re^{-2r/a_0}dr = \frac{4}{a_0^3}\cdot\frac{a_0^2}{4} = \frac{1}{a_0}$$
+
+So $\langle V\rangle = -27.2$ eV. The total is $-13.6$ eV, which leaves $+13.6$ eV of motion.
+@plain
+To fall into the atom, the electron gives up 27.2 eV. Half of that goes into moving faster and half is released as light.
+
+@problem core Helium with one electron missing
+A helium ion has one electron and a nucleus of charge 2. How much energy removes the electron if it starts in $n = 2$?
+@answer energy | 13.6 | 0.1 | eV
+@verify 4*Ry/4
+@alt 54.4~That is from the ground state, n = 1.
+@hint
+For nuclear charge $Z$, $E_n = -13.6\,Z^2/n^2$.
+@solution
+$$|E_2| = 13.6\times\frac{2^2}{2^2} = 13.6\ \text{eV}$$
+
+This is the same as hydrogen's ground state. Every even level of He⁺ lines up almost exactly with a level of hydrogen.
+@plain
+This coincidence once confused astronomers, who took helium lines in starlight for a strange kind of hydrogen. Bohr's formula settled the matter.
+
+@problem stretch A heavier electron
+A muon is 206.77 times heavier than an electron. When it orbits a proton (mass 1836.15 electron masses), the mass in the formulas is the reduced mass $\mu = \dfrac{m_\mu m_p}{m_\mu + m_p}$. Find the binding energy in keV.
+@answer energy | 2.53 | 0.015 | keV
+@verify Ry*(206.768*1836.15/(206.768+1836.15))/1000
+@alt 2.81~You used the muon's own mass. The proton moves too, so use the reduced mass.
+@hint
+$a_0\propto1/\mu$ and $E\propto\mu$. Find $\mu$ in electron masses first.
+@solution
+$$\begin{aligned}\mu &= \frac{206.77\times1836.15}{2042.92} = 185.8\ \text{electron masses}\\[6pt]E &= 13.606\times185.8 = 2528\ \text{eV}\end{aligned}$$
+
+The atom is also 186 times smaller, about $2.8\times10^{-13}$ m.
+@plain
+Because the muon sits so close, it feels the size of the proton itself. That made it the best ruler for measuring the proton's radius.
+
+@problem stretch Inside the nucleus
+Estimate the probability that hydrogen's electron is *inside* the proton, taken as a ball of radius 0.841 fm. Over so small a region $e^{-2r/a_0}\approx1$. Answer in units of $10^{-15}$.
+@answer $P =$ | 5.35 | 0.06 | × 10⁻¹⁵
+@verify 4/3*(0.841e-15/a0)**3/1e-15
+@hint
+$P\approx\displaystyle\int_0^R\frac{4r^2}{a_0^3}dr = \frac43\left(\frac R{a_0}\right)^3$.
+@solution
+$$\begin{aligned}P &= \frac43\left(\frac{0.841\times10^{-15}}{5.292\times10^{-11}}\right)^3\\[6pt]&= \frac43\left(1.589\times10^{-5}\right)^3 = 5.35\times10^{-15}\end{aligned}$$
+@plain
+The chance is tiny but not zero, and it shifts hydrogen's energy levels by an amount that lasers can measure. That is how the proton's size is read from the colour of light.

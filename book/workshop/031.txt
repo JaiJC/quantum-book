@@ -1,0 +1,243 @@
+# Building and using the Schrödinger equation
+
+Nobody can prove the Schrödinger equation from something simpler. But you can see why it has to look the way it does. Then you can learn the three moves that solve most problems: separate time from space, add solutions together, and follow averages.
+
+## Derivation 1: a wave equation for matter
+
+### Collect the clues
+
+- Planck and Einstein: energy goes with frequency, $E = \hbar\omega$.
+- De Broglie: momentum goes with ripples per metre, $p = \hbar k$.
+- Newton: a particle's energy is $E = \dfrac{p^2}{2m} + V$.
+
+We want an equation whose waves obey all three.
+
+### Start with the simplest wave
+
+A free particle with definite momentum is $\psi = e^{i(kx - \omega t)}$. See what derivatives do to it:
+
+$$\frac{\partial\psi}{\partial t} = -i\omega\,\psi, \qquad \frac{\partial^2\psi}{\partial x^2} = (ik)^2\psi = -k^2\psi$$
+
+> A derivative in time counts how fast the wave turns, and that is energy. Two derivatives in space count how tightly it ripples, and that is momentum squared.
+
+### Convert to energy and momentum
+
+Multiply by the constants that turn $\omega$ into $E$ and $k^2$ into $p^2$:
+
+$$i\hbar\frac{\partial\psi}{\partial t} = \hbar\omega\,\psi = E\,\psi, \qquad -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} = \frac{\hbar^2k^2}{2m}\,\psi = \frac{p^2}{2m}\,\psi$$
+
+### Impose the energy rule
+
+For a free particle $E = p^2/2m$, so the two left-hand sides are equal. Adding a potential in the natural place gives
+
+$$i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V(x)\,\psi$$
+
+The final step is a guess: we proved the equation for one free wave and then *assumed* it holds with $V$ and for every wave. The guess is justified by a century of experiments.
+
+? Why is there one time derivative but two space derivatives? || Because energy is proportional to momentum squared. One power of E needs one time derivative, and two powers of p need two space derivatives.
+
+## Derivation 2: separating time from space
+
+### Look for standing waves
+
+A guitar string can vibrate so that every point moves in step. Look for quantum states of that kind, a shape times a time factor: $\psi(x,t) = \phi(x)\,T(t)$.
+
+### Put it in and divide
+
+$$i\hbar\,\phi\,T' = \left(-\frac{\hbar^2}{2m}\phi'' + V\phi\right)T$$
+
+Divide both sides by $\phi T$:
+
+$$i\hbar\,\frac{T'}{T} = \frac{1}{\phi}\left(-\frac{\hbar^2}{2m}\phi'' + V\phi\right)$$
+
+### Use the key argument
+
+The left side depends only on $t$. The right side depends only on $x$. Now change $t$ and leave $x$ alone: the right side cannot change, so the left side cannot either. Both sides must equal the same constant. Call it $E$.
+
+> If my mood depends only on the weather and yours depends only on the football, and our moods are always equal, then neither mood can ever change.
+
+### Solve the time part
+
+$$T' = -\frac{iE}{\hbar}\,T \;\Rightarrow\; T(t) = e^{-iEt/\hbar}$$
+
+### Keep the space part
+
+$$-\frac{\hbar^2}{2m}\phi'' + V\phi = E\,\phi$$
+
+This is the time-independent Schrödinger equation. The next several chapters are about solving it for different $V$.
+
+### Check that nothing moves
+
+$$|\psi|^2 = |\phi|^2\,\left|e^{-iEt/\hbar}\right|^2 = |\phi|^2$$
+
+The time factor is an arrow of length one, turning. Turning does not change its length. That is why these are called *stationary* states.
+
+## Derivation 3: motion comes from mixing energies
+
+### Add two solutions
+
+The equation has no squares of $\psi$ in it, so the sum of two solutions is also a solution. Take
+
+$$\psi = c_1\phi_1e^{-iE_1t/\hbar} + c_2\phi_2e^{-iE_2t/\hbar}$$
+
+with everything except the time factors real.
+
+### Square the sum
+
+Use the interference formula from Chapter 26. The angle between the two arrows is $(E_2 - E_1)t/\hbar$:
+
+$$|\psi|^2 = c_1^2\phi_1^2 + c_2^2\phi_2^2 + 2c_1c_2\,\phi_1\phi_2\cos\frac{(E_2 - E_1)\,t}{\hbar}$$
+
+### Read off the rhythm
+
+The cosine repeats when $(E_2 - E_1)T/\hbar = 2\pi$, so
+
+$$T = \frac{h}{E_2 - E_1}$$
+
+@viz beat2 The lowest two states of a box. Each arrow turns at a rate set by its own energy. Set the share to 0 or 1 to stop the motion.
+
+> Two clock hands turning at different speeds line up, drift apart, and line up again. The time between line-ups depends only on the *difference* in their speeds.
+
+## Derivation 4: averages obey Newton
+
+### Differentiate an average
+
+Let $A$ be a quantity with no built-in time dependence. Both $\langle\psi|$ and $|\psi\rangle$ change in time. Writing the Schrödinger equation as $|\dot\psi\rangle = -\tfrac{i}{\hbar}H|\psi\rangle$,
+
+$$\frac{d\langle A\rangle}{dt} = \frac{i}{\hbar}\langle HA\rangle - \frac{i}{\hbar}\langle AH\rangle = \frac{i}{\hbar}\langle[H,A]\rangle$$
+
+### Try position
+
+$V(x)$ commutes with $x$, so only the kinetic part matters. From Chapter 29, $[\hat p^2,\hat x] = -2i\hbar\hat p$. So
+
+$$\frac{d\langle x\rangle}{dt} = \frac{i}{\hbar}\cdot\frac{-2i\hbar\langle p\rangle}{2m} = \frac{\langle p\rangle}{m}$$
+
+### Try momentum
+
+Now only the potential matters: $[V,\hat p] = i\hbar V'(x)$, so
+
+$$\frac{d\langle p\rangle}{dt} = \frac{i}{\hbar}\,i\hbar\,\langle V'\rangle = -\left\langle\frac{dV}{dx}\right\rangle$$
+
+> The average speed is the average momentum over mass, and the average momentum changes because of the average force. Newton's law is still there, hiding inside the averages.
+
+? When does the average follow Newton exactly? || When the force at the average position equals the average force. That is true if the force is constant or proportional to x. Otherwise it is only a good approximation for a narrow packet.
+
+## Problems
+
+@problem warm From wavelength to energy
+A free electron has a wavelength of 0.5 nm. What is its kinetic energy in eV? You may use $h^2/2m = 1.504\ \text{eV nm}^2$.
+@answer $E =$ | 6.02 | 0.04 | eV
+@verify 4*box/0.25
+@alt 3.01~Check the wavelength: it is squared in p² = h²/λ².
+@hint
+$E = p^2/2m$ with $p = h/\lambda$.
+@solution
+$$E = \frac{h^2}{2m\lambda^2} = \frac{1.504}{(0.5)^2} = 6.02\ \text{eV}$$
+@plain
+Electrons with a few eV have wavelengths about the size of atoms. That is why crystals diffract them.
+
+@problem warm One turn of the arrow
+A stationary state has energy 1.5 eV above another. How long is one full beat between them, in femtoseconds? Use $h = 4.136$ eV fs.
+@answer $T =$ | 2.76 | 0.02 | fs
+@verify h/(1.5*e)/1e-15
+@alt 0.4388~That uses ħ. A full cycle needs h.
+@hint
+$T = h/\Delta E$.
+@solution
+$$T = \frac{4.136\ \text{eV fs}}{1.5\ \text{eV}} = 2.76\ \text{fs}$$
+
+Light with this period has a wavelength of 827 nm, in the near infrared. That is the light the atom could emit when it drops between these states.
+@plain
+The electron cloud sloshes a few hundred million million times a second. A sloshing charge makes light at exactly that rate.
+
+@problem core Averages and spreads of energy
+A particle is in the state $\psi = (\phi_1 + 2\phi_2)/\sqrt5$, where $E_1 = 1$ eV and $E_2 = 4$ eV. What is the average energy over many measurements?
+@answer $\langle E\rangle =$ | 3.4 | 0.02 | eV
+@verify (1*1+4*4)/5
+@alt 3~You weighted by the amplitudes 1 and 2. Use their squares, 1 and 4.
+@alt 2.5~That treats both energies as equally likely.
+@hint
+The chance of each energy is the square of its amplitude: $\tfrac15$ and $\tfrac45$.
+@solution
+$$\langle E\rangle = \tfrac15\times1 + \tfrac45\times4 = 3.4\ \text{eV}$$
+
+No single measurement ever gives 3.4 eV. Each gives either 1 or 4. The spread is $\sqrt{\langle E^2\rangle - 3.4^2} = \sqrt{13 - 11.56} = 1.2$ eV.
+@plain
+An average family may have 1.8 children, but no actual family does. Quantum averages are the same.
+
+@problem core Finding the potential from the wave
+In units with $\hbar = m = 1$, a particle's stationary state is $\phi = e^{-x^2/2}$, and the potential is zero at $x = 0$. What is its energy?
+@answer $E =$ | 0.5 | 0.005 |
+@verify 1/2
+@alt 1~Remember the factor ½ in front of φ″.
+@alt -0.5~Check the sign: at x = 0, φ″ = −φ, and the equation has −½φ″.
+@hint
+Rearrange the time-independent equation to $V(x) - E = \dfrac{\phi''}{2\phi}$.
+@solution
+Differentiate twice: $\phi' = -x\,\phi$ and $\phi'' = -\phi - x\phi' = (x^2 - 1)\,\phi$. So
+
+$$V(x) - E = \tfrac12\left(x^2 - 1\right)$$
+
+At $x = 0$ we need $V = 0$, so $E = \tfrac12$. Then $V = \tfrac12x^2$: this is the ground state of a spring.
+@plain
+The curvature of the wave tells you its kinetic energy at each place. Whatever is left over must be potential energy. One wave is enough to reveal the whole landscape.
+
+@problem core An electron in a steady field
+An electron starts at rest on average, in a uniform electric field of 1000 V/m. What is its average speed after 1 ns, in units of $10^5$ m/s?
+@answer speed | 1.76 | 0.01 | × 10⁵ m/s
+@verify e*1000*1e-9/me/1e5
+@hint
+The force $e\mathcal E$ is the same everywhere, so $\langle p\rangle = e\mathcal E\,t$ exactly.
+@solution
+$$\langle v\rangle = \frac{e\mathcal Et}{m} = \frac{1.602\times10^{-19}\times1000\times10^{-9}}{9.109\times10^{-31}} = 1.76\times10^5\ \text{m/s}$$
+
+This is Newton's answer, and it is exact here, because a constant force has the same value wherever the particle is.
+@plain
+The cloud spreads out as it falls, but its centre moves just as a tiny ball would.
+
+@problem core A state that leaks away
+Unstable particles are sometimes described by adding $-i\Gamma/2$ to the energy. The probability then falls as $e^{-\Gamma t/\hbar}$. If $\Gamma = 0.1$ eV, what is the average lifetime $\hbar/\Gamma$, in femtoseconds?
+@answer $\tau =$ | 6.58 | 0.04 | fs
+@verify hbar/(0.1*e)/1e-15
+@alt 41.4~That uses h. The decay involves ħ.
+@hint
+$\hbar = 0.6582$ eV fs. To see the decay, square the size of $e^{-i(E - i\Gamma/2)t/\hbar}$.
+@solution
+$$\left|e^{-iEt/\hbar}\,e^{-\Gamma t/2\hbar}\right|^2 = e^{-\Gamma t/\hbar}$$
+
+The first factor only turns; the second shrinks. The average lifetime is
+
+$$\tau = \frac{\hbar}{\Gamma} = \frac{0.6582}{0.1} = 6.58\ \text{fs}$$
+@plain
+A real energy makes the arrow turn. An imaginary part makes it shrink, which means the particle is no longer there to be found.
+
+@problem stretch How far does it slosh?
+A particle in a box is an equal mix of the lowest two states. Its average position is $\langle x\rangle = \tfrac L2 - D\cos(\omega t)$. Find $D$ in units of $L$, given that $\displaystyle\int_0^1u\sin(\pi u)\sin(2\pi u)\,du = -\frac{8}{9\pi^2}$.
+@answer $D/L =$ | 0.180 | 0.002 |
+@verify 16/(9*PI*PI)
+@alt 0.0901~Each box state carries a factor √2, so their product carries 2.
+@alt 0.360~The mixing amplitudes are 1/√2 each, so c₁c₂ = ½.
+@hint
+Put $|\psi|^2$ from Derivation 3 into $\int x|\psi|^2dx$, with $c_1 = c_2 = 1/\sqrt2$. The first two terms give $L/2$.
+@solution
+With $c_1c_2 = \tfrac12$, the moving term is $2\cdot\tfrac12\cos(\omega t)\int x\,\phi_1\phi_2\,dx$. Using $\phi_n = \sqrt{2/L}\sin(n\pi x/L)$ and $x = uL$,
+
+$$\int_0^Lx\,\phi_1\phi_2\,dx = 2L\times\left(-\frac{8}{9\pi^2}\right) = -\frac{16L}{9\pi^2} = -0.180\,L$$
+
+So $\langle x\rangle$ swings between $0.32\,L$ and $0.68\,L$.
+@plain
+The average position moves back and forth across about a third of the box. A swinging charge like this is an antenna, and it is how atoms absorb and emit light.
+
+@problem stretch Which mixtures repeat?
+A particle in a box, with $E_n = n^2E_1$, is a mixture of many states. After some time $T$, *every* such mixture returns to its starting shape. Find the shortest $T$ that always works, for $E_1 = 0.376$ eV, in femtoseconds.
+@answer $T =$ | 11.0 | 0.1 | fs
+@verify h/(0.376*e)/1e-15
+@alt 3.67~That is the beat for states 1 and 2 only. A mixture of 1 and 2 repeats sooner than a general one.
+@hint
+Up to one shared phase, the state repeats when $(n^2 - 1)E_1T/\hbar$ is a multiple of $2\pi$ for every $n$. List $n^2 - 1$: 3, 8, 15…
+@solution
+We need $3E_1T/h$, $8E_1T/h$, $15E_1T/h$ and so on all to be whole numbers. The numbers 3 and 8 share no common factor, so $E_1T/h$ must itself be a whole number. The smallest choice is
+
+$$T = \frac{h}{E_1} = \frac{4.136}{0.376} = 11.0\ \text{fs}$$
+@plain
+However complicated the starting shape, a box has a perfect memory. Everything falls apart and then reassembles on schedule. This is called a quantum revival.
