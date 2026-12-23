@@ -100,7 +100,7 @@ $E = \dfrac{h^2}{8ma^2}$, the same as a line of length $a$. For a free electron 
 @solution
 $$E = \frac{0.376}{0.13\times(2.5)^2} = 0.463\ \text{eV}$$
 @plain
-Shrink the dot and this energy rises, so its glow turns from red to blue. The screens of some televisions use exactly this.
+Shrink the dot and this energy rises, so its glow turns from red to blue. Quantum-dot television screens use this to make their colours.
 
 @problem core The next level up
 In the same kind of sphere, what is the energy of the lowest $\ell = 1$ state divided by the lowest $\ell = 0$ state?

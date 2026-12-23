@@ -174,3 +174,5 @@ $$\cos180^\circ - i\sigma_x\sin180^\circ = -1$$
 To derive the formula, expand $e^{-i\alpha\sigma_x/2}$ in powers and use $\sigma_x^2 = 1$: the even powers make a cosine and the odd ones make a sine.
 @plain
 After eight quarter turns, 720°, the state is truly back. Hold a full mug on your palm and turn it under your arm: your arm is only untwisted after two whole turns.
+
+@sources H. Rauch et al., Phys. Lett. A 54, 425 (1975). S. A. Werner et al., Phys. Rev. Lett. 35, 1053 (1975).

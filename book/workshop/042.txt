@@ -83,7 +83,7 @@ $$\frac{1.055\times10^{-34}\times1}{9.109\times10^{-31}} = 1.16\times10^{-4}\ \t
 
 Room heat is 25 meV, over 200 times larger, so this needs cooling.
 @plain
-In a semiconductor the electron acts as if it were lighter, and the gap grows. That is how the quantum Hall effect was found.
+In a semiconductor the electron acts as if it were lighter, and the gap grows. Cold, thin layers of electrons in silicon and strong magnets led to the discovery of the quantum Hall effect in 1980.
 
 @problem warm How tight is the circle?
 The natural size of a Landau state is $\sqrt{\hbar/eB}$. What is it at 10 T, in nm?
@@ -158,3 +158,5 @@ $$r^2 = \frac{(2n + 1)\hbar}{m\omega_c} = \frac{(2n+1)\hbar}{eB}$$
 $$\pi r^2B = \frac{(2n+1)\pi\hbar}{e} = \left(n + \tfrac12\right)\frac he$$
 @plain
 Each step up adds exactly one flux quantum, whatever the field and whatever the mass. Metals are mapped with this fact.
+
+@sources G. E. Hale, Astrophys. J. 28, 315 (1908). Nobel Prize in Physics 1985, press release (quantum Hall effect). Lithium splitting: 10.05 GHz, against 516 GHz for sodium.

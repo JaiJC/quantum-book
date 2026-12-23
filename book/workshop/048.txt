@@ -163,3 +163,5 @@ $$V_0 = 0.0381\times\left(\frac{4.493}{0.2}\right)^2 = 19.2\ \text{eV}$$
 Where the condition comes from: at the edge, the wave outside is $\sin(kr + \delta)\approx k(r - a_s)$, a straight line crossing zero at $a_s$. Matching slope over value gives $a_s = a - \dfrac{\tan Ka}{K}$, and nothing is scattered when $a_s = 0$.
 @plain
 The well pulls in exactly enough extra wave that the outside looks untouched. The same idea lies behind argon gas letting slow electrons through.
+
+@sources H. Geiger and E. Marsden (1913). High-energy electron scattering from carbon-12 and oxygen-16, Phys. Rev. 113, 666 (1959), and Phys. Rev. 188, 1590 (1969), which gives a root-mean-square radius of 2.7 fm.

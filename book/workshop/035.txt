@@ -131,7 +131,7 @@ $\mu = 0.9798$ u and $1.9043$ u.
 @solution
 $$2886\times\sqrt{\frac{0.9798}{1.9043}} = 2886\times0.7173 = 2070\ \text{cm}^{-1}$$
 
-The measured value is 2091. The difference comes from the spring not being perfect.
+The measured value is about 2091. The difference comes from the spring not being perfect.
 @plain
 Changing the weight changes the note, just as a heavier string on a guitar plays lower. Chemists use this to track atoms through a reaction.
 
@@ -173,3 +173,5 @@ $$n + \tfrac12 = \frac{4401}{2\times121.3} = 18.14 \;\Rightarrow\; n = 17$$
 The real molecule has levels only up to $n = 14$. The formula is an approximation that is poor near the top.
 @plain
 A perfect spring has endless rungs. A real bond has about fifteen, and then you have two separate atoms.
+
+@sources Vibrational data: HITRAN for HCl; NIST for CO. Highest level of H₂: precision measurement of the last bound states, arXiv:2502.01877 (2025).

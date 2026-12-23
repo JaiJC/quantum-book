@@ -154,3 +154,5 @@ $1\otimes\tfrac12$ gives $\tfrac32$ and $\tfrac12$. $0\otimes\tfrac12$ gives $\t
 Count: $4 + 2 + 2 = 8 = 2^3$.
 @plain
 Three quarks in a proton have to choose among these. The two different ways of making ½ are the reason the proton's structure is subtle.
+
+@sources NASA, Voyager Golden Record cover explanation. The Pioneer plaques carry the same hydrogen diagram.

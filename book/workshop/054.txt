@@ -70,7 +70,7 @@ The total rate is $Nr$. The chance that nothing has happened by time $t$ is $e^{
 
 ### Find the price
 
-Each localization gives a small kick, so matter would warm up very slightly and give off faint X-rays. Experiments deep underground look for them. So far they have found none, and the simplest versions are being squeezed.
+Each localization gives a small kick, so matter would warm up very slightly and give off faint X-rays. Experiments deep underground look for them. So far they have found none, and data from the XENONnT detector strongly disfavour the simplest versions.
 
 ## Problems
 
@@ -116,7 +116,7 @@ For tiny chances, $P\approx Nrt$.
 @solution
 $$25000\times10^{-16}\times0.01 = 2.5\times10^{-14}$$
 @plain
-Seeing interference with such molecules is a triumph, but it is still far from testing this theory. Much heavier objects are needed.
+Seeing interference with such molecules is a triumph, but it is still far from testing this theory. In 2026 a Vienna team reported interference with sodium clusters of more than 170,000 nucleons, and even that is not enough. Much heavier objects are needed.
 
 @problem core How big before we would know?
 Someone keeps an object in superposition for 100 s. How many nucleons must it have for the chance of a localization to be $1 - 1/e$? Answer in units of $10^{14}$.
@@ -143,3 +143,5 @@ Try $+1$ in every box.
 With $+1$ everywhere, all three rows and the first two columns are right. Only the third column, which needs $-1$, fails. So 5 can be right, and 6 is impossible.
 @plain
 Quantum mechanics gets 6 out of 6. As with Bell's game, the gap between 5 and 6 can be measured in the laboratory, and it has been.
+
+@sources G. Kirchmair et al., Nature 460, 494 (2009), for the nine-measurement square. Y. Y. Fein et al., Nature Phys. 15, 1242 (2019). S. Pedalino et al., Nature 649, 866 (2026). XENONnT limits: arXiv:2209.15082 (2022). MAQRO space proposal: arXiv:1201.4756 (2012).
