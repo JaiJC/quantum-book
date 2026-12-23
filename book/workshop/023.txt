@@ -1,0 +1,158 @@
+# Light that hits like a particle
+
+Two experiments, two short derivations. The first treats light as a payment of energy. The second treats it as a billiard ball. Both match the data.
+
+You need conservation of energy and momentum, and one fact from Chapter 17: light of energy $E$ carries momentum $E/c$.
+
+## Derivation 1: the photoelectric equation
+
+### Make one payment
+
+Einstein's assumption is that light of frequency $f$ delivers energy in one lump, $hf$, to one electron. Getting out of the metal costs at least $\phi$, the work function. What is left is motion:
+
+$$K_\text{max} = hf - \phi$$
+
+> One coin, one ride. If the coin is too small, no number of small coins will do, because the machine takes only one at a time.
+
+### Read off the threshold
+
+If $hf<\phi$, nothing comes out. The lowest frequency that works is $f_0 = \phi/h$, and the longest wavelength is $\lambda_0 = hc/\phi$.
+
+### Measure it with a battery
+
+Apply a voltage $V$ that pushes electrons back. The fastest are just stopped when $eV = K_\text{max}$, so
+
+$$V = \frac hef - \frac\phi e$$
+
+Plot $V$ against $f$ and you get a straight line. Its slope is $h/e$ for *every* metal. Only the starting point changes.
+
+? Brighter light of the same colour: what changes and what does not? || More lumps arrive each second, so more electrons come out. Each lump is the same size, so their top speed stays the same.
+
+## Derivation 2: Compton's billiard balls
+
+An X-ray photon hits an electron at rest and bounces off at an angle $\theta$. How much energy does it lose?
+
+### Write down what is conserved
+
+Let the photon's energy be $E$ before and $E'$ after. The electron starts with $mc^2$ and ends with total energy $W$. Then
+
+$$E + mc^2 = E' + W, \qquad \mathbf p = \mathbf p' + \mathbf P$$
+
+### Get rid of the electron
+
+We do not observe the electron, so remove it. Its energy and momentum obey $W^2 = (mc^2)^2 + (Pc)^2$ (Chapter 17). Find each from the conservation laws:
+
+$$W = E - E' + mc^2$$
+
+$$(Pc)^2 = |\mathbf p - \mathbf p'|^2c^2 = E^2 + E'^2 - 2EE'\cos\theta$$
+
+The second is the cosine rule for a triangle with sides $E$ and $E'$.
+
+@viz compton The arrows show momentum. The white arrow always equals the amber and red arrows added together. Turn up the energy to see the photon lose more.
+
+### Put them in and cancel
+
+Squaring $W$ gives $(E-E')^2 + 2(E-E')mc^2 + (mc^2)^2$. Set $W^2 - (mc^2)^2 = (Pc)^2$. The squares of $E$ and $E'$ cancel from both sides:
+
+$$-2EE' + 2(E - E')mc^2 = -2EE'\cos\theta$$
+
+### Rearrange
+
+$$\frac{1}{E'} - \frac1E = \frac{1 - \cos\theta}{mc^2}$$
+
+### Switch to wavelength
+
+With $E = hc/\lambda$, each $1/E$ is $\lambda/hc$:
+
+$$\lambda' - \lambda = \frac{h}{mc}\left(1 - \cos\theta\right)$$
+
+The length $h/mc = 2.426$ pm depends only on the electron. The starting wavelength does not appear.
+
+> The photon loses energy because the electron recoils, just as a ball bounces back slower from a skateboard than from a wall.
+
+## Problems
+
+Use $hc = 1240$ eV nm.
+
+@problem warm The colour that just works
+Sodium has a work function of 2.28 eV. What is the longest wavelength that frees an electron, in nm?
+@answer $\lambda_0 =$ | 544 | 2 | nm
+@verify hc/2.28
+@hint
+$\lambda_0 = hc/\phi$.
+@solution
+$$\lambda_0 = \frac{1240}{2.28} = 544\ \text{nm}$$
+@plain
+Green light works on sodium and red light never does, however bright. A red laser and a sodium plate could sit together for ever.
+
+@problem warm Photons by the bucket
+A 5 mW laser pointer shines at 532 nm. How many photons leave it each second, in units of $10^{16}$?
+@answer number | 1.34 | 0.01 | × 10¹⁶
+@verify 5e-3/(h*c/532e-9)/1e16
+@hint
+One photon has $1240/532 = 2.33$ eV $= 3.73\times10^{-19}$ J.
+@solution
+$$\frac{5\times10^{-3}}{3.73\times10^{-19}} = 1.34\times10^{16}$$
+@plain
+With numbers like these, no wonder light seems smooth. You would need a very dim source to notice the lumps.
+
+@problem core Stopping them with a battery
+Light of 300 nm shines on a metal with $\phi = 2.29$ eV. What voltage just stops the fastest electrons?
+@answer $V =$ | 1.84 | 0.02 | V
+@verify hc/300-2.29
+@alt 4.13~That is the photon energy. Subtract the cost of getting out.
+@hint
+$eV = hf - \phi$, and an energy in eV is a voltage in volts.
+@solution
+$$V = \frac{1240}{300} - 2.29 = 4.13 - 2.29 = 1.84\ \text{V}$$
+@plain
+Two ordinary AA batteries in a row are more than enough. Electrons freed by light are easy to stop.
+
+@problem core Measuring Planck's constant
+In an experiment, light at $6.0\times10^{14}$ Hz is stopped by 0.20 V and light at $10.0\times10^{14}$ Hz by 1.85 V. What value of $h$ do you get, in $10^{-15}$ eV s?
+@answer $h =$ | 4.125 | 0.03 | × 10⁻¹⁵ eV s
+@verify (1.85-0.20)/4e14/1e-15
+@hint
+Find the slope of the line. You do not need to know the metal.
+@solution
+$$h = e\times\text{slope} = \frac{1.85 - 0.20}{(10.0 - 6.0)\times10^{14}} = 4.125\times10^{-15}\ \text{eV s}$$
+
+The accepted value is $4.136\times10^{-15}$. The metal's work function follows too: $4.125\times0.6 - 0.20 = 2.28$ eV, so it is sodium.
+@plain
+Two voltages and a ruler give you one of nature's fundamental constants. Robert Millikan spent years doing this well, hoping to prove Einstein wrong, and confirmed the equation.
+
+@problem core Bouncing straight back
+An X-ray of wavelength 71.3 pm scatters straight back from an electron. What is its new wavelength, in pm?
+@answer $\lambda' =$ | 76.2 | 0.2 | pm
+@verify 71.3+2*h/(me*c)*1e12
+@alt 73.7~At 180° the factor 1 − cos θ is 2, not 1.
+@hint
+$\cos180^\circ = -1$, so the shift is $2\times2.426$ pm.
+@solution
+$$\lambda' = 71.3 + 2\times2.426 = 76.2\ \text{pm}$$
+@plain
+This is a 7% change, easy to see with X-rays. For visible light the same shift is one part in 100,000, which is why nobody had noticed it.
+
+@problem core Where did the energy go?
+In the last problem, how much energy did the electron receive, in keV?
+@answer energy | 1.11 | 0.02 | keV
+@verify hc*(1/71.3-1/(71.3+2*h/(me*c)*1e12))
+@hint
+Energy in keV is $1240/\lambda$ with $\lambda$ in pm.
+@solution
+$$\frac{1240}{71.3} - \frac{1240}{76.15} = 17.39 - 16.28 = 1.11\ \text{keV}$$
+@plain
+An electron in a carbon atom's outer shell is held by about 10 eV. Compared with a thousand, that is nothing, so treating it as free was fair.
+
+@problem stretch The backscatter limit
+However energetic a gamma ray is, if it bounces straight back from an electron it cannot keep more than a certain energy. Find that limit in keV, using $mc^2 = 511$ keV.
+@answer limit | 255.5 | 1.5 | keV
+@verify 511/2
+@hint
+In $\dfrac{1}{E'} = \dfrac1E + \dfrac{2}{mc^2}$, let $E$ become enormous.
+@solution
+As $E\to\infty$, $1/E\to0$, so
+
+$$E' \to \frac{mc^2}{2} = 255.5\ \text{keV}$$
+@plain
+Gamma-ray detectors always show an extra bump a little below this energy. It is light that hit the wall behind the detector and came back.

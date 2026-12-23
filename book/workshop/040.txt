@@ -1,0 +1,161 @@
+# The two-state system in full
+
+Two states are the least you can have. Yet they describe the electron's spin, an MRI signal, an atomic clock and a qubit. If you master one calculation in quantum mechanics, make it this one.
+
+You need 2×2 matrices, and $e^{i\phi} = \cos\phi + i\sin\phi$.
+
+## Derivation 1: every state is a direction
+
+### Count the freedom
+
+A state $\begin{pmatrix}\alpha\\\beta\end{pmatrix}$ has two complex numbers. That is four real ones. Length one removes one, and the overall phase cannot be seen, which removes another. Two are left, just enough for a direction in space:
+
+$$|\psi\rangle = \cos\tfrac\theta2\,|{\uparrow}\rangle + e^{i\phi}\sin\tfrac\theta2\,|{\downarrow}\rangle$$
+
+### Check that it points where it should
+
+Work out the average of each Pauli matrix. For $\sigma_z$ it is $\cos^2\tfrac\theta2 - \sin^2\tfrac\theta2 = \cos\theta$. For $\sigma_x$,
+
+$$\langle\sigma_x\rangle = 2\cos\tfrac\theta2\sin\tfrac\theta2\cos\phi = \sin\theta\cos\phi$$
+
+and likewise $\langle\sigma_y\rangle = \sin\theta\sin\phi$. Those are the coordinates of an arrow at angles $\theta,\phi$.
+
+> The state is an arrow on a globe, called the Bloch sphere. Up is the north pole, down is the south pole, and equal mixtures lie on the equator. The phase φ is the longitude.
+
+## Derivation 2: precession
+
+### Put the spin in a steady field
+
+A field along $z$ gives the two states different energies. Write the difference as $\hbar\omega_L$:
+
+$$H = \tfrac12\hbar\omega_L\,\sigma_z$$
+
+### Let time run
+
+Each part turns its own phase: up gets $e^{-i\omega_Lt/2}$ and down gets $e^{+i\omega_Lt/2}$. Take out the common factor, and the only change is
+
+$$\phi \to \phi + \omega_Lt$$
+
+The arrow goes round the vertical at the Larmor frequency, and its tilt does not change.
+
+> The spin circles the field like a wobbling top. In a scanner, billions of tiny magnets in your body circle together, and a coil of wire hears them hum.
+
+## Derivation 3: Rabi's formula
+
+### Add a push that keeps in step
+
+A second, weak field turns round at a frequency near $\omega_L$. Seen from a merry-go-round turning with it, the push stands still. (Terms turning the other way at twice the speed average out.) What is left is
+
+$$H = \frac\hbar2\begin{pmatrix}\Delta&\Omega\\\Omega&-\Delta\end{pmatrix}$$
+
+$\Omega$ is the strength of the push. $\Delta$ is how far it is out of tune.
+
+### Square the matrix
+
+$$\begin{pmatrix}\Delta&\Omega\\\Omega&-\Delta\end{pmatrix}^2 = (\Delta^2 + \Omega^2)\begin{pmatrix}1&0\\0&1\end{pmatrix}$$
+
+Call $W = \sqrt{\Delta^2 + \Omega^2}$, and call the matrix $WN$, so that $N^2 = 1$.
+
+### Exponentiate
+
+Because $N^2 = 1$, the power series for $e^{-iWtN/2}$ splits into even and odd terms:
+
+$$U = \cos\frac{Wt}{2} - iN\sin\frac{Wt}{2}$$
+
+### Read off the flip
+
+Start with "up". The amplitude for "down" is the lower-left entry, $-i\dfrac\Omega W\sin\dfrac{Wt}2$. Square it:
+
+$$P_\downarrow = \frac{\Omega^2}{\Omega^2 + \Delta^2}\,\sin^2\frac{\sqrt{\Omega^2 + \Delta^2}\;t}{2}$$
+
+@viz rabi The faint curve is a perfectly tuned push. Out of tune, the spin turns faster but never flips fully.
+
+> Pushing a child on a swing works only if you push in time. Push out of time and you help and hinder in turn, so the swing never gets high.
+
+? What does a pulse do that stops exactly half-way, at Ωt = π/2? || It leaves the spin on the equator, an equal superposition of up and down. This is the "π/2 pulse" used in MRI and in atomic clocks.
+
+## Problems
+
+@problem warm Reading the arrow
+A state has $\theta = 60^\circ$ and $\phi = 0$. What is the chance of "up"?
+@answer $P =$ | 0.75 | 0.005 |
+@verify cos(PI/6)**2
+@alt 0.25~That is the chance of "down".
+@hint
+$\cos^2(\theta/2)$.
+@solution
+$$\cos^2 30^\circ = 0.75$$
+@plain
+The arrow is closer to the north pole, so "up" is more likely. The Bloch sphere lets you see the answer before you calculate it.
+
+@problem warm Multiply two Pauli matrices
+$\sigma_x\sigma_y = c\,\sigma_z$. What is the size of $c$, ignoring its phase?
+@answer size of $c$ | 1 | 0.01 |
+@verify 1
+@hint
+$\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix} = \begin{pmatrix}i&0\\0&-i\end{pmatrix}$.
+@solution
+The product is $i\sigma_z$, so $c = i$ and $|c| = 1$. In the other order you get $-i\sigma_z$.
+@plain
+The order matters, even for the simplest matrices in physics. That is why you cannot know the spin along x and y at once.
+
+@problem core Halfway through a flip
+A tuned push has $\Omega = 2\pi\times1$ MHz. How long should it last to flip "up" completely to "down", in microseconds?
+@answer $t =$ | 0.5 | 0.005 | µs
+@verify PI/(2*PI*1)
+@alt 1~That takes the spin to "down" and all the way back.
+@hint
+You need $\Omega t/2 = \pi/2$.
+@solution
+$$t = \frac{\pi}{\Omega} = \frac{\pi}{2\pi\times10^6} = 0.5\ \mu\text{s}$$
+@plain
+This is a NOT gate for a qubit. Hold the button for half as long and you get a superposition instead.
+
+@problem core Slightly out of tune
+The push is mistuned by $\Delta = \Omega$. What is the largest chance of a flip?
+@answer $P_\text{max} =$ | 0.5 | 0.005 |
+@verify 1/2
+@hint
+Set the sine to its maximum.
+@solution
+$$\frac{\Omega^2}{\Omega^2 + \Omega^2} = \tfrac12$$
+@plain
+A weak push needs very good tuning. That is why a weak, long pulse can pick out one kind of atom among many.
+
+@problem core Slices of a patient
+A scanner has a field of 3.000 T at the head and a gradient of 40 mT per metre. Protons precess at 42.58 MHz per tesla. How different are the frequencies of two points 5 mm apart, in kHz?
+@answer $\Delta f =$ | 8.52 | 0.08 | kHz
+@verify 42.577*0.040*0.005*1000
+@hint
+The field differs by $0.040\times0.005 = 2\times10^{-4}$ T.
+@solution
+$$\Delta f = 42.58\times2\times10^{-4} = 8.52\times10^{-3}\ \text{MHz} = 8.52\ \text{kHz}$$
+@plain
+Position is turned into pitch. A computer listens to all the pitches together and works out the picture.
+
+@problem core Three magnets in a row
+Spins "up along $z$" pass a magnet along $x$, and the "up along $x$" beam is kept. Then a magnet along $z$ measures again. What fraction of the original spins end up "down along $z$"?
+@answer fraction | 0.25 | 0.003 |
+@verify 0.5*0.5
+@alt 0~The x measurement erased the earlier "up".
+@hint
+Two coin tosses.
+@solution
+$$\tfrac12\times\tfrac12 = \tfrac14$$
+
+Take out the middle magnet and the answer is zero.
+@plain
+Adding a filter let something through that was blocked before. The middle question did more than look: it changed the spins.
+
+@problem stretch A clock with two pulses
+In Ramsey's method, a π/2 pulse puts the arrow on the equator. It then drifts for a time $T$, turning by $\Delta T$ relative to the pulse. A second π/2 pulse gives $P_\downarrow = \cos^2(\Delta T/2)$. For $T = 0.5$ s, how far can the frequency $\Delta/2\pi$ move before $P_\downarrow$ falls from 1 to 0, in Hz?
+@answer $\Delta/2\pi =$ | 1 | 0.01 | Hz
+@verify PI/0.5/(2*PI)
+@hint
+$\cos^2$ first vanishes when $\Delta T/2 = \pi/2$.
+@solution
+$$\Delta = \frac\pi T = 2\pi\ \text{rad/s} \;\Rightarrow\; \frac{\Delta}{2\pi} = 1\ \text{Hz}$$
+
+A caesium clock ticks at 9,192,631,770 Hz, so this fringe is already one part in ten billion wide.
+@plain
+The longer you wait, the sharper the clock. Fountains toss atoms upwards to win half a second, and that is how the second is kept.

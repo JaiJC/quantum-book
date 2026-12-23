@@ -71,6 +71,115 @@
       draw: function (k, v) { var w = k.W, i, x0 = w * 0.05, x1 = w * 0.3, dy = (k.H - 40) / 8; for (i = 0; i < 8; i++) { var y = k.H - 20 - i * dy; k.line(x0, y, x1, y, i === v.n ? A : DIM, i === v.n ? 4 : 1.5); k.text(i + "½", x1 + 18, y + 4, { size: 12, color: i === v.n ? A : undefined }); }
         var ax = axes(k, w * 0.42, 22, w * 0.55, k.H - 60, [-5, 5], [-0.9, 0.9], { zeroY: true, xl: "x", xt: [-4, 0, 4] }), n = v.n; k.plot(ax, function (x) { return herm(n, x); }, [-5, 5], A, 2); },
       read: function (v) { return "up: ×√" + (v.n + 1) + (v.n ? "   down: ×√" + v.n : "   down: gives zero, the ladder ends") + "   E = " + v.n + ".5 ħω"; } },
+    /* 21 */
+    heat: { s: [["t", "temperature T / θ", 0.02, 2, 0.02, 0.3, 2]],
+      c: function (t) { var x = 1 / t; return x > 60 ? 0 : x * x * Math.exp(x) / Math.pow(Math.exp(x) - 1, 2); },
+      draw: function (k, v) { var ax = axes(k, 38, 22, k.W - 54, k.H - 64, [0, 2], [0, 1.15], { xl: "temperature T / θ", yl: "heat capacity / 3R", xt: [0, 0.5, 1, 1.5, 2], yt: [0, 0.5, 1] }), me = this; k.line(ax.X(0), ax.Y(1), ax.X(2), ax.Y(1), RED, 1.5, [5, 4]); k.plot(ax, function (t) { return t < 0.016 ? 0 : me.c(t); }, [0, 2], A, 2.5); k.circle(ax.X(v.t), ax.Y(me.c(v.t)), 6, A); },
+      read: function (v) { return "quantum: " + f(this.c(v.t)) + "   classical: 1.00"; } },
+    /* 22 */
+    planck: { s: [["t", "temperature", 2500, 7000, 100, 5000, 0, " K"]],
+      draw: function (k, v) { var ax = axes(k, 14, 22, k.W - 28, k.H - 64, [0, 1.5], [0, 1.1], { xl: "frequency (10¹⁵ Hz)", yl: "energy at each frequency", xt: [0, 0.5, 1, 1.5] }), a = 47.992 / (v.t / 1000), n = Math.pow(7, 3) * 1.4214 / Math.pow(47.992, 3), P = function (x) { return x < 0.004 ? 0 : x * x * x / (Math.exp(a * x) - 1) / n; }; k.ctx.fillStyle = "rgba(255,181,71,.12)"; k.ctx.fillRect(ax.X(0.4), 22, ax.X(0.79) - ax.X(0.4), k.H - 64); k.text("visible", (ax.X(0.4) + ax.X(0.79)) / 2, 36, { size: 12 }); k.plot(ax, function (x) { return clip(0, 1.1)(x * x / a / n); }, [0, 1.5], RED, 1.5); k.plot(ax, P, [0, 1.5], A, 2.5); },
+      read: function (v) { return "peak at " + f(0.058789 * v.t / 1000 * 1, 2) + " ×10¹⁵ Hz · total grows as T⁴"; } },
+    lumps: { s: [["x", "lump size hf / kT", 0.1, 6, 0.1, 1, 1]],
+      draw: function (k, v) { var ax = axes(k, 20, 20, k.W - 36, k.H - 60, [0, 8], [0, 1.05], { xl: "energy / kT", xt: [0, 2, 4, 6, 8] }), n; k.plot(ax, function (e) { return Math.exp(-e); }, [0, 8], DIM, 1.5); for (n = 0; n * v.x <= 8; n++) k.line(ax.X(n * v.x), ax.Y(0), ax.X(n * v.x), ax.Y(Math.exp(-n * v.x)), A, 4); },
+      read: function (v) { return "average energy = " + f(v.x / (Math.exp(v.x) - 1), 3) + " kT   (classical: 1)"; } },
+    /* 23 */
+    compton: { s: [["t", "photon angle", 0, 180, 5, 60, 0, "°"], ["e", "photon energy", 20, 1000, 20, 500, 0, " keV"]],
+      draw: function (k, v) { var th = v.t * PI / 180, E = v.e, E2 = E / (1 + E / 511 * (1 - Math.cos(th))), sc = Math.min(k.W * 0.42, k.H * 0.8) / E, x0 = k.W * 0.47, y0 = k.H * 0.5, px = E - E2 * Math.cos(th), py = -E2 * Math.sin(th); arrow(k, x0 - E * sc, y0, x0 - 8, y0, INK); k.circle(x0, y0, 5, INK); arrow(k, x0, y0, x0 + E2 * sc * Math.cos(th), y0 - E2 * sc * Math.sin(th), A); if (v.t) arrow(k, x0, y0, x0 + px * sc, y0 - py * sc, RED); k.text("photon in", x0 - E * sc * 0.6, y0 - 12, { size: 12 }); k.text("photon out", k.W - 8, 20, { size: 12, color: A, align: "right" }); k.text("electron", k.W - 8, k.H - 12, { size: 12, color: RED, align: "right" }); },
+      read: function (v) { var E2 = v.e / (1 + v.e / 511 * (1 - Math.cos(v.t * PI / 180))); return "photon keeps " + f(E2, 0) + " keV · electron gets " + f(v.e - E2, 0) + " keV"; } },
+    /* 24 */
+    ring: { s: [["n", "wavelengths round the orbit", 1, 8, 0.1, 3.4, 1]],
+      draw: function (k, v) { var R = Math.min(k.W, k.H) * 0.33, c = k.ctx, ok = Math.abs(v.n - Math.round(v.n)) < 0.02, x0 = k.W / 2, y0 = k.H / 2; k.circle(x0, y0, R, null, "rgba(236,230,218,.25)"); k.circle(x0, y0, 4, RED); c.strokeStyle = ok ? A : DIM; c.lineWidth = 2.5; c.beginPath(); for (var i = 0; i <= 400; i++) { var a = i / 400 * 2 * PI, r = R * (1 + 0.2 * Math.sin(v.n * a)); c[i ? "lineTo" : "moveTo"](x0 + r * Math.cos(a), y0 - r * Math.sin(a)); } c.stroke(); if (!ok) k.circle(x0 + R * (1 + 0.1 * Math.sin(v.n * 2 * PI)), y0, 8, null, RED, 2); },
+      read: function (v) { return Math.abs(v.n - Math.round(v.n)) < 0.02 ? "The wave meets itself. Allowed: n = " + Math.round(v.n) : "The ends do not join: not allowed."; } },
+    /* 25 */
+    slits: { s: [["d", "slit separation / λ", 2, 12, 0.5, 6, 1], ["a", "slit width / λ", 0.2, 4, 0.1, 1.5, 1]],
+      draw: function (k, v) { var ax = axes(k, 14, 20, k.W - 28, k.H - 60, [-0.6, 0.6], [0, 1.08], { xl: "sin θ", xt: [-0.5, 0, 0.5] }), env = function (s) { var q = PI * v.a * s; return Math.abs(q) < 1e-6 ? 1 : Math.pow(Math.sin(q) / q, 2); }; k.plot(ax, env, [-0.6, 0.6], DIM, 1.5); k.plot(ax, function (s) { return env(s) * Math.pow(Math.cos(PI * v.d * s), 2); }, [-0.6, 0.6], A, 2, 700); },
+      read: function (v) { return "stripes every " + f(1 / v.d, 3) + " in sin θ · envelope first zero at " + f(1 / v.a, 2); } },
+    /* 27, 28 */
+    basis: { s: [["s", "state direction", 0, 90, 5, 30, 0, "°"], ["b", "tilt of the axes", 0, 90, 5, 0, 0, "°"]],
+      draw: function (k, v) { var L = Math.min(k.W, k.H) * 0.4, x0 = k.W / 2, y0 = k.H * 0.55, b = v.b * PI / 180, s = v.s * PI / 180, p = function (a, r) { return [x0 + L * r * Math.cos(a), y0 - L * r * Math.sin(a)]; }, e1 = p(b, 1), e2 = p(b + PI / 2, 1), st = p(s, 1), c1 = Math.cos(s - b), c2 = Math.sin(s - b), q1 = p(b, c1), q2 = p(b + PI / 2, c2); arrow(k, x0, y0, e1[0], e1[1], DIM, 1.5); arrow(k, x0, y0, e2[0], e2[1], DIM, 1.5); k.line(st[0], st[1], q1[0], q1[1], DIM, 1, [4, 4]); k.line(st[0], st[1], q2[0], q2[1], DIM, 1, [4, 4]); k.line(x0, y0, q1[0], q1[1], RED, 4); k.line(x0, y0, q2[0], q2[1], RED, 4); arrow(k, x0, y0, st[0], st[1], A, 3); },
+      read: function (v) { var c = Math.cos((v.s - v.b) * PI / 180); return "probabilities " + f(c * c, 3) + " + " + f(1 - c * c, 3) + " = 1"; } },
+    build: { s: [["n", "number of pieces", 1, 25, 1, 1, 0]],
+      draw: function (k, v) { var ax = axes(k, 20, 20, k.W - 36, k.H - 60, [0, 1], [-0.1, 1.35], { xl: "x / L", xt: [0, 0.5, 1] }); k.line(ax.X(0), ax.Y(1), ax.X(1), ax.Y(1), DIM, 1.5); k.plot(ax, function (x) { var s = 0; for (var j = 0; j < v.n; j++) { var m = 2 * j + 1; s += 4 / PI / m * Math.sin(m * PI * x); } return s; }, [0, 1], A, 2, 500); },
+      read: function (v) { var s = 0; for (var j = 0; j < v.n; j++) s += 8 / PI / PI / Math.pow(2 * j + 1, 2); return "probability captured: " + f(100 * s, 1) + "%"; } },
+    /* 32 */
+    spread: { s: [["w", "starting width", 0.4, 2, 0.1, 0.6, 1], ["t", "time", 0, 6, 0.1, 0, 1]],
+      draw: function (k, v) { var w = v.w, sg = function (t) { return w * Math.sqrt(1 + Math.pow(t / (2 * w * w), 2)); }, g = function (t) { return function (x) { var s = sg(t); return Math.exp(-x * x / 2 / s / s) / s; }; }, ax = axes(k, 14, 20, k.W - 28, k.H - 60, [-12, 12], [0, 2.6], { xl: "x", xt: [-10, -5, 0, 5, 10] }); k.plot(ax, g(0), [-12, 12], DIM, 1.5); shade(k, ax, g(v.t), -12, 12, "rgba(255,181,71,.2)"); k.plot(ax, g(v.t), [-12, 12], A, 2.5); },
+      read: function (v) { return "width " + f(v.w * Math.sqrt(1 + Math.pow(v.t / (2 * v.w * v.w), 2))) + " (started at " + f(v.w, 1) + ")"; } },
+    /* 35 */
+    corr: { s: [["n", "level n", 0, 30, 1, 2, 0]],
+      draw: function (k, v) { var n = v.n, a = Math.sqrt(2 * n + 1), R = a + 2, ax = axes(k, 14, 20, k.W - 28, k.H - 60, [-R, R], [0, n ? 2.6 / PI / a * 1.6 : 0.62], { xl: "x" }), top = n ? 2.6 / PI / a * 1.6 : 0.62; k.plot(ax, function (x) { return Math.min(top, Math.pow(herm(n, x), 2)); }, [-R, R], A, 1.8, 900); k.plot(ax, function (x) { return Math.abs(x) >= a ? NaN : clip(0, top)(1 / PI / Math.sqrt(a * a - x * x)); }, [-a * 0.9995, a * 0.9995], INK, 1.5, 500); k.line(ax.X(-a), ax.Y(0), ax.X(-a), 20, RED, 1, [3, 4]); k.line(ax.X(a), ax.Y(0), ax.X(a), 20, RED, 1, [3, 4]); },
+      read: function () { return "amber: quantum · white: classical · red: classical turning points"; } },
+    /* 37 */
+    ylm: { s: [["l", "ℓ", 0, 4, 1, 2, 0], ["m", "m (up to ℓ)", 0, 4, 1, 0, 0]],
+      P: function (l, m, x) { var p = 1, i, s = Math.sqrt(1 - x * x); for (i = 1; i <= m; i++) p *= (2 * i - 1) * s; if (l === m) return p; var q = x * (2 * m + 1) * p, t; for (i = m + 2; i <= l; i++) { t = (x * (2 * i - 1) * q - (i + m - 1) * p) / (i - m); p = q; q = t; } return q; },
+      draw: function (k, v) { var l = v.l, m = Math.min(v.m, l), mx = 0, i, me = this, c = k.ctx, R = Math.min(k.W, k.H) * 0.44, x0 = k.W / 2, y0 = k.H / 2; for (i = 0; i <= 200; i++) mx = Math.max(mx, Math.abs(me.P(l, m, Math.cos(i / 200 * PI)))); k.line(x0, 8, x0, k.H - 8, "rgba(236,230,218,.25)", 1, [3, 4]); [1, -1].forEach(function (sd) { c.beginPath(); for (i = 0; i <= 300; i++) { var th = i / 300 * PI, r = R * Math.pow(me.P(l, m, Math.cos(th)) / mx, 2); c[i ? "lineTo" : "moveTo"](x0 + sd * r * Math.sin(th), y0 - r * Math.cos(th)); } c.fillStyle = "rgba(255,181,71,.25)"; c.fill(); c.strokeStyle = A; c.lineWidth = 2; c.stroke(); }); k.text("z", x0 + 12, 18); },
+      read: function (v) { var m = Math.min(v.m, v.l); return "ℓ = " + v.l + ", m = " + m + " · cones where it is never found: " + (v.l - m); } },
+    /* 39 */
+    cone: { s: [["d", "2j", 1, 6, 1, 2, 0]],
+      draw: function (k, v) { var j = v.d / 2, L = Math.sqrt(j * (j + 1)), R = k.H * 0.43, x0 = k.W * 0.42, y0 = k.H / 2, m; k.line(x0, 6, x0, k.H - 6, "rgba(236,230,218,.3)"); k.circle(x0, y0, R, null, "rgba(236,230,218,.12)"); for (m = -j; m <= j; m++) { var y = R * m / L, x = Math.sqrt(R * R - y * y); arrow(k, x0, y0, x0 + x, y0 - y, A, 2); k.line(x0, y0 - y, x0 + x, y0 - y, DIM, 1, [3, 4]); k.text((m > 0 ? "+" : m < 0 ? "−" : "") + (v.d % 2 ? Math.abs(m * 2) + "/2" : Math.abs(m)), x0 - 18, y0 - y + 4, { size: 12, color: INK }); } },
+      read: function (v) { var j = v.d / 2; return "j = " + (v.d % 2 ? v.d + "/2" : j) + " · " + (v.d + 1) + " steps · arrow length " + f(Math.sqrt(j * (j + 1))) + " ħ, tallest shadow " + f(j, 1) + " ħ"; } },
+    /* 40 */
+    rabi: { s: [["d", "mistuning Δ / Ω", 0, 3, 0.1, 0, 1]],
+      draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 3], [0, 1.05], { xl: "time × Ω / 2π", yl: "chance of flipping", xt: [0, 1, 2, 3], yt: [0, 0.5, 1] }), g = Math.sqrt(1 + v.d * v.d), F = function (d) { var q = Math.sqrt(1 + d * d); return function (t) { return Math.pow(Math.sin(q * PI * t) / q, 2); }; }; k.plot(ax, F(0), [0, 3], "rgba(236,230,218,.2)", 1.5); k.plot(ax, F(v.d), [0, 3], A, 2.5); void g; },
+      read: function (v) { return "most it can flip: " + f(100 / (1 + v.d * v.d), 0) + "% · " + f(Math.sqrt(1 + v.d * v.d)) + "× faster"; } },
+    /* 41 */
+    combine: { s: [["a", "2j₁", 1, 4, 1, 2, 0], ["b", "2j₂", 1, 4, 1, 1, 0]],
+      draw: function (k, v) { var a = v.a, b = v.b, M, n, i, T = a + b, w = Math.min(46, (k.W - 30) / (T + 1)), x0 = k.W / 2 - w * T / 2, y0 = k.H - 34, h = Math.min(34, (k.H - 60) / (Math.min(a, b) + 1)); var pal = [A, INK, RED, "#b98a3a", "#8f887b"]; for (i = 0; i <= T; i++) { M = 2 * i - T; n = 0; for (var p = -a; p <= a; p += 2) if (Math.abs(M - p) <= b && (M - p + b) % 2 === 0) n++; for (var q = 0; q < n; q++) k.rr(x0 + i * w - w * 0.36, y0 - (q + 1) * h + 3, w * 0.72, h - 6, 4, pal[q]); k.text(T % 2 ? (M < 0 ? "−" : "") + Math.abs(M) + "/2" : f(M / 2, 0), x0 + i * w, y0 + 17, { size: 11 }); } k.text("total M", k.W / 2, k.H - 2, { size: 12 }); },
+      read: function (v) { var o = []; for (var J = v.a + v.b; J >= Math.abs(v.a - v.b); J -= 2) o.push(J % 2 ? J + "/2" : J / 2); return (v.a + 1) + " × " + (v.b + 1) + " = " + (v.a + 1) * (v.b + 1) + " states → J = " + o.join(", "); } },
+    /* 42 */
+    landau: { s: [["b", "magnetic field", 0.2, 4, 0.1, 1.5, 1], ["n", "level n", 0, 4, 1, 1, 0]],
+      draw: function (k, v) { var R = Math.sqrt((2 * v.n + 1) / v.b) * Math.min(k.W * 0.5, k.H) * 0.147, x0 = k.W * 0.27, i; k.circle(x0, k.H / 2, R, "rgba(255,181,71,.15)", A, 2.5); k.circle(x0, k.H / 2, 2.5, INK); var ax = axes(k, k.W * 0.6, 22, k.W * 0.36, k.H - 62, [0, 4], [0, 18.5], { xl: "field B", yl: "energy", xt: [0, 2, 4] }); for (i = 0; i < 5; i++) k.line(ax.X(0), ax.Y(0), ax.X(4), ax.Y(4 * (i + 0.5)), i === v.n ? A : DIM, i === v.n ? 2.5 : 1.2); k.circle(ax.X(v.b), ax.Y(v.b * (v.n + 0.5)), 5, A); },
+      read: function (v) { return "orbit traps " + v.n + ".5 flux quanta (h/e), whatever the field"; } },
+    /* 43 */
+    swap: { s: [["s", "0 = bosons, 1 = fermions", 0, 1, 1, 1, 0], ["m", "second level", 2, 4, 1, 2, 0]],
+      draw: function (k, v) { var N = 60, S = Math.min(k.W - 40, k.H - 34), x0 = (k.W - S) / 2, y0 = 6, i, j, h = S / N, c = k.ctx, sg = v.s ? -1 : 1, F = function (n, x) { return Math.sin(n * PI * x); }; for (i = 0; i < N; i++) for (j = 0; j < N; j++) { var a = (i + 0.5) / N, b = (j + 0.5) / N, p = F(1, a) * F(v.m, b) + sg * F(v.m, a) * F(1, b); c.fillStyle = "rgba(255,181,71," + Math.min(1, p * p / 2.6).toFixed(3) + ")"; c.fillRect(x0 + i * h, y0 + S - (j + 1) * h, h + 0.6, h + 0.6); } c.strokeStyle = DIM; c.lineWidth = 1; c.strokeRect(x0, y0, S, S); k.line(x0, y0 + S, x0 + S, y0, DIM, 1, [4, 4]); k.text("particle 1", k.W / 2, k.H - 8, { size: 12 }); c.save(); c.translate(x0 - 8, y0 + S / 2); c.rotate(-PI / 2); k.text("particle 2", 0, 0, { size: 12 }); c.restore(); },
+      read: function (v) { return v.s ? "Fermions: always dark on the diagonal. Never in the same place." : "Bosons: brightest on the diagonal. They bunch."; } },
+    /* 44 */
+    avoid: { s: [["v", "coupling V", 0, 2, 0.1, 0.5, 1], ["d", "half gap δ", -4, 4, 0.1, 2, 1]],
+      draw: function (k, v) { var ax = axes(k, 20, 20, k.W - 36, k.H - 60, [-4, 4], [-5, 5], { xl: "half gap δ", xt: [-4, -2, 0, 2, 4] }), E = function (s) { return function (d) { return s * Math.sqrt(d * d + v.v * v.v); }; }; k.line(ax.X(-4), ax.Y(-4), ax.X(4), ax.Y(4), DIM, 1, [4, 4]); k.line(ax.X(-4), ax.Y(4), ax.X(4), ax.Y(-4), DIM, 1, [4, 4]); k.plot(ax, E(1), [-4, 4], A, 2.5); k.plot(ax, E(-1), [-4, 4], INK, 2.5); [1, -1].forEach(function (s) { k.circle(ax.X(v.d), ax.Y(E(s)(v.d)), 5, s > 0 ? A : INK); }); },
+      read: function (v) { var d = Math.abs(v.d), e = Math.sqrt(d * d + v.v * v.v); return "exact " + f(e, 3) + (d > 0.05 ? " · second-order formula " + f(d + v.v * v.v / 2 / d, 3) : " · second-order formula fails here"); } },
+    /* 45 */
+    sinc: { s: [["t", "time", 0.5, 6, 0.1, 3, 1]],
+      draw: function (k, v) { var ax = axes(k, 14, 20, k.W - 28, k.H - 60, [-10, 10], [0, 37], { xl: "mismatch in frequency Δ", xt: [-10, -5, 0, 5, 10] }), g = function (d) { return Math.abs(d) < 1e-6 ? v.t * v.t : Math.pow(Math.sin(d * v.t / 2) / (d / 2), 2); }; shade(k, ax, g, -10, 10, "rgba(255,181,71,.25)"); k.plot(ax, g, [-10, 10], A, 2, 700); },
+      read: function (v) { return "height t² = " + f(v.t * v.t, 1) + " · width about 2π/t = " + f(2 * PI / v.t, 1) + " · area 2πt = " + f(2 * PI * v.t, 1); } },
+    /* 46 */
+    helium: { s: [["z", "effective charge Z", 1, 2.4, 0.01, 2, 2]],
+      draw: function (k, v) { var ax = axes(k, 46, 22, k.W - 60, k.H - 64, [1, 2.4], [-82, -60], { xl: "effective charge Z", yl: "energy (eV)", xt: [1, 1.5, 2], yt: [-80, -70, -60] }), E = function (z) { return 27.2114 * (z * z - 27 / 8 * z); }; k.line(ax.X(1), ax.Y(-79.005), ax.X(2.4), ax.Y(-79.005), RED, 1.5, [5, 4]); k.text("measured", ax.X(2.38), ax.Y(-79.005) + 15, { color: RED, size: 12, align: "right" }); k.plot(ax, E, [1, 2.4], A, 2.5); k.circle(ax.X(v.z), ax.Y(E(v.z)), 6, A); },
+      read: function (v) { return "E = " + f(27.2114 * (v.z * v.z - 27 / 8 * v.z), 1) + " eV · never below −79.0"; } },
+    /* 47 */
+    action: { s: [["e", "energy E / ħω", 0.1, 6, 0.1, 1.2, 1]],
+      draw: function (k, v) { var ax = axes(k, 20, 14, k.W - 36, k.H - 54, [-6, 6], [-4, 4], { xl: "position (momentum upwards)" }), r = Math.sqrt(2 * v.e), n, c = k.ctx, sc = [(k.W - 36) / 12, (k.H - 54) / 8]; function el(q, st, w, fl) { c.beginPath(); c.ellipse(ax.X(0), ax.Y(0), q * sc[0], q * sc[1], 0, 0, 2 * PI); if (fl) { c.fillStyle = fl; c.fill(); } c.strokeStyle = st; c.lineWidth = w; c.stroke(); } for (n = 0; n < 6; n++) el(Math.sqrt(2 * n + 1), "rgba(236,230,218,.25)", 1); var ok = Math.abs(v.e - 0.5 - Math.round(v.e - 0.5)) < 0.03; el(r, ok ? A : RED, 2.5, ok ? "rgba(255,181,71,.2)" : "rgba(224,115,90,.12)"); },
+      read: function (v) { var q = v.e - 0.5, ok = Math.abs(q - Math.round(q)) < 0.03; return "loop area = " + f(v.e, 1) + " h · " + (ok ? "allowed: n = " + Math.round(q) : "not a whole number plus ½"); } },
+    /* 48 */
+    pshift: { s: [["d", "phase shift δ", -90, 90, 5, 40, 0, "°"]],
+      draw: function (k, v) { var ax = axes(k, 14, 16, k.W - 28, k.H - 56, [0, 20], [-1.3, 1.3], { zeroY: true, xl: "distance × k", xt: [0, 5, 10, 15, 20] }), d = v.d * PI / 180; k.rr(ax.X(0), 16, ax.X(2) - ax.X(0), k.H - 56, 0, "rgba(224,115,90,.2)"); k.text("target", (ax.X(0) + ax.X(2)) / 2, 30, { size: 11 }); k.plot(ax, function (x) { return Math.sin(x); }, [0, 20], DIM, 1.5); k.plot(ax, function (x) { return Math.sin(x + d); }, [2, 20], A, 2.5); },
+      read: function (v) { return "sin²δ = " + f(Math.pow(Math.sin(v.d * PI / 180), 2)) + " of the largest possible scattering · " + (v.d > 0 ? "pulled in: attraction" : v.d < 0 ? "pushed out: repulsion" : "no effect"); } },
+    /* 49 */
+    mix: { s: [["p", "share of first state", 0, 1, 0.05, 0.5, 2], ["a", "angle between arrows", 0, 180, 5, 120, 0, "°"]],
+      draw: function (k, v) { var R = k.H * 0.4, x0 = k.W / 2, y0 = k.H / 2, a = v.a * PI / 180, A1 = [0, 1], A2 = [Math.sin(a), Math.cos(a)], m = [v.p * A1[0] + (1 - v.p) * A2[0], v.p + (1 - v.p) * A2[1]]; k.circle(x0, y0, R, null, DIM); k.line(x0 + R * A1[0], y0 - R * A1[1], x0 + R * A2[0], y0 - R * A2[1], "rgba(236,230,218,.3)", 1, [4, 4]); arrow(k, x0, y0, x0, y0 - R, DIM); arrow(k, x0, y0, x0 + R * A2[0], y0 - R * A2[1], DIM); if (Math.hypot(m[0], m[1]) > 0.04) arrow(k, x0, y0, x0 + R * m[0], y0 - R * m[1], A, 3); k.circle(x0 + R * m[0], y0 - R * m[1], 5, A); },
+      read: function (v) { var a = v.a * PI / 180, r2 = v.p * v.p + (1 - v.p) * (1 - v.p) + 2 * v.p * (1 - v.p) * Math.cos(a); return "arrow length " + f(Math.sqrt(Math.max(0, r2))) + " · purity " + f((1 + r2) / 2); } },
+    /* 50 */
+    ent: { s: [["t", "angle θ", 0, 90, 5, 20, 0, "°"]],
+      draw: function (k, v) { var c2 = Math.pow(Math.cos(v.t * PI / 180), 2), ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 90], [0, 1.08], { xl: "angle θ (degrees)", yl: "entanglement (bits)", xt: [0, 45, 90], yt: [0, 0.5, 1] }), H = function (p) { return p < 1e-9 || p > 1 - 1e-9 ? 0 : -(p * Math.log(p) + (1 - p) * Math.log(1 - p)) / Math.LN2; }; k.plot(ax, function (t) { return H(Math.pow(Math.cos(t * PI / 180), 2)); }, [0, 90], A, 2.5); k.circle(ax.X(v.t), ax.Y(H(c2)), 6, A); this.H = H; },
+      read: function (v) { var p = Math.pow(Math.cos(v.t * PI / 180), 2), H = p < 1e-9 || p > 1 - 1e-9 ? 0 : -(p * Math.log(p) + (1 - p) * Math.log(1 - p)) / Math.LN2; return "weights " + f(p) + " and " + f(1 - p) + " · " + f(H) + " bits"; } },
+    /* 51 */
+    chsh: { s: [["t", "spacing θ", 0, 90, 1, 20, 0, "°"]],
+      S: function (t) { t *= PI / 180; return 3 * Math.cos(t) - Math.cos(3 * t); },
+      draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 90], [-0.2, 3.1], { xl: "spacing θ (degrees)", yl: "S", xt: [0, 45, 90], yt: [0, 1, 2, 3] }), me = this; k.line(ax.X(0), ax.Y(2), ax.X(90), ax.Y(2), RED, 1.5, [5, 4]); k.text("limit for shared plans", ax.X(2), ax.Y(2) + 16, { color: RED, size: 12, align: "left" }); k.plot(ax, function (t) { return me.S(t); }, [0, 90], A, 2.5); k.circle(ax.X(v.t), ax.Y(me.S(v.t)), 6, A); },
+      read: function (v) { var s = this.S(v.t); return "S = " + f(s, 3) + (s > 2 ? " · beats every shared plan" : " · a shared plan could do this"); } },
+    /* 52 */
+    decoh: { s: [["e", "turn per particle ε", 2, 60, 1, 10, 0, "°"]],
+      draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 400], [0, 1.05], { xl: "particles in the environment", yl: "coherence left", xt: [0, 100, 200, 300, 400], yt: [0, 0.5, 1] }), c = Math.cos(v.e * PI / 360); k.plot(ax, function (n) { return Math.pow(c, n); }, [0, 400], A, 2.5); },
+      read: function (v) { return "one particle keeps " + (100 * Math.cos(v.e * PI / 360)).toFixed(2) + "% · half gone after " + Math.round(Math.log(0.5) / Math.log(Math.cos(v.e * PI / 360))) + " particles"; } },
+    /* 53 */
+    cornu: { s: [["r", "include paths out to", 0.2, 6, 0.1, 2, 1]],
+      draw: function (k, v) { var n = 600, x = 0, y = 0, i, P = [], c = k.ctx, d = 2 * v.r / n; for (i = 0; i <= n; i++) { P.push([x, y]); var s = -v.r + (i + 0.5) * d; x += Math.cos(s * s) * d; y += Math.sin(s * s) * d; } var sc = Math.min(k.W / 3.6, k.H / 3.4), ox = k.W / 2 - sc * x / 2, oy = k.H / 2 + sc * y / 2; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); P.forEach(function (p, j) { c[j ? "lineTo" : "moveTo"](ox + sc * p[0], oy - sc * p[1]); }); c.stroke(); arrow(k, ox, oy, ox + sc * x, oy - sc * y, A, 3); this.L = Math.hypot(x, y); },
+      read: function () { return "length of total: " + f(this.L || 0) + "   (all paths: " + f(Math.sqrt(PI)) + ")"; } },
+    /* 54 */
+    grw: { s: [["n", "log₁₀ of nucleons", 0, 27, 1, 3, 0]],
+      draw: function (k, v) { var ax = axes(k, 44, 22, k.W - 58, k.H - 62, [0, 27], [-12, 18], { xl: "log₁₀ (number of nucleons)", yl: "log₁₀ (seconds to collapse)", xt: [0, 9, 18, 27], yt: [-10, 0, 10] }); k.line(ax.X(0), ax.Y(17.64), ax.X(27), ax.Y(17.64), DIM, 1, [4, 4]); k.text("age of the universe", ax.X(26.5), ax.Y(17.64) + 15, { size: 12, align: "right" }); k.line(ax.X(0), ax.Y(-1), ax.X(27), ax.Y(-1), DIM, 1, [4, 4]); k.text("a blink", ax.X(1), ax.Y(-1) + 15, { size: 12, align: "left" }); k.plot(ax, function (n) { return 16 - n; }, [0, 27], A, 2.5); k.circle(ax.X(v.n), ax.Y(16 - v.n), 6, A); },
+      read: function (v) { return "average wait: 10^" + (16 - v.n) + " seconds"; } },
     /* 38 */
     veff: { s: [["l", "angular momentum ℓ", 0, 3, 1, 1, 0]],
       draw: function (k, v) { var ax = axes(k, 46, 22, k.W - 62, k.H - 60, [0.05, 20], [-15, 8], { xl: "r / a₀", yl: "energy (eV)", xt: [0, 5, 10, 15, 20], yt: [-10, 0], zeroY: true }), cl = clip(-15, 8); k.plot(ax, function (r) { return cl(-27.211 / r); }, [0.05, 20], RED, 1.5, 600); if (v.l) k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r); }, [0.05, 20], DIM, 1.5, 600); k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r - 27.211 / r); }, [0.05, 20], A, 2.5, 600); },

@@ -1,0 +1,149 @@
+# How the quantum world hides
+
+Why do you never see a cat in two states at once? Most of the answer is a calculation that you can do. It shows interference draining away into the surroundings, unimaginably fast for large things.
+
+You need the partial trace from Chapter 49 and the idea of an overlap, $\langle\phi|\psi\rangle$.
+
+## Derivation 1: the environment as a spy
+
+### Start with a superposition and a clean environment
+
+$$\tfrac{1}{\sqrt2}\left(|0\rangle + |1\rangle\right)|E\rangle$$
+
+### Let them touch
+
+Suppose the environment ends up different depending on the state, while the system itself is left alone:
+
+$$\tfrac{1}{\sqrt2}\left(|0\rangle|E_0\rangle + |1\rangle|E_1\rangle\right)$$
+
+### Ignore the environment
+
+You cannot follow every air molecule. Trace it out. The off-diagonal term picks up an overlap:
+
+$$\rho = \frac12\begin{pmatrix}1&\langle E_1|E_0\rangle\\\langle E_0|E_1\rangle&1\end{pmatrix}$$
+
+> The chances on the diagonal are untouched. What fades is the ability to interfere. It fades exactly as fast as the surroundings learn which state it is.
+
+## Derivation 2: many small touches
+
+### Let each particle learn a little
+
+Each of $N$ particles is turned one way for $|0\rangle$ and the other for $|1\rangle$, with a small angle $\varepsilon$ between. One overlap is $\cos(\varepsilon/2)$. The overlap of the whole is the product:
+
+$$|\rho_{01}| = \tfrac12\cos^N(\varepsilon/2)$$
+
+### Turn a power into an exponential
+
+For small angles, $\cos(\varepsilon/2)\approx1 - \varepsilon^2/8\approx e^{-\varepsilon^2/8}$. So
+
+$$|\rho_{01}| \approx \tfrac12e^{-N\varepsilon^2/8}$$
+
+@viz decoh Even when each particle barely notices, a few hundred of them destroy the coherence.
+
+> One person who half remembers a rumour is harmless. A stadium full of them settles the matter.
+
+## Derivation 3: how fast, for a real object
+
+### One collision
+
+A particle of wavelength $\lambda$ bounces off an object that is in two places a distance $\Delta x$ apart. If $\Delta x$ is much smaller than $\lambda$, the bounce hardly tells them apart. The two outgoing waves differ by a phase of about $2\pi\Delta x/\lambda$, so the overlap falls short of 1 by an amount of order $(\Delta x/\lambda)^2$.
+
+### Many collisions
+
+At a rate $R$ of collisions, the coherence decays as
+
+$$e^{-\Lambda\,\Delta x^2\,t}, \qquad \Lambda\sim\frac{R}{\lambda^2}$$
+
+### When the separation is large
+
+If $\Delta x$ is larger than $\lambda$, a single bounce tells everything. Then the coherence decays at the full rate $R$ and cannot go faster.
+
+> This is why position is special. Things bump into each other at places, so the surroundings keep asking "where?" The states that survive the question are the ones we call classical.
+
+? Does decoherence explain why one particular result happens? || No. It turns "both, with interference" into "either, without interference". Why you see one of them is the measurement problem of Chapter 54.
+
+## Problems
+
+@problem warm A nosy neighbour
+One environment particle ends in states with overlap 0.6. By what factor does it reduce the coherence?
+@answer factor | 0.6 | 0.005 |
+@verify 0.6
+@hint
+Look at the off-diagonal number of $\rho$.
+@solution
+The off-diagonal number goes from $\tfrac12$ to $\tfrac12\times0.6$. The factor is 0.6.
+@plain
+Stripes in a double-slit experiment would also fade to 60%. It is one and the same formula.
+
+@problem warm Two neighbours
+Two such particles each have overlap 0.6. What fraction of the coherence is left?
+@answer fraction | 0.36 | 0.004 |
+@verify 0.6**2
+@alt 0.2~Multiply the overlaps, do not subtract twice.
+@hint
+Overlaps of separate particles multiply.
+@solution
+$0.6\times0.6 = 0.36$.
+@plain
+Multiplying is what makes decoherence exponential. After ten such neighbours, less than 1% is left.
+
+@problem core A crowd of weak observers
+Each particle turns by $\varepsilon = 2^\circ$. About how many particles reduce the coherence to $1/e$?
+@answer $N =$ | 6566 | 60 |
+@verify 8/(2*PI/180)**2
+@hint
+$N\varepsilon^2/8 = 1$ with $\varepsilon = 0.0349$ rad.
+@solution
+$$N = \frac{8}{(0.0349)^2} = 6.57\times10^3$$
+@plain
+One breath of air has ten thousand million million million molecules. Six thousand is nothing.
+
+@problem core Twice as far, how much faster?
+For small separations, an object in two places 1 nm apart loses coherence in 8 ms. How long does it take at 4 nm, in ms?
+@answer time | 0.5 | 0.005 | ms
+@verify 8/16
+@alt 2~The rate goes as the square of the separation.
+@hint
+The rate is $\Lambda\Delta x^2$.
+@solution
+$$\frac{8}{4^2} = 0.5\ \text{ms}$$
+@plain
+Bigger superpositions die faster. This rule was confirmed with trapped atoms and with light in cavities.
+
+@problem core A grain in laboratory air
+In air, a dust grain 10 µm across has $\Lambda$ of order $10^{40}\ \text{m}^{-2}\text{s}^{-1}$. Air molecules have a wavelength of about 0.03 nm. For about how long, in units of $10^{-16}$ s, does a superposition over 1 pm survive?
+@answer time | 1 | 0.01 | × 10⁻¹⁶ s
+@verify 1/(1e40*1e-24)/1e-16
+@hint
+$t = \dfrac{1}{\Lambda\Delta x^2}$ with $\Delta x = 10^{-12}$ m.
+@solution
+$$t = \frac{1}{10^{40}\times10^{-24}} = 10^{-16}\ \text{s}$$
+
+One picometre is less than the wavelength, so the formula applies. This is an estimate of the order of magnitude, no better.
+@plain
+A picometre is a hundredth of an atom's width, and even that is gone before light can cross a virus. No wonder dust seems to be in one place.
+
+@problem core Ticks before it fades
+A qubit has a coherence time of 100 µs and each gate takes 50 ns. How much coherence is left after 200 gates?
+@answer fraction | 0.905 | 0.005 |
+@verify exp(-0.1)
+@hint
+$200\times50\ \text{ns} = 10$ µs, and the decay is $e^{-t/T_2}$.
+@solution
+$$e^{-10/100} = 0.905$$
+@plain
+A useful calculation may need billions of gates. This is why quantum computers need error correction.
+
+@problem stretch Undoing it
+A single environment particle has decohered the system completely. You then find that particle and measure it in the basis $\tfrac{1}{\sqrt2}(|E_0\rangle\pm|E_1\rangle)$. If you keep only the runs with "+", what fraction of the coherence returns?
+@answer fraction | 1 | 0.01 |
+@verify 1
+@alt 0~That is if you ignore the particle. Here you use it.
+@hint
+Rewrite $\tfrac{1}{\sqrt2}(|0\rangle|E_0\rangle + |1\rangle|E_1\rangle)$ in that basis.
+@solution
+$$\tfrac12\left(|0\rangle + |1\rangle\right)|{+}\rangle + \tfrac12\left(|0\rangle - |1\rangle\right)|{-}\rangle$$
+
+With "+" the system is back in $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$, fully coherent.
+@plain
+Coherence was never destroyed. It was shared. With one particle you can win it back. With billions flying off in all directions, you never will.

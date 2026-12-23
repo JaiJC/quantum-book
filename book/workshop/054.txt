@@ -1,0 +1,145 @@
+# Arguing about reality, carefully
+
+Interpretations are often discussed with slogans. This workshop uses logic and arithmetic instead. You will prove that three reasonable beliefs clash, prove one great no-go theorem, and see how a collapse theory can be put to the test.
+
+The equations here are Established. What they mean is Debated.
+
+## Derivation 1: three beliefs that cannot all be true
+
+### State them
+
+- (A) The wavefunction tells the whole story.
+- (B) It always changes by Schrödinger's equation, which is linear.
+- (C) Measurements have single results.
+
+### Feed a definite state to a detector
+
+A good detector shows "0" for $|0\rangle$ and "1" for $|1\rangle$:
+
+$$|0\rangle|\text{ready}\rangle\to|0\rangle|\text{"0"}\rangle, \qquad |1\rangle|\text{ready}\rangle\to|1\rangle|\text{"1"}\rangle$$
+
+### Feed it a superposition
+
+By linearity (B), the results simply add:
+
+$$\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)|\text{ready}\rangle\to\tfrac{1}{\sqrt2}\left(|0\rangle|\text{"0"}\rangle + |1\rangle|\text{"1"}\rangle\right)$$
+
+### See the clash
+
+This state has both readings and no mark on either to say "this one". By (A) nothing else exists. So there is no single result, against (C).
+
+> You must give up one. Bohm gives up (A), collapse theories give up (B), and many-worlds gives up (C). Copenhagen and QBism say that the wavefunction was never meant as a picture of the world.
+
+## Derivation 2: no ready-made answers
+
+Could every measurement simply reveal a value that was there already? Here is a short proof that it cannot, if the value does not depend on what else you measure.
+
+### Arrange nine measurements on two spins
+
+$$\begin{array}{ccc}\sigma_x\otimes1&1\otimes\sigma_x&\sigma_x\otimes\sigma_x\\[4pt] 1\otimes\sigma_y&\sigma_y\otimes1&\sigma_y\otimes\sigma_y\\[4pt] \sigma_x\otimes\sigma_y&\sigma_y\otimes\sigma_x&\sigma_z\otimes\sigma_z\end{array}$$
+
+Each has results $\pm1$. In each row and each column the three commute, so they can be measured together.
+
+### Multiply along the lines
+
+Using $\sigma_x\sigma_y = i\sigma_z$, each row multiplies to $+1$. The first two columns multiply to $+1$. The third column gives
+
+$$(\sigma_x\sigma_y\sigma_z)\otimes(\sigma_x\sigma_y\sigma_z) = i\cdot i = -1$$
+
+### Try to fill in the values
+
+Suppose each box already holds a number $\pm1$ that obeys these rules. Multiply all nine by rows: you get $+1$. Multiply all nine by columns: you get $-1$. It is the same nine numbers. Contradiction.
+
+> It is a tiny sudoku with no solution. Nature still answers every line correctly, so the answers cannot have been written in the boxes beforehand. This is the Kochen–Specker theorem, in the form found by Mermin and Peres.
+
+? Does this rule out Bohm's theory, which has definite particle positions? || No. In Bohm's theory the result of a spin measurement depends on the whole experimental arrangement, so the values do depend on what else is measured. The theorem says they must.
+
+## Derivation 3: a theory that can be tested
+
+### State the change
+
+In the GRW theory each nucleon has a small chance per second, $r = 10^{-16}$, of a sudden localization. For $N$ nucleons in a rigid object, one localization localizes everything.
+
+### Add up the chances
+
+The total rate is $Nr$. The chance that nothing has happened by time $t$ is $e^{-Nrt}$, and the average wait is $1/Nr$.
+
+@viz grw A single nucleon waits some 300 million years on average. A cat does not get the length of a blink.
+
+> One lottery ticket almost never wins. Buy a trillion trillion and you win at once.
+
+### Find the price
+
+Each localization gives a small kick, so matter would warm up very slightly and give off faint X-rays. Experiments deep underground look for them. So far they have found none, and the simplest versions are being squeezed.
+
+## Problems
+
+@problem warm Branches
+In many-worlds, a qubit is measured 10 times, each time prepared afresh in $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$. How many different records are there at the end?
+@answer number | 1024 | 1 |
+@verify 2**10
+@hint
+Two for each measurement.
+@solution
+$2^{10} = 1024$ records, each with weight $1/1024$.
+@plain
+The equation is the same for everyone. What differs is whether you believe that all 1024 are real.
+
+@problem warm The most common experience
+Of those 1024 records, how many contain exactly five 1s?
+@answer number | 252 | 1 |
+@verify (10*9*8*7*6)/(5*4*3*2*1)
+@hint
+$\dfrac{10!}{5!\,5!}$.
+@solution
+$$\frac{10\times9\times8\times7\times6}{5\times4\times3\times2\times1} = 252$$
+@plain
+With equal weights, counting branches gives the right odds. With unequal weights it does not. Explaining why the weights should be chances is the hardest question for many-worlds.
+
+@problem core A single atom's patience
+In GRW, how long does one carbon atom (12 nucleons) wait on average, in millions of years? One year is $3.156\times10^7$ s.
+@answer time | 26.4 | 0.3 | million years
+@verify 1/(12*1e-16)/3.15576e7/1e6
+@hint
+$t = \dfrac{1}{12\times10^{-16}}$ s.
+@solution
+$$t = 8.33\times10^{14}\ \text{s} = 2.64\times10^7\ \text{years}$$
+@plain
+So the theory agrees with every experiment on atoms. It was tuned to do so.
+
+@problem core A heavy molecule
+In a 2019 experiment, molecules of about 25,000 nucleons flew for about 10 ms and still interfered. What is the chance of a GRW localization during the flight, in units of $10^{-14}$?
+@answer $P =$ | 2.5 | 0.03 | × 10⁻¹⁴
+@verify 25000*1e-16*0.01/1e-14
+@hint
+For tiny chances, $P\approx Nrt$.
+@solution
+$$25000\times10^{-16}\times0.01 = 2.5\times10^{-14}$$
+@plain
+Seeing interference with such molecules is a triumph, but it is still far from testing this theory. Much heavier objects are needed.
+
+@problem core How big before we would know?
+Someone keeps an object in superposition for 100 s. How many nucleons must it have for the chance of a localization to be $1 - 1/e$? Answer in units of $10^{14}$.
+@answer $N =$ | 1 | 0.01 | × 10¹⁴
+@verify 1/(1e-16*100)/1e14
+@hint
+$Nrt = 1$.
+@solution
+$$N = \frac{1}{10^{-16}\times100} = 10^{14}$$
+
+That is a speck of about $1.7\times10^{-13}$ kg, some 5 µm across, a little smaller than a red blood cell.
+@plain
+Space missions have been proposed to try something like this. A question of philosophy may be settled by an experiment.
+
+@problem stretch One line too many
+In the square of nine measurements, suppose you fill in values so that as many of the six lines as possible obey their rule. How many can be right?
+@answer number | 5 | 0.05 |
+@verify 5
+@alt 6~The product of all nine would have to be both +1 and −1.
+@alt 4~You can do better: put +1 everywhere and count.
+@hint
+Try $+1$ in every box.
+@solution
+With $+1$ everywhere, all three rows and the first two columns are right. Only the third column, which needs $-1$, fails. So 5 can be right, and 6 is impossible.
+@plain
+Quantum mechanics gets 6 out of 6. As with Bell's game, the gap between 5 and 6 can be measured in the laboratory, and it has been.

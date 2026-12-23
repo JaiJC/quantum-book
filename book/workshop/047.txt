@@ -1,0 +1,163 @@
+# When the wavelength changes slowly
+
+In a smooth, wide landscape a quantum wave behaves almost like a plane wave whose wavelength changes as it goes. Take that idea seriously and you get energy levels and tunnelling rates from a single integral.
+
+You need the local momentum, $p(x) = \sqrt{2m(E - V(x))}$, and the local wavelength, $h/p$.
+
+## Derivation 1: the WKB wave
+
+### Write the wave as size and phase
+
+Let $\psi = A(x)\,e^{i\varphi(x)}$ with real $A$ and $\varphi$. Differentiate twice and put it into $\psi'' = -\dfrac{p^2}{\hbar^2}\psi$. The real and imaginary parts must each balance:
+
+$$A'' - A\varphi'^2 = -\frac{p^2}{\hbar^2}A, \qquad 2A'\varphi' + A\varphi'' = 0$$
+
+### Solve the second exactly
+
+It says $(A^2\varphi')' = 0$, so $A = \dfrac{C}{\sqrt{\varphi'}}$.
+
+### Make the one approximation
+
+If the landscape changes slowly, $A''$ is tiny. Drop it. Then $\varphi' = \pm p/\hbar$, and
+
+$$\psi \approx \frac{C}{\sqrt{p}}\exp\left(\pm\frac i\hbar\int p\,dx\right)$$
+
+### Check that it makes sense
+
+$|\psi|^2\propto1/p$. The particle is found less often where it moves fast. And the phase gains $2\pi$ for each local wavelength.
+
+> Count the cars on a motorway. Where they go fast they are spread out; where they slow down they bunch up. The 1/p is nothing more than that.
+
+### Know when it fails
+
+At a turning point $p = 0$ and the formula blows up. Near there you need a more careful treatment.
+
+## Derivation 2: counting waves in a bowl
+
+### Look at the edge
+
+Near a turning point the landscape is nearly a straight slope. The exact solution there is known (the Airy function). Joined to the wave inside, it says that the wave behaves as if reflected with a delay of a quarter of a half-turn: near the left edge $x_1$,
+
+$$\psi\propto\frac{1}{\sqrt p}\sin\left(\frac1\hbar\int_{x_1}^xp\,dx + \frac\pi4\right)$$
+
+> The wave does not stop dead at the edge. It leaks out a little, so it fits slightly less than you would expect. The π/4 measures the leak.
+
+### Do the same from the other side
+
+The right edge gives a sine measured from $x_2$, also with $\pi/4$. The two must be the same wave, so their phases must add to a whole number of half-turns:
+
+$$\frac1\hbar\int_{x_1}^{x_2}p\,dx + \frac\pi2 = (n+1)\pi$$
+
+### Tidy up
+
+$$\int_{x_1}^{x_2}p\,dx = \left(n + \tfrac12\right)\pi\hbar, \qquad \oint p\,dx = \left(n + \tfrac12\right)h$$
+
+The second form counts the trip there and back.
+
+@viz action For an oscillator, a trip there and back draws an ellipse of position against momentum. Its area must be a whole number plus a half, in units of $h$.
+
+### Hard walls are different
+
+At a hard wall the wave must be exactly zero, so there is no leak and no $\pi/4$. With one hard wall, $\tfrac12$ becomes $\tfrac34$. With two, it becomes 1.
+
+## Derivation 3: tunnelling
+
+### Let the momentum be imaginary
+
+Where $E<V$, $p = i\hbar\kappa$ with $\kappa = \sqrt{2m(V - E)}/\hbar$. The turning wave becomes a dying one, $\exp(-\int\kappa\,dx)$.
+
+### Square it
+
+$$T \approx \exp\left(-2\int_{x_1}^{x_2}\kappa\,dx\right)$$
+
+> Cut the barrier into thin slices. Each slice lets through a certain fraction. Multiply the fractions, and the exponents add up into an integral.
+
+? For the harmonic oscillator, the WKB levels are exactly right. Does that prove the method is exact? || No. It is a lucky feature of that shape. For most shapes it is an approximation that gets better for higher levels.
+
+## Problems
+
+@problem warm Where is it likely?
+In one region the particle's local momentum is 4 times what it is in another. How many times less likely is it to be found per nanometre in the fast region?
+@answer times | 4 | 0.04 |
+@verify 4
+@hint
+$|\psi|^2\propto1/p$.
+@solution
+$A^2 = C^2/p$, so four times the momentum gives one quarter of the probability per nanometre.
+@plain
+It passes four times as quickly, so you catch it there a quarter as often.
+
+@problem warm Counting half-waves
+In a bowl, $\int p\,dx$ from edge to edge is $7.5\,\pi\hbar$. Which level $n$ is this, starting from 0?
+@answer $n =$ | 7 | 0.05 |
+@verify 7.5-0.5
+@hint
+$\int p\,dx = (n + \tfrac12)\pi\hbar$.
+@solution
+$n = 7.5 - 0.5 = 7$.
+@plain
+The integral counts how many half-waves fit. It is the same idea as notes on a guitar string, but with a wavelength that varies.
+
+@problem core The oscillator, by area
+An oscillator's path in the $(x, p)$ plane is an ellipse with half-axes $\sqrt{2E/m\omega^2}$ and $\sqrt{2mE}$. What is its area divided by $E/\omega$?
+@answer number | 6.283 | 0.04 |
+@verify 2*PI
+@hint
+The area of an ellipse is $\pi ab$.
+@solution
+$$\pi\sqrt{\frac{2E}{m\omega^2}}\sqrt{2mE} = \frac{2\pi E}\omega$$
+
+Set it equal to $(n + \tfrac12)h$ and you get $E = (n + \tfrac12)\hbar\omega$, the exact answer.
+@plain
+You have solved the quantum oscillator using the area of an ellipse.
+
+@problem core A triangular barrier
+A strong field turns a 4.5 eV barrier into a triangle that is 1.5 nm wide at the electron's energy. For a triangle, $\int\kappa\,dx = \tfrac23\kappa_0w$ with $\kappa_0 = 5.123\sqrt{4.5}$ per nm. What is $T$, in units of $10^{-10}$?
+@answer $T =$ | 3.63 | 0.08 | × 10⁻¹⁰
+@verify exp(-4/3*kap*sqrt(4.5)*1.5)*1e10
+@alt 0.000069~That is for a square barrier. The triangle gets thinner towards the top.
+@hint
+$\kappa_0 = 10.87$ per nm, and the exponent is $-\tfrac43\times10.87\times1.5$.
+@solution
+$$T = e^{-21.74} = 3.6\times10^{-10}$$
+
+The $\tfrac23$ comes from $\displaystyle\int_0^w\sqrt{1 - x/w}\,dx = \tfrac23w$.
+@plain
+Double the field, and the triangle is half as wide, so T jumps to about 2 in 100,000. Sharp metal tips use this to make electron beams.
+
+@problem core A ball on a floor
+A particle bounces on a hard floor under gravity. WKB gives $E_n\propto(n - \tfrac14)^{2/3}$ for $n = 1, 2, \dots$ What is $E_2/E_1$?
+@answer ratio | 1.759 | 0.01 |
+@verify Math.pow(1.75/0.75,2/3)
+@hint
+$\left(\dfrac{1.75}{0.75}\right)^{2/3}$.
+@solution
+$$(2.3333)^{2/3} = 1.759$$
+
+The exact answer, from the Airy zeros 2.338 and 4.088, is 1.748. The $\tfrac14$ comes from one hard wall and one soft edge.
+@plain
+WKB is within one percent even for the lowest levels, where it should be at its worst. Real neutrons have been seen bouncing like this.
+
+@problem core How slowly is slowly?
+WKB needs the wavelength to change little over its own length. On a slope with force $F$, the test is $\dfrac{\hbar mF}{p^3}\ll1$. For an electron of 1 eV in a field of $10^7$ V/m, what is this number?
+@answer number | 0.000976 | 0.00001 |
+@verify hbar*me*e*1e7/(2*me*e)**1.5
+@hint
+$\dfrac{\hbar}{p} = 0.1952$ nm at 1 eV. The number is $\dfrac{\hbar}{p}\cdot\dfrac{F}{2E}$.
+@solution
+$$0.1952\ \text{nm}\times\frac{0.01\ \text{eV/nm}}{2\times1\ \text{eV}} = 9.76\times10^{-4}$$
+@plain
+Even the strong field inside a transistor is gentle on the scale of an electron's wave. That is why simple pictures of electrons in devices often work.
+
+@problem stretch Levels in a quartic bowl
+For $V = x^4$ and $\hbar = m = 1$, the area of the loop is $\oint p\,dx = 4.9442\,E^{3/4}$. What does WKB give for $n = 2$? (Exact: 4.697.)
+@answer $E_2 =$ | 4.672 | 0.03 |
+@verify Math.pow(2.5*2*PI/4.94416,4/3)
+@hint
+Set it equal to $2.5\times2\pi$.
+@solution
+$$E^{3/4} = \frac{15.708}{4.9442} = 3.177 \;\Rightarrow\; E = 3.177^{4/3} = 4.67$$
+
+That is 0.5% low. For $n = 0$ the error is 18%, and it falls quickly as $n$ grows.
+@plain
+The higher the level, the more waves fit, and the better the method. It bridges the quantum world and the classical one.

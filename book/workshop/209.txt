@@ -1,0 +1,235 @@
+# A practice exam for Part One
+
+Chapter 209 asks for twelve derivations with no notes. This page gets you ready. First, one of its questions is answered in full, with the marks shown. Then come twelve mixed problems. They are not labelled by chapter, because in real life nobody tells you which method to use.
+
+Allow about two hours. Try each problem for at least ten minutes before you open a hint. If you can do nine of the twelve without help, you are ready for Chapter 209.
+
+## Model answer: a spin in a field
+
+The question: *derive spin-½ precession in a magnetic field*. The rubric gives 3 marks for the setup, 4 for the method, 2 for the result and 1 for a check.
+
+### Setup: say what you assume (3 marks)
+
+The spin sits still in a steady field $B$ along $z$. The energy of a magnetic moment is $-\boldsymbol\mu\cdot\mathbf B$ and $\boldsymbol\mu = \gamma\mathbf S$. So
+
+$$H = -\gamma B\,S_z = -\frac{\gamma B\hbar}{2}\,\sigma_z$$
+
+At $t = 0$ the spin points along $x$: $|\psi(0)\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$.
+
+> Three things earn these marks: the Hamiltonian, the starting state, and a sentence about what is being ignored.
+
+### Method: carry it through (4 marks)
+
+$H$ is diagonal, so each part only turns its phase, $e^{-iEt/\hbar}$. With $\omega = \gamma B$,
+
+$$|\psi(t)\rangle = \frac{1}{\sqrt2}\begin{pmatrix}e^{i\omega t/2}\\e^{-i\omega t/2}\end{pmatrix}$$
+
+Now take averages. The product of the first number's conjugate with the second is $\tfrac12e^{-i\omega t}$, so
+
+$$\begin{aligned}\langle\sigma_x\rangle &= 2\,\mathrm{Re}\,\tfrac12e^{-i\omega t} = \cos\omega t\\[4pt] \langle\sigma_y\rangle &= 2\,\mathrm{Im}\,\tfrac12e^{-i\omega t} = -\sin\omega t\\[4pt] \langle\sigma_z\rangle &= 0\end{aligned}$$
+
+### Result: say it in words (2 marks)
+
+The spin turns around the field at the rate $\omega = \gamma B$. For positive $\gamma$ it goes clockwise, seen from above.
+
+### Check: one line is enough (1 mark)
+
+$\cos^2\omega t + \sin^2\omega t = 1$, so the arrow keeps its length. And if $B = 0$ nothing moves.
+
+> Even if you had lost a sign in the middle, you would still have eight or nine marks out of ten. Write down your setup and your check every time. They are the cheapest marks on the paper.
+
+## How to begin when you are stuck
+
+### Ask four questions
+
+- What is the Hamiltonian? Write it, even if it seems obvious.
+- What stays the same: energy, momentum, angular momentum, symmetry? Use it to remove a variable.
+- Is it close to something solved: a box, a spring, hydrogen, two levels?
+- What are the natural length and energy? Combine $\hbar$, $m$ and the strength of the force until the units come out right.
+
+### Try the last one on hydrogen
+
+The force has strength $k = e^2/4\pi\varepsilon_0$, with units of energy times length. $\hbar^2/m$ has units of energy times length squared. Divide:
+
+$$a = \frac{\hbar^2}{mk}, \qquad E\sim\frac{k}{a} = \frac{mk^2}{\hbar^2}$$
+
+That is the Bohr radius, and twice 13.6 eV. The hard work of solving the equation supplies only the factor of $\tfrac12$.
+
+? A particle in V = λx⁴ has a natural energy built from ħ, m and λ. How does it depend on λ? || As λ to the power one third. Balance ħ²/mL² against λL⁴: L⁶ = ħ²/mλ, so E ~ λL⁴ ~ λ^(1/3).
+
+## Problems
+
+@problem core One
+An electron is trapped in a one-dimensional box. The longest wavelength it absorbs from its ground state is 500 nm. How long is the box, in nm? Use $hc = 1240$ eV nm and $h^2/8m_e = 0.376$ eV nm².
+@answer $L =$ | 0.674 | 0.006 | nm
+@verify sqrt(3*box/(hc/500))
+@hint
+The longest wavelength is the smallest jump: from $n = 1$ to $n = 2$.
+@solution
+$$E_2 - E_1 = \frac{3\times0.376}{L^2} = \frac{1240}{500} = 2.48\ \text{eV}$$
+
+$$L = \sqrt{\frac{1.128}{2.48}} = 0.674\ \text{nm}$$
+
+Check: a box about the size of a small molecule absorbs visible light, which is right for dyes.
+@plain
+Method used: energy levels plus energy conservation (Chapters 24 and 33). Setting out the smallest jump is where most of the marks are.
+
+@problem core Two
+A particle in a box of length $L$ is in the state $\tfrac{1}{\sqrt2}(\phi_1 + \phi_2)$ at $t = 0$. When it first returns to its starting *probability distribution*, how much time has passed, in units of $mL^2/\hbar$?
+@answer time | 0.424 | 0.004 | mL²/ħ
+@verify 2*PI/(1.5*PI**2)
+@alt 0.849~You need the relative phase to turn by 2π, not 4π.
+@hint
+Only the difference of the two phases matters: $(E_2 - E_1)t/\hbar = 2\pi$.
+@solution
+$$E_2 - E_1 = \frac{3\pi^2\hbar^2}{2mL^2} \;\Rightarrow\; t = \frac{2\pi\hbar}{E_2 - E_1} = \frac{4}{3\pi}\,\frac{mL^2}{\hbar} = 0.424\,\frac{mL^2}{\hbar}$$
+
+Check the units: $\text{kg m}^2/(\text{J s})$ is seconds.
+@plain
+Method used: superposition and phases (Chapters 26 and 33). A single energy level never moves. It takes two to dance.
+
+@problem core Three
+An oscillator in its ground state has its spring suddenly made four times stiffer. What is the probability that it is still found in the (new) ground state?
+@answer $P =$ | 0.943 | 0.005 |
+@verify 2*sqrt(2)/(1+2)
+@alt 0.971~That is the amplitude. Square it.
+@hint
+$\omega$ doubles. The overlap of two bell curves $e^{-m\omega_1x^2/2\hbar}$ and $e^{-m\omega_2x^2/2\hbar}$, squared, is $\dfrac{2\sqrt{\omega_1\omega_2}}{\omega_1 + \omega_2}$.
+@solution
+$$P = \frac{2\sqrt{1\times2}}{1 + 2} = 0.943$$
+
+For the overlap, use $\int e^{-ax^2}dx = \sqrt{\pi/a}$ with $a = m(\omega_1 + \omega_2)/2\hbar$ and the two normalizing factors $(m\omega/\pi\hbar)^{1/4}$.
+
+Check: if $\omega_1 = \omega_2$ it gives 1.
+@plain
+Method used: the Born rule with overlaps (Chapters 27, 28 and 35). "Suddenly" is the clue: the wave has no time to change, but the levels do.
+
+@problem core Four
+Hydrogen is in the state $\tfrac{1}{\sqrt5}\left(|1s\rangle + 2|2p\rangle\right)$. What is the average energy, in eV?
+@answer $\langle E\rangle =$ | -5.44 | 0.05 | eV
+@verify -(Ry/5+4/5*Ry/4)
+@hint
+The probabilities are $\tfrac15$ and $\tfrac45$. The levels are $-13.6$ and $-3.40$ eV.
+@solution
+$$\langle E\rangle = \tfrac15(-13.6) + \tfrac45(-3.40) = -2.72 - 2.72 = -5.44\ \text{eV}$$
+
+Check: it lies between the two levels.
+@plain
+Method used: averages from probabilities (Chapters 27 and 38). No single measurement ever gives −5.44 eV. It is an average, like 2.4 children.
+
+@problem core Five
+A spin-1 particle has $H = \dfrac{D}{\hbar^2}S_z^2 + \omega S_z$ with $D = 2.0$ and $\hbar\omega = 0.5$ (in µeV). What is the difference between the highest and lowest energies, in µeV?
+@answer difference | 2.5 | 0.02 | µeV
+@verify 2.5-0
+@alt 1.0~That is between m = +1 and m = −1. The lowest is m = 0.
+@hint
+$S_z = m\hbar$ with $m = 1, 0, -1$.
+@solution
+$$\begin{aligned}E_{+1} &= 2.0 + 0.5 = 2.5\\[6pt] E_0 &= 0\\[6pt] E_{-1} &= 2.0 - 0.5 = 1.5\end{aligned}$$
+
+The difference is 2.5 µeV.
+@plain
+Method used: find what is conserved (Chapter 39). Everything commutes with S_z, so there is nothing to solve. Always look for this first.
+
+@problem core Six
+A box of length $L$ has a small bump $V = V_0\sin^2(\pi x/L)$ with $V_0 = 40$ meV. What is the first-order shift of the ground state, in meV?
+@answer shift | 30 | 0.3 | meV
+@verify 40*3/4
+@alt 20~That is the plain average of the bump. Weight it with |ψ|².
+@hint
+You need $\dfrac{2V_0}{L}\displaystyle\int_0^L\sin^4\frac{\pi x}{L}dx$, and the average of $\sin^4$ is $\tfrac38$.
+@solution
+$$E^{(1)} = 2V_0\times\tfrac38 = \tfrac34V_0 = 30\ \text{meV}$$
+
+Check: it is less than $V_0$ and more than the plain average $\tfrac12V_0$, since the particle prefers the middle, where the bump is highest.
+@plain
+Method used: first-order perturbation theory (Chapter 44). The check took no calculation and would catch most mistakes.
+
+@problem core Seven
+Two electrons sit in a box with levels $E_n = n^2E_1$. Ignore their repulsion. If their spins are parallel, what is the lowest total energy, in units of $E_1$?
+@answer total | 5 | 0.05 | E₁
+@verify 1+4
+@alt 2~That needs both in level 1, which is allowed only for opposite spins.
+@hint
+Parallel spins mean a symmetric spin state. What must the position part be?
+@solution
+The position part must be antisymmetric, so the two levels must differ: $1 + 4 = 5$.
+
+$$\psi = \tfrac{1}{\sqrt2}\left[\phi_1(x_1)\phi_2(x_2) - \phi_2(x_1)\phi_1(x_2)\right]$$
+@plain
+Method used: exchange symmetry (Chapters 41 and 43). The magnetic force between them played no part.
+
+@problem core Eight
+A qubit is prepared in $|0\rangle$. A perfectly tuned drive has $\Omega = 2\pi\times5$ MHz. After 25 ns you measure. What is the probability of $|1\rangle$?
+@answer $P =$ | 0.146 | 0.003 |
+@verify sin(PI*5e6*25e-9)**2
+@alt 0.5~Check the half-angle: sin²(Ωt/2).
+@hint
+$\Omega t/2 = \pi\times5\times10^6\times25\times10^{-9}$.
+@solution
+$$\frac{\Omega t}2 = 0.3927 = \frac\pi8, \qquad P = \sin^2\frac\pi8 = 0.146$$
+
+Check: a full flip takes 100 ns, so at a quarter of the time the chance should be well below a half.
+@plain
+Method used: Rabi's formula (Chapter 40). The Bloch arrow has turned by 45° out of the 180° it needs.
+
+@problem core Nine
+A proton of 1.0 MeV meets a square barrier 4.0 MeV high and 5.0 fm wide. Estimate the chance of passing with $T\approx e^{-2\kappa L}$. Use $mc^2 = 938.3$ MeV and $\hbar c = 197.3$ MeV fm.
+@answer $T =$ | 0.0223 | 0.0005 |
+@verify exp(-2*sqrt(2*938.272*3)/hbarc*5)
+@alt 0.149~You left out the 2: probability is the square of the amplitude.
+@hint
+$\kappa = \dfrac{\sqrt{2mc^2(V - E)}}{\hbar c}$.
+@solution
+$$\kappa = \frac{\sqrt{2\times938.3\times3.0}}{197.3} = 0.380\ \text{fm}^{-1}, \qquad T\approx e^{-3.80} = 0.022$$
+
+Check: $\kappa L = 1.9$, which is not very large, so this is only a rough estimate. The factor in front, $16\tfrac EV(1 - \tfrac EV) = 3$, matters here.
+@plain
+Method used: tunnelling (Chapters 34 and 47). Saying how far to trust your answer is part of the answer.
+
+@problem stretch Ten
+Use $\psi\propto e^{-br^2}$ to estimate the ground state of a three-dimensional oscillator, $V = \tfrac12m\omega^2r^2$. What do you get, in units of $\hbar\omega$?
+@answer $E =$ | 1.5 | 0.01 | ħω
+@verify 3*0.5
+@hint
+For this guess $\langle T\rangle = \dfrac{3\hbar^2b}{2m}$ and $\langle r^2\rangle = \dfrac{3}{4b}$.
+@solution
+$$E(b) = \frac{3\hbar^2b}{2m} + \frac{3m\omega^2}{8b}$$
+
+$$E'(b) = 0 \;\Rightarrow\; b = \frac{m\omega}{2\hbar} \;\Rightarrow\; E = \tfrac34\hbar\omega + \tfrac34\hbar\omega = \tfrac32\hbar\omega$$
+
+Check: this is the exact answer, three oscillators with $\tfrac12\hbar\omega$ each. The guess happened to include the true shape.
+@plain
+Method used: the variational principle (Chapter 46). If your guess can become the true state, minimizing will find it.
+
+@problem stretch Eleven
+Alice and Bob share $\sqrt{0.9}\,|00\rangle + \sqrt{0.1}\,|11\rangle$. The best CHSH value for a two-qubit pure state is $S = 2\sqrt{1 + C^2}$, where $C = 2|ad - bc|$. What is $S$?
+@answer $S =$ | 2.332 | 0.012 |
+@verify 2*sqrt(1+4*0.09)
+@hint
+$C = 2\sqrt{0.9\times0.1} = 0.6$.
+@solution
+$$S = 2\sqrt{1 + 0.36} = 2.332$$
+
+Check the limits: $C = 0$ gives 2, the limit for ordinary plans. $C = 1$ gives $2\sqrt2$.
+@plain
+Method used: Schmidt weights and Bell's theorem (Chapters 50 and 51). Every entangled pure pair beats the classical limit, even a feeble one.
+
+@problem stretch Twelve
+A particle of mass $m$ sees a very short-ranged pull $V = -\alpha\,\delta(x)$. Find its single bound state. What is $E$, in units of $m\alpha^2/\hbar^2$?
+@answer $E =$ | -0.5 | 0.005 | mα²/ħ²
+@verify -1/2
+@hint
+Away from zero, $\psi = e^{-\kappa|x|}$. Integrate the Schrödinger equation across $x = 0$ to find the jump in the slope.
+@solution
+Integrating from just below 0 to just above, the energy term vanishes and
+
+$$-\frac{\hbar^2}{2m}\left[\psi'(0^+) - \psi'(0^-)\right] - \alpha\,\psi(0) = 0$$
+
+The slope jumps from $+\kappa$ to $-\kappa$, so $\dfrac{\hbar^2}{2m}\cdot2\kappa = \alpha$ and $\kappa = \dfrac{m\alpha}{\hbar^2}$.
+
+$$E = -\frac{\hbar^2\kappa^2}{2m} = -\frac{m\alpha^2}{2\hbar^2}$$
+
+Check: a stronger pull binds more, and the units come out as energy, since $\alpha$ is energy times length.
+@plain
+Method used: matching at an edge (Chapters 30 and 34). You have not seen this potential in a workshop, and you can solve it. That is what being ready means.

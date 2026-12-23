@@ -1,0 +1,161 @@
+# Particles nobody can tell apart
+
+Two electrons are not just similar. There is no fact about which is which. That one idea keeps atoms from collapsing, makes solids solid and lets lasers shine.
+
+You need wavefunctions of two positions, $\psi(x_1,x_2)$, where $|\psi|^2$ is the chance of finding one particle at each.
+
+## Derivation 1: only two kinds of particle
+
+### Swap the labels
+
+If nothing can tell the particles apart, then swapping them cannot change any probability:
+
+$$|\psi(x_2,x_1)|^2 = |\psi(x_1,x_2)|^2$$
+
+So the wavefunction can change only by a phase, $\psi(x_2,x_1) = e^{i\alpha}\psi(x_1,x_2)$.
+
+### Swap twice
+
+Two swaps bring you back, so $e^{2i\alpha} = 1$ and $e^{i\alpha} = \pm1$. (In a flat, two-dimensional world the last step has a loophole, and other phases occur.)
+
+- The $+$ sign gives *bosons*, such as photons and helium-4 atoms.
+- The $-$ sign gives *fermions*, such as electrons, protons and neutrons.
+
+### Build the states
+
+Put one particle in state $a$ and one in state $b$:
+
+$$\psi_\pm = \frac{1}{\sqrt2}\left[a(x_1)b(x_2)\pm b(x_1)a(x_2)\right]$$
+
+### Try to put two fermions in one state
+
+Let $b = a$. With the minus sign the bracket is zero. There is no such state. That is the exclusion principle.
+
+@viz swap Two particles in a box, one in level 1 and one in a higher level. Bright means likely. The dashed line is where the two are in the same place.
+
+> The exclusion principle is not a force that pushes electrons apart. The arrangement simply does not exist, in the same way that there is no way to seat two people in a one-person seat.
+
+## Derivation 2: how far apart they stay
+
+### Average the squared distance
+
+$$\langle(x_1 - x_2)^2\rangle = \langle x^2\rangle_a + \langle x^2\rangle_b - 2\langle x\rangle_a\langle x\rangle_b \mp 2|x_{ab}|^2$$
+
+with $x_{ab} = \int a^*x\,b\,dx$. The upper sign is for bosons.
+
+### Read it
+
+The last term appears only for identical particles. Bosons sit closer than strangers would, and fermions sit farther apart.
+
+### See why this matters for energy
+
+Electrons repel each other. If their positions are farther apart on average, they repel less. Two electrons with parallel spins have a symmetric spin state, so their position part must be antisymmetric, which keeps them apart.
+
+> So parallel spins can be cheaper, even though the magnets themselves hardly feel each other. This effect is at the root of iron's magnetism.
+
+? Two helium-4 atoms are built only from fermions. Why are the atoms bosons? || Swapping the atoms swaps six fermions at once (two protons, two neutrons, two electrons). That is six minus signs, which multiply to plus.
+
+## Derivation 3: filling the box with electrons
+
+### Fill from the bottom
+
+In a cube of side $L$, the allowed waves are points $(n_x,n_y,n_z)$ of positive whole numbers. Two electrons (up and down) go in each. With $N$ electrons, fill one eighth of a sphere of radius $n_F$:
+
+$$N = 2\times\frac18\times\frac43\pi n_F^3 \;\Rightarrow\; n_F = \left(\frac{3N}{\pi}\right)^{1/3}$$
+
+### Find the top energy
+
+$$E_F = \frac{\hbar^2\pi^2n_F^2}{2mL^2} = \frac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3}, \qquad n = \frac{N}{L^3}$$
+
+### Find the average
+
+The number of states grows with the volume of the ball, and energy grows as radius squared, so
+
+$$\langle E\rangle = \frac{\int_0^{n_F}n^2\cdot n^2dn}{\int_0^{n_F}n^2dn}\cdot\frac{E_F}{n_F^2} = \tfrac35E_F$$
+
+> Even at absolute zero, the electrons in a coin rush about at over a thousand kilometres a second. They have nowhere lower to go.
+
+## Problems
+
+@problem warm How many can sit down?
+A box has levels $n = 1, 2, 3, \dots$ At absolute zero you put in 5 electrons. What is the highest level occupied?
+@answer $n =$ | 3 | 0.05 |
+@verify ceil(5/2)
+@alt 5~Two electrons fit in each level, with opposite spins.
+@hint
+Two per level.
+@solution
+Levels 1 and 2 are full with four electrons. The fifth goes into level 3.
+@plain
+With bosons, all five would sit in level 1. That difference separates metals from lasers.
+
+@problem warm The bill for five electrons
+In that box the lowest level has energy $E_1$ and the others are $n^2E_1$. What is the total energy of the 5 electrons, in units of $E_1$?
+@answer total | 19 | 0.2 | E₁
+@verify 2*1+2*4+9
+@alt 5~That is for bosons, all at the bottom.
+@hint
+$2\times1 + 2\times4 + 1\times9$.
+@solution
+$$2 + 8 + 9 = 19$$
+@plain
+Fermions pay almost four times as much as bosons for the same box. This extra cost makes matter resist being squeezed.
+
+@problem core Two photons at a mirror
+Two identical photons arrive together, one on each side of a half-silvered mirror. Each is reflected with amplitude $\tfrac{i}{\sqrt2}$ and passes with amplitude $\tfrac{1}{\sqrt2}$. What is the chance that they leave on opposite sides?
+@answer $P =$ | 0 | 0.005 |
+@verify (0.5-0.5)**2
+@alt 0.5~That is for photons you could tell apart.
+@hint
+There are two ways: both pass, or both reflect. Add amplitudes before squaring.
+@solution
+$$\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2} + \frac{i}{\sqrt2}\cdot\frac{i}{\sqrt2} = \tfrac12 - \tfrac12 = 0$$
+@plain
+They always leave together. This is the Hong–Ou–Mandel effect, and experimenters use it to test how identical two photons really are.
+
+@problem core Sodium's sea of electrons
+Sodium has $2.65\times10^{28}$ free electrons per cubic metre. What is its Fermi energy, in eV?
+@answer $E_F =$ | 3.24 | 0.04 | eV
+@verify hbar**2/(2*me)*(3*PI**2*2.65e28)**(2/3)/e
+@hint
+$3\pi^2n = 7.85\times10^{29}$, and its cube root is $9.22\times10^9$ per metre.
+@solution
+$$\begin{aligned}E_F &= \frac{(1.055\times10^{-34}\times9.22\times10^9)^2}{2\times9.109\times10^{-31}}\\[6pt] &= 5.19\times10^{-19}\ \text{J} = 3.24\ \text{eV}\end{aligned}$$
+@plain
+That equals a temperature of about 38,000 K. Room heat is a small ripple on a deep sea, which is why metals behave almost the same hot or cold.
+
+@problem core The pressure of being excluded
+A Fermi gas pushes back with pressure $P = \tfrac25nE_F$. For sodium, what is that in GPa?
+@answer $P =$ | 5.50 | 0.07 | GPa
+@verify 0.4*2.65e28*hbar**2/(2*me)*(3*PI**2*2.65e28)**(2/3)/1e9
+@hint
+Use $n = 2.65\times10^{28}$ and $E_F = 5.19\times10^{-19}$ J.
+@solution
+$$P = 0.4\times2.65\times10^{28}\times5.19\times10^{-19} = 5.50\times10^9\ \text{Pa}$$
+
+The formula comes from $P = -\dfrac{dE}{dV}$ with $E = \tfrac35NE_F$ and $E_F\propto V^{-2/3}$.
+@plain
+That is 54,000 atmospheres, held in by the pull of the metal's ions. The same pressure holds up a white dwarf star against its own weight.
+
+@problem core Keeping apart
+Two particles are in levels 1 and 2 of a box of length $L$, where $|x_{12}| = 16L/9\pi^2$. How much larger is $\langle(x_1 - x_2)^2\rangle$ for fermions than for bosons, in units of $L^2$?
+@answer difference | 0.1298 | 0.0012 | L²
+@verify 4*(16/(9*PI**2))**2
+@alt 0.0649~One goes up by 2|x₁₂|² and the other goes down by the same.
+@hint
+The difference is $4|x_{12}|^2$.
+@solution
+$$4\times(0.18013)^2 = 0.1298$$
+@plain
+Particles that do not feel each other at all still keep a different distance, just because they are identical.
+
+@problem stretch When do atoms merge into one?
+Bosons start to pile into the lowest state when $n\lambda^3 = 2.612$, where $\lambda = h/\sqrt{2\pi mk_BT}$. For rubidium-87 atoms ($1.443\times10^{-25}$ kg) with $n = 10^{19}$ per m³, at what temperature does it happen, in nanokelvin?
+@answer $T =$ | 85.8 | 1 | nK
+@verify h**2/(2*PI*1.443e-25*kB)*(1e19/2.612)**(2/3)*1e9
+@hint
+$T = \dfrac{h^2}{2\pi mk_B}\left(\dfrac{n}{2.612}\right)^{2/3}$.
+@solution
+$$\begin{aligned}\frac{h^2}{2\pi mk_B} &= \frac{(6.626\times10^{-34})^2}{2\pi\times1.443\times10^{-25}\times1.381\times10^{-23}}\\[6pt] &= 3.507\times10^{-20}\ \text{K m}^2\\[6pt] T &= 3.507\times10^{-20}\times(3.829\times10^{18})^{2/3}\\[6pt] &= 8.6\times10^{-8}\ \text{K}\end{aligned}$$
+@plain
+When the atoms' waves are as long as the distance between them, they overlap and act as one. This Bose–Einstein condensate was first made in 1995.

@@ -1,0 +1,151 @@
+# How a free particle moves and spreads
+
+A free particle feels no force at all, and still something happens to it: it spreads. You will find out how fast it goes, how fast it spreads, and why the two are different questions.
+
+You need Gaussian integrals and the commutator $[\hat x,\hat p] = i\hbar$.
+
+## Derivation 1: two different speeds
+
+### Follow a single wave
+
+For $e^{i(kx-\omega t)}$, a crest stays where $kx - \omega t$ is constant, so it moves at the phase velocity $v_p = \omega/k$. For a free particle, $\hbar\omega = \hbar^2k^2/2m$, so
+
+$$v_p = \frac{\hbar k}{2m}$$
+
+That is *half* the particle's speed. Something is missing.
+
+### Add two waves that are nearly the same
+
+$$\begin{aligned}&\cos(k_1x - \omega_1t) + \cos(k_2x - \omega_2t)\\[6pt] &= 2\cos\left(\bar kx - \bar\omega t\right)\cos\left(\tfrac{\Delta k}{2}x - \tfrac{\Delta\omega}{2}t\right)\end{aligned}$$
+
+The first factor is a fine ripple. The second is a slow envelope, and it moves at $\Delta\omega/\Delta k$. For very close waves this is the group velocity:
+
+$$v_g = \frac{d\omega}{dk} = \frac{\hbar k}{m} = \frac pm$$
+
+> Watch a crowd do a wave in a stadium. The shape that travels round is one thing; the people jumping up and down are another. The particle is carried by the envelope, and it moves at the speed you expect.
+
+## Derivation 2: how fast it spreads
+
+You could do a long Gaussian integral. Here is a shorter way that works for *any* starting shape.
+
+### Let the operators move
+
+In the Heisenberg picture (Chapter 31), a free particle has $d\hat p/dt = 0$ and $d\hat x/dt = \hat p/m$. So
+
+$$\hat x(t) = \hat x + \frac{\hat p\,t}{m}$$
+
+This is exactly Newton's straight-line motion, but with operators.
+
+### Take the spread of both sides
+
+Choose the packet to have zero average position and momentum. (If it moves, move along with it.) Then
+
+$$\langle x(t)^2\rangle = \langle x^2\rangle + \frac tm\langle xp + px\rangle + \frac{t^2}{m^2}\langle p^2\rangle$$
+
+### Kill the middle term
+
+If the starting wavefunction is real, the middle term is zero. The reason: $\langle xp + px\rangle$ must be a real number, but with $\psi$ real, $-i\hbar\int\psi\,x\,\psi'dx$ is purely imaginary. So
+
+$$\sigma(t)^2 = \sigma_0^2 + \left(\frac{\Delta p\,t}{m}\right)^2$$
+
+### Use the narrowest possible momentum
+
+For a Gaussian, $\Delta p = \hbar/2\sigma_0$. Then
+
+$$\sigma(t) = \sigma_0\sqrt{1 + \left(\frac t\tau\right)^2}, \qquad \tau = \frac{2m\sigma_0^2}{\hbar}$$
+
+@viz spread Units with $\hbar = m = 1$. The faint curve is the start. Compare a narrow start with a wide one at the same time: the narrow one overtakes it.
+
+> Runners start a race packed together but with different speeds. After a while the pack stretches out. Squeezing the pack at the start makes the range of speeds larger, so it stretches faster.
+
+? The packet spreads, but its spread of momentum never changes. Why? || There is no force, so each momentum piece keeps its share. Only the phases between the pieces change, and that changes the shape in space.
+
+## Problems
+
+@problem warm Which speed?
+A free particle's wave crests move at 300 km/s. How fast does the particle itself move, in km/s?
+@answer speed | 600 | 5 | km/s
+@verify 2*300
+@alt 150~It is the crests that go at half speed.
+@hint
+$v_g = 2v_p$.
+@solution
+$$v_g = \frac{\hbar k}{m} = 2\times\frac{\hbar k}{2m} = 600\ \text{km/s}$$
+@plain
+Crests appear at the front of the envelope, slip backwards through it, and die at the rear. Only the envelope tells you where the particle is.
+
+@problem warm How long until it notices?
+An electron is prepared with $\sigma_0 = 1$ nm. What is $\tau$, in femtoseconds?
+@answer $\tau =$ | 17.3 | 0.15 | fs
+@verify 2*me*1e-18/hbar*1e15
+@hint
+$\tau = 2m\sigma_0^2/\hbar$.
+@solution
+$$\tau = \frac{2\times9.109\times10^{-31}\times10^{-18}}{1.055\times10^{-34}} = 1.73\times10^{-14}\ \text{s} = 17.3\ \text{fs}$$
+@plain
+A free electron will not stay put. In an atom, the pull of the nucleus is what holds the cloud together.
+
+@problem core Doubling in size
+How long does it take that electron's packet to become twice as wide, in femtoseconds?
+@answer $t =$ | 29.9 | 0.3 | fs
+@verify sqrt(3)*2*me*1e-18/hbar*1e15
+@alt 17.3~At t = τ the width has grown by √2 only.
+@hint
+Solve $\sqrt{1 + (t/\tau)^2} = 2$.
+@solution
+$$1 + \frac{t^2}{\tau^2} = 4 \;\Rightarrow\; t = \sqrt3\,\tau = 1.732\times17.3 = 29.9\ \text{fs}$$
+@plain
+At first the spreading is slow. Later the width grows steadily with time, like a cloud of dust from an explosion.
+
+@problem core A range of speeds
+What is the spread of speeds of that electron, $\Delta p/m$, in km/s?
+@answer $\Delta v =$ | 57.9 | 0.5 | km/s
+@verify hbar/(2*me*1e-9)/1000
+@alt 116~Remember the ½ in ħ/2σ₀.
+@hint
+$\Delta v = \hbar/(2m\sigma_0)$.
+@solution
+$$\begin{aligned}\Delta v &= \frac{1.055\times10^{-34}}{2\times9.109\times10^{-31}\times10^{-9}}\\[6pt] &= 5.79\times10^4\ \text{m/s} = 57.9\ \text{km/s}\end{aligned}$$
+
+Check: $\Delta v\times\tau = 57.9\ \text{km/s}\times17.3\ \text{fs} = 1.0$ nm, the starting width.
+@plain
+The time τ is just how long the range of speeds takes to cross the starting width. The formula is common sense in disguise.
+
+@problem core Which start is best?
+You want an electron packet to be as narrow as possible 1 ns from now. What starting width $\sigma_0$ should you choose, in nm?
+@answer $\sigma_0 =$ | 241 | 2 | nm
+@verify sqrt(hbar*1e-9/(2*me))*1e9
+@hint
+Minimize $\sigma(t)^2 = \sigma_0^2 + \dfrac{\hbar^2t^2}{4m^2\sigma_0^2}$ with respect to $s = \sigma_0^2$.
+@solution
+$$1 - \frac{\hbar^2t^2}{4m^2s^2} = 0 \;\Rightarrow\; \sigma_0^2 = \frac{\hbar t}{2m} \;\Rightarrow\; \sigma_0 = 241\ \text{nm}$$
+
+Both terms are then equal, so the final width is $\sqrt2\times241 = 340$ nm.
+@plain
+Start too narrow and it explodes. Start too wide and it is wide already. The same compromise sets the best pinhole for a camera.
+
+@problem core A dust grain
+A grain of mass $10^{-15}$ kg starts with $\sigma_0 = 1$ nm. How long is $\tau$, in seconds?
+@answer $\tau =$ | 19.0 | 0.2 | s
+@verify 2*1e-15*1e-18/hbar
+@hint
+Same formula, new mass.
+@solution
+$$\tau = \frac{2\times10^{-15}\times10^{-18}}{1.055\times10^{-34}} = 19.0\ \text{s}$$
+
+After a minute it would be about 3 nm wide, if nothing disturbed it. In practice, air molecules hit it long before that.
+@plain
+Heavier things spread more slowly, but they do spread. Experimenters are trying to see it happen with ever larger grains.
+
+@problem stretch Faster than light?
+In relativity a particle has $\hbar^2\omega^2 = (\hbar kc)^2 + (mc^2)^2$. Show that $v_pv_g = c^2$. For a particle moving at $0.6c$, what is the phase velocity, in units of $c$?
+@answer $v_p/c =$ | 1.667 | 0.01 |
+@verify 1/0.6
+@hint
+Differentiate both sides of the relation with respect to $k$.
+@solution
+$$2\hbar^2\omega\,\frac{d\omega}{dk} = 2\hbar^2kc^2 \;\Rightarrow\; \frac\omega k\cdot\frac{d\omega}{dk} = c^2$$
+
+So $v_p = c^2/v_g = c/0.6 = 1.667c$.
+@plain
+The crests outrun light, and no law is broken. A crest carries no energy and no message; the envelope carries both, and it goes at 0.6c.

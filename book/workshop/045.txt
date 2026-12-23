@@ -1,0 +1,157 @@
+# How often does a jump happen?
+
+Light shines on an atom. Will it jump, and how soon? The answer is one of the most used formulas in physics, and it comes from adding up small arrows in time.
+
+You need first-order thinking (small effects only) and $e^{i\omega t}$ as a turning arrow.
+
+## Derivation 1: the first-order amplitude
+
+### Take out the boring motion
+
+Without the push, each state only turns its phase. Write the state as $\sum c_n(t)\,e^{-iE_nt/\hbar}|n\rangle$. The $c_n$ change only because of the push $V$.
+
+### Put it into Schrödinger's equation
+
+The parts with $E_n$ cancel. Multiply by $\langle f|$:
+
+$$i\hbar\,\dot c_f = \sum_n\langle f|V|n\rangle\,e^{i\omega_{fn}t}\,c_n, \qquad \omega_{fn} = \frac{E_f - E_n}{\hbar}$$
+
+This is exact.
+
+### Make the one approximation
+
+Start in state $i$. If the push is weak, $c_i$ stays near 1 and all others stay near 0. Keep only $n = i$:
+
+$$c_f(t) = -\frac i\hbar\int_0^t\langle f|V|i\rangle\,e^{i\omega_{fi}t'}dt'$$
+
+> At each moment the push adds a tiny arrow to the new state. The arrow added later points a different way. If they stay in line they build up. If they turn, they go round in circles and get nowhere.
+
+## Derivation 2: the sinc-squared peak
+
+### Use a steady push
+
+If $V$ is constant once switched on, the integral is easy. With $\Delta = \omega_{fi}$,
+
+$$c_f = -\frac{iV_{fi}}\hbar\cdot\frac{e^{i\Delta t} - 1}{i\Delta}$$
+
+### Square it
+
+Use $|e^{i\Delta t} - 1| = 2|\sin(\Delta t/2)|$, the distance between two points on a circle:
+
+$$P = \frac{|V_{fi}|^2}{\hbar^2}\,\frac{\sin^2(\Delta t/2)}{(\Delta/2)^2}$$
+
+For light of frequency $\omega$ the same thing happens, with $\Delta = \omega_{fi} - \omega$ and half the strength.
+
+@viz sinc Watch the peak as time passes: taller, narrower, and with an area that grows in proportion to time.
+
+## Derivation 3: Fermi's golden rule
+
+### Let there be many final states
+
+An atom that emits light can choose among countless directions and frequencies. Say there are $\rho(E)$ final states per unit of energy. Add up the chances:
+
+$$P = \int\frac{|V|^2}{\hbar^2}\,\frac{\sin^2(\Delta t/2)}{(\Delta/2)^2}\,\rho\,\hbar\,d\Delta$$
+
+### Notice that the peak is narrow
+
+After a while the peak is so thin that $V$ and $\rho$ hardly change across it. Take them outside.
+
+### Do the remaining integral
+
+$$\int_{-\infty}^\infty\frac{\sin^2(\Delta t/2)}{(\Delta/2)^2}\,d\Delta = 2\pi t$$
+
+The height is $t^2$ and the width is about $1/t$, so the area must go as $t$.
+
+### Read off the rate
+
+$$\Gamma = \frac Pt = \frac{2\pi}\hbar\,|V_{fi}|^2\,\rho(E_f)$$
+
+> The chance grows steadily, so there is a constant rate. A steady rate is what gives radioactive decay its half-life. An atom does not get old: at each moment its chance of decaying is the same.
+
+? Why does the rule stop working at very long times? || The chance would grow past 1. We assumed that the starting state is hardly depleted. Including the loss turns the steady growth into an exponential decay.
+
+## Problems
+
+@problem warm In step
+A push is exactly tuned ($\Delta = 0$) and the chance of a jump is 0.001 after 1 µs. What is it after 3 µs?
+@answer $P =$ | 0.009 | 0.0001 |
+@verify 0.001*9
+@alt 0.003~The arrows line up, so the amplitude grows with time and the chance with time squared.
+@hint
+At exact tuning $P\propto t^2$.
+@solution
+$$0.001\times3^2 = 0.009$$
+@plain
+One single final state gives t². A whole crowd of final states gives a steady rate. The crowd is what makes decay simple.
+
+@problem warm From lifetime to width
+A state lives on average 16 ns. How uncertain is its energy, $\hbar/\tau$, in neV? Use $\hbar = 6.582\times10^{-16}$ eV s.
+@answer width | 41.1 | 0.4 | neV
+@verify hbar/e/16e-9*1e9
+@hint
+Divide.
+@solution
+$$\frac{6.582\times10^{-16}}{16\times10^{-9}} = 4.11\times10^{-8}\ \text{eV} = 41.1\ \text{neV}$$
+@plain
+A short life means a blurred colour. This one belongs to sodium's yellow light, and it is sharp to one part in fifty million.
+
+@problem core Out of step
+A steady push has $V/\hbar = 0.02$ and $\Delta = 1$ (in units of 1/µs). What is the largest chance of a jump it can ever produce?
+@answer $P_\text{max} =$ | 0.0016 | 0.00002 |
+@verify 4*0.02**2
+@hint
+The sine is at most 1.
+@solution
+$$P_\text{max} = \frac{(V/\hbar)^2}{(\Delta/2)^2} = \frac{0.0004}{0.25} = 0.0016$$
+
+It returns to zero every $2\pi/\Delta = 6.3$ µs.
+@plain
+An out-of-tune push gives and then takes back. Nothing builds up, however long you wait.
+
+@problem core How long must a pulse be?
+Two spectral lines are 1.0 GHz apart. You want a pulse that drives one and is exactly at the first zero for the other. How long should it last, in ns?
+@answer $t =$ | 1.0 | 0.01 | ns
+@verify 1/1.0
+@hint
+The first zero is at $\Delta t = 2\pi$, and $\Delta = 2\pi\times1$ GHz.
+@solution
+$$t = \frac{2\pi}\Delta = \frac{1}{1.0\times10^9} = 1.0\ \text{ns}$$
+@plain
+A pulse shorter than that cannot tell the two lines apart. Precision takes time.
+
+@problem core What is left
+A state decays at a rate $\Gamma = 2.0\times10^7$ per second. What fraction is still there after 80 ns?
+@answer fraction | 0.202 | 0.002 |
+@verify exp(-1.6)
+@alt -0.6~The rule P = Γt holds only for short times. Use the exponential.
+@hint
+$e^{-\Gamma t}$ with $\Gamma t = 1.6$.
+@solution
+$$e^{-1.6} = 0.202$$
+@plain
+Those that remain are exactly as fresh as at the start. They will take just as long, on average, to decay from here.
+
+@problem core Which jumps are allowed?
+For an oscillator, light couples through $x$, and $x$ connects only neighbours: $\langle n+1|x|n\rangle\propto\sqrt{n+1}$. How many times faster is the emission from $n = 3$ to 2 than from $n = 1$ to 0?
+@answer factor | 3 | 0.03 |
+@verify 3/1
+@alt 1.732~That is the ratio of amplitudes. The rate goes as the square.
+@hint
+The rate goes as $|\langle f|x|i\rangle|^2$, and the frequencies are the same.
+@solution
+$$\frac{|\langle2|x|3\rangle|^2}{|\langle0|x|1\rangle|^2} = \frac{3}{1} = 3$$
+@plain
+Classically, a wilder swing shines more brightly. Here the brightness goes up in steps.
+
+@problem stretch Einstein's trick
+In a box of light at temperature $T$, the ratio of spontaneous to stimulated emission is $e^{hf/k_BT} - 1$. At what wavelength are they equal at 300 K, in µm? Use $hc/k_B = 14388$ µm K.
+@answer $\lambda =$ | 69.2 | 0.6 | µm
+@verify h*c/kB*1e6/300/log(2)
+@hint
+$e^x - 1 = 1$ means $x = \ln2$.
+@solution
+$$\frac{14388}{\lambda\times300} = 0.6931 \;\Rightarrow\; \lambda = 69.2\ \mu\text{m}$$
+
+To see where the ratio comes from, balance the jumps: $N_2(A + Bu) = N_1Bu$ with $N_2/N_1 = e^{-hf/k_BT}$. Then $A/Bu = e^{hf/k_BT} - 1$.
+@plain
+For visible light the ratio is about e⁸⁰, so stimulated emission almost never happens by itself. To make a laser you must first turn the population upside down.

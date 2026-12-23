@@ -1,0 +1,172 @@
+# Three classical failures, worked out in full
+
+It is easy to read that classical physics failed. It is better to follow the classical calculation yourself, see that every step is sensible, and watch it give the wrong answer.
+
+You need the bell-curve integral $\int_{-\infty}^\infty e^{-ax^2}dx = \sqrt{\pi/a}$ and the idea of a Boltzmann factor from Chapter 19: a state of energy $E$ has a chance proportional to $e^{-E/k_BT}$.
+
+## Derivation 1: every kind of motion gets the same share
+
+### Pick any energy that is a square
+
+The energy of motion is $\tfrac12mv^2$. The energy of a stretched spring is $\tfrac12Kx^2$. Both have the form $E = ay^2$, where $y$ is something that can vary.
+
+### Average it with Boltzmann's weights
+
+Write $\beta = 1/k_BT$. The average is each energy times its weight, divided by the total weight:
+
+$$\langle E\rangle = \frac{\int ay^2\,e^{-\beta ay^2}dy}{\int e^{-\beta ay^2}dy}$$
+
+### Use a trick to avoid the top integral
+
+Call the bottom integral $Z$. Differentiating $Z$ with respect to $\beta$ brings down $-ay^2$, which is minus the top integral. So
+
+$$\langle E\rangle = -\frac{1}{Z}\frac{dZ}{d\beta} = -\frac{d\ln Z}{d\beta}$$
+
+### Do the easy integral
+
+$$Z = \sqrt{\frac{\pi}{\beta a}} \;\Rightarrow\; \ln Z = -\tfrac12\ln\beta + \text{constant}$$
+
+$$\langle E\rangle = \frac{1}{2\beta} = \tfrac12k_BT$$
+
+The number $a$ has gone. It does not matter how stiff the spring is or how heavy the atom is.
+
+> Heat is shared out like cake at a very fair party. Every way of holding energy gets the same slice, half a kT, whoever it is. This is the equipartition theorem.
+
+## Derivation 2: how much heat a solid should hold
+
+### Count the ways to hold energy
+
+An atom in a solid can jiggle in three directions. Each direction has motion and a spring, so that is $3\times2 = 6$ squares.
+
+$$\langle E\rangle_\text{atom} = 6\times\tfrac12k_BT = 3k_BT$$
+
+### Turn it into a heat capacity
+
+For one mole, multiply by Avogadro's number, using $N_Ak_B = R$. The energy is $3RT$, and warming it by one degree costs $3R = 24.9$ J/(mol K).
+
+This does not depend on temperature at all. Real solids refuse: their heat capacity falls towards zero in the cold.
+
+### Let the energy come in lumps
+
+Suppose a vibration of frequency $f$ can hold only $0, hf, 2hf, \dots$ Then sums replace the integrals. With $x = hf/k_BT$, the average becomes (Chapter 22's workshop does this sum)
+
+$$\langle E\rangle = \frac{hf}{e^x - 1}$$
+
+### Differentiate to get the heat capacity
+
+There are three vibrations per atom. Using $dx/dT = -x/T$,
+
+$$\frac{C}{3R} = \frac{x^2e^x}{(e^x - 1)^2}, \qquad x = \frac{\theta}{T}, \quad \theta = \frac{hf}{k_B}$$
+
+@viz heat Einstein's result, in amber, against the classical prediction, in red. In the cold, a typical nudge from heat is smaller than one lump, so the vibration cannot be started.
+
+> Imagine a shop that takes only £10 notes. If everyone has small change, nobody can buy anything. A stiff vibration in the cold is that shop.
+
+## Derivation 3: how long a classical atom lasts
+
+### Start from two classical facts
+
+An electron circling a proton has energy $E = -\dfrac{ke^2}{2r}$ and acceleration $a = \dfrac{ke^2}{mr^2}$, where $k = 1/4\pi\varepsilon_0$. And an accelerating charge radiates a power
+
+$$P = \frac{2ke^2a^2}{3c^3}$$
+
+### Energy lost must come from the orbit
+
+$$\frac{dE}{dt} = \frac{ke^2}{2r^2}\,\frac{dr}{dt} = -P$$
+
+### Tidy up with one length
+
+Define $r_e = ke^2/mc^2 = 2.82\times10^{-15}$ m. Putting $a$ into $P$ and solving for the speed of fall gives
+
+$$\frac{dr}{dt} = -\frac{4r_e^2c}{3r^2}$$
+
+### Add up the time
+
+Move $r^2$ to the left and integrate from the starting size $r_0$ down to zero:
+
+$$\int_0^{r_0}r^2dr = \frac{r_0^3}{3} = \frac43r_e^2c\,t \;\Rightarrow\; t = \frac{r_0^3}{4r_e^2c}$$
+
+For $r_0 = a_0$ this is $1.6\times10^{-11}$ s.
+
+> Classical physics says that every atom should flash and vanish in sixteen trillionths of a second. You are still here, so something in the calculation is wrong at the root.
+
+## Problems
+
+@problem warm One slice of heat
+What is $\tfrac12k_BT$ at 300 K, in meV? Use $k_B = 8.617\times10^{-5}$ eV/K.
+@answer energy | 12.9 | 0.1 | meV
+@verify 0.5*kB*300/e*1000
+@alt 25.9~That is kT. Each square gets half of it.
+@hint
+Multiply, then convert: 1 eV = 1000 meV.
+@solution
+$$\tfrac12\times8.617\times10^{-5}\times300 = 0.0129\ \text{eV} = 12.9\ \text{meV}$$
+@plain
+Room heat hands out hundredths of an electron-volt. Atoms need several eV to change their electrons, which is why heat alone does not make your desk glow.
+
+@problem warm Halving and doubling
+Classical theory says the light energy in an oven grows as $f^2$. If one colour has twice the frequency of another, how many times more energy should it hold?
+@answer factor | 4 | 0.05 |
+@verify 2**2
+@hint
+Square the ratio of frequencies.
+@solution
+$$\left(\frac{2f}{f}\right)^2 = 4$$
+
+Double it again and you get 16, then 64, without end.
+@plain
+Add up every colour and the total is infinite. That is what the ultraviolet catastrophe means.
+
+@problem core A gas that vibrates
+A diatomic gas molecule can move in 3 directions, tumble about 2 axes, and vibrate (one motion square and one spring square). What heat capacity at constant volume does classical physics predict, in J/(mol K)?
+@answer $C_V =$ | 29.1 | 0.2 | J/(mol K)
+@verify 3.5*8.314
+@alt 20.8~That leaves out the vibration. It is what is actually measured at room temperature.
+@hint
+Each square contributes $\tfrac12R$. Count them: $3 + 2 + 2$.
+@solution
+$$C_V = \tfrac72R = \tfrac72\times8.314 = 29.1\ \text{J/(mol K)}$$
+
+Nitrogen and oxygen actually measure about 20.8, which is $\tfrac52R$. The two vibration squares are missing.
+@plain
+At room temperature these molecules behave as if they could not vibrate at all. The first vibrational lump costs far more than kT.
+
+@problem core Diamond in the cold
+Treat diamond as vibrations with $\theta = 1320$ K. Find $C/3R$ at 300 K from Einstein's formula.
+@answer $C/3R =$ | 0.244 | 0.003 |
+@verify (function(){var x=4.4;return x*x*exp(x)/(exp(x)-1)**2})()
+@alt 0.238~That is x²e⁻ˣ, which leaves out the −1 in the bottom. It is close, but keep it.
+@hint
+$x = 1320/300 = 4.4$ and $e^{4.4} = 81.45$.
+@solution
+$$\frac{C}{3R} = \frac{(4.4)^2\times81.45}{(80.45)^2} = \frac{1576.9}{6472} = 0.244$$
+
+That gives $C = 0.244\times24.94 = 6.1$ J/(mol K), which is what is measured.
+@plain
+Diamond's atoms are light and its bonds are stiff, so its lumps are large. Room temperature is cold for a diamond.
+
+@problem core A bigger atom lasts longer
+How long would a classical electron take to spiral in from $r_0 = 2a_0$, in picoseconds? Starting from $a_0$ takes 15.6 ps.
+@answer time | 125 | 1.5 | ps
+@verify (2*a0)**3/(4*2.8179403e-15**2*c)*1e12
+@alt 31.1~The time goes as the cube of the size, not in proportion.
+@alt 62.2~The time goes as the cube of the size, not the square.
+@hint
+$t\propto r_0^3$.
+@solution
+$$t = 2^3\times15.6 = 124.5\ \text{ps}$$
+@plain
+Further out, the pull is weaker, the electron accelerates less, and it shines less. Most of the fall is spent near the start.
+
+@problem stretch When does the cold set in?
+At what temperature, as a fraction of $\theta$, does Einstein's heat capacity reach half its classical value? Use the diagram first, then check with the formula. Answer to two decimals.
+@answer $T/\theta =$ | 0.336 | 0.008 |
+@verify (function(){var a=0.1,b=1;for(var i=0;i<60;i++){var t=(a+b)/2,x=1/t,y=x*x*exp(x)/(exp(x)-1)**2;if(y<0.5)a=t;else b=t}return a})()
+@hint
+Try $x = 3$: $9e^3/(e^3-1)^2 = 0.496$.
+@solution
+At $x = 3$, the formula gives $9\times20.09/(19.09)^2 = 0.496$, slightly too small. A little warmer, $x = 2.98$ gives $0.501$. So $T/\theta = 1/2.98 = 0.336$.
+
+No algebra solves this equation neatly. Trying values and closing in is a perfectly respectable method.
+@plain
+A vibration wakes up when kT reaches about a third of its lump. That one rule tells you which motions matter at any temperature.

@@ -245,7 +245,7 @@ A workshop is a second page for a core chapter: the full derivation, hands-on di
 - `@viz name caption` places a diagram defined in `book/workshop.js`.
 - `@problem warm|core|stretch Title` starts a problem. It needs `@answer label | value | tolerance | unit`, `@verify formula`, `@hint`, `@solution` and `@plain`. `@alt value~message` explains a common mistake.
 
-The build recomputes every answer from its `@verify` formula and stops if they disagree. `python3 book/workshop/verify.py` (needs `sympy`) checks key steps of the derivations.
+The build recomputes every answer from its `@verify` formula and stops if they disagree. `python3 book/workshop/verify.py` and `verify2.py` (need `sympy` and `numpy`) check key steps of the derivations. `209.txt` is a practice exam: the same format, with its own label.
 
 ---
 

@@ -1,0 +1,160 @@
+# A charge in a magnetic field
+
+A magnetic field never pushes a particle along its path, only sideways. In quantum mechanics that gentle rule leads to perfectly flat energy levels, split colours, and an effect on particles that never touch the field.
+
+You need the oscillator's levels, and the vector potential $\mathbf A$, whose curl is $\mathbf B$.
+
+## Derivation 1: why p becomes p − qA
+
+### Check it against what we know
+
+Take the rule $H = \dfrac{(\mathbf p - q\mathbf A)^2}{2m}$ and use Hamilton's equations. The velocity is
+
+$$\mathbf v = \frac{\partial H}{\partial\mathbf p} = \frac{\mathbf p - q\mathbf A}{m}$$
+
+So $\mathbf p$ is no longer $m\mathbf v$. It is $m\mathbf v + q\mathbf A$: part motion, part field.
+
+### Find the force
+
+Differentiating once more and tidying up gives $m\dot{\mathbf v} = q\,\mathbf v\times\mathbf B$, the ordinary magnetic force. That is why we trust the rule.
+
+## Derivation 2: Landau's flat levels
+
+### Choose a convenient A
+
+For a field $B$ along $z$, take $\mathbf A = (0, Bx, 0)$. Its curl is $B$. For motion in the plane,
+
+$$H = \frac{p_x^2}{2m} + \frac{(p_y - qBx)^2}{2m}$$
+
+### Use what does not change
+
+$y$ does not appear, so $p_y$ is conserved. Try $\psi = e^{iky}\chi(x)$, which replaces $p_y$ by $\hbar k$:
+
+$$\frac{(\hbar k - qBx)^2}{2m} = \tfrac12m\left(\frac{qB}{m}\right)^2\left(x - \frac{\hbar k}{qB}\right)^2$$
+
+### Recognize an old friend
+
+That is a spring with frequency $\omega_c = qB/m$, centred at $x_k = \hbar k/qB$. So
+
+$$E_n = \hbar\omega_c\left(n + \tfrac12\right)$$
+
+The energy does not depend on $k$ at all.
+
+> The field bends the electron into circles. Only certain circles are allowed. The circle can sit anywhere, so a huge number of states share each energy.
+
+### Count them
+
+In a sample of size $L_x\times L_y$, the values of $k$ are spaced by $2\pi/L_y$, and the centre must lie inside the sample, $0<x_k<L_x$. So
+
+$$N = \frac{L_y}{2\pi}\cdot\frac{qBL_x}{\hbar} = \frac{B\times\text{area}}{h/q}$$
+
+One state for each *flux quantum* $h/e = 4.14\times10^{-15}$ T m².
+
+@viz landau A larger field makes tighter circles and wider gaps. The magnetic flux through the circle stays the same for a given level.
+
+## Derivation 3: a field it never touches
+
+### Follow the phase
+
+In a region with $\mathbf B = 0$ but $\mathbf A\ne0$, try $\psi = e^{i\chi}\psi_0$, where $\psi_0$ is the solution without $\mathbf A$. It works if $\hbar\nabla\chi = q\mathbf A$, so
+
+$$\chi = \frac q\hbar\int\mathbf A\cdot d\mathbf r$$
+
+### Compare two paths
+
+Send an electron both ways round a thin magnet. The difference of phases is an integral round a closed loop, and by Stokes' theorem that is the flux inside:
+
+$$\Delta\chi = \frac q\hbar\oint\mathbf A\cdot d\mathbf r = \frac{q\Phi}{\hbar}$$
+
+The stripes move when the field inside changes, though the electron never enters it.
+
+? If the flux inside is exactly h/e, how far do the stripes move? || The phase is 2π, a full turn, so the pattern looks unchanged.
+
+## Problems
+
+@problem warm The spacing in the lab
+A free electron is in a field of 1 T. What is $\hbar\omega_c$, in meV?
+@answer energy | 0.116 | 0.001 | meV
+@verify hbar*1/me*1000
+@hint
+$\hbar eB/m$ in joules is $\hbar\omega_c$. In eV it is $\hbar B/m$, because the charge cancels.
+@solution
+$$\frac{1.055\times10^{-34}\times1}{9.109\times10^{-31}} = 1.16\times10^{-4}\ \text{eV} = 0.116\ \text{meV}$$
+
+Room heat is 25 meV, over 200 times larger, so this needs cooling.
+@plain
+In a semiconductor the electron acts as if it were lighter, and the gap grows. That is how the quantum Hall effect was found.
+
+@problem warm How tight is the circle?
+The natural size of a Landau state is $\sqrt{\hbar/eB}$. What is it at 10 T, in nm?
+@answer size | 8.11 | 0.08 | nm
+@verify sqrt(hbar/(e*10))*1e9
+@hint
+At 1 T it is 25.66 nm. It shrinks as $1/\sqrt B$.
+@solution
+$$\frac{25.66}{\sqrt{10}} = 8.11\ \text{nm}$$
+
+The electron's mass does not appear.
+@plain
+That is about 30 atoms wide. A strong magnet can hold an electron in a space smaller than a virus.
+
+@problem core How many share a level?
+In a field of 5 T, how many electrons (one spin) fit in one Landau level in a sample of 1 mm²? Answer in units of $10^9$.
+@answer number | 1.21 | 0.012 | × 10⁹
+@verify 5*1e-6*e/h/1e9
+@hint
+$N = B\times\text{area}/(h/e)$.
+@solution
+$$N = \frac{5\times10^{-6}}{4.136\times10^{-15}} = 1.21\times10^9$$
+@plain
+Over a billion electrons can have exactly the same energy. When a level is exactly full, the electrical resistance locks to a perfect value.
+
+@problem core Splitting a line
+In the normal Zeeman effect a line splits by $\mu_BB$ on each side, with $\mu_B = 5.788\times10^{-5}$ eV/T. For light of 500 nm in a field of 2 T, how far does each side line move, in nm?
+@answer shift | 0.0233 | 0.0003 | nm
+@verify 500**2/hc*5.7883818e-5*2
+@hint
+$\Delta\lambda = \dfrac{\lambda^2}{hc}\,\Delta E$ with $hc = 1240$ eV nm.
+@solution
+$$\Delta\lambda = \frac{250000}{1240}\times1.158\times10^{-4} = 0.0233\ \text{nm}$$
+
+For the formula, differentiate $\lambda = hc/E$: $|\Delta\lambda| = hc\,\Delta E/E^2$.
+@plain
+George Hale used this in 1908 to discover that sunspots are huge magnets.
+
+@problem core When does the field win?
+Sodium's two yellow levels are 2.13 meV apart. At what field does $\mu_BB$ equal that, in tesla?
+@answer $B =$ | 36.8 | 0.4 | T
+@verify 2.13e-3/5.7883818e-5
+@hint
+Divide.
+@solution
+$$B = \frac{2.13\times10^{-3}}{5.788\times10^{-5}} = 36.8\ \text{T}$$
+
+Below this field the spin and orbit stay locked together. Well above it they respond separately.
+@plain
+For lithium the splitting is about 50 times smaller, so an ordinary laboratory magnet is enough to break the bond between spin and orbit.
+
+@problem core Moving the stripes
+A thin magnetic needle carries a flux of $1.0\times10^{-14}$ T m². By how many whole-stripe widths do the electron stripes move?
+@answer stripes | 2.42 | 0.03 |
+@verify 1e-14*e/h
+@hint
+One stripe for each $h/e$.
+@solution
+$$\frac{1.0\times10^{-14}}{4.136\times10^{-15}} = 2.42$$
+@plain
+Only the 0.42 is visible in a finished pattern. To see the other 2, you must watch while the flux is being turned on.
+
+@problem stretch The flux in a circle
+A classical electron with Landau energy $E_n$ moves in a circle of radius $r$ with $\tfrac12m\omega_c^2r^2 = E_n$. How much flux passes through it for $n = 0$, in units of $h/e$?
+@answer flux | 0.5 | 0.005 | h/e
+@verify PI*hbar/e/(h/e)
+@hint
+$r^2 = \dfrac{2E_n}{m\omega_c^2}$ and $\omega_c = eB/m$.
+@solution
+$$r^2 = \frac{(2n + 1)\hbar}{m\omega_c} = \frac{(2n+1)\hbar}{eB}$$
+
+$$\pi r^2B = \frac{(2n+1)\pi\hbar}{e} = \left(n + \tfrac12\right)\frac he$$
+@plain
+Each step up adds exactly one flux quantum, whatever the field and whatever the mass. Metals are mapped with this fact.

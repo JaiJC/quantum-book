@@ -1,0 +1,165 @@
+# Every path at once
+
+Feynman's picture says that a particle takes every possible path. It sounds like poetry. Here you turn it into arithmetic, and see that it is Schrödinger's equation in different clothes.
+
+You need the identity trick from Chapter 28 and one integral, $\displaystyle\int_{-\infty}^\infty e^{iax^2}dx = \sqrt{\frac{i\pi}{a}}$. It is the usual bell-curve integral with an imaginary width.
+
+## Derivation 1: from Schrödinger to paths
+
+### Name what we want
+
+The amplitude to go from $x_a$ to $x_b$ in time $T$ is $K = \langle x_b|e^{-iHT/\hbar}|x_a\rangle$.
+
+### Cut the time into slices
+
+Write the evolution as $N$ short steps of length $\epsilon = T/N$. Between each pair, slip in $\int|x\rangle\langle x|\,dx = 1$:
+
+$$K = \int dx_1\cdots dx_{N-1}\,\prod_j\langle x_{j+1}|e^{-iH\epsilon/\hbar}|x_j\rangle$$
+
+> Any trip from London to Rome passes through some place at noon. Add up over all possible places at noon. Now do so for every minute of the day. You have summed over all routes.
+
+### Do one short step
+
+For a very short time you may treat motion and potential separately. The motion part, using $\langle x|p\rangle = e^{ipx/\hbar}/\sqrt{2\pi\hbar}$, is
+
+$$\int\frac{dp}{2\pi\hbar}\,e^{ip\,\Delta x/\hbar}\,e^{-ip^2\epsilon/2m\hbar} = \sqrt{\frac{m}{2\pi i\hbar\epsilon}}\;e^{im\Delta x^2/2\hbar\epsilon}$$
+
+To do it, complete the square in $p$.
+
+### Recognize the action
+
+With $\Delta x = v\epsilon$, the exponent is $\dfrac i\hbar\cdot\tfrac12mv^2\epsilon$. The potential part adds $-\dfrac i\hbar V\epsilon$. Together, each step gives
+
+$$e^{\,i\left(\frac12mv^2 - V\right)\epsilon/\hbar} = e^{\,iL\epsilon/\hbar}$$
+
+### Multiply the steps
+
+The exponents add up to $\dfrac i\hbar\displaystyle\int L\,dt = \dfrac{iS}\hbar$. So
+
+$$K = \sum_\text{paths}e^{iS/\hbar}$$
+
+Each path has the same size of arrow. Only the angle differs.
+
+## Derivation 2: why Newton comes back
+
+### Take a family of paths
+
+Bend the straight path by an amount $a$. A path of least action has no first-order change, so $S(a) = S_0 + ca^2$.
+
+### Add the arrows
+
+$$\int e^{iS/\hbar}da = e^{iS_0/\hbar}\int e^{ica^2/\hbar}da = e^{iS_0/\hbar}\sqrt{\frac{i\pi\hbar}{c}}$$
+
+### See which paths matter
+
+For $a$ larger than about $\sqrt{\hbar/c}$, neighbouring arrows turn so fast that they cancel.
+
+@viz cornu Arrows joined head to tail, for paths within a certain distance of the best one. After the straight part in the middle, adding more paths only winds up the ends.
+
+> The classical path is not chosen. It is simply the only one whose neighbours agree with it. All the others are outvoted.
+
+## Derivation 3: the free particle, exactly
+
+### Join two steps
+
+Two free steps of time $\epsilon$ from 0 to $x$, through any midpoint $y$, have exponents that add to
+
+$$\frac{im}{2\hbar\epsilon}\left[y^2 + (x-y)^2\right] = \frac{im}{2\hbar\epsilon}\left[2\left(y - \tfrac x2\right)^2 + \tfrac{x^2}2\right]$$
+
+### Integrate over the midpoint
+
+The first square gives a constant. The second is $\dfrac{imx^2}{2\hbar(2\epsilon)}$, a single step of twice the length. So the form repeats itself, and for any time
+
+$$K = \sqrt{\frac{m}{2\pi i\hbar T}}\;e^{imx^2/2\hbar T}$$
+
+### Check the exponent
+
+A straight path has $v = x/T$ and action $\tfrac12mv^2T = mx^2/2T$. It matches.
+
+? Which path contributes most to a double slit's bright centre? || None alone. The two straight routes have equal actions, so their arrows point the same way and add.
+
+## Problems
+
+@problem warm Fastest or slowest?
+A free particle goes 2 m in 2 s. Path A has steady speed. Path B spends 1 s at rest and then covers 2 m in 1 s. What is the action of B divided by that of A?
+@answer ratio | 2 | 0.02 |
+@verify (0.5*4*1)/(0.5*1*2)
+@hint
+$S = \int\tfrac12mv^2dt$.
+@solution
+A: $\tfrac12m(1)^2\times2 = m$. B: $\tfrac12m(2)^2\times1 = 2m$. The ratio is 2.
+@plain
+Steady motion has the least action for a free particle. That is Newton's first law, seen from the other side.
+
+@problem warm A dust grain's arrow
+A grain of $10^{-15}$ kg drifts 1 µm in 1 s. What is its action $mx^2/2T$ divided by $\hbar$?
+@answer $S/\hbar$ = | 4.74 | 0.05 | × 10⁶
+@verify 1e-15*1e-12/2/hbar/1e6
+@hint
+$S = \tfrac12\times10^{-15}\times10^{-12}$ J s.
+@solution
+$$\frac{5\times10^{-28}}{1.055\times10^{-34}} = 4.74\times10^6$$
+@plain
+Its arrow turns nearly a million times on the way. Only paths extremely close to the straight one can agree.
+
+@problem core How wide is the road?
+Bend a free path so that its midpoint is moved by $a$, with two straight halves. The action grows by $\dfrac{2ma^2}T$. At what $a$ has the arrow turned by one radian, for an electron with $T = 1$ ns? Answer in nm.
+@answer $a =$ | 241 | 2 | nm
+@verify sqrt(hbar*1e-9/(2*me))*1e9
+@hint
+$\dfrac{2ma^2}{T} = \hbar$.
+@solution
+$$a = \sqrt{\frac{\hbar T}{2m}} = \sqrt{\frac{1.055\times10^{-34}\times10^{-9}}{2\times9.109\times10^{-31}}} = 2.41\times10^{-7}\ \text{m}$$
+
+This is the same number as the best starting width in Chapter 32's workshop. Both measure how far an electron strays from its classical path in that time.
+@plain
+Compared with the size of an atom the road is enormous. Compared with a television tube it is very thin.
+
+@problem core The same for a marble
+Repeat for a 1 g marble and $T = 1$ s. Answer in units of $10^{-16}$ m.
+@answer $a =$ | 2.30 | 0.03 | × 10⁻¹⁶ m
+@verify sqrt(hbar/(2*1e-3))/1e-16
+@hint
+$a = \sqrt{\hbar T/2m}$.
+@solution
+$$a = \sqrt{\frac{1.055\times10^{-34}}{2\times10^{-3}}} = 2.3\times10^{-16}\ \text{m}$$
+@plain
+That is smaller than a proton. The marble obeys Newton because all other paths have cancelled to within a quarter of a proton's width.
+
+@problem core Two paths, one phase
+In a neutron interferometer one path is higher by 2.0 cm for a stretch of 5.0 cm. The phase difference is $\dfrac{m^2g\,\lambda\,\text{area}}{2\pi\hbar^2}$. For $\lambda = 0.144$ nm, how many full turns is it?
+@answer turns | 9.0 | 0.15 |
+@verify 1.674927e-27**2*9.81*1.44e-10*1e-3/(2*PI*hbar**2)/(2*PI)
+@hint
+The area is $10^{-3}\ \text{m}^2$. Divide the phase by $2\pi$.
+@solution
+$$\begin{aligned}&\frac{(1.675\times10^{-27})^2\times9.81\times1.44\times10^{-13}}{2\pi\,(1.055\times10^{-34})^2}\\[6pt] &= 56.7\ \text{rad} = 9.0\ \text{turns}\end{aligned}$$
+
+The extra action is $-mgH$ times the time spent there, and that time is $\text{length}\times m\lambda/2\pi\hbar$.
+@plain
+Gravity bends the phase of a wave. This was measured in 1975, in an experiment whose result depends on both gravity's g and Planck's ħ.
+
+@problem core Imaginary time
+Replace $T$ by $-i\tau$ in the free $K$ and it becomes a bell curve $\propto e^{-mx^2/2\hbar\tau}$. What is its width $\sigma$ for an electron at $\tau = \hbar/k_BT$ with $T = 300$ K, in nm?
+@answer $\sigma =$ | 1.72 | 0.02 | nm
+@verify hbar/sqrt(me*kB*300)*1e9
+@hint
+$\sigma = \sqrt{\hbar\tau/m} = \hbar/\sqrt{mk_BT}$.
+@solution
+$$\sigma = \frac{1.055\times10^{-34}}{\sqrt{9.109\times10^{-31}\times4.14\times10^{-21}}} = 1.72\times10^{-9}\ \text{m}$$
+@plain
+This is the size of the fuzz that heat allows an electron to have. For a gold atom it is 600 times smaller, so gold atoms act like ordinary balls.
+
+@problem stretch The ground state from the partition function
+For an oscillator, adding up all closed paths gives $Z = \dfrac{1}{2\sinh(\hbar\omega/2k_BT)}$. The average energy is $-\dfrac{d\ln Z}{d\beta}$. At $k_BT = \hbar\omega$, what is it in units of $\hbar\omega$?
+@answer $\langle E\rangle =$ | 1.082 | 0.006 | ħω
+@verify 0.5/tanh(0.5)
+@alt 1~That is the classical answer, kT.
+@hint
+$\langle E\rangle = \tfrac12\hbar\omega\coth\dfrac{\hbar\omega}{2k_BT}$.
+@solution
+$$\tfrac12\coth(0.5) = \tfrac12\times2.1640 = 1.082$$
+
+As $T\to0$ the coth goes to 1, which leaves $\tfrac12\hbar\omega$, the ground state energy.
+@plain
+Look at paths for a long imaginary time and only the ground state is left. Lattice physicists find the mass of the proton in this way.
