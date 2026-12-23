@@ -66,7 +66,7 @@ $$\mu = \frac{m_eM}{m_e + M} = \frac{m_e}{1 + m_e/M}$$
 
 The energy is proportional to the mass, so every level shrinks by the factor $1/(1 + m_e/M)$. For ordinary hydrogen that is 1 part in 1837. For heavy hydrogen it is 1 part in 3671. Their lines are therefore slightly different.
 
-> Two skaters holding hands and spinning both move, even if one is much heavier. Harold Urey found heavy hydrogen in 1931 by spotting this tiny difference in colour.
+> Two skaters holding hands and spinning both move, even if one is much heavier. Harold Urey and his colleagues found heavy hydrogen in 1931 by spotting this tiny difference in colour.
 
 ## Problems
 
@@ -156,3 +156,5 @@ $$\frac{100^3}{2}\left(\frac{1}{9801} - \frac{1}{10000}\right) = 5\times10^5\tim
 For $n = 2$ the ratio is 3, a complete disagreement. For $n = 10000$ it is 1.00015.
 @plain
 For large atoms the quantum answer slides into the classical one. Bohr called this the correspondence principle and used it as his guide.
+
+@sources H. C. Urey, F. G. Brickwedde and G. M. Murphy, Phys. Rev. 39, 164 (1932). The measured shift of the red line is 1.79 Å, as in the problem above.

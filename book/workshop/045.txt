@@ -155,3 +155,5 @@ $$\frac{14388}{\lambda\times300} = 0.6931 \;\Rightarrow\; \lambda = 69.2\ \mu\te
 To see where the ratio comes from, balance the jumps: $N_2(A + Bu) = N_1Bu$ with $N_2/N_1 = e^{-hf/k_BT}$. Then $A/Bu = e^{hf/k_BT} - 1$.
 @plain
 For visible light the ratio is about e⁸⁰, so stimulated emission almost never happens by itself. To make a laser you must first turn the population upside down.
+
+@sources The sodium lifetime, 16.25 to 16.30 ns, was measured by beam-gas-laser spectroscopy: Phys. Rev. Lett. 76, 2862 (1996).

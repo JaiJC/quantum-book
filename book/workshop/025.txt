@@ -162,3 +162,5 @@ $$D = \sqrt{1 - 0.6^2} = 0.8$$
 Your guess would be right $\tfrac12(1 + D) = 90\%$ of the time, and stripes of 60% strength would still be there.
 @plain
 Wave and particle are not a strict either-or. You can have some of each, and this equation says exactly how much.
+
+@sources C. Davisson and L. H. Germer, Nature 119, 558 (1927). M. Arndt et al., Nature 401, 680 (1999), for the C₆₀ molecules.

@@ -159,3 +159,5 @@ $T = \dfrac{h^2}{2\pi mk_B}\left(\dfrac{n}{2.612}\right)^{2/3}$.
 $$\begin{aligned}\frac{h^2}{2\pi mk_B} &= \frac{(6.626\times10^{-34})^2}{2\pi\times1.443\times10^{-25}\times1.381\times10^{-23}}\\[6pt] &= 3.507\times10^{-20}\ \text{K m}^2\\[6pt] T &= 3.507\times10^{-20}\times(3.829\times10^{18})^{2/3}\\[6pt] &= 8.6\times10^{-8}\ \text{K}\end{aligned}$$
 @plain
 When the atoms' waves are as long as the distance between them, they overlap and act as one. This Bose–Einstein condensate was first made in 1995.
+
+@sources M. H. Anderson et al., Science 269, 198 (1995), for the first condensate. It formed near 170 nK, at a density of 2.5 × 10¹² atoms per cm³.

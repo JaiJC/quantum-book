@@ -231,3 +231,5 @@ $P\approx\displaystyle\int_0^R\frac{4r^2}{a_0^3}dr = \frac43\left(\frac R{a_0}\r
 $$\begin{aligned}P &= \frac43\left(\frac{0.841\times10^{-15}}{5.292\times10^{-11}}\right)^3\\[6pt]&= \frac43\left(1.589\times10^{-5}\right)^3 = 5.35\times10^{-15}\end{aligned}$$
 @plain
 The chance is tiny but not zero, and it shifts hydrogen's energy levels by an amount that lasers can measure. That is how the proton's size is read from the colour of light.
+
+@sources On the helium lines mistaken for hydrogen: the Pickering series and Bohr's 1913 explanation, arXiv:2402.14734 (2024).

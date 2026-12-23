@@ -163,3 +163,5 @@ $$\tfrac12\coth(0.5) = \tfrac12\times2.1640 = 1.082$$
 As $T\to0$ the coth goes to 1, which leaves $\tfrac12\hbar\omega$, the ground state energy.
 @plain
 Look at paths for a long imaginary time and only the ground state is left. Lattice physicists find the mass of the proton in this way.
+
+@sources R. Colella, A. W. Overhauser and S. A. Werner, Phys. Rev. Lett. 34, 1472 (1975).

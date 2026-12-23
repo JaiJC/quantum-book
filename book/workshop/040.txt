@@ -159,3 +159,5 @@ $$\Delta = \frac\pi T = 2\pi\ \text{rad/s} \;\Rightarrow\; \frac{\Delta}{2\pi} =
 A caesium clock ticks at 9,192,631,770 Hz, so this fringe is already one part in ten billion wide.
 @plain
 The longer you wait, the sharper the clock. Fountains toss atoms upwards to win half a second, and that is how the second is kept.
+
+@sources NIST papers on the NIST-F1 caesium fountain, which list a drift time of about half a second.

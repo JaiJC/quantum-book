@@ -154,7 +154,7 @@ Degenerate levels move by $\pm V$.
 @solution
 $$\begin{aligned}V &= 3\times0.0529\times10^{-9}\times10^7\\[6pt] &= 1.59\times10^{-3}\ \text{eV} = 1.59\ \text{meV}\\[6pt] 2V &= 3.18\ \text{meV}\end{aligned}$$
 @plain
-Because the levels started equal, the split grows in step with the field, not with its square. Johannes Stark saw this in 1913.
+Because the levels started equal, the split grows in step with the field, not with its square. Johannes Stark discovered in 1913 that an electric field splits hydrogen's lines.
 
 @problem stretch Hydrogen's fine structure
 For $n = 2$, the formula $\Delta E = -\dfrac{13.606}{n^2}\dfrac{\alpha^2}{n^2}\left(\dfrac{n}{j+\frac12} - \dfrac34\right)$ gives two levels, $j = \tfrac12$ and $j = \tfrac32$. How far apart are they, in µeV? Use $\alpha = 1/137.036$.
@@ -167,4 +167,6 @@ $$\frac{13.606}{16\times137.036^2} = 4.53\times10^{-5}\ \text{eV} = 45.3\ \mu\te
 
 The bracket is $\tfrac54$ for $j = \tfrac12$ and $\tfrac14$ for $j = \tfrac32$.
 @plain
-This splits the red hydrogen line by one part in about 40,000. It was seen in 1887, a quarter of a century before anyone could explain an atom.
+This splits the red hydrogen line by one part in about 40,000. Michelson and Morley saw in 1887 that the line is double, a quarter of a century before Bohr's atom.
+
+@sources A. A. Michelson and E. W. Morley, On a method for making the wave-length of sodium light the actual and practical standard of length (1887). J. Stark, Nature 92, 401 (1913).

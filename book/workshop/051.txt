@@ -161,3 +161,5 @@ $$(x_1y_2y_3)(y_1x_2y_3)(y_1y_2x_3) = x_1x_2x_3\,(y_1y_2y_3)^2 = x_1x_2x_3$$
 The left side is $(-1)^3 = -1$. But quantum mechanics says $+1$, every single time.
 @plain
 Here there are no inequalities and no averages. One run is enough for a flat contradiction. This is the argument of Greenberger, Horne and Zeilinger.
+
+@sources B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949.

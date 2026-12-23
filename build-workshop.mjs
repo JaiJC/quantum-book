@@ -35,13 +35,14 @@ const LV = { warm: "Warm-up", core: "Core", stretch: "Stretch" };
 export function workshop(file, n) {
   const src = fs.readFileSync(file, "utf8").replace(/\r/g, ""), fail = m => { throw new Error(`${file}: ${m}`); };
   const title = /^# (.+)$/m.exec(src)[1];
-  const parts = src.slice(src.indexOf("\n")).split(/^(?=## |### |@problem )/m);
+  const parts = src.slice(src.indexOf("\n")).split(/^(?=## |### |@problem |@sources )/m);
   let html = "", step = 0, np = 0, checked = 0;
   html += `<div class="lede">${blocks(parts.shift())}</div>`;
   for (const p of parts) {
     const nl = p.indexOf("\n"), head = p.slice(0, nl), body = p.slice(nl + 1);
     if (head.startsWith("## ")) { step = 0; html += `<h2>${inline(head.slice(3))}</h2>${blocks(body)}`; continue; }
     if (head.startsWith("### ")) { html += `<section class="step"><h3><span class="sn">${++step}</span>${inline(head.slice(4))}</h3>${blocks(body)}</section>`; continue; }
+    if (head.startsWith("@sources ")) { html += `<p class="sources">Sources for the history and measured values: ${inline((head.slice(9) + " " + body).trim().replace(/\n/g, " "))}</p>`; continue; }
     const m = /^@problem (\w+) (.+)$/.exec(head); if (!m || !LV[m[1]]) fail("bad problem head: " + head);
     const f = {}; let key = "q"; f.q = "";
     for (const l of body.split("\n")) { const k = /^@(answer|verify|alt|hint|solution|plain)\b ?(.*)$/.exec(l); if (k) { key = k[1]; f[key] = (f[key] ? f[key] + "\n" : "") + k[2] + "\n"; } else f[key] += l + "\n"; }

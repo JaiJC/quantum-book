@@ -108,7 +108,7 @@ The rate is $\Lambda\Delta x^2$.
 @solution
 $$\frac{8}{4^2} = 0.5\ \text{ms}$$
 @plain
-Bigger superpositions die faster. This rule was confirmed with trapped atoms and with light in cavities.
+Bigger superpositions die faster. A trapped-atom experiment in 2000 confirmed this rule for the size of a superposition.
 
 @problem core A grain in laboratory air
 In air, a dust grain 10 µm across has $\Lambda$ of order $10^{40}\ \text{m}^{-2}\text{s}^{-1}$. Air molecules have a wavelength of about 0.03 nm. For about how long, in units of $10^{-16}$ s, does a superposition over 1 pm survive?
@@ -147,3 +147,5 @@ $$\tfrac12\left(|0\rangle + |1\rangle\right)|{+}\rangle + \tfrac12\left(|0\rangl
 With "+" the system is back in $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$, fully coherent.
 @plain
 Coherence was never destroyed. It was shared. With one particle you can win it back. With billions flying off in all directions, you never will.
+
+@sources E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985), whose 10³⁶ per cm² per second is 10⁴⁰ in the units used here. C. J. Myatt et al., Nature 403, 269 (2000).
