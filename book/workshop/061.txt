@@ -1,0 +1,191 @@
+# Counting without names
+
+Two electrons cannot be told apart, not even in principle. Fock space takes this seriously. It never says *which* particle is where. It says only *how many* are in each place. From that single change you will get lasers, the structure of atoms, and the reason why matter does not collapse.
+
+You need the ladder operators of Chapter 36, with $[a,a^\dagger] = 1$.
+
+## Derivation 1: where the √n comes from
+
+### Set up the count
+
+Let $|n\rangle$ be the normalized state with $n$ quanta in one mode, and $N = a^\dagger a$, so $N|n\rangle = n|n\rangle$.
+
+### Add one quantum
+
+$a^\dagger|n\rangle$ has $n+1$ quanta, so $a^\dagger|n\rangle = c\,|n+1\rangle$. Find the length of the left side:
+
+$$|c|^2 = \langle n|a\,a^\dagger|n\rangle = \langle n|(a^\dagger a + 1)|n\rangle = n+1$$
+
+### Collect
+
+$$a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad a|n\rangle = \sqrt n\,|n-1\rangle$$
+
+### Build a state from nothing
+
+Climb $n$ times and multiply the factors:
+
+$$|n\rangle = \frac{(a^\dagger)^n}{\sqrt{n!}}\,|0\rangle$$
+
+> A chance is the square of an amplitude. So a mode that already has $n$ quanta attracts one more $n+1$ times as strongly as an empty one. Bosons love a crowd.
+
+## Derivation 2: Planck's law from the crowd rule
+
+### Balance the traffic
+
+Atoms with two levels sit in a box of light at temperature $T$. Let $N_1$ and $N_2$ be the numbers in the lower and upper level. Light of the right frequency has $n$ quanta per mode.
+
+- Absorbing removes a quantum. The rate is proportional to $n\,N_1$.
+- Emitting adds one. The rate is proportional to $(n+1)\,N_2$.
+
+### Demand balance
+
+$$n\,N_1 = (n+1)\,N_2$$
+
+### Use heat's rule for the atoms
+
+$\dfrac{N_2}{N_1} = e^{-\hbar\omega/k_BT}$. Solve for $n$:
+
+$$n = \frac{1}{e^{\hbar\omega/k_BT} - 1}$$
+
+That is the Planck average that started quantum theory, in Chapter 22.
+
+> The "+1" is emission into empty space. The "$n$" is emission encouraged by the light already there. A laser is a box in which the second wins by a huge margin.
+
+## Derivation 3: fermions say no
+
+### Change one sign
+
+Now demand $\{b,b^\dagger\} = bb^\dagger + b^\dagger b = 1$ and $b^2 = 0$.
+
+### Square the number operator
+
+$$\begin{aligned}N^2 &= b^\dagger b\,b^\dagger b = b^\dagger(1 - b^\dagger b)b\\ &= b^\dagger b - (b^\dagger)^2b^2 = N\end{aligned}$$
+
+### Read it
+
+A number that equals its own square is 0 or 1. A mode is empty or full. Nothing else is possible.
+
+> One sign separates the two kingdoms. With a minus, particles pile up into light beams. With a plus, they must queue for separate places, and that queue is the periodic table.
+
+@viz crowd Put N quanta into two equal boxes. Grey: how named, distinguishable objects would share themselves out. Amber: what bosons do when every *count* is equally likely. Lopsided results are no longer rare.
+
+## Derivation 4: why spin ½ must refuse
+
+### Write the energy of the Dirac field
+
+It has two kinds of terms, one from each sign of the frequency:
+
+$$H = \sum\omega\left(b^\dagger b - d\,d^\dagger\right)$$
+
+The minus sign comes from the negative-frequency waves of Chapter 57.
+
+### Try the boson rule
+
+$dd^\dagger = d^\dagger d + 1$, so
+
+$$H = \sum\omega\left(b^\dagger b - d^\dagger d\right) + \text{const}$$
+
+Every $d$ quantum *lowers* the energy. You could make them for ever and get rich. There would be no lowest state.
+
+### Try the fermion rule
+
+$dd^\dagger = 1 - d^\dagger d$, so
+
+$$H = \sum\omega\left(b^\dagger b + d^\dagger d\right) + \text{const}$$
+
+Now both particles and antiparticles cost positive energy.
+
+> Nature needs a floor to stand on. For the Dirac field only the "one per place" rule gives a floor. This is the heart of the spin–statistics theorem.
+
+? Does this prove that spin-0 particles must be bosons? || No, that half needs a different argument. With the fermion rule, measurements of a spin-0 field at places that light cannot connect would disturb each other.
+
+## Problems
+
+@problem warm Length of an unfinished state
+What is $\langle0|a^3(a^\dagger)^3|0\rangle$?
+@answer value | 6 | 0.05 |
+@verify 6
+@alt 3~Each step multiplies: 1, then 2, then 3.
+@hint
+$(a^\dagger)^3|0\rangle = \sqrt{3!}\,|3\rangle$.
+@solution
+The squared length is $3! = 6$.
+@plain
+This is why the normalized state carries $1/\sqrt{n!}$ in front.
+
+@problem warm Encouragement
+A mode holds 9 photons. How many times faster does an excited atom emit into it than into an empty mode?
+@answer factor | 10 | 0.1 |
+@verify 9+1
+@alt 9~Do not forget the spontaneous part.
+@hint
+The rate is proportional to $n+1$.
+@solution
+$(9+1)/(0+1) = 10$.
+@plain
+In a laser the number is not 9 but many millions. Nearly every new photon joins the same beam.
+
+@problem core Together or apart?
+Two quanta are put into two boxes, and each different *count* is equally likely. What is the chance that both bosons are in the same box?
+@answer chance | 0.667 | 0.004 |
+@verify 2/3
+@alt 0.5~That is for distinguishable objects, which have four arrangements.
+@hint
+The possible counts are (2,0), (1,1) and (0,2).
+@solution
+Two of the three have both in one box: $2/3$.
+@plain
+Two coins land alike half of the time. Two bosons do so two times in three. No force pulls them together. There is just one way, and not two, to be "one each".
+
+@problem core How full is a fermion level?
+For fermions the balance of Derivation 2 becomes $n = \dfrac{1}{e^x+1}$ with $x = \dfrac{E-\mu}{k_BT}$. How full is a level with $x = 1$?
+@answer $n =$ | 0.269 | 0.003 |
+@verify 1/(Math.exp(1)+1)
+@hint
+$e = 2.718$.
+@solution
+$1/3.718 = 0.269$.
+@plain
+At $x = 0$ every fermion level is exactly half full. This curve decides how many electrons carry current in every chip.
+
+@problem core Seats on a bus
+Three identical particles go into five modes. For fermions there are $\dfrac{5!}{3!\,2!} = 10$ states. How many are there for bosons?
+@answer states | 35 | 0.2 |
+@verify 7*6*5/6
+@alt 125~That counts named particles, 5 × 5 × 5.
+@hint
+Arrange three dots and four dividing walls in a row.
+@solution
+Seven symbols, of which three are dots:
+
+$$\frac{7!}{3!\,4!} = 35$$
+@plain
+Named particles would have 125 arrangements. Losing the names changes the counting, and counting is what heat and entropy are about.
+
+@problem core One quantum of heat
+What is the average number of photons in a mode with $\hbar\omega = k_BT$?
+@answer $n =$ | 0.582 | 0.004 |
+@verify 1/(Math.exp(1)-1)
+@alt 1~That is the classical answer.
+@hint
+Use the result of Derivation 2.
+@solution
+$1/(2.718-1) = 0.582$.
+@plain
+At room temperature this mode has a wavelength of about 48 µm, deep in the infrared. Visible modes at room temperature are practically empty, which is why warm furniture does not glow.
+
+@problem stretch Two photons at a mirror
+Two identical photons enter a beam splitter from its two sides. It passes $\tfrac23$ of the light and reflects $\tfrac13$. Both pass, or both reflect: these two ways give one photon on each side, and their amplitudes are $\tfrac23$ and $-\tfrac13$. What is the chance of finding one photon on each side?
+@answer chance | 0.111 | 0.002 |
+@verify (2/3-1/3)**2
+@alt 0.556~You added the chances. The photons are identical, so add the amplitudes first.
+@hint
+The two ways cannot be told apart, so add amplitudes and then square.
+@solution
+$$\left(\tfrac23 - \tfrac13\right)^2 = \tfrac19 = 0.111$$
+
+The minus sign is required so that the total light is conserved.
+@plain
+With a half-and-half mirror the chance is exactly zero: the photons always leave together. Hong, Ou and Mandel saw this in 1987, and optical quantum computers use it.
+
+@sources W. Pauli, Phys. Rev. 58, 716 (1940). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987).

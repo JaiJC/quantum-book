@@ -1,0 +1,178 @@
+# From amplitude to event count
+
+A theorist has $\mathcal M$. An experimenter has a counter that clicks. This workshop builds the bridge, and then walks over it with real particles: the pion, the muon, the tau and the Z.
+
+You need energy and momentum conservation, and Fermi's golden rule from Chapter 45.
+
+## Derivation 1: where the products go
+
+### Conserve energy and momentum
+
+A particle of mass $M$ at rest breaks into two. They fly back to back with the same momentum $p$, and
+
+$$\sqrt{p^2+m_1^2} + \sqrt{p^2+m_2^2} = M$$
+
+### Solve it cleverly
+
+The second particle has $p_2 = P - p_1$. Square this: $m_2^2 = M^2 + m_1^2 - 2ME_1$. So
+
+$$E_1 = \frac{M^2+m_1^2-m_2^2}{2M}$$
+
+and $p = \sqrt{E_1^2-m_1^2}$. If the second particle has no mass, $p = \dfrac{M^2-m_1^2}{2M}$.
+
+@viz twobody The heavier product moves more slowly, but both arrows have the same length. When the two masses use up all of M, there is nothing left for motion and the decay stops.
+
+> Two skaters push off each other. They must leave in opposite directions with equal momentum. If you know the masses, you know their speeds before looking.
+
+## Derivation 2: counting the ways to fly
+
+### Write the sum over final states
+
+Each product counts as $\dfrac{d^3p}{(2\pi)^3\,2E}$. Momentum conservation removes one of the two integrals. Energy conservation leaves a delta function:
+
+$$\int\frac{p^2\,dp\,d\Omega}{(2\pi)^2\,4E_1E_2}\;\delta(M - E_1 - E_2)$$
+
+### Use up the delta function
+
+It gives one over the rate at which $E_1+E_2$ grows with $p$:
+
+$$\frac{dE_1}{dp} + \frac{dE_2}{dp} = \frac p{E_1} + \frac p{E_2} = \frac{pM}{E_1E_2}$$
+
+### Collect
+
+The energies cancel. What is left is $\dfrac{p}{16\pi^2M}\,d\Omega$. Over all directions this is $\dfrac{p}{4\pi M}$.
+
+### Put in the amplitude
+
+The golden rule for a particle at rest has $\dfrac1{2M}$ in front:
+
+$$\Gamma = \frac{1}{2M}\cdot\frac{p}{4\pi M}\,|\mathcal M|^2 = \frac{p}{8\pi M^2}\,|\mathcal M|^2$$
+
+> The amplitude says how willing the particle is to decay. The factor $p$ says how much room there is to go. A willing particle with no room lives long.
+
+## Derivation 3: three numbers for a collision
+
+### Define them
+
+For $1 + 2\to3 + 4$:
+
+$$\begin{aligned}s &= (p_1+p_2)^2\\ t &= (p_1-p_3)^2\\ u &= (p_1-p_4)^2\end{aligned}$$
+
+### Add them
+
+Each square gives masses and a product. The products combine with $p_1 = p_3+p_4-p_2$:
+
+$$\begin{aligned}s+t+u &= 3m_1^2 + m_2^2 + m_3^2 + m_4^2\\ &\quad + 2p_1\cdot(p_2-p_3-p_4)\\ &= m_1^2 + m_2^2 + m_3^2 + m_4^2\end{aligned}$$
+
+because the bracket is $-p_1$.
+
+### See the angle
+
+For four particles without mass in the centre frame, each energy is $\sqrt s/2$, and
+
+$$t = -\frac s2(1-\cos\theta), \qquad u = -\frac s2(1+\cos\theta)$$
+
+> $s$ is how hard you hit and $t$ is how much you deflect. Two numbers describe everything that a two-body collision can do.
+
+## Derivation 4: why the fifth power?
+
+### Look at the units
+
+At low energy the weak force is one number, $G_F$, with units of 1/energy². A rate is an energy (Chapter 55). The amplitude has one $G_F$, so the rate has $G_F^2$, with units of 1/energy⁴.
+
+### Balance them
+
+If the products are light, the only other number is the mass of the decaying particle. So
+
+$$\Gamma\propto G_F^2\,m^5$$
+
+The full integral gives the number in front, $\dfrac{1}{192\pi^3}$.
+
+> Units alone told you that a particle twice as heavy dies 32 times sooner. Before any hard calculation, ask what the units allow.
+
+## Problems
+
+@problem warm The pion's kick
+A pion at rest, 139.57 MeV, decays to a muon, 105.66 MeV, and a neutrino with practically no mass. What is the momentum of the muon, in MeV?
+@answer $p =$ | 29.79 | 0.15 | MeV
+@verify (139.57039**2-105.6583755**2)/(2*139.57039)
+@alt 33.9~That is the difference of the masses. The energy is shared in a less simple way.
+@hint
+$p = \dfrac{M^2-m^2}{2M}$.
+@solution
+$$\frac{139.57^2 - 105.66^2}{2\times139.57} = 29.8\ \text{MeV}$$
+@plain
+Every stopped pion gives a muon with exactly this momentum. A sharp value is the sign of a two-body decay, and that is how people knew that only one unseen particle was flying the other way.
+
+@problem warm How many Higgs bosons?
+A cross section of 60 pb and an integrated luminosity of 140 fb⁻¹: how many events, in millions?
+@answer events | 8.4 | 0.1 | million
+@verify 60*140*1000/1e6
+@hint
+1 pb = 1000 fb.
+@solution
+$60\,000\ \text{fb}\times140\ \text{fb}^{-1} = 8.4\times10^6$.
+@plain
+Most of them are lost among trillions of ordinary collisions. Only a few in a thousand decay in a way that is easy to see.
+
+@problem core The shortest life
+The Z boson has a width of $\Gamma = 2.495$ GeV. What is its lifetime $\hbar/\Gamma$, in units of $10^{-25}$ s?
+@answer $\tau =$ | 2.64 | 0.03 | × 10⁻²⁵ s
+@verify hbar/(2.495e9*e)/1e-25
+@hint
+$\hbar = 6.582\times10^{-25}$ GeV s.
+@solution
+$6.582/2.495 = 2.64$.
+@plain
+In that time light crosses less than a tenth of a proton. Nobody has seen a Z travel. We see a bump, and read the lifetime from the width of the bump.
+
+@problem core Deflection
+Two massless particles collide with $s = 100\ \text{GeV}^2$ and leave at 60° to the beam. What is $t$, in GeV²?
+@answer $t =$ | -25 | 0.2 | GeV²
+@verify -50*(1-0.5)
+@alt -75~That is u, for the particle that goes the other way.
+@hint
+$t = -\tfrac s2(1-\cos\theta)$.
+@solution
+$-50\times(1-0.5) = -25$. And $u = -75$, so $s+t+u = 0$.
+@plain
+Large $-t$ means a hard hit. In 1911 such hits revealed the nucleus, and in the late 1960s they revealed the quarks.
+
+@problem core The tau from the muon
+The tau is 16.818 times heavier than the muon. It decays to an electron and two neutrinos 17.8% of the time. The muon, which practically always does so, lives 2.197 µs. How long does the tau live, in fs?
+@answer $\tau =$ | 291 | 2 | fs
+@verify 2.197e9*0.178/16.8177**5
+@alt 1633~You left out the other decay channels. They make the tau die faster.
+@hint
+Rate to electrons: $16.818^5$ times the muon's. Total rate: that divided by 0.178.
+@solution
+$$\frac{2.197\times10^9\ \text{fs}\times0.178}{1.345\times10^6} = 291\ \text{fs}$$
+@plain
+The measured value is 290.3 fs. The weak force treats the tau exactly like the muon. It does not care about generations.
+
+@problem core Counting neutrinos
+The Z turns into things that nobody sees at a rate of 499.0 MeV. Theory gives 167.2 MeV for each kind of light neutrino. How many kinds are there?
+@answer kinds | 2.98 | 0.02 |
+@verify 499.0/167.2
+@hint
+Divide.
+@solution
+$499.0/167.2 = 2.98$.
+@plain
+There are three, within the error, and no fourth light one. The missing part of one particle's decay has counted the families of matter.
+
+@problem stretch Why pions avoid electrons
+Pion decay to a charged lepton of mass $m$ has $|\mathcal M|^2\propto m^2(M^2-m^2)$, because the weak force makes the lepton spin the "wrong" way. Combine it with $p\propto M^2-m^2$. What is the rate to electrons divided by that to muons, in units of $10^{-4}$?
+@answer ratio | 1.283 | 0.01 | × 10⁻⁴
+@verify (0.51099895/105.6583755)**2*((139.57039**2-0.51099895**2)/(139.57039**2-105.6583755**2))**2*1e4
+@alt 0.234~You used only the mass factor. The room factor appears squared.
+@hint
+$$\frac{m_e^2}{m_\mu^2}\left(\frac{M^2-m_e^2}{M^2-m_\mu^2}\right)^2$$
+@solution
+$$\begin{aligned}\left(\tfrac{0.5110}{105.66}\right)^2 &= 2.339\times10^{-5}\\[4pt] \left(\tfrac{19\,480}{8316}\right)^2 &= 5.487\end{aligned}$$
+
+The product is $1.283\times10^{-4}$.
+@plain
+Electrons have far more room, yet they are about eight thousand times rarer. With small corrections from photons, theory says 1.235 and experiments agree. This was early proof that the weak force has a handedness.
+
+@sources Particle Data Group, Review of Particle Physics, for masses, lifetimes, the Z width and its invisible part. M. Thomson, Modern Particle Physics (2013), ch. 3 and 11.

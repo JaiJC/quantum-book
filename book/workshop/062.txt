@@ -1,0 +1,181 @@
+# What goes in, what comes out
+
+An experiment at a collider has a simple shape. Particles come in, something happens in a region far too small to see, and particles go out. The S-matrix is the table of all the odds. Here you build it, check that the odds add to one, and compute its first entry.
+
+You need the interaction picture of Chapter 45 and the field operators of Chapter 60.
+
+## Derivation 1: the series
+
+### Start from the equation of motion
+
+In the interaction picture only the interaction $H_I$ moves the state. Let $U(t)$ take the state from long ago to time $t$:
+
+$$i\,\frac{dU}{dt} = H_I(t)\,U(t), \qquad U(-\infty) = 1$$
+
+### Turn it into an integral
+
+$$U(t) = 1 - i\int_{-\infty}^tH_I(t_1)\,U(t_1)\,dt_1$$
+
+### Feed it to itself
+
+Replace the $U$ on the right by the whole right side, again and again:
+
+$$\begin{aligned}U &= 1 - i\int H_I(t_1)\,dt_1\\ &\quad + (-i)^2\int dt_1\int^{t_1}dt_2\,H_I(t_1)H_I(t_2)\\ &\quad + \cdots\end{aligned}$$
+
+In each term the later time stands to the left.
+
+> Nothing happens. Or one thing happens. Or one thing happens and then another. Add them all up. It is a list of stories, sorted by length.
+
+### Find the 1/n!
+
+In the second term $t_2 < t_1$. That is half of a square, a triangle. The time-ordering symbol $T$ makes the other half give the same, so you may integrate over the whole square and divide by 2. For $n$ times there are $n!$ orders:
+
+$$S = T\exp\left(-i\int_{-\infty}^\infty H_I\,dt\right)$$
+
+@viz dyson Each arrow is one order of the series for a steady push. Together they must end on the circle, where the odds add to one. Stop too early and the end misses the circle.
+
+## Derivation 2: the odds add to one
+
+### Use the fact that nothing is lost
+
+The chances of all outcomes add to one: $S^\dagger S = 1$. Write $S = 1 + iT$. This $T$ is the "something happened" part.
+
+### Multiply out
+
+$$(1 - iT^\dagger)(1 + iT) = 1 \;\Rightarrow\; -i(T - T^\dagger) = T^\dagger T$$
+
+### Look at one starting state
+
+Put $|i\rangle$ on both sides, and $1 = \sum|f\rangle\langle f|$ in the middle of the right side:
+
+$$2\,\text{Im}\,T_{ii} = \sum_f|T_{fi}|^2$$
+
+### Read it
+
+The right side is the total chance that something happens. The left side is about going straight ahead. This is the optical theorem.
+
+> If you stand in a beam you cast a shadow. The shadow straight behind you knows how much light you have scattered in *all* directions.
+
+? Why can T not be a real number? || If it were, the left side would be zero, so nothing could ever scatter. A first-order amplitude is real, but the second order must then add an imaginary part. The series keeps the books balanced one order later.
+
+## Derivation 3: the first amplitude
+
+### Pick the simplest interaction
+
+$H_I = \displaystyle\int\frac{\lambda}{4!}\,\phi^4\,d^3x$. Take two particles in and two out. To first order the amplitude is
+
+$$-i\,\frac{\lambda}{4!}\int d^4x\,\langle p_3p_4|\phi^4(x)|p_1p_2\rangle$$
+
+### Hand out the jobs
+
+Each $\phi$ can remove or create one particle. Two of the four must remove $p_1$ and $p_2$, and the other two must create $p_3$ and $p_4$.
+
+- Four choices for the one that removes $p_1$.
+- Three are left for $p_2$, two for $p_3$, one for $p_4$.
+
+That is $4! = 24$ ways, and it cancels the $4!$ below.
+
+### Collect the waves
+
+Each particle brings a wave, $e^{-ip\cdot x}$ going in and $e^{+ip\cdot x}$ coming out. Add up over all places and times:
+
+$$\int d^4x\,e^{-i(p_1+p_2-p_3-p_4)\cdot x} = (2\pi)^4\delta^4(\cdots)$$
+
+Energy and momentum are conserved because the interaction can happen anywhere and at any time.
+
+### Read off the amplitude
+
+$$i\mathcal M = -i\lambda, \qquad \mathcal M = -\lambda$$
+
+> The interaction happens at one point. A point has no direction, so the particles fly out equally in all directions. The number λ is the only thing to know.
+
+## Problems
+
+@problem warm Hand out more jobs
+In a theory with a $\phi^6$ interaction, in how many ways can the six fields be matched to six given particles?
+@answer ways | 720 | 1 |
+@verify 6*5*4*3*2*1
+@hint
+Six choices for the first particle, five for the next.
+@solution
+$6! = 720$. This is why the coupling is written with $1/6!$.
+@plain
+Physicists choose the number in front so that the simplest picture has the value "coupling" and nothing else.
+
+@problem warm What is left over?
+The amplitude for two particles to stay as they are is 0.80 in size. What is the chance that they turn into anything else?
+@answer chance | 0.36 | 0.004 |
+@verify 1-0.64
+@alt 0.2~Square the amplitude first.
+@hint
+The chances of all outcomes add to 1.
+@solution
+$1 - 0.80^2 = 0.36$.
+@plain
+You learned something about every other outcome without computing any of them.
+
+@problem core Stopping too early
+For a steady push, $S = e^{-i\theta}$. Keep only the first order, $1 - i\theta$, with $\theta = 0.30$. By how much does the total chance exceed 1?
+@answer excess | 0.09 | 0.001 |
+@verify 0.3**2
+@hint
+$|1-i\theta|^2 = 1+\theta^2$.
+@solution
+$1 + 0.09 - 1 = 0.09$.
+@plain
+An answer cut off at first order can break the rule by an amount of second order. This is a warning, and it also tells you how big the missing terms must be.
+
+@problem core A triangle in time
+A constant $H_I = h$ acts for a time $\tau$, with $h\tau = 0.40$. What is the size of the second-order term?
+@answer size | 0.08 | 0.001 |
+@verify 0.5*0.16
+@alt 0.16~That is the whole square. The later time must be larger, which leaves half.
+@hint
+The region $t_2 < t_1$ has area $\tau^2/2$.
+@solution
+$\tfrac12(h\tau)^2 = \tfrac12\times0.16 = 0.08$.
+@plain
+The third term is only 0.011. When the coupling is small, a few terms are plenty.
+
+@problem core Check the optical theorem
+If only one outcome is possible, $S = e^{2i\delta}$. For $\delta = 30°$, what is $|T|^2$?
+@answer size of T, squared | 1 | 0.01 |
+@verify 4*sin(PI/6)**2
+@hint
+$S = 1+iT$ gives $T = 2\sin\delta\,e^{i\delta}$.
+@solution
+$|T|^2 = 4\sin^2 30° = 1$.
+
+And $2\,\text{Im}\,T = 4\sin^2\delta = 1$ as well. They agree.
+@plain
+A phase shift is all that can happen when nothing can be lost. This is the language of Chapter 48.
+
+@problem core Into laboratory units
+For $\phi^4$ theory $\sigma = \dfrac{\lambda^2}{32\pi s}$. With $\lambda = 0.5$ and $\sqrt s = 10$ GeV, what is $\sigma$ in nanobarns? Use $1\ \text{GeV}^{-2} = 3.894\times10^5$ nb.
+@answer $\sigma =$ | 9.68 | 0.06 | nb
+@verify 0.25/(32*PI*100)*3.8938e5
+@alt 96.8~Did you use √s and not s?
+@hint
+$s = 100\ \text{GeV}^2$.
+@solution
+$$\frac{0.25}{100.5\times100} = 2.487\times10^{-5}\ \text{GeV}^{-2}$$
+
+Times $3.894\times10^5$ gives 9.68 nb.
+@plain
+Double the energy and the target looks four times smaller. With no other scale in the problem, an area can only be one over energy squared.
+
+@problem stretch A series you can add up completely
+A field mode is pushed by an outside source. The whole Dyson series can be summed: the number of quanta made follows a Poisson law with average $\beta^2$. For $\beta^2 = 0.50$, what is the chance of making exactly one?
+@answer chance | 0.303 | 0.003 |
+@verify 0.5*Math.exp(-0.5)
+@alt 0.5~That is first order. The higher orders reduce it.
+@hint
+$P_n = e^{-\beta^2}\,\dfrac{\beta^{2n}}{n!}$.
+@solution
+$$P_1 = 0.50\times e^{-0.50} = 0.50\times0.6065 = 0.303$$
+
+First order gives $\beta^2 = 0.5$. The factor $e^{-\beta^2}$ comes from all the higher terms. It makes the chances add up to one.
+@plain
+This is how a radio aerial makes photons. The lowest order is a good guide for a weak push, and the full sum repairs the odds for a strong one.
+
+@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4.

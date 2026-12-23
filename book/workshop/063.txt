@@ -1,0 +1,191 @@
+# Pair them all up
+
+The Dyson series is full of averages of many fields. There is a wonderful shortcut: only pairs matter. You will prove it, see that it also holds for ordinary bell curves, and work out the value of one pair.
+
+You need $[a,a^\dagger] = 1$ and $a|0\rangle = 0$.
+
+## Derivation 1: two fields
+
+### Split the field
+
+Write $\phi = \phi^+ + \phi^-$. The part $\phi^+$ holds all the $a$'s and removes particles. The part $\phi^-$ holds all the $a^\dagger$'s and creates them. In the vacuum
+
+$$\phi^+|0\rangle = 0, \qquad \langle0|\phi^- = 0$$
+
+### Average a product of two
+
+Of the four products only one survives:
+
+$$\langle\phi_1\phi_2\rangle = \langle\phi_1^+\phi_2^-\rangle = [\phi_1^+,\phi_2^-]$$
+
+In the last step you may subtract $\phi_2^-\phi_1^+$, because it gives zero. The commutator is a plain number. Call it the pair $(12)$.
+
+> To see anything in empty space, first make a particle and then remove it. One field does the making and the other the removing. That is a pair.
+
+## Derivation 2: any number of fields
+
+### Move one remover to the right
+
+Take $\langle\phi_1\phi_2\phi_3\phi_4\rangle$. In the first field only $\phi_1^+$ counts. Push it to the right, past the others. Each time it passes a field, it leaves a pair behind:
+
+$$\phi_1^+\phi_2 = \phi_2\phi_1^+ + (12)$$
+
+At the far right it meets the vacuum and gives zero.
+
+### Collect what is left behind
+
+$$\begin{aligned}\langle\phi_1\phi_2\phi_3\phi_4\rangle &= (12)\langle\phi_3\phi_4\rangle\\ &+ (13)\langle\phi_2\phi_4\rangle\\ &+ (14)\langle\phi_2\phi_3\rangle\end{aligned}$$
+
+### Repeat
+
+What remains are smaller averages of the same kind. In the end
+
+$$(12)(34) + (13)(24) + (14)(23)$$
+
+If the times are put in order first, each pair is the propagator $D_F$.
+
+### Count them
+
+The first field has $n-1$ possible partners. The next free one has $n-3$, and so on:
+
+$$(n-1)(n-3)\cdots3\cdot1$$
+
+> At a dance with eight people the first picks one of seven partners, the next free person one of five, then three, then one. That makes 105 dances. Wick's theorem adds up all of them.
+
+@viz pairings Step through every way to pair the points. An odd one out would have no partner, so odd numbers of fields average to zero.
+
+## Derivation 3: the bell curve knows it too
+
+### Write an average with a dial
+
+For a bell curve with $\langle x\rangle = 0$ and $\langle x^2\rangle = \sigma^2$, complete the square:
+
+$$\langle e^{Jx}\rangle = e^{\sigma^2J^2/2}$$
+
+### Expand both sides
+
+Compare the terms with $J^4$:
+
+$$\frac{\langle x^4\rangle}{4!} = \frac{1}{2!}\left(\frac{\sigma^2}{2}\right)^2$$
+
+### Solve
+
+$$\langle x^4\rangle = \frac{24}{8}\,\sigma^4 = 3\sigma^4$$
+
+Three pairings. The same count again.
+
+> A free quantum field is a bell curve with infinitely many variables. That is the whole secret of free fields. Interactions are the bumps on the curve.
+
+## Derivation 4: the value of one pair
+
+### Write the propagator in energy
+
+For one wave with energy $E = \sqrt{\mathbf p^2+m^2}$, look at
+
+$$G(t) = \int\frac{dp^0}{2\pi}\,\frac{i\,e^{-ip^0t}}{(p^0)^2 - E^2 + i\epsilon}$$
+
+### Find the poles
+
+The bottom vanishes at $p^0 = E - i\epsilon'$ and at $p^0 = -E + i\epsilon'$. One is just below the real line and one just above.
+
+### Close the path for t > 0
+
+For later times $e^{-ip^0t}$ dies away in the lower half-plane. Close the path there. It goes clockwise around the pole at $+E$:
+
+$$G = -2\pi i\cdot\frac{1}{2\pi}\cdot\frac{i\,e^{-iEt}}{2E} = \frac{e^{-iEt}}{2E}$$
+
+### Close it for t < 0
+
+Now the upper half works, with the pole at $-E$. The result is $\dfrac{e^{+iEt}}{2E}$. Both cases together:
+
+$$G(t) = \frac{e^{-iE|t|}}{2E}$$
+
+> Whichever event is later, the wave turns the right way, with positive energy. The tiny $i\epsilon$ is a traffic sign that says "forward in time".
+
+## Problems
+
+@problem warm Ten fields
+How many complete pairings do 10 fields have?
+@answer pairings | 945 | 1 |
+@verify 9*7*5*3*1
+@hint
+$9\times7\times5\times3\times1$.
+@solution
+$9\times105 = 945$.
+@plain
+The number grows very fast. Diagrams group the pairings that look the same, and that keeps the work within reach.
+
+@problem warm A bell curve's fourth power
+Heights have a spread with $\sigma^2 = 2$ about an average of zero. What is $\langle x^4\rangle$ for a bell curve?
+@answer $\langle x^4\rangle =$ | 12 | 0.1 |
+@verify 3*4
+@alt 4~You squared the variance but forgot the three pairings.
+@hint
+$3\sigma^4$.
+@solution
+$3\times2^2 = 12$.
+@plain
+Statisticians test whether data follow a bell curve by checking exactly this number, 3.
+
+@problem core Two linked quantities
+Two bell-curve variables have $\langle x^2\rangle = \langle y^2\rangle = 1$ and $\langle xy\rangle = 0.5$. What is $\langle x^2y^2\rangle$?
+@answer $\langle x^2y^2\rangle =$ | 1.5 | 0.01 |
+@verify 1+2*0.25
+@alt 1~That would be right if x and y had nothing to do with each other.
+@hint
+Pair the four letters $x\,x\,y\,y$ in three ways.
+@solution
+$$\begin{aligned}&\langle xx\rangle\langle yy\rangle + 2\langle xy\rangle^2\\ &= 1 + 2\times0.25 = 1.5\end{aligned}$$
+@plain
+The two crossed pairings describe how $x$ and $y$ move together. In light, the same terms make photons arrive in bunches.
+
+@problem core A slightly wrong spring
+An oscillator with $\hbar = m = \omega = 1$ has $\langle x^2\rangle = \tfrac12$ in its ground state. Add a small energy $0.10\,x^4$. By how much does the ground-state energy rise, to first order?
+@answer shift | 0.075 | 0.0007 |
+@verify 0.1*3*0.25
+@hint
+First order means the average of the added term. Use Wick for $\langle x^4\rangle$.
+@solution
+$\langle x^4\rangle = 3\times\left(\tfrac12\right)^2 = \tfrac34$, so the shift is $0.10\times0.75 = 0.075$.
+@plain
+No wavefunction and no integral was needed. Counting pairs did the work.
+
+@problem core Sort the 105
+Four outside fields and one vertex $\phi^4$ make 8 fields, with 105 pairings. In 24 of them each outside field joins the vertex. In 9 no outside field does. In how many do exactly two outside fields join the vertex?
+@answer pairings | 72 | 0.5 |
+@verify 6*4*3
+@hint
+Choose which two outside fields join: 6 ways. Then choose their partners at the vertex.
+@solution
+$6\times4\times3 = 72$. The other two outside fields pair with each other, and the last two at the vertex pair too.
+
+Check: $24 + 72 + 9 = 105$.
+@plain
+Only the first 24 describe two particles scattering. The rest are particles that fly past while something else goes on.
+
+@problem core Size of a propagator
+An internal line has $p^2 = -0.50\ \text{GeV}^2$ and mass $m = 0.50$ GeV. What is the size of $\dfrac{1}{p^2-m^2}$, in GeV⁻²?
+@answer size | 1.333 | 0.01 | GeV⁻²
+@verify 1/0.75
+@alt 4~Check the signs. Here p² is negative, so the two parts add.
+@hint
+$p^2 - m^2 = -0.50 - 0.25$.
+@solution
+$1/0.75 = 1.33$.
+@plain
+The further the line is from being a real particle, $p^2 = m^2$, the smaller its contribution.
+
+@problem stretch A whole theory in one integral
+Take $Z(g) = \displaystyle\int\frac{dx}{\sqrt{2\pi}}\,e^{-x^2/2 - gx^4/24}$. This is $\phi^4$ theory at a single point. Its series starts $1 - \dfrac g8 + c\,g^2$. What is $c$?
+@answer $c =$ | 0.0911 | 0.0006 |
+@verify 105/(2*576)
+@hint
+The second-order term is $\dfrac12\left(\dfrac{g}{24}\right)^2\langle x^8\rangle$.
+@solution
+$$c = \frac{105}{2\times576} = \frac{35}{384} = 0.0911$$
+
+The $\tfrac18$ is the figure-eight diagram of Chapter 63, and $c$ is the sum of all diagrams with two vertices.
+@plain
+Later terms grow faster than any power, so the series never settles down. It is still superb for small $g$ if you stop in time. The series of quantum electrodynamics is believed to behave in the same way.
+
+@sources G. C. Wick, Phys. Rev. 80, 268 (1950). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4.

@@ -76,4 +76,51 @@ ok("60 zero outside the cone", abs(comm(4, 5)) < 1e-6 and abs(comm(4, 7)) < 1e-6
 ok("60 Bessel function inside", near(comm(4, 1), -0.5*J0(math.sqrt(15)), 1e-4) and near(comm(4, 3), -0.5*J0(math.sqrt(7)), 1e-4))
 ok("60 vacuum energy density", simplify(sp.integrate(4*pi*k**2*k/2/(2*pi)**3, (k,0,w)) - w**4/(16*pi**2)) == 0)
 ee, dd = 0.01, 1.3; nn = np.arange(1, 20000); S_ = 0.5*(nn*math.pi/dd*np.exp(-ee*nn*math.pi/dd)).sum(); ok("60 wall energy", near(S_-dd/(2*math.pi*ee**2), -math.pi/(24*dd), 1e-3))
+# 61
+from itertools import combinations_with_replacement, permutations
+M_ = 9; an = np.diag(np.sqrt(np.arange(1, M_)), 1); ad = an.T; v0 = np.eye(M_)[0]
+ok("61 ladder lengths", all(near(np.linalg.norm(np.linalg.matrix_power(ad, j) @ v0)**2, math.factorial(j)) for j in range(6)))
+b_ = np.array([[0,1],[0,0]]); nb = b_.T @ b_
+ok("61 fermion number squares to itself", (nb@nb == nb).all() and (b_@b_.T+b_.T@b_ == np.eye(2)).all())
+xs = symbols("xs", positive=True); nn_ = symbols("nn"); ok("61 Planck from balance", simplify(sp.solve(nn_ - (nn_+1)*exp(-xs), nn_)[0] - 1/(exp(xs)-1)) == 0)
+ok("61 boson states", len(list(combinations_with_replacement(range(5), 3))) == 35)
+Tt, Rr = math.sqrt(2/3), math.sqrt(1/3); U = np.array([[Tt, Rr], [-Rr, Tt]]); ok("61 two photons", near(np.allclose(U@U.T, np.eye(2)) and (U[0,0]*U[1,1]+U[0,1]*U[1,0])**2, 1/9))
+# 62
+rng = np.random.default_rng(1); h_ = rng.normal(size=(5,5)) + 1j*rng.normal(size=(5,5)); h_ = h_+h_.conj().T; ew, ev = np.linalg.eigh(h_); Sm = ev@np.diag(np.exp(-1j*ew))@ev.conj().T; Tm = (Sm-np.eye(5))/1j
+ok("62 optical theorem", np.allclose(2*np.diag(Tm).imag, (abs(Tm)**2).sum(0)))
+hh = lambda q_: np.array([[0,q_],[q_,1]], complex); dt = 1/600; tg = (np.arange(600)+.5)*dt; Un = np.eye(2, dtype=complex)
+Hs = [hh(math.cos(3*q_))*0.1 for q_ in tg]; first = sum(Hs)*dt; second = np.zeros((2,2), complex); cum = np.zeros((2,2), complex)
+for H_ in Hs: second += H_@(cum+H_*dt/2)*dt; cum = cum+H_*dt; e_, w_ = np.linalg.eigh(H_); Un = w_@np.diag(np.exp(-1j*e_*dt))@w_.conj().T@Un
+ok("62 later times to the left", np.abs(Un-(np.eye(2)-1j*first-second)).max() < 3e-4)
+big = 40; aa = np.diag(np.sqrt(np.arange(1, big)), 1); e_, w_ = np.linalg.eigh(math.sqrt(.5)*(aa+aa.T)); amp = w_@np.diag(np.exp(-1j*e_))@w_.T; ok("62 Poisson", near(abs(amp[1,0])**2, .5*math.exp(-.5)))
+# 63
+def wick(ix, cov):
+    if not ix: return 1
+    return sum(cov[ix[0]][ix[j]]*wick(ix[1:j]+ix[j+1:], cov) for j in range(1, len(ix)))
+ones = [[1]*10 for _ in range(10)]; ok("63 pairing counts", [wick(list(range(j)), ones) for j in (2,4,6,8,10)] == [1,3,15,105,945])
+def classes(ix, ps, out):
+    if not ix: out.append(ps); return out
+    for j in range(1, len(ix)): classes(ix[1:j]+ix[j+1:], ps+[(ix[0], ix[j])], out)
+    return out
+cnt = [sum(1 for q_ in p_ if q_[0] < 4 <= q_[1]) for p_ in classes(list(range(8)), [], [])]; ok("63 sort the 105", [cnt.count(j) for j in (4,2,0)] == [24,72,9])
+ph_ = an+ad; four = np.diag(np.sqrt(np.arange(1, 30)), 1); four = (four+four.T); ok("63 oscillator x^4", near(np.linalg.matrix_power(four/math.sqrt(2), 4)[0,0], .75))
+g_ = 1e-2; Z_ = lambda g_: quad(lambda q_: np.exp(-q_**2/2-g_*q_**4/24)/math.sqrt(2*math.pi), -15, 15)
+def quad(f, a, b, n=200001):
+    q_ = np.linspace(a, b, n); y_ = f(q_); h1 = q_[1]-q_[0]; return h1/3*(y_[0]+y_[-1]+4*y_[1:-1:2].sum()+2*y_[2:-1:2].sum())
+ok("63 one-point theory", abs((Z_(g_)-1+g_/8)/g_**2 - 35/384) < 3e-3)
+ee_ = 0.02; pz_ = lambda t_: quad(lambda q_: (1j*np.exp(-1j*q_*t_)/(q_**2-1.44+1j*ee_)/(2*math.pi)), -3000, 3000, 2000001)
+Ec = np.sqrt(1.44-1j*ee_); ok("63 propagator from the contour", near(pz_(2.), np.exp(-1j*Ec*2)/(2*Ec), 1e-3) and near(pz_(-2.), np.exp(-1j*Ec*2)/(2*Ec), 1e-3))
+# 64
+ok("64 power counting", all(4*((4*V_-E_)//2-V_+1)-2*((4*V_-E_)//2) == 4-E_ for V_ in range(1,6) for E_ in (0,2,4,6) if 4*V_ >= E_))
+mm_, rr_, qq_ = 1.3, 0.8, np.linspace(0, 4000, 4000001); fv = qq_*np.sin(qq_*rr_)/(qq_**2+mm_**2)*np.exp(-(qq_/900)**2); ok("64 Yukawa from exchange", near(np.trapezoid(fv, qq_)/(2*math.pi**2*rr_), math.exp(-mm_*rr_)/(4*math.pi*rr_), 1e-3))
+ok("64 two-vertex diagrams", R(1,48)+R(1,16)+R(1,128) == R(35,384))
+# 65
+M1, m1, m2 = symbols("M1 m1 m2", positive=True); E1 = (M1**2+m1**2-m2**2)/(2*M1); E2 = (M1**2+m2**2-m1**2)/(2*M1); ok("65 two-body energies", simplify(E1+E2-M1) == 0 and simplify(E1**2-m1**2-E2**2+m2**2) == 0)
+pp_ = symbols("pp", positive=True); d_ = diff(sqrt(pp_**2+m1**2)+sqrt(pp_**2+m2**2), pp_); ee1, ee2 = sqrt(pp_**2+m1**2), sqrt(pp_**2+m2**2)
+ok("65 phase space", simplify(pp_**2/((2*pi)**2*4*ee1*ee2)/d_ - pp_/(16*pi**2*(ee1+ee2))) == 0)
+ms = [.5, 1.2, .3, 2.]; dot = lambda a_, b_: a_[0]*b_[0]-a_[1:]@b_[1:]; pin = 3.; p1 = np.array([math.hypot(pin, ms[0]),0,0,pin]); p2 = np.array([math.hypot(pin, ms[1]),0,0,-pin]); rs = p1[0]+p2[0]
+e3 = (rs**2+ms[2]**2-ms[3]**2)/(2*rs); pf = math.sqrt(e3**2-ms[2]**2); p3 = np.array([e3, pf*math.sin(1), 0, pf*math.cos(1)]); p4 = p1+p2-p3; ok("65 s+t+u", near(dot(p1+p2,p1+p2)+dot(p1-p3,p1-p3)+dot(p1-p4,p1-p4), sum(q_*q_ for q_ in ms)))
+# 66
+dd_, ep_ = 1.0, 0.02; fn = lambda q_: np.exp(-ep_*q_)*(q_**2/ep_+2*q_/ep_**2+2/ep_**3)/(2*math.pi); nr = np.arange(0, 6000)*math.pi/dd_; f_ = fn(nr); ok("66 Casimir energy", near(f_.sum()-f_[0]/2 - (6/ep_**4)/(2*math.pi)*dd_/math.pi, -math.pi**2/720, 1e-2))
+dv = symbols("dv", positive=True); ok("66 pressure and ball", simplify(-diff(-pi**2/(720*dv**3), dv) + pi**2/(240*dv**4)) == 0)
 print("\n%d failed" % bad); raise SystemExit(bad > 0)
