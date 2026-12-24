@@ -71,7 +71,7 @@ The accuracy costs little: it stands in a logarithm. The number of qubits costs 
 ## Problems
 
 @problem warm Sharper by a thousand
-The best method for one z-turn needs about $3\log_2\tfrac1\varepsilon$ T gates. How many are that for $\varepsilon = 10^{-6}$?
+A very good method for one z-turn needs about $3\log_2\tfrac1\varepsilon$ T gates. How many are that for $\varepsilon = 10^{-6}$?
 @answer gates | 59.8 | 0.3 |
 @verify 3*log(1e6)/log(2)
 @hint

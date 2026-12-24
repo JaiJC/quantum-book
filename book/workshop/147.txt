@@ -60,7 +60,7 @@ A fast switch takes the one that worked. So a poor source becomes a reliable one
 
 Each part through which the light goes loses a little. With the transmission $\eta$ per part, after $m$ parts $\eta^m$ is left. This is the true enemy.
 
-? Why bother, if there is so much waste? || Photons need no cold and keep their state on the way. They travel in fibres that exist already. And chips for light can be made in ordinary factories, so that waste may be affordable.
+? Why bother, if there is so much waste? || Photons themselves need no cold (their best detectors do), and they keep their state on the way. They travel in fibres that exist already. And chips for light can be made in ordinary factories, so that waste may be affordable.
 
 ## Problems
 

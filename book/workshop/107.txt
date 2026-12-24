@@ -138,7 +138,7 @@ $5/\sqrt5 = \sqrt5$.
 @solution
 $2.236>2$.
 @plain
-There are no two players here and no distance. A single system is enough to show that answers do not exist in advance.
+There are no two players here and no distance. A single system is enough to show that the answers cannot lie ready in advance, the same whatever else you ask along with them.
 
 @problem stretch A limit from the square
 Check the size of $S$ for the best angles: $[A_0,A_1]$ and $[B_0,B_1]$ are $2iY$ and $-2iY$ (up to order), and $Y\otimes Y$ has the value $-1$ on the Bell state. So $S^2 = 4-(2i)(-2i)\times(-1)$. What is $S$?

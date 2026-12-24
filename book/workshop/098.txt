@@ -83,7 +83,7 @@ $2^{45} = 3.518\times10^{13}$.
 @solution
 $3.518\times10^{13}\times16 = 5.63\times10^{14}$ bytes.
 @plain
-That is a large supercomputer's memory. Five more qubits, and no computer in the world can hold the list.
+That is a large supercomputer's memory. Five more qubits need 18,000 terabytes, about as much as the largest computer in the world has in all. In 2025 a supercomputer did follow 50 qubits, by storing each amplitude in 2 bytes instead of 16.
 
 @problem warm Numbers in a state
 How many real numbers describe a general state of 10 qubits, after norm and common phase are removed?

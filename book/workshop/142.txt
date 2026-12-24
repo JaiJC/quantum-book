@@ -144,6 +144,6 @@ Each turn may have $\varepsilon = 0.01/10^4 = 10^{-6}$.
 @solution
 $10^4\times59.8 = 5.98\times10^5$.
 @plain
-At 10 µs each this takes 6 seconds. The same program as a list on paper would fill a library.
+At 10 µs each this takes 6 seconds. The same program as a list on paper, one gate per line, would fill some ten thousand pages.
 
 @sources M. Amy, D. Maslov, M. Mosca and M. Roetteler, IEEE Trans. CAD 32, 818 (2013). N. J. Ross and P. Selinger, Quantum Inf. Comput. 16, 901 (2016). G. Li, Y. Ding and Y. Xie, Proc. ASPLOS 2019, 1001.

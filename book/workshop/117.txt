@@ -64,11 +64,11 @@ So the front runs at 71% of the greatest possible speed. The place grows like $t
 
 ### Draw it
 
-Two trees, each branching into two at every step, are joined at their leaves. You start at one root and look for the other. Halfway there are $2^d$ places.
+Two trees, each branching into two at every step, are joined at their leaves: a long closed line runs at random back and forth between the leaves of the one and of the other. You start at one root and look for the other. Halfway there are $2^d$ places.
 
 ### Walk classically
 
-In the first tree, two of three roads lead inward. In the second, two of three lead *back* to the middle. So you get lost in the middle, and it takes a time that doubles with every layer.
+In the first tree, two of three roads lead inward. In the second, two of three lead *back* to the middle. So you get lost in the middle, and it takes a time that doubles with every layer. (The random joining matters. If the leaves were simply glued one to one, a clever classical program could recognise the middle and get through quickly. With the random line it has been proved that no classical method can.)
 
 ### Walk quantum
 
@@ -96,7 +96,7 @@ $\sqrt{1000} = 31.6$.
 For twice the distance you need four times the time.
 
 @problem warm And the quantum one?
-The spread of the Hadamard walk is $\sqrt{1-\tfrac1{\sqrt2}}\;t$. What is it after 1,000 steps?
+The spread of the Hadamard walk, started so that it goes both ways evenly, is about $\sqrt{1-\tfrac1{\sqrt2}}\;t$. What is it after 1,000 steps?
 @answer spread | 541 | 2 |
 @verify sqrt(1-1/sqrt(2))*1000
 @hint

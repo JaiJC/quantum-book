@@ -1,6 +1,6 @@
 # Bucket brigade for entanglement
 
-A photon that runs through a thousand kilometres of glass arrives once in three thousand years. Break the way into pieces, and it works. But why, if the total way is the same? In this workshop you find the answer, and it lies in one small thing: memory.
+Send a billion photons per second through a thousand kilometres of glass, and one arrives in three thousand years. Break the way into pieces, and it works. But why, if the total way is the same? In this workshop you find the answer, and it lies in one small thing: memory.
 
 You need decibels, waiting times and teleportation.
 
@@ -137,6 +137,6 @@ $P = 0.0281$ and $\left(\tfrac23\right)^4 = 0.1975$.
 @solution
 $90.0\times0.1975 = 17.8$.
 @plain
-Against one photon in three thousand years. All of this comes from being able to *wait*. (Perfect memories and joints were assumed.)
+Against one photon in three thousand years, even with a billion sent per second. All of this comes from being able to *wait*. (Perfect memories and joints were assumed.)
 
 @sources H.-J. Briegel, W. Dür, J. I. Cirac and P. Zoller, Phys. Rev. Lett. 81, 5932 (1998). N. Sangouard et al., Rev. Mod. Phys. 83, 33 (2011). K. Azuma et al., Rev. Mod. Phys. 95, 045006 (2023).

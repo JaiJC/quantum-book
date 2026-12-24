@@ -2,7 +2,7 @@
 
 Two people want a secret key. A spy reads every light particle on the way. In this workshop you show that the spy cannot help leaving traces, and you calculate how much secret is left when a few traces are found.
 
-You need polarised light (Chapter 21) and the entropy $h(p)$ (Chapter 94).
+You need polarised light (Chapter 21) and the entropy $h(p)$ (Chapter 95).
 
 ## Derivation 1: reading leaves a trace
 
@@ -154,6 +154,6 @@ $(1.3)^2-1 = 0.69$ and $\sqrt{0.69} = 0.8307$.
 @solution
 $1-0.1414-0.4184 = 0.440$.
 @plain
-For this rate you need to know *nothing* about the devices. They may even have been built by the spy.
+For this rate you need to know *nothing* about how the devices work inside. They may even have been built by the spy, as long as they cannot send secrets out of the room.
 
 @sources C. H. Bennett and G. Brassard, Proc. IEEE Int. Conf. Computers, Systems and Signal Processing, 175 (1984). P. W. Shor and J. Preskill, Phys. Rev. Lett. 85, 441 (2000). H.-K. Lo, X. Ma and K. Chen, Phys. Rev. Lett. 94, 230504 (2005). S. Pironio et al., New J. Phys. 11, 045021 (2009).

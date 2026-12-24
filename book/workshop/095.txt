@@ -149,6 +149,6 @@ Take away the chances of no error and of exactly one.
 @solution
 $1-0.93207-0.06590 = 0.00203$.
 @plain
-Without the code, 4 bits would go wrong in 3.9% of cases. This code sends at more than half speed and is about twenty times safer. A quantum version of it will come in Chapter 137.
+Without the code, 4 bits would go wrong in 3.9% of cases. This code sends at more than half speed and is about twenty times safer. A quantum version of it, Steane's code, will come in Chapter 137.
 
 @sources C. E. Shannon, Bell Syst. Tech. J. 27, 379 and 623 (1948). D. A. Huffman, Proc. IRE 40, 1098 (1952). R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). T. M. Cover and J. A. Thomas, Elements of Information Theory.

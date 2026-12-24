@@ -94,7 +94,7 @@ $2^{40} = 1.0995\times10^{12}$.
 @solution
 $1099.5$ s $= 18.3$ minutes.
 @plain
-Ten more switches, and it takes almost 13 days. Twenty more, and it takes 36 years.
+Ten more switches, and it takes 13 days. Twenty more, and it takes 37 years.
 
 @problem warm Buy a faster one
 Your computer becomes 1,000 times faster. By how many can $n$ grow, for a task with $2^n$ steps in the same time?
@@ -152,7 +152,7 @@ $3\times10^4/10^9 = 3\times10^{-5}$ s.
 Checking takes a blink. Finding may take longer than the age of the universe. Whether that gap is really there is the P versus NP question.
 
 @problem stretch Cleverness against brute force
-The best proven methods for 3-SAT need about $1.308^n$ steps instead of $2^n$. How many minutes is that for $n = 100$ at $10^9$ steps per second (leaving out smaller factors)?
+One of the best proven methods for 3-SAT needs at most about $1.308^n$ steps instead of $2^n$. How many minutes is that for $n = 100$ at $10^9$ steps per second (leaving out smaller factors)?
 @answer time | 7.6 | 0.1 | minutes
 @verify 1.308**100/1e9/60
 @hint

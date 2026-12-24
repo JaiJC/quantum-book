@@ -102,7 +102,7 @@ $\left(\tfrac43\right)^n>10^9$.
 @solution
 $n>\dfrac{20.72}{0.2877} = 72.04$, so 73.
 @plain
-Seventy qubits that live for years in your pocket: that is the difficulty. In a good laboratory a single one has been kept for about an hour.
+Seventy qubits that live for years in your pocket: that is the difficulty. In a very good laboratory a single one has been watched for 16 minutes, and from the slow decay its memory was estimated at about an hour and a half.
 
 @problem core Measure in between
 A forger measures at an angle half-way between the two kinds, so that each guess is right with $c = \cos^222.5^\circ = 0.854$. Both copies pass with $c^3+(1-c)^3$. How large is that?

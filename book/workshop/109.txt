@@ -74,7 +74,7 @@ The wire goes up, down and up again. Pull it straight, and $|\psi\rangle$ simply
 
 ### Recognise it
 
-That is teleportation. The factor $\tfrac12$ is the amplitude for this result, so its chance is $\tfrac14$. The three other results put a dot with the phase $\pi$ on the wire, and Bob removes it.
+That is teleportation. The factor $\tfrac12$ is the amplitude for this result, so its chance is $\tfrac14$. The three other results put one or two dots with the phase $\pi$ (an amber one, a red one, or both) on the wire, and Bob removes them.
 
 > A garden hose with a loop in it. The water does not care about the loop.
 
