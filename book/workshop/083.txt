@@ -131,7 +131,7 @@ Work with five decimal places.
 @solution
 $$\begin{aligned}0.94803+0.05032+0.00001&=0.99836\end{aligned}$$
 @plain
-It should be 1. The gap is a little larger than two standard errors. It may be an underestimated uncertainty or a first sign of something new, and people are checking.
+It should be 1. The gap is two to three standard errors, depending on which measurements are used. It may be an underestimated uncertainty or a first sign of something new, and people are checking.
 
 @problem core Where does a charm quark go?
 $|V_{cs}| = 0.9735$ and $|V_{cd}| = 0.2249$. How many times more often does a W pair charm with strange than with down?

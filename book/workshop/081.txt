@@ -123,7 +123,7 @@ The square root is 38.57 GeV.
 @solution
 $38.57/0.4806 = 80.3$ GeV.
 @plain
-CERN rebuilt an accelerator because of this formula. The W was where it should be: today's value is 80.37 GeV.
+CERN rebuilt an accelerator because of this formula. The W was where it should be: today's value is 80.36 GeV.
 
 @problem core How rare is the electron?
 Compute the pion ratio with $m_e = 0.5110$, $m_\mu = 105.66$ and $m_\pi = 139.57$ MeV, in units of $10^{-4}$.
