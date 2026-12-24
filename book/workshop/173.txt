@@ -91,7 +91,7 @@ $RT\ln1000$.
 @solution
 $2.578\times6.908 = 17.8$.
 @plain
-Taking off the whole coat of water costs about 300 for potassium and 400 for sodium. The choice is made with a small part of a large bill.
+Taking off the whole coat of water costs about 300 for potassium and 70 more for sodium. The choice is made with a small part of a large bill.
 
 @problem core The electron for comparison
 What is $\lambda$ for an electron at 310 K, in nm?

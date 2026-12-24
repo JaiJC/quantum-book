@@ -50,7 +50,7 @@ With spin: 100% alone and 22% beside it, so $1-0.22 = 0.78$. The two agree. The 
 
 ### Rule out chemistry
 
-The electrons of all xenon isotopes are the same. The masses differ by 2 or 4%. That does not explain a third.
+The electrons of all xenon isotopes are the same. The masses differ by 4% at most. That does not explain a third.
 
 ### Look at the spin
 

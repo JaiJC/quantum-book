@@ -22,7 +22,7 @@ $\langle\phi_A\pm\phi_B|\phi_A\pm\phi_B\rangle = 2\pm2S$.
 
 $$E_\pm = \frac{2\alpha\pm2\beta}{2\pm2S} = \frac{\alpha\pm\beta}{1\pm S}$$
 
-With $\beta<0$ the plus state lies lower. It has more electron between the nuclei, and that holds them together.
+If the link is strong enough ($\beta<\alpha S$, as in real molecules), the plus state lies lower. It has more electron between the nuclei, and that holds them together.
 
 > One dog with two owners who live next door. It is calmer when it may run back and forth.
 
@@ -153,6 +153,6 @@ $\sqrt{100+16} = 10.770$.
 @solution
 $\tfrac12(10-10.770) = -0.385$.
 @plain
-The simple picture has an ionic share of 50% and gives $-2t+\tfrac U2 = +3$. It says that the bond is *worse* than two free atoms. This small number, about $-\dfrac{4t^2}U$, is also the force that aligns spins in magnets.
+The simple picture has an ionic share of 50% and gives $-2t+\tfrac U2 = +3$. It says that the bond is *worse* than two free atoms. This small number, about $-\dfrac{4t^2}U$, also sets the order of the spins in many magnetic crystals.
 
 @sources M. Born and R. Oppenheimer, Ann. Phys. 389, 457 (1927). A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996), ch. 3 and 4. T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000).

@@ -62,7 +62,7 @@ The electron tunnels through the protein. So $H^2$ falls exponentially with the 
 
 ### Divide the way
 
-One hop over $2R$ has the rate $k_0\,e^{-2\beta R}$. Two hops over $R$ take twice the time of one:
+One hop over $2R$ has the rate $k_0\,e^{-2\beta R}$. Two hops over $R$, with no way back, take twice the time of one:
 
 $$k_\text{two} = \tfrac12\,k_0\,e^{-\beta R}$$
 
@@ -94,7 +94,7 @@ $R-3.6 = 10.4$.
 @solution
 $13-6.24 = 6.76$, so six million jumps per second.
 @plain
-Most enzymes work with a thousand steps per second. So 14 Å is no problem for them. At 20 Å it would be about a thousand, and only without any hill.
+A typical enzyme makes some ten steps per second, and few make more than a thousand. So 14 Å is no problem for them. At 20 Å it would be about a thousand, and only without any hill.
 
 @problem core The full formula
 $H = 1.0$ meV, $\lambda = 0.80$ eV and $\Delta G = -0.80$ eV at 298 K ($k_BT = 0.02568$ eV, $\hbar = 6.582\times10^{-16}$ eV s). What is $k$, in units of $10^{10}$ per second?
@@ -116,7 +116,7 @@ $\Delta G^\ddagger = \dfrac{(-0.60)^2}{3.2} = 0.1125$ eV.
 @solution
 $e^{4.381} = 79.9$.
 @plain
-In leaves and bacteria this protects the harvest. The charge should not fall back at once, and falling back is just the step with too much energy. (Real reactions slow down less, because vibrations take up some of the energy.)
+In leaves and bacteria this is thought to protect the harvest. The charge should not fall back at once, and falling back is just the step with too much energy. (Real reactions slow down less, because vibrations take up some of the energy.)
 
 @problem core A stepping stone
 Compare one jump of 20 Å with two of 10 Å, all without a hill, by the ruler. By how many powers of ten is the way with the stone faster?

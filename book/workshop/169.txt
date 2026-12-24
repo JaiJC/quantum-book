@@ -132,7 +132,7 @@ $0.01N = 5\sqrt N$.
 @solution
 $\sqrt N = 500$, so $N = 250{,}000$.
 @plain
-A single cell holds many more of these proteins. The weakness of the effect is no objection in itself. The question is whether they are lined up and lit.
+A cell can hold that many copies of a protein, so the weakness of the effect is no objection in itself. But each count costs a photon, and at night photons are rare. That is a real limit for such a compass.
 
 @problem stretch How well does the dip tell the place?
 From $\tan I = 2\tan\lambda$ follows $\dfrac{dI}{d\lambda} = \dfrac2{\cos^2\lambda\,(1+4\tan^2\lambda)}$. A bird feels the dip to 1.0°. How exactly does it know its latitude at 50°, in degrees?
@@ -145,4 +145,4 @@ $\dfrac{dI}{d\lambda} = \dfrac2{0.4132\times6.681} = 0.7245$, and $1/0.7245 = 1.
 @plain
 That is 150 km. Good enough to find a country, but not a nest. For the last part of the way birds use landmarks, smells and memory.
 
-@sources W. Wiltschko and R. Wiltschko, Science 176, 62 (1972). T. Ritz et al., Nature 429, 177 (2004). T. Ritz et al., Biophys. J. 96, 3451 (2009), and S. Schwarze et al., Front. Behav. Neurosci. 10, 55 (2016), for the radio waves. J. Xu et al., Nature 594, 535 (2021). K. V. Mardia and P. E. Jupp, Directional Statistics (Wiley, 2000), for the test.
+@sources W. Wiltschko and R. Wiltschko, Science 176, 62 (1972). T. Ritz et al., Nature 429, 177 (2004). T. Ritz et al., Biophys. J. 96, 3451 (2009), and S. Schwarze et al., Front. Behav. Neurosci. 10, 55 (2016), for the radio waves. J. Xu et al., Nature 594, 535 (2021). H. G. Hiscock et al., Q. Rev. Biophys. 52, e9 (2019), for the rare photons. K. V. Mardia and P. E. Jupp, Directional Statistics (Wiley, 2000), for the test.

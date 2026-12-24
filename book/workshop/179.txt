@@ -1,6 +1,6 @@
 # How did life choose a hand?
 
-Your proteins are all left-handed. Mirror life would be just as good. Who chose? A tiny force of nature, or a toss of a coin? In this workshop you see how a small lead becomes a total victory, how small a lead can be before chance drowns it, and why a molecule can keep a secret for thousands of years.
+Your proteins are built from left-handed pieces. Mirror life would be just as good. Who chose? A tiny force of nature, or a toss of a coin? In this workshop you see how a small lead becomes a total victory, how small a lead can be before chance drowns it, and why a molecule can keep a secret for thousands of years.
 
 You need the Boltzmann factor (Chapter 156) and random scatter (Chapter 10).
 
@@ -82,7 +82,7 @@ $2^{-100}$.
 @solution
 $7.89\times10^{-31}$.
 @plain
-So choosing the hand must have come early, or together with the first long chains. A mixed chain cannot fold neatly.
+A chain with mixed hands hardly folds neatly. This suggests that the choice came early, perhaps together with the first long chains.
 
 @problem core The noise of chance
 A droplet holds $10^{12}$ molecules, made at random. How large is the lead by chance, in units of $10^{-6}$?

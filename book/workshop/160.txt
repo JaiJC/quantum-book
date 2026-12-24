@@ -36,7 +36,7 @@ $$\Delta E^\ddagger = -F\,\Delta\mu$$
 
 ### Get a feeling for the size
 
-One debye in a field of 1 MV/cm is 0.20 kJ/mol. Inside proteins there are fields of about 100 MV/cm. In one enzyme (ketosteroid isomerase) such a field was measured. It explains the greater part of the speed.
+One debye in a field of 1 MV/cm is 0.20 kJ/mol. Inside proteins there are fields of about 100 MV/cm. In one enzyme (ketosteroid isomerase) such a field was measured. By that measurement it explains the greater part of the gain.
 
 A classical body without charges in the quantum calculation would miss all this.
 
