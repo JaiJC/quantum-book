@@ -1,0 +1,163 @@
+# When noise opens the door
+
+Noise is the enemy, everybody says. But put an excitation on one molecule, with the neighbour at a different energy, and in perfect silence it hardly gets across. A little noise lets it pass. Much noise stops it again. In this workshop you derive this curve with two lines of algebra.
+
+You need density matrices (Chapter 104) and two-level systems.
+
+## Derivation 1: the equations of two places
+
+### Set the scene
+
+An excitation is at place 1 or 2. The energies differ by $\Delta$, and the link is $V$ ($\hbar = 1$). $p_1$ and $p_2$ are the chances, and $c$ is the coherence, the entry $\rho_{12}$ of the density matrix.
+
+### Take the quantum part
+
+From $\dot\rho = -i[H,\rho]$:
+
+$$\dot p_1 = -2V\,\text{Im}\,c$$
+
+$$\dot c = -i\Delta\,c+iV(p_1-p_2)$$
+
+The chances move only *through* the coherence. Without $c$ nothing flows.
+
+### Add the noise
+
+The surroundings shake the energies at random. As in Chapter 104, that multiplies $c$ by $e^{-\gamma t}$:
+
+$$\dot c = -(\gamma+i\Delta)\,c+iV(p_1-p_2)$$
+
+> Two people pass parcels across a gap. The parcels move only while the two are in touch.
+
+## Derivation 2: from waves to hopping
+
+### Let the coherence settle
+
+If the noise is strong, $c$ follows quickly. Set $\dot c = 0$:
+
+$$c = \frac{iV}{\gamma+i\Delta}\,(p_1-p_2)$$
+
+### Put it back
+
+The flow from 1 to 2 becomes $k\,(p_1-p_2)$ with
+
+$$k = \frac{2V^2\gamma}{\gamma^2+\Delta^2}$$
+
+These are ordinary hops. Quantum mechanics is hidden in the rate.
+
+### Look for the best noise
+
+- Small $\gamma$: $k\approx\dfrac{2V^2\gamma}{\Delta^2}$. More noise helps.
+- Large $\gamma$: $k\approx\dfrac{2V^2}\gamma$. More noise harms.
+
+In between, set the slope to zero: the best is $\gamma = \Delta$, and there
+
+$$k_\text{best} = \frac{V^2}\Delta$$
+
+@viz helpnoise161 The hopping rate against the strength of the noise. Change the energy difference. For equal energies there is no hill any more, and noise only hurts.
+
+> A stuck drawer. Shake it gently and it opens. Hold it in an iron grip and shake a thousand times per second, and it does not move.
+
+## Derivation 3: who wins the race?
+
+### Give two ways out
+
+At place 2 a trap collects the excitation at the rate 1. At both places it can be lost at the rate 0.1. Let $T_1$ and $T_2$ be the *total* time spent at each place.
+
+### Balance each place
+
+What comes in must go out again in the end:
+
+$$1+kT_2 = (k+0.1)\,T_1$$
+
+$$kT_1 = (k+1.1)\,T_2$$
+
+### Solve
+
+The trapped share is $1\times T_2$:
+
+$$\eta = \frac k{1.2k+0.11}$$
+
+A fast $k$ gives at most $\tfrac1{1.2} = 83\%$. If $k$ is small, the loss wins.
+
+? Is this how plants do it? || Partly, perhaps. The warmth of the protein does make mismatched pigments talk to each other. But this is not a sign of long-lasting quantum waves. On the contrary, it works *because* the coherence is short (Chapter 167).
+
+## Problems
+
+@problem warm The rate
+$V = 0.5$, $\Delta = 4$ and $\gamma = 4$. What is $k$?
+@answer $k =$ | 0.0625 | 0.0005 |
+@verify 2*0.25*4/(16+16)
+@hint
+$2V^2\gamma = 2$ and $\gamma^2+\Delta^2 = 32$.
+@solution
+$2/32 = 0.0625$.
+@plain
+This is the best possible value here, since $\gamma = \Delta$.
+
+@problem warm Fading
+$\gamma = 10$ per picosecond. What share of the coherence is left after 100 fs?
+@answer share | 0.368 | 0.003 |
+@verify exp(-1)
+@hint
+$e^{-\gamma t}$ with $\gamma t = 1$.
+@solution
+$e^{-1} = 0.368$.
+@plain
+A hundred femtoseconds is typical for electrons in warm proteins. Whatever needs coherence must happen in this time.
+
+@problem core Too quiet
+Now $\gamma = 0.4$, with the same $V$ and $\Delta$. What is $k$?
+@answer $k =$ | 0.0124 | 0.0001 |
+@verify 2*0.25*0.4/(0.16+16)
+@hint
+$\dfrac{0.2}{16.16}$.
+@solution
+$0.0124$, five times less.
+@plain
+In a quiet world the excitation swings a little way over and comes back, again and again. Nothing breaks the symmetry of coming and going.
+
+@problem core Too loud
+And for $\gamma = 100$, in units of $10^{-3}$?
+@answer $k =$ | 4.99 | 0.03 | ×10⁻³
+@verify 2*0.25*100/(10000+16)*1000
+@hint
+$\dfrac{50}{10016}$.
+@solution
+$4.99\times10^{-3}$, twelve times less than the best.
+@plain
+Someone who is looked at all the time does not move. This is the quantum Zeno effect in the language of rates.
+
+@problem core Real units
+Two pigments have $V = 50$ cm⁻¹ and $\Delta = 200$ cm⁻¹. What is the best rate $\dfrac{V^2}\Delta$ per picosecond? 1 cm⁻¹ corresponds to 0.1884 per ps.
+@answer rate | 2.35 | 0.02 | /ps
+@verify 2500/200*0.18837
+@hint
+$\dfrac{2500}{200} = 12.5$ cm⁻¹.
+@solution
+$12.5\times0.1884 = 2.35$ per ps.
+@plain
+So one hop takes some 0.4 ps. That is indeed the usual pace in light-harvesting complexes. An excited pigment lives for nanoseconds, a thousand times longer.
+
+@problem core Uphill
+Our simple noise treats both directions alike. Real warmth does not. The rate uphill is smaller by $e^{-\Delta/k_BT}$. How large is this for 200 cm⁻¹ at 300 K, where $k_BT = 208.5$ cm⁻¹?
+@answer factor | 0.383 | 0.003 |
+@verify exp(-200/208.5)
+@hint
+$e^{-0.959}$.
+@solution
+$0.383$.
+@plain
+So the energy drifts downhill, step by step, but not strictly. A funnel with gentle slopes is robust and still quick.
+
+@problem stretch The trapped share
+Use $k = 0.0625$ in $\eta = \dfrac k{1.2k+0.11}$. What share is trapped?
+@answer $\eta =$ | 0.338 | 0.002 |
+@verify 0.0625/(1.2*0.0625+0.11)
+@hint
+$1.2\times0.0625 = 0.075$.
+@solution
+$0.0625/0.185 = 0.338$.
+@plain
+The full calculation of the chapter gave 0.336. So a page of algebra catches nearly all of it. In silence it was 0.14.
+
+@sources H. Haken and G. Strobl, Z. Phys. 262, 135 (1973). M. B. Plenio and S. F. Huelga, New J. Phys. 10, 113019 (2008). P. Rebentrost et al., New J. Phys. 11, 033003 (2009). H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (OUP, 2002).

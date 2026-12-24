@@ -1,0 +1,154 @@
+# The faster way that is slower
+
+Give a reaction more energy, and it goes faster. That seems obvious. Rudolph Marcus found by calculation that beyond a point it must go *slower*, and more than twenty years passed before this was clearly shown. In this workshop you derive it with two parabolas, and then follow an electron through a protein.
+
+You need parabolas and the golden rule (Chapter 45).
+
+## Derivation 1: two parabolas
+
+### Choose the coordinate
+
+An electron sits on D (donor) or A (acceptor). The water and the protein around it lean towards it. Let $x$ measure this leaning: 0 fits D, and 1 fits A. Both energies are parabolas:
+
+$$G_D = \lambda x^2$$
+
+$$G_A = \lambda(x-1)^2+\Delta G$$
+
+$\lambda$ is what it costs to lean all the way without moving the electron.
+
+### Find the crossing
+
+The electron is light and jumps in an instant, while the atoms stand still. So the energy before and after must be equal. Set $G_D = G_A$:
+
+$$x^* = \frac{\lambda+\Delta G}{2\lambda}$$
+
+### Read off the hill
+
+$$\Delta G^\ddagger = \lambda x^{*2} = \frac{(\lambda+\Delta G)^2}{4\lambda}$$
+
+- $\Delta G = 0$: a quarter of $\lambda$.
+- $\Delta G = -\lambda$: no hill at all.
+- $\Delta G<-\lambda$: the hill comes *back*.
+
+@viz marcus163 White: before the jump. Amber: after. Lower the amber parabola step by step. The crossing slides down to the bottom of the white one, and then climbs up on the other side.
+
+> A ball rolls from one valley into the next. Lower the second valley too much, and its slope cuts the first one from behind.
+
+## Derivation 2: how often is it at the crossing?
+
+### Watch the gap
+
+The gap between the two curves is $g = G_A-G_D = \lambda(1-2x)+\Delta G$. Heat lets $x$ tremble with $\langle x^2\rangle = \dfrac{k_BT}{2\lambda}$. So the gap trembles by
+
+$$\sigma^2 = 4\lambda^2\,\frac{k_BT}{2\lambda} = 2\lambda k_BT$$
+
+around its mean $\lambda+\Delta G$.
+
+### Take the bell curve at zero
+
+$$\rho(0) = \frac1{\sqrt{4\pi\lambda k_BT}}\;e^{-(\lambda+\Delta G)^2/4\lambda k_BT}$$
+
+### Use the golden rule
+
+The rate is $\dfrac{2\pi}\hbar H^2$ times the density at equal energy. That is Marcus's formula, complete:
+
+$$k = \frac{2\pi}\hbar\,H^2\,\rho(0)$$
+
+## Derivation 3: far, but in steps
+
+### See how the link fades
+
+The electron tunnels through the protein. So $H^2$ falls exponentially with the distance. Measured in many proteins, the rate falls tenfold for each 1.7 Å.
+
+### Divide the way
+
+One hop over $2R$ has the rate $k_0\,e^{-2\beta R}$. Two hops over $R$ take twice the time of one:
+
+$$k_\text{two} = \tfrac12\,k_0\,e^{-\beta R}$$
+
+The stepping stone wins by $\tfrac12e^{\beta R}$. That is enormous for $R = 10$ Å.
+
+> To cross a stream you need stones. With one long jump you land in the water.
+
+? Where is the quantum mechanics in all this? || In the jump itself. The electron passes through a wall of protein for which it does not have the energy. No classical electron could do that. The rest, heat and leaning, is ordinary physics.
+
+## Problems
+
+@problem warm The hill
+$\lambda = 0.80$ eV and $\Delta G = -0.40$ eV. How high is the hill, in eV?
+@answer hill | 0.050 | 0.0005 | eV
+@verify 0.16/3.2
+@hint
+$\dfrac{0.40^2}{4\times0.80}$.
+@solution
+$0.16/3.2 = 0.050$ eV.
+@plain
+Only two $k_BT$. A driving force of half of $\lambda$ removes three quarters of the hill.
+
+@problem warm The ruler
+Without a hill, $\log_{10}k = 13-0.6(R-3.6)$. What is it for $R = 14$ Å?
+@answer $\log_{10}k =$ | 6.76 | 0.02 |
+@verify 13-0.6*10.4
+@hint
+$R-3.6 = 10.4$.
+@solution
+$13-6.24 = 6.76$, so six million jumps per second.
+@plain
+Most enzymes work with a thousand steps per second. So 14 Å is no problem for them. At 20 Å it would be about a thousand, and only without any hill.
+
+@problem core The full formula
+$H = 1.0$ meV, $\lambda = 0.80$ eV and $\Delta G = -0.80$ eV at 298 K ($k_BT = 0.02568$ eV, $\hbar = 6.582\times10^{-16}$ eV s). What is $k$, in units of $10^{10}$ per second?
+@answer $k =$ | 1.88 | 0.01 | ×10¹⁰ /s
+@verify 2*PI/6.582e-16*1e-6/sqrt(4*PI*0.8*0.02568)/1e10
+@hint
+$\sqrt{4\pi\lambda k_BT} = 0.5081$ eV.
+@solution
+$\dfrac{9.546\times10^9}{0.5081} = 1.88\times10^{10}$.
+@plain
+Fifty picoseconds, for a link of only a thousandth of an eV. Nature needs no strong coupling to be fast, only the right $\Delta G$.
+
+@problem core Too much of a good thing
+Now $\Delta G = -1.40$ eV, with $\lambda = 0.80$ eV. How many times *slower* than the best is the reaction, $e^{\Delta G^\ddagger/k_BT}$?
+@answer times slower | 79.9 | 1 |
+@verify exp(0.36/3.2/0.02568)
+@hint
+$\Delta G^\ddagger = \dfrac{(-0.60)^2}{3.2} = 0.1125$ eV.
+@solution
+$e^{4.381} = 79.9$.
+@plain
+In leaves and bacteria this protects the harvest. The charge should not fall back at once, and falling back is just the step with too much energy. (Real reactions slow down less, because vibrations take up some of the energy.)
+
+@problem core A stepping stone
+Compare one jump of 20 Å with two of 10 Å, all without a hill, by the ruler. By how many powers of ten is the way with the stone faster?
+@answer powers of ten | 5.70 | 0.02 |
+@verify (13-0.6*6.4)-log(2)/log(10)-(13-0.6*16.4)
+@hint
+One jump: 3.16. Two jumps: $9.16-0.30$.
+@solution
+$8.86-3.16 = 5.70$.
+@plain
+Half a million times. That is why the wires in your cells are chains of small stones, a few at a time, none further than about 14 Å from the next.
+
+@problem core How exact must evolution be?
+Two stones move apart by 1.0 Å. By which factor does the rate fall?
+@answer factor | 3.98 | 0.03 |
+@verify 10**0.6
+@hint
+$10^{0.6}$.
+@solution
+$3.98$.
+@plain
+An ångström is less than the width of an atom. If the jump is a thousand times faster than needed anyway, the protein need not be so exact. Nature builds in reserves.
+
+@problem stretch What does the water cost?
+For two balls of the radius $a = 0.40$ nm at the distance 1.0 nm in water, $\lambda = 1.44\left(\dfrac1a-\dfrac1R\right)\left(\dfrac1{1.78}-\dfrac1{78.4}\right)$ eV, with lengths in nm. What is it?
+@answer $\lambda =$ | 1.19 | 0.01 | eV
+@verify 1.44*(1/0.4-1)*(1/1.78-1/78.4)
+@hint
+$1.44\times1.5 = 2.16$, and $0.5618-0.0128 = 0.5490$.
+@solution
+$2.16\times0.5490 = 1.19$ eV.
+@plain
+Inside a protein, far from the water, it is only about 0.7. A small $\lambda$ saves driving force. That may be why such jumps take place in the dry inside of a protein.
+
+@sources R. A. Marcus, J. Chem. Phys. 24, 966 (1956). R. A. Marcus and N. Sutin, Biochim. Biophys. Acta 811, 265 (1985). J. R. Miller, L. T. Calcaterra and G. L. Closs, J. Am. Chem. Soc. 106, 3047 (1984). C. C. Moser et al., Nature 355, 796 (1992).

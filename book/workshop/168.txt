@@ -1,0 +1,161 @@
+# A compass made of two spins
+
+Can a field a hundred times weaker than a fridge magnet change a chemical reaction in a warm cell? Its energy is millions of times too small to push anything. But it need not push. It only has to turn. In this workshop you calculate a complete chemical compass with paper and pencil.
+
+You need singlets (Chapter 41) and precession (Chapter 42).
+
+## Derivation 1: a pair falls out of step
+
+### Start with a singlet
+
+Light tears an electron from one molecule to another. Two lonely electrons remain, born together as a singlet:
+
+$$|S\rangle = \tfrac1{\sqrt2}\left(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle\right)$$
+
+### Let them turn at different speeds
+
+Each spin turns around the field it feels, with $\omega_1$ and $\omega_2$. The first term gets the phase $e^{-i(\omega_1-\omega_2)t/2}$, the second the opposite.
+
+### Ask: still a singlet?
+
+$$P_S(t) = \cos^2\frac{(\omega_1-\omega_2)\,t}2$$
+
+After some time the minus has become a plus. That is a *triplet*, and it reacts differently. If both turn equally fast, nothing happens at all.
+
+> Two dancers begin back to back. If one turns faster, they soon face the same way. No one pushed them.
+
+## Derivation 2: let the reaction choose the moment
+
+### Give the pair a limited life
+
+It reacts at a random moment, with the rate $k$. If it is a singlet then, it makes product S. So average over all moments:
+
+$$\Phi_S = \int_0^\infty k\,e^{-kt}\,P_S(t)\,dt$$
+
+### Do the integral
+
+With $\cos^2\tfrac x2 = \tfrac12(1+\cos x)$ and $\displaystyle\int_0^\infty k\,e^{-kt}\cos\omega t\,dt = \frac{k^2}{k^2+\omega^2}$:
+
+$$\Phi_S = \tfrac12\left(1+\frac{k^2}{k^2+(\omega_1-\omega_2)^2}\right)$$
+
+- Reaction too fast: $\Phi_S = 1$. The spins had no time.
+- Reaction slow: $\Phi_S = \tfrac12$.
+
+Heat appears nowhere. What counts is a race between turning and reacting.
+
+## Derivation 3: now make it a compass
+
+### Give one electron a nucleus
+
+One electron feels a nearby nucleus, but only along the molecule's axis $z$. For the electron it is like an extra strong field along $z$, which turns it quickly, by the angle $\varphi$. The other electron feels only the Earth's field and turns slowly, by the angle $\theta = \omega t$.
+
+### Use a rule for two turning spins
+
+If spin 1 has made the turn $R_1$ and spin 2 the turn $R_2$, then
+
+$$P_S = \tfrac14\left(1+\text{Tr}\,R_1^{T}R_2\right)$$
+
+(For equal turns the trace is 3, and $P_S = 1$.)
+
+### Field along the axis
+
+Both turn around $z$. The trace is $1+2\cos(\varphi-\theta)$. On average the fast cosine vanishes:
+
+$$\Phi_S = \tfrac14(1+1) = \tfrac12$$
+
+### Field across the axis
+
+Now spin 1 turns around $z$ (the strong inner field wins), and spin 2 around $x$. The trace is $\cos\varphi+\cos\varphi\cos\theta+\cos\theta$, so
+
+$$P_S = \tfrac14(1+\cos\varphi)(1+\cos\theta)$$
+
+On average over the fast $\varphi$ and the lifetime:
+
+$$\Phi_S = \tfrac14\left(1+\frac{k^2}{k^2+\omega^2}\right)$$
+
+For a slow reaction this is $\tfrac14$. *Turn the molecule by 90°, and the yield is halved.* The exact calculation of the chapter gives 0.500 and 0.256.
+
+@viz turns168 The chance that the pair is still a singlet, in the Earth's field (50 µT, nucleus of 1 mT). Choose the angle to the axis. The shade shows how many pairs are still alive.
+
+? North or south: does it feel the difference? || No. Turn the field around, and both turns run backwards. The trace stays the same. Such a compass knows the *line* of the field and not its arrow. Birds behave just like that (Chapter 169).
+
+## Problems
+
+@problem warm How long until it is a triplet?
+The two electrons feel fields that differ by 1.0 mT. The electron turns 28.0 MHz per millitesla. After how many nanoseconds is the singlet completely a triplet?
+@answer time | 17.9 | 0.2 | ns
+@verify 1/(2*28e6)*1e9
+@hint
+Half a turn of the difference.
+@solution
+$\dfrac1{2\times28\times10^6} = 17.9$ ns.
+@plain
+Slow for chemistry, but quick for spins. Radical pairs in proteins can live for a microsecond.
+
+@problem warm A fair race
+The reaction is just as fast as the turning: $k = \omega_1-\omega_2$. What is $\Phi_S$?
+@answer $\Phi_S =$ | 0.75 | 0.005 |
+@verify 0.5*(1+0.5)
+@hint
+$\dfrac{k^2}{k^2+k^2} = \tfrac12$.
+@solution
+$\tfrac12\times1.5 = 0.75$.
+@plain
+Half of the possible effect. Mind that $k$ and $\omega$ are both per second, and not in turns per second.
+
+@problem core The compass at work
+The Earth's field gives $\omega = 2\pi\times1.40 = 8.80$ per µs, and $k = 1.0$ per µs. What is the yield across the axis?
+@answer $\Phi_S =$ | 0.253 | 0.001 |
+@verify 0.25*(1+1/(1+8.7965**2))
+@hint
+$8.80^2 = 77.4$.
+@solution
+$\tfrac14\left(1+\dfrac1{78.4}\right) = 0.253$.
+@plain
+The exact value is 0.256. Two rotations and one integral have replaced an 8 × 8 matrix.
+
+@problem core Too hasty
+Now the pair reacts ten times faster, $k = 10$ per µs. What is the yield across the axis?
+@answer $\Phi_S =$ | 0.391 | 0.002 |
+@verify 0.25*(1+100/(100+8.7965**2))
+@hint
+$\dfrac{100}{177.4} = 0.564$.
+@solution
+$\tfrac14\times1.564 = 0.391$.
+@plain
+(The exact value is 0.399.) The difference to 0.50 has shrunk from a half to a fifth. A chemical compass must be patient, about a microsecond.
+
+@problem core And the heat?
+Compare the turning energy $hf$ at 1.40 MHz with $k_BT$ at 310 K. What is $\dfrac{hf}{k_BT}$, in units of $10^{-7}$?
+@answer ratio | 2.17 | 0.02 | ×10⁻⁷
+@verify h*1.4e6/(kB*310)*1e7
+@hint
+$\dfrac{k_BT}h = 6.46\times10^{12}$ Hz.
+@solution
+$\dfrac{1.40\times10^6}{6.46\times10^{12}} = 2.17\times10^{-7}$.
+@plain
+In balance the field could shift the numbers only in the seventh digit. But a pair that was just born is *not* in balance. It starts out perfectly ordered, and that is the whole trick.
+
+@problem core Turn it a little
+For a field at an angle $\vartheta$, a rough rule between the two limits is $\Phi_S\approx\tfrac14(1+\cos^2\vartheta)$. What does it give at 60°?
+@answer $\Phi_S =$ | 0.3125 | 0.002 |
+@verify 0.25*(1+cos(PI/3)**2)
+@hint
+$\cos^2 60° = \tfrac14$.
+@solution
+$\tfrac14\times1.25 = 0.3125$.
+@plain
+The exact value is 0.315. The rule works because only the part of the second spin along the axis is kept, once for the start and once for the end.
+
+@problem stretch How patient?
+You want a yield of at most 0.30 across the axis in the Earth's field ($\omega = 8.80$ per µs). What is the largest $k$, per µs?
+@answer $k =$ | 4.40 | 0.03 | /µs
+@verify 8.7965*sqrt(0.2/0.8)
+@hint
+$\dfrac{k^2}{k^2+\omega^2} = 0.20$.
+@solution
+$k = \omega\sqrt{\dfrac{0.2}{0.8}} = 4.40$ per µs.
+@plain
+A life of a quarter of a microsecond, and coherence for as long. This is what any claim of a living compass has to show.
+
+@sources K. Schulten, C. E. Swenberg and A. Weller, Z. Phys. Chem. 111, 1 (1978). U. E. Steiner and T. Ulrich, Chem. Rev. 89, 51 (1989). C. R. Timmel et al., Mol. Phys. 95, 71 (1998), for weak fields. P. J. Hore and H. Mouritsen, Annu. Rev. Biophys. 45, 299 (2016).

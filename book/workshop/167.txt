@@ -1,0 +1,148 @@
+# What was it that kept beating?
+
+In 2007 a signal from a photosynthetic protein went up and down, for more than half a picosecond. Was this the wave of the energy itself, finding its way? Or only the molecule, trembling like a struck bell? In this workshop you see why both look the same, and how a few numbers decide.
+
+You need superpositions and Chapter 161.
+
+## Derivation 1: where beats come from
+
+### Excite two levels at once
+
+A very short pulse contains many colours. So it can excite two levels together:
+
+$$\psi = a\,e^{-iE_1t/\hbar}|1\rangle+b\,e^{-iE_2t/\hbar}|2\rangle$$
+
+### Measure something that links them
+
+Such a signal contains $\psi^*_1\psi_2$. The common phase drops out, and what remains is
+
+$$\text{signal}\propto\cos\frac{(E_2-E_1)t}\hbar$$
+
+### Notice what it does not say
+
+The formula does not ask *what* the levels are. Two electronic levels beat. Two steps of a vibration beat too. The beat tells you a difference in energy, and nothing more.
+
+> You hear a rhythm through the wall. It may be a drum or a dripping tap.
+
+## Derivation 2: why beats fade
+
+### First way: everyone is shaken
+
+If each molecule is disturbed at random, its beat fades like $e^{-t/T_2}$. A fading wave has no sharp colour. Its spectrum is
+
+$$\int_0^\infty e^{-t/T_2}\cos\delta t\;dt = \frac{T_2}{1+\delta^2T_2^2}$$
+
+This has fallen to half at $\delta = \dfrac1{T_2}$. The full width is $\dfrac2{T_2}$ in angular frequency, or in wavenumbers
+
+$$\Delta\tilde\nu = \frac1{\pi c\,T_2}$$
+
+A broad line means a short life.
+
+### Second way: everyone beats differently
+
+In a sample of many proteins, no two are quite alike. If the differences scatter by $\sigma$, the average of all the cosines is
+
+$$\langle\cos\omega t\rangle = e^{-\sigma^2t^2/2}\cos\bar\omega t$$
+
+Each one still beats. Only the choir is out of step.
+
+@viz choir167 Faint: single proteins, each with its own rhythm. Amber: what the sample shows. With a larger scatter the sum goes silent, although every single one keeps beating.
+
+## Derivation 3: the test
+
+### Ask for the width
+
+Lines of such pigments at room temperature are 100 cm⁻¹ wide or more. So their electronic beats must be gone after some 100 fs. A signal that lasts for a picosecond needs a line that is ten times narrower.
+
+### Ask the other suspect
+
+Vibrations of the pigment have lines just as narrow as that. And their frequencies, some 100 to 300 cm⁻¹, are the same as the distances between the electronic levels.
+
+### Conclude
+
+Later experiments followed this trail. They found the long beats to come from vibrations, partly mixed with the electrons. The electronic part was gone after 60 to 240 fs, depending on temperature.
+
+? Did the first team make a mistake? || They measured correctly, and their reading was reasonable at that time. What was wrong was the step from "it beats" to "it is the electrons" and on to "that is why leaves are so good". Other teams tested each step. That is how it should be.
+
+? Would sunlight start such beats at all? || Hardly in the same way. A laser pulse hits all molecules at one moment. Sunlight comes at random times, so there is no common start. That is one more reason to be careful in going from the laser to the leaf.
+
+## Problems
+
+@problem warm The rhythm
+Two levels lie 160 cm⁻¹ apart. How long is one beat, in fs? ($c = 2.998\times10^{10}$ cm/s.)
+@answer period | 208 | 1 | fs
+@verify 1/(2.998e10*160)*1e15
+@hint
+$T = \dfrac1{c\,\tilde\nu}$.
+@solution
+$\dfrac1{4.797\times10^{12}} = 2.08\times10^{-13}$ s.
+@plain
+In 660 fs there are three such beats. That was the length of the famous signal.
+
+@problem warm From the life to the line
+The electronic coherence lives for 60 fs. How wide is the line, in cm⁻¹?
+@answer width | 177 | 1 | cm⁻¹
+@verify 1/(PI*2.998e10*60e-15)
+@hint
+$\dfrac1{\pi c\,T_2}$.
+@solution
+$\dfrac1{5.651\times10^{-3}} = 177$ cm⁻¹.
+@plain
+The line is wider than the distance of 160 between the levels. The two "notes" can hardly be told apart.
+
+@problem core One beat later
+What share of the electronic coherence is left after one beat of 208 fs, if $T_2 = 60$ fs?
+@answer share | 0.031 | 0.0005 |
+@verify exp(-208.5/60)
+@hint
+$e^{-3.47}$.
+@solution
+$0.031$.
+@plain
+It is gone before it has swung once. At room temperature the electrons do not beat, they just slide over.
+
+@problem core Out of step
+The splitting scatters by $\sigma = 50$ cm⁻¹. After which time has the sum fallen to $\tfrac1e$, in fs? (1 cm⁻¹ is 0.1884 per ps.)
+@answer time | 150 | 1 | fs
+@verify sqrt(2)/(50*0.18837)*1000
+@hint
+$\tfrac12\sigma^2t^2 = 1$ with $\sigma = 9.42$ per ps.
+@solution
+$t = \dfrac{\sqrt2}{9.42} = 0.150$ ps.
+@plain
+Disorder alone is enough to silence a sample. That is why experiments with single molecules are so valuable.
+
+@problem core A short flash is a colourful flash
+A pulse of 15 fs has at least a width of $\dfrac{0.441}{15\ \text{fs}}$ in frequency. How much is that in cm⁻¹?
+@answer width | 981 | 5 | cm⁻¹
+@verify 0.441/15e-15/2.998e10
+@hint
+$2.94\times10^{13}$ Hz.
+@solution
+$\dfrac{2.94\times10^{13}}{2.998\times10^{10}} = 981$ cm⁻¹.
+@plain
+So the flash covers all levels of the protein at once, and many vibrations as well. It strikes the whole piano.
+
+@problem core Warm vibrations
+A vibration has 180 cm⁻¹. How many quanta does it have on average at 300 K, $\dfrac1{e^x-1}$ with $x = \dfrac{1.4388\times180}{300}$?
+@answer quanta | 0.730 | 0.004 |
+@verify 1/(exp(1.4388*180/300)-1)
+@hint
+$x = 0.8633$.
+@solution
+$\dfrac1{2.371-1} = 0.730$.
+@plain
+Such slow vibrations are always awake at room temperature. In the cold of 77 K it is only 0.04.
+
+@problem stretch The quiet voice that stays
+At the start the electrons beat with the strength 1.0 and the vibration with 0.10. They fade with 60 fs and 1,000 fs. After how many fs are both equally strong?
+@answer time | 147 | 1 | fs
+@verify log(10)/(1/60-1/1000)
+@hint
+$e^{-t/60} = 0.10\,e^{-t/1000}$.
+@solution
+$t = \dfrac{\ln10}{0.016667-0.001} = 147$ fs.
+@plain
+After that you see only the vibration, though it was ten times weaker. Whoever looks at the *late* beats, because the early ones are hidden by the pulses, meets the wrong suspect.
+
+@sources G. S. Engel et al., Nature 446, 782 (2007). H.-G. Duan et al., Proc. Natl Acad. Sci. USA 114, 8493 (2017). E. Thyrhaug et al., Nat. Chem. 10, 780 (2018). J. Cao et al., Sci. Adv. 6, eaaz4888 (2020). P. Brumer and M. Shapiro, Proc. Natl Acad. Sci. USA 109, 19575 (2012), for sunlight.

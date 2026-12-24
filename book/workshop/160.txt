@@ -1,0 +1,150 @@
+# A quantum heart in a classical body
+
+An enzyme has thousands of atoms. Only a few dozen take part in the reaction. So calculate these few with quantum mechanics and the rest with springs and charges. In this workshop you see how the two worlds are sewn together, what the electric field of a protein can do, and why one picture of a molecule is never enough.
+
+You need Chapters 156 and 159.
+
+## Derivation 1: sew two worlds together
+
+### Calculate three times
+
+Do the *cheap* method for everything, and for the heart alone. Do the *good* method for the heart. Then replace the heart:
+
+$$E = E_\text{cheap}^\text{all}-E_\text{cheap}^\text{heart}+E_\text{good}^\text{heart}$$
+
+### See what cancels
+
+Errors of the cheap method inside the heart appear twice, with opposite signs. They drop out. What is left is its error *between* heart and body.
+
+### See what it costs
+
+A heart with the radius $r$ has a number of atoms $\propto r^3$. If the good method costs $N^p$, the price is $\propto r^{3p}$. For $p = 3$ that is $r^9$.
+
+> Restoring a painting. The face needs a master. For the sky a good painter is enough. The hard part is the seam.
+
+## Derivation 2: what a field can do
+
+### Look at the charges on the way
+
+On the way over the hill, charge moves. So the molecule's dipole on the top differs from that at the bottom by $\Delta\mu$.
+
+### Put it into the field of the protein
+
+The energy of a dipole in a field $F$ is $-\mu F$. So the hill changes by
+
+$$\Delta E^\ddagger = -F\,\Delta\mu$$
+
+### Get a feeling for the size
+
+One debye in a field of 1 MV/cm is 0.20 kJ/mol. Inside proteins there are fields of about 100 MV/cm. In one enzyme (ketosteroid isomerase) such a field was measured. It explains the greater part of the speed.
+
+A classical body without charges in the quantum calculation would miss all this.
+
+## Derivation 3: average the right thing
+
+### Compare two versions
+
+You know a system with the energy $U$, and want one with $U+\Delta U$. A free energy is $-k_BT\ln Z$, with $Z$ the sum of $e^{-U/k_BT}$ over all arrangements.
+
+### Divide the two sums
+
+$$\frac{Z'}Z = \frac{\sum e^{-U/k_BT}\,e^{-\Delta U/k_BT}}{\sum e^{-U/k_BT}}$$
+
+That is an average over the *old* system:
+
+$$\Delta F = -k_BT\,\ln\left\langle e^{-\Delta U/k_BT}\right\rangle$$
+
+### Take a bell curve
+
+If $\Delta U$ scatters by $\sigma$ around its mean, the average of the exponential gives
+
+$$\Delta F = \langle\Delta U\rangle-\frac{\sigma^2}{2k_BT}$$
+
+The rare favourable arrangements count more than their share.
+
+@viz fep160 White: how often each energy difference occurs. Amber: how much it counts. With large scatter, what counts almost never occurs in your sample.
+
+> The price of a taxi on average is one thing. But you take a taxi mostly when it is cheap.
+
+? Why can one not simply use the best structure? || Because at body temperature a protein has no single structure. It tries out countless ones. The reaction takes those that suit it, and their number decides together with their energy.
+
+## Problems
+
+@problem warm How big is the heart?
+Proteins have about 0.10 atoms per cubic ångström. How many atoms are within 8.0 Å of the centre?
+@answer atoms | 214 | 2 |
+@verify 0.1*4/3*PI*512
+@hint
+$\tfrac43\pi r^3$.
+@solution
+$2145\times0.10 = 214$.
+@plain
+At 4 Å there are only 27. Good calculations need a few hundred, and that is already hard work.
+
+@problem warm A helpful field
+The dipole grows by 2.0 debye on the way to the top, along a field of 100 MV/cm. By how much does the hill sink, in kJ/mol? One debye times 1 MV/cm is 0.2009 kJ/mol.
+@answer sinks by | 40.2 | 0.3 | kJ/mol
+@verify 2*100*0.2009
+@hint
+Multiply.
+@solution
+$2.0\times100\times0.2009 = 40.2$.
+@plain
+At room temperature this is a factor of ten million in speed. A well-aimed field is a mighty tool.
+
+@problem core Double the radius
+The good method costs $N^3$. You double the radius of the heart. By which factor does the cost grow?
+@answer factor | 512 | 2 |
+@verify (2**3)**3
+@hint
+Eight times more atoms.
+@solution
+$8^3 = 512$.
+@plain
+With the "gold standard", $N^7$, it would be two million. So the size of the heart is the first decision, and the most expensive one.
+
+@problem core Two arrangements
+$\Delta U$ is 0 in half of all arrangements and $2k_BT$ in the other half. What is $\Delta F$, in units of $k_BT$?
+@answer $\Delta F =$ | 0.566 | 0.004 | k_BT
+@verify -log((1+exp(-2))/2)
+@hint
+$\left\langle e^{-\Delta U/k_BT}\right\rangle = \tfrac12(1+0.1353)$.
+@solution
+$-\ln0.56767 = 0.566$.
+@plain
+The plain average would be 1. The system avoids the expensive half as well as it can.
+
+@problem core A bell curve
+The mean is $5.0\,k_BT$ and the scatter $2.0\,k_BT$. What is $\Delta F$, in $k_BT$?
+@answer $\Delta F =$ | 3.0 | 0.03 | k_BT
+@verify 5-2**2/2
+@hint
+$5.0-\tfrac12\times4.0$.
+@solution
+$3.0$.
+@plain
+What counts lies around $\langle\Delta U\rangle-\sigma^2/k_BT = 1.0$, two scatters below the mean. Only one arrangement in 44 is that low. Therefore one goes in several small steps.
+
+@problem core Never seen
+The top of a hill lies $10\,k_BT$ above the bottom. What share of its time does the system spend there, compared with the bottom, in units of $10^{-5}$?
+@answer share | 4.54 | 0.03 | ×10⁻⁵
+@verify exp(-10)*1e5
+@hint
+$e^{-10}$.
+@solution
+$4.54\times10^{-5}$.
+@plain
+In a simulation of 20,000 pictures you would see it once. So one pushes the system up the hill on purpose and later takes the push out of the result.
+
+@problem stretch The bill
+You need an average to 0.25 kcal/mol, and the scatter is 2.0. Each independent picture takes 20 ps of motion, in steps of 0.50 fs. One quantum step takes one minute. How many years does that take one after the other? (525,960 minutes per year.)
+@answer time | 4.87 | 0.05 | years
+@verify (2/0.25)**2*20e-12/0.5e-15/525960
+@hint
+$\left(\tfrac{2.0}{0.25}\right)^2 = 64$ pictures, with 40,000 steps each.
+@solution
+$64\times40{,}000 = 2.56\times10^6$ minutes $= 4.87$ years.
+@plain
+And one repeats this at many places along the way. That is why people train fast models on a few thousand good calculations. A future quantum computer would also be used in this way.
+
+@sources A. Warshel and M. Levitt, J. Mol. Biol. 103, 227 (1976). R. W. Zwanzig, J. Chem. Phys. 22, 1420 (1954). S. D. Fried, S. Bagchi and S. G. Boxer, Science 346, 1510 (2014), for the field. H. M. Senn and W. Thiel, Angew. Chem. Int. Ed. 48, 1198 (2009).

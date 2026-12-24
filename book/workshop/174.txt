@@ -1,0 +1,156 @@
+# Three questions for a bold theory
+
+Is your mind a quantum computer that is run by gravity? You need not believe or laugh. You can calculate. In this workshop you find out how long a superposition lasts among bumping molecules, how long gravity would need to end one, and what psychologists mean when they use quantum rules without any quantum brain.
+
+You need decoherence (Chapter 52) and projections (Chapter 27).
+
+## Derivation 1: how long would it last?
+
+### Count what gives it away
+
+A protein stands in two shapes at once. Every molecule that hits it carries away a clue $\epsilon$, between 0 and 1. As in Chapter 162
+
+$$t_\text{live} = \frac1{\epsilon\,\Gamma}$$
+
+### Put in numbers
+
+In water, a molecule of this size is hit more than $10^{13}$ times per second. If the shapes differ by a tenth of a nanometre, a few hits are enough. So the superposition lives for some $10^{-13}$ seconds or less.
+
+### Compare
+
+A thought takes some $10^{-2}$ to 1 second. That is eleven powers of ten more. To close the gap, the protection would have to be nearly perfect, and nobody has found it.
+
+> Someone keeps a secret in a stadium, while everyone around keeps asking. For how long? Certainly not for three thousand years.
+
+## Derivation 2: how fast would gravity act?
+
+### Take Penrose's idea
+
+A ball of mass $m$ and radius $r$ is in two places. Its gravity is in two forms too. Penrose suggests that nature cannot bear this for long:
+
+$$\tau\approx\frac\hbar{E_G}$$
+
+### Calculate the energy
+
+$E_G$ is what it would cost to pull two such balls apart against their own gravity. A ball holds itself together with $\tfrac35\dfrac{Gm^2}r$. For two places far apart it is twice that:
+
+$$E_G = \frac65\,\frac{Gm^2}r$$
+
+(People use different numbers in front. For the powers of ten this is not important.)
+
+### Read it
+
+With $m\propto r^3$, the time falls like $\dfrac1{r^5}$. For an atom it is longer than the age of the universe. For a grain of dust it is a tiny moment.
+
+@viz grav174 The collapse time of a droplet of water in two places, if Penrose were right. The dashed line is at 25 ms, the time that Orch-OR needs.
+
+> A plank carries an ant for ever. A person stands on it for a second. An elephant does not even get on it.
+
+### Remember what is known
+
+This is a proposal and not a law. Its simplest version was tested in 2021 in a deep underground laboratory, and did not pass.
+
+## Derivation 3: quantum rules without a quantum brain
+
+### Ask two questions
+
+"Is A honest?" "Is B honest?" Real people often answer differently if you change the order. Describe a mind by an arrow $\psi$, and each "yes" by a projection. Projections do not commute, and so order matters.
+
+### Find a prediction
+
+Let $A$ and $B$ be the projections for "yes". The chance of two equal answers, $A$ first, is $\langle ABA+(1-A)(1-B)(1-A)\rangle$. Multiply it out:
+
+$$1-A-B+AB+BA$$
+
+Swap $A$ and $B$: nothing changes! So
+
+$$P(\text{equal answers})$$
+
+*must not depend on the order*, although each single answer does.
+
+### See what it means
+
+This was compared with some seventy surveys and fits well, apart from a few exceptions. It says that such mathematics describes *decisions* well. It says nothing about quantum physics in the head.
+
+? So is Orch-OR refuted? || Not every part of it. The simplest collapse model has failed a test, and the decoherence times speak strongly against it. But a theory with many parts can always be adapted. Therefore the burden is on its supporters: a clear prediction and a measurement.
+
+## Problems
+
+@problem warm How wide is the gap?
+A superposition lives for $10^{-13}$ s, and 25 ms are needed. By how many powers of ten is that too short?
+@answer powers of ten | 11.4 | 0.05 |
+@verify log(0.025/1e-13)/log(10)
+@hint
+$\dfrac{0.025}{10^{-13}} = 2.5\times10^{11}$.
+@solution
+$\log_{10}2.5\times10^{11} = 11.4$.
+@plain
+As if somebody promised to stay for a century, and left after a hundredth of a second.
+
+@problem warm Against the heat
+For a collapse in 25 ms one needs $E_G = 4.22\times10^{-33}$ J. How large is this compared with $k_BT = 4.28\times10^{-21}$ J, in units of $10^{-13}$?
+@answer ratio | 9.86 | 0.05 | ×10⁻¹³
+@verify 4.22e-33/4.28e-21*1e13
+@hint
+Divide.
+@solution
+$9.86\times10^{-13}$.
+@plain
+Small energies are not a proof against it. The spins of Chapter 168 are weak too. But those are well hidden from the bumps, and a mass that moves is not.
+
+@problem core A droplet
+A droplet of water with $r = 1.0$ µm has $m = 4.19\times10^{-15}$ kg. What is $\tau = \dfrac{5\hbar r}{6Gm^2}$, in ms? ($G = 6.674\times10^{-11}$.)
+@answer $\tau =$ | 75.0 | 0.5 | ms
+@verify 5*hbar*1e-6/(6*6.674e-11*4.19e-15**2)*1000
+@hint
+$6Gm^2 = 7.03\times10^{-39}$.
+@solution
+$\dfrac{5.273\times10^{-40}}{7.030\times10^{-39}} = 0.0750$ s.
+@plain
+A droplet that you can see in any microscope. To keep it in two places for so long without a single bump is far beyond today's art. But people work on it, and then nature will answer.
+
+@problem core One protein alone
+A tubulin has $m = 1.83\times10^{-22}$ kg. Treat it as a ball with $r = 2.5$ nm which is moved by more than its own size. What is $\tau$, in thousands of years? (1 year = $3.156\times10^7$ s.)
+@answer $\tau =$ | 3.1 | 0.05 | thousand years
+@verify 5*hbar*2.5e-9/(6*6.674e-11*1.83e-22**2)/3.156e7/1000
+@hint
+$6Gm^2 = 1.341\times10^{-53}$.
+@solution
+$\dfrac{1.318\times10^{-42}}{1.341\times10^{-53}} = 9.83\times10^{10}$ s $= 3{,}100$ years.
+@plain
+For 25 ms one needs about four million million of them, all in step. Each one lives in step for a tenth of a picosecond.
+
+@problem core How well protected?
+A protein is hit $10^{13}$ times per second. How large may the clue $\epsilon$ per hit be at most, for a life of 25 ms? In units of $10^{-12}$.
+@answer $\epsilon =$ | 4.0 | 0.03 | ×10⁻¹²
+@verify 1/(1e13*0.025)*1e12
+@hint
+$\epsilon = \dfrac1{\Gamma\,t}$.
+@solution
+$\dfrac1{2.5\times10^{11}} = 4.0\times10^{-12}$.
+@plain
+Each hit may give away only four parts in a million million. For a protein that changes its *shape*, no way to do this is known.
+
+@problem core The order matters
+A mind is an arrow at 0°. "A: yes" lies at 30°, and "B: yes" at 75°. What is the chance for "yes, yes" if A is asked first?
+@answer chance | 0.375 | 0.002 |
+@verify cos(PI/6)**2*cos(PI/4)**2
+@hint
+$\cos^2 30°\times\cos^2 45°$.
+@solution
+$0.75\times0.50 = 0.375$.
+@plain
+If B is asked first, it is $\cos^2 75°\times\cos^2 45° = 0.033$. A question can turn you into someone who sees the next question differently.
+
+@problem stretch The hidden rule
+In the same example, what is the chance for two *equal* answers, with B asked first? ("No" lies at right angles to "yes".)
+@answer chance | 0.500 | 0.002 |
+@verify cos(75*PI/180)**2*0.5+sin(75*PI/180)**2*0.5
+@hint
+Yes-yes: $0.0670\times0.5$. No-no: $0.9330\times0.5$.
+@solution
+$0.0335+0.4665 = 0.500$. With A first: $0.375+0.25\times0.5 = 0.500$ too.
+@plain
+Single answers change by a factor of ten, but this sum stays. That is a real test: the rule could have failed in the surveys, and it did not.
+
+@sources M. Tegmark, Phys. Rev. E 61, 4194 (2000). R. Penrose, Gen. Relativ. Gravit. 28, 581 (1996). S. Donadi et al., Nat. Phys. 17, 74 (2021). Z. Wang et al., Proc. Natl Acad. Sci. USA 111, 9431 (2014), for the surveys.

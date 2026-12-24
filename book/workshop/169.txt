@@ -1,0 +1,148 @@
+# What does a robin feel?
+
+A robin in a cage hops towards Africa. It uses the Earth's field, but not as your compass does. In this workshop you find out what the field can tell a bird, how puzzling the effect of weak radio waves really is, and how to decide whether twenty birds agree or just hop about.
+
+You need Chapter 168 and the field of a magnet (Chapter 15).
+
+## Derivation 1: a map in the tilt
+
+### Take the Earth as a bar magnet
+
+At the magnetic latitude $\lambda$, a small bar magnet in the centre has the two parts
+
+$$B_\text{down} = 2B_0\sin\lambda,\qquad B_\text{north} = B_0\cos\lambda$$
+
+with $B_0\approx30$ µT at the equator.
+
+### Divide them
+
+The field dips into the ground with the angle $I$:
+
+$$\tan I = 2\tan\lambda$$
+
+At the equator it lies flat. At the pole it stands upright.
+
+### See what is left without an arrow
+
+A bird that knows only the *line* cannot say "north". But it can say where the line dips into the ground. In the northern half that is north, and in the southern half south. It feels "towards the pole" and "towards the equator". Turn only the vertical part around, and it goes the wrong way. The Wiltschkos saw precisely this.
+
+@viz dip169 The Earth, a place on it, and the line of the field there. The amber line shows how it dips into the ground.
+
+> You find your way in the dark by the slope of the road. "Downhill" is a direction too.
+
+## Derivation 2: the riddle of the radio waves
+
+### Let a radio wave turn a spin
+
+A weak wave at the right frequency turns an electron spin slowly. With a strength $B_1$ (its useful, turning part), the angle after the time $t$ is
+
+$$\alpha = 2\pi\gamma B_1t,\qquad\gamma = 28\ \text{Hz per nT}$$
+
+### Ask how long it takes
+
+To have a real effect, $\alpha$ must reach about 1. So
+
+$$t\approx\frac1{2\pi\gamma B_1}$$
+
+For $B_1 = 10$ nT this is more than half a *millisecond*.
+
+### See the riddle
+
+Radical pairs are thought to live for microseconds. In that time such a wave turns the spin by less than a degree. And yet one team saw birds lose their way in radio fields of about this strength. A later team could not repeat this with a single frequency, but with weak noise of many frequencies they could. Either the spins live much longer than we think, or something else is at work, or the picture is incomplete.
+
+## Derivation 3: do they agree?
+
+### Add arrows
+
+Each bird is an arrow of length 1 in its direction. Add $n$ of them and divide by $n$. The length $r$ is 1 if all agree and near 0 if they do not.
+
+### Ask what chance would do
+
+For random directions, the sum is a random walk with $n$ steps. Its squared length is $n$ on average, and it is spread like $e^{-L^2/n}$. With $L = nr$:
+
+$$p\approx e^{-nr^2}$$
+
+This is Rayleigh's test. A small $p$ means: chance alone would hardly do that.
+
+? Is it now certain that birds use a radical pair? || No. The behaviour fits very well, and the bird's protein shows the effect in the test tube. But nobody has yet shown it at work in a living bird. And the radio waves remain a riddle.
+
+## Problems
+
+@problem warm How steep at thirty degrees?
+At a magnetic latitude of 30°, by how many degrees does the field dip into the ground?
+@answer $I =$ | 49.1 | 0.3 | °
+@verify atan(2*tan(PI/6))*180/PI
+@hint
+$\tan I = 2\times0.5774$.
+@solution
+$\arctan1.1547 = 49.1°$.
+@plain
+In central Europe it is about 66°. On the flight south the line becomes flatter and flatter. That could tell a bird how far it has come.
+
+@problem warm And back
+A bird feels a dip of 60°. What is the magnetic latitude?
+@answer $\lambda =$ | 40.9 | 0.2 | °
+@verify atan(tan(PI/3)/2)*180/PI
+@hint
+$\tan\lambda = \tfrac12\tan60°$.
+@solution
+$\arctan0.8660 = 40.9°$.
+@plain
+One angle, and you know how far north you are. Sailors needed the stars for it.
+
+@problem core How strong is the field?
+What is the strength at the magnetic latitude of 50°, in µT? $B = B_0\sqrt{1+3\sin^2\lambda}$ with $B_0 = 30$ µT.
+@answer $B =$ | 49.8 | 0.2 | µT
+@verify 30*sqrt(1+3*sin(50*PI/180)**2)
+@hint
+$\sin^2 50° = 0.5868$.
+@solution
+$30\sqrt{2.760} = 49.8$.
+@plain
+That is the "50 µT" which you met in all these chapters. At the equator it would be 30.
+
+@problem core Slow radio
+A radio wave has a turning part of $B_1 = 10$ nT. How long does it take to turn a spin by one radian, in µs?
+@answer time | 568 | 4 | µs
+@verify 1/(2*PI*28*10)*1e6
+@hint
+$2\pi\times28\times10 = 1759$ per second.
+@solution
+$1/1759 = 5.68\times10^{-4}$ s.
+@plain
+A radical pair would have to stay coherent several hundred times longer than one microsecond. Hardly anyone expects this in a warm protein.
+
+@problem core Twenty birds
+Twenty birds have a mean arrow of $r = 0.50$. How likely is this or more by chance, in percent?
+@answer $p =$ | 0.67 | 0.01 | %
+@verify 100*exp(-20*0.25)
+@hint
+$e^{-nr^2}$.
+@solution
+$e^{-5} = 0.0067$.
+@plain
+The formula is meant for many birds. For twenty the exact value is even smaller, 0.53%. Quite convincing. The birds do not agree perfectly at all: many are 60° off. But together they point.
+
+@problem core Enough molecules
+The field changes a yield by 1%. You count single reactions, and $N$ counts scatter by $\sqrt N$. How many counts do you need to see the 1% with five times the scatter, in thousands?
+@answer counts | 250 | 2 | thousand
+@verify (5/0.01)**2/1000
+@hint
+$0.01N = 5\sqrt N$.
+@solution
+$\sqrt N = 500$, so $N = 250{,}000$.
+@plain
+A single cell holds many more of these proteins. The weakness of the effect is no objection in itself. The question is whether they are lined up and lit.
+
+@problem stretch How well does the dip tell the place?
+From $\tan I = 2\tan\lambda$ follows $\dfrac{dI}{d\lambda} = \dfrac2{\cos^2\lambda\,(1+4\tan^2\lambda)}$. A bird feels the dip to 1.0°. How exactly does it know its latitude at 50°, in degrees?
+@answer error | 1.38 | 0.01 | °
+@verify cos(50*PI/180)**2*(1+4*tan(50*PI/180)**2)/2
+@hint
+$\cos^2 50° = 0.4132$ and $\tan^2 50° = 1.4203$.
+@solution
+$\dfrac{dI}{d\lambda} = \dfrac2{0.4132\times6.681} = 0.7245$, and $1/0.7245 = 1.38$.
+@plain
+That is 150 km. Good enough to find a country, but not a nest. For the last part of the way birds use landmarks, smells and memory.
+
+@sources W. Wiltschko and R. Wiltschko, Science 176, 62 (1972). T. Ritz et al., Nature 429, 177 (2004). T. Ritz et al., Biophys. J. 96, 3451 (2009), and S. Schwarze et al., Front. Behav. Neurosci. 10, 55 (2016), for the radio waves. J. Xu et al., Nature 594, 535 (2021). K. V. Mardia and P. E. Jupp, Directional Statistics (Wiley, 2000), for the test.

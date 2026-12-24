@@ -1,0 +1,154 @@
+# What survives the heat?
+
+A molecule in your body is hit ten trillion times per second. Which quantum effects can live with that? In this workshop you find a simple rule for two of them: when an atom rather goes through a hill than over it, and why the weakest thing of all, a spin, lasts longest.
+
+You need tunnelling (Chapter 34) and the Boltzmann factor.
+
+## Derivation 1: through or over?
+
+### Write down both ways
+
+A hill of height $V$ and width $d$. Over the top, heat helps with the chance $e^{-V/k_BT}$. Through a box-shaped hill the chance is about
+
+$$e^{-2\kappa d},\qquad \kappa = \frac{\sqrt{2mV}}\hbar$$
+
+### Compare the exponents
+
+The way through wins if
+
+$$2\kappa d<\frac V{k_BT}$$
+
+Heat does not appear on the left. So below some temperature *through* always wins. For heavy things that is near absolute zero. For electrons it is far above any living temperature.
+
+### Take a rounded hill
+
+Real hills are round at the top, like $V-\tfrac12m\omega^2x^2$. The rule of Chapter 47 asks for the area under the root. At the energy $E$ below the top it is half an ellipse, and gives
+
+$$P = e^{-2\pi(V-E)/\hbar\omega}$$
+
+### Let heat choose the energy
+
+The chance to have the energy $E$ is $\propto e^{-E/k_BT}$. The product of both grows with $E$ if $\dfrac{2\pi}{\hbar\omega}>\dfrac1{k_BT}$. Then the best way is over the top. Otherwise it is deep below. The change is at
+
+$$T_c = \frac{\hbar\omega}{2\pi k_B}$$
+
+@viz crossover162 The chance to cross a box-shaped hill for a proton. Red: over the top. Amber: through. Where the lines cross, the hydrogen changes its road.
+
+> A mountain with a tunnel. In summer cars take the pass. When the snow comes, they all go through the mountain.
+
+## Derivation 2: how looking destroys
+
+### Let each bump carry a clue
+
+A thing is in two places at once. A water molecule bounces off. Its path afterwards is slightly different for the two places. The overlap of the two paths is $1-\epsilon$.
+
+### Count the bumps
+
+The coherence is multiplied by this overlap at each bump (Chapter 52). With $\Gamma$ bumps per second:
+
+$$c(t) = (1-\epsilon)^{\Gamma t}\approx e^{-\epsilon\,\Gamma t}$$
+
+### Read it
+
+What counts is not how *often* something is hit, but how much each hit *learns*.
+
+- The place of a big molecule: each hit learns all. It lasts a tenth of a picosecond.
+- A spin: a hit has nothing to do with it. $\epsilon$ is nearly zero, and it can last a million times longer.
+
+> You can keep a secret in a crowd, as long as nobody who bumps into you can guess it.
+
+## Derivation 3: what does "long enough" mean?
+
+### Compare two clocks
+
+An effect needs the time $t_\text{need}$. The coherence lives for $t_\text{live}$. The ratio
+
+$$Q = \frac{t_\text{live}}{t_\text{need}}$$
+
+must be about 1 or more.
+
+- *Tunnelling* needs no lasting coherence at all. It is a rate, like any other.
+- *A spin compass* must let the spin turn about once. In the Earth's field this takes 0.7 µs.
+
+? Can large quantum states be kept in cells by some clever protection? || Nobody has shown it. Physicists protect their qubits with vacuum, cold and constant repair (Chapters 137 to 149). A claim that life does it warm and wet needs very strong evidence.
+
+## Problems
+
+@problem warm An electron and a thin wall
+For an electron and 1.0 eV, $\kappa = 5.12$ per nm. What is $e^{-2\kappa d}$ for $d = 1.0$ nm, in units of $10^{-5}$?
+@answer chance | 3.57 | 0.05 | ×10⁻⁵
+@verify exp(-2*5.12)*1e5
+@hint
+$e^{-10.24}$.
+@solution
+$3.57\times10^{-5}$.
+@plain
+One in 28,000. But an electron tries some $10^{15}$ times per second. So a nanometre is no obstacle at all.
+
+@problem warm One and a half turns
+Spins stay coherent for 1.0 µs and turn with 1.4 MHz. How many turns do they make?
+@answer turns | 1.4 | 0.01 |
+@verify 28.0*0.05
+@hint
+Multiply.
+@solution
+$1.4$.
+@plain
+That is just enough. For the electrons in pigments it would be 100 fs at 6 THz, which is 0.6 of a swing. Good for a start, but not for a dance.
+
+@problem core When does a hydrogen change its road?
+The top of a hill has the curvature 1,000 cm⁻¹, and $\dfrac{hc}{k_B} = 1.4388$ cm K. What is $T_c$, in kelvin?
+@answer $T_c =$ | 229 | 1 | K
+@verify 1000*1.4388/(2*PI)
+@hint
+$\hbar\omega/k_B = 1438.8$ K.
+@solution
+$1438.8/6.2832 = 229$ K.
+@plain
+For a sharper hill with 1,500 cm⁻¹ it is 343 K, above body temperature. Such values occur for hydrogen in enzymes. For a carbon atom they are three to four times lower.
+
+@problem core Which way is wider?
+A proton stands before a box-shaped hill of 0.50 eV and 0.50 Å at 310 K. Through: $1.81\times10^{-7}$. Over: $e^{-0.50/0.02671}$. How many times larger is the chance to go through?
+@answer times | 24.4 | 0.3 |
+@verify 1.81e-7/exp(-0.5/0.026714)
+@hint
+$e^{-18.72} = 7.43\times10^{-9}$.
+@solution
+$1.81\times10^{-7}/7.43\times10^{-9} = 24.4$.
+@plain
+A toy with straight walls, but the message is right. Half an ångström is where hydrogen begins to tunnel. At 0.8 Å it would go over the top.
+
+@problem core The heavier twin
+Deuterium has twice the mass. By which factor is its *exponent* $2\kappa d$ larger?
+@answer factor | 1.414 | 0.005 |
+@verify sqrt(2)
+@hint
+$\kappa\propto\sqrt m$.
+@solution
+$\sqrt2 = 1.414$.
+@plain
+The exponent of 15.5 becomes 21.9. That looks harmless, but it is a factor of 600 in the chance.
+
+@problem core Clever bumps
+A thing is hit $10^{13}$ times per second, and each hit learns 1% ($\epsilon = 0.01$). After which time has the coherence fallen to $\tfrac1e$, in picoseconds?
+@answer time | 10 | 0.1 | ps
+@verify 1/(0.01*1e13)*1e12
+@hint
+$\dfrac1{\epsilon\,\Gamma}$.
+@solution
+$10^{-11}$ s $= 10$ ps.
+@plain
+A hundred times longer than if each hit learned everything. For a spin, $\epsilon$ is below one in a million.
+
+@problem stretch The electron's reach
+A proton gets through 0.50 Å with some chance. Through which width does an electron get with the *same* chance and the same height, in Å? The proton is 1,836 times heavier.
+@answer width | 21.4 | 0.1 | Å
+@verify 0.5*sqrt(1836.15)
+@hint
+$d\sqrt m$ must be equal.
+@solution
+$0.50\times42.85 = 21.4$ Å.
+@plain
+These two numbers explain half of the next chapters. Electrons in proteins jump 10 to 20 Å. Protons and hydrogen atoms jump half an ångström.
+
+@sources P. Hänggi, P. Talkner and M. Borkovec, Rev. Mod. Phys. 62, 251 (1990), for $T_c$. E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985), for the bumps. N. Lambert et al., Nat. Phys. 9, 10 (2013). J. Cao et al., Sci. Adv. 6, eaaz4888 (2020).

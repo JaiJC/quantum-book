@@ -1,0 +1,142 @@
+# Which experiment would you do?
+
+You have money for one experiment. There are five open questions. Which one do you choose? Not the most exciting one, and not the safest one, but the one from which you learn most. That can be calculated. In this workshop you do it, and then plan an experiment with birds.
+
+You need bits (Chapter 95) and Chapter 180.
+
+## Derivation 1: what is an answer worth?
+
+### Measure doubt
+
+If you believe something with the chance $p$, your doubt in bits is
+
+$$H(p) = -p\log_2p-(1-p)\log_2(1-p)$$
+
+At $p = \tfrac12$ it is 1 bit. At 0 and 1 it is 0.
+
+### Look at the test
+
+If the idea is right, the test says "yes" with the chance $w$. If it is wrong, it does so with $\alpha$. In total it says "yes" with
+
+$$y = pw+(1-p)\,\alpha$$
+
+### Take the difference
+
+Part of the surprise in the result is only noise: $H(w)$ if the idea is right, $H(\alpha)$ if not. The rest is knowledge:
+
+$$I = H(y)-p\,H(w)-(1-p)\,H(\alpha)$$
+
+@viz learn181 What a test teaches you, in bits, against what you believed before. It is highest near the middle. A bad test teaches little to anyone.
+
+> Do not ask a friend what you know already. And do not ask one who tosses a coin for the answer.
+
+## Derivation 2: what do you do with the answer?
+
+### After a yes
+
+$$p' = \frac{pw}{pw+(1-p)\,\alpha}$$
+
+### After a no
+
+$$p'' = \frac{p(1-w)}{p(1-w)+(1-p)(1-\alpha)}$$
+
+### Look for the test that hurts
+
+A test is good if the *no* also moves you. If you would say after a "no", "well, the birds were nervous", then $w$ was small, and you should have known that beforehand. So write down: what result would make me give up the idea?
+
+## Derivation 3: plan with chance in mind
+
+### Count birds
+
+If each of $n$ birds simply tosses a coin, then exactly $k$ go right with the chance
+
+$$\binom nk\frac1{2^n}$$
+
+Add all cases that are at least as good as yours. Only if the sum is small does the result say something.
+
+### Plan backwards
+
+Choose the smallest effect that you care about. Then take so many birds that chance gives it only very rarely. *First* the number, *then* the experiment.
+
+? Which of the five questions would this book choose? || The bird compass. There the test is sharp (a changed protein in a living bird), the belief lies in the middle, and both answers would teach us a lot. The origin of life is more exciting, but no test known today would move our belief by much.
+
+## Problems
+
+@problem warm Ten of ten
+Ten birds all fly the right way. How likely is this by coin tossing, in units of $10^{-4}$?
+@answer chance | 9.77 | 0.05 | ×10⁻⁴
+@verify 2**-10*1e4
+@hint
+$2^{-10}$.
+@solution
+$\dfrac1{1024} = 9.77\times10^{-4}$.
+@plain
+Ten that agree say more than fifteen out of twenty. A clear effect needs few animals.
+
+@problem warm In scatters
+With 20 coin tosses you expect 10 with a scatter of $\sqrt5$. How many scatters away is a result of 15?
+@answer scatters | 2.24 | 0.01 |
+@verify 5/sqrt(5)
+@hint
+$\dfrac{15-10}{2.236}$.
+@solution
+$2.24$.
+@plain
+In particle physics nobody would even look up at that. In biology it is often printed. Both sides have their reasons, but the numbers are the same for all.
+
+@problem core How much doubt?
+You believe with 20% that enzymes use special motions. How many bits of doubt is that?
+@answer $H =$ | 0.722 | 0.002 | bits
+@verify -(0.2*log(0.2)+0.8*log(0.8))/log(2)
+@hint
+$0.2\times2.322+0.8\times0.322$.
+@solution
+$0.464+0.258 = 0.722$.
+@plain
+Quite a lot still. Even whoever is "rather against it" can learn much from a good test.
+
+@problem core A decent test
+You believe an idea with 50%. The test is wrong in 10% of cases, in both directions. How many bits does it give?
+@answer $I =$ | 0.531 | 0.002 | bits
+@verify 1+(0.1*log(0.1)+0.9*log(0.9))/log(2)
+@hint
+$H(0.5)-H(0.1)$ with $H(0.1) = 0.469$.
+@solution
+$1-0.469 = 0.531$.
+@plain
+Ninety per cent right sounds like nearly everything. It is only half of the knowledge. The last few per cent are worth as much as all the rest.
+
+@problem core A yes
+You believe in the radical-pair compass with 60%. A test says yes with 80% if it is true and with 10% if not. It says yes. What do you believe now?
+@answer belief | 0.923 | 0.002 |
+@verify 0.48/(0.48+0.04)
+@hint
+$0.60\times0.80 = 0.48$ and $0.40\times0.10 = 0.04$.
+@solution
+$\dfrac{0.48}{0.52} = 0.923$.
+@plain
+From "rather yes" to "quite sure", but still not certain.
+
+@problem core A no
+The same test says no. What do you believe now?
+@answer belief | 0.25 | 0.002 |
+@verify 0.12/(0.12+0.36)
+@hint
+$0.60\times0.20 = 0.12$ and $0.40\times0.90 = 0.36$.
+@solution
+$\dfrac{0.12}{0.48} = 0.25$.
+@plain
+The no moves you more than the yes: by 35 points instead of 32. An honest experiment can hurt, and that makes it valuable.
+
+@problem stretch How many birds?
+You expect a mean arrow of $r = 0.40$ (Chapter 169) and want $e^{-nr^2}$ to be at most 0.01. How many birds do you need at least?
+@answer $n =$ | 29 | 0.5 |
+@verify Math.ceil(log(100)/0.16)
+@hint
+$n = \dfrac{\ln100}{r^2}$.
+@solution
+$4.605/0.16 = 28.8$, so 29.
+@plain
+That is for a flock which is *exactly* as good as you hope. In half of all cases the arrow comes out shorter. A careful planner takes about twice as many, and writes it down before the first bird hops.
+
+@sources D. V. Lindley, Ann. Math. Stat. 27, 986 (1956), for the value of an experiment. P. J. Hore and H. Mouritsen, Annu. Rev. Biophys. 45, 299 (2016). B. A. Nosek et al., Proc. Natl Acad. Sci. USA 115, 2600 (2018).

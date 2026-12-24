@@ -1,0 +1,140 @@
+# Small, picky and fast
+
+A channel in a nerve cell lets a hundred million potassium ions pass per second, and hardly any sodium. It is a hole as wide as a single atom. Does it need quantum waves for that? In this workshop you calculate the length of such a wave, the price of a wrong ion, and how fast plain diffusion would be.
+
+You need the Boltzmann factor and matter waves (Chapter 25).
+
+## Derivation 1: how long is the wave of a warm thing?
+
+### Let heat choose the momentum
+
+In a warm place the momentum $p$ along the channel is spread like $e^{-p^2/2mk_BT}$.
+
+### Ask what lengths this contains
+
+Each $p$ is a wave with the length $\dfrac hp$. Add all of them, and you get a packet. Its size follows from the sum of all states per length:
+
+$$\frac1\lambda = \int_{-\infty}^\infty e^{-p^2/2mk_BT}\,\frac{dp}h = \frac{\sqrt{2\pi mk_BT}}h$$
+
+$$\lambda = \frac h{\sqrt{2\pi mk_BT}}$$
+
+### Compare
+
+Quantum effects of *place* matter if $\lambda$ is as large as the things around. For an electron at body temperature $\lambda = 4.2$ nm, for potassium 0.016 nm. The binding sites are 0.3 nm apart.
+
+@viz wave173 Four sites in the filter, and the thermal wave of a particle at each. Make the particle lighter, and the waves begin to overlap.
+
+> A heavy ship in the harbour: you know well where it lies. A water strider next to it is everywhere at once.
+
+## Derivation 2: the price of the wrong ion
+
+### Take off the water
+
+Each ion wears a coat of water. To enter the narrow filter, it must take it off. That costs a lot. The oxygen atoms of the filter pay the price back, but only if they touch the ion.
+
+### Compare two ions
+
+Potassium fits. Sodium is smaller, and the ring cannot shrink enough. So it lacks a part $\Delta\Delta G$ of its reward. In balance the ratio of the two is
+
+$$\frac{P_\text{K}}{P_\text{Na}} = e^{\Delta\Delta G/k_BT}$$
+
+A factor of 1,000 needs only $6.9\,k_BT$. That is less than a single good bond. Selectivity is a matter of small differences, not of magic.
+
+## Derivation 3: is diffusion fast enough?
+
+### Let the ion walk
+
+A random walker with the diffusion constant $D$ needs, for a way $L$, about
+
+$$t = \frac{L^2}{2D}$$
+
+### Put in numbers
+
+For $L = 1.2$ nm and $D$ as in water, that is a third of a nanosecond. The channel takes some 10 ns per ion. So even an ordinary random walk would be fast enough, if there were no deep traps on the way.
+
+### Remove the traps
+
+Several ions sit in the filter at once and repel each other. Each newcomer helps to push out the last one. So none sticks for long.
+
+? Has it been shown that no quantum effect plays a role? || One cannot prove that something plays no role at all. But the simple picture explains speed and choice. The waves are twenty times too short, and no measurement needs them. Whoever claims more has to bring the measurement.
+
+## Problems
+
+@problem warm A tiny current
+$1.0\times10^8$ ions pass per second, each with the charge $1.602\times10^{-19}$ C. What is the current, in pA?
+@answer current | 16.0 | 0.1 | pA
+@verify 1e8*1.602177e-19*1e12
+@hint
+Multiply.
+@solution
+$1.60\times10^{-11}$ A $= 16.0$ pA.
+@plain
+Since the 1970s one can measure this for a single channel. You then see it open and shut like a door.
+
+@problem warm The wave of sodium
+Potassium has $\lambda = 0.0159$ nm. Sodium is lighter, 22.99 instead of 39.10. What is its $\lambda$, in nm?
+@answer $\lambda =$ | 0.0207 | 0.0002 | nm
+@verify 0.0159*sqrt(39.1/22.99)
+@hint
+$\lambda\propto\dfrac1{\sqrt m}$.
+@solution
+$0.0159\times1.304 = 0.0207$.
+@plain
+Hardly longer, and still far too short. If waves decided, both ions would be nearly equal. The channel tells them apart by a factor of a thousand.
+
+@problem core The price of choosing
+What is $\Delta\Delta G$ for a factor of 1,000 at body temperature ($RT = 2.578$ kJ/mol), in kJ/mol?
+@answer $\Delta\Delta G =$ | 17.8 | 0.1 | kJ/mol
+@verify 2.578*log(1000)
+@hint
+$RT\ln1000$.
+@solution
+$2.578\times6.908 = 17.8$.
+@plain
+Taking off the whole coat of water costs about 300 for potassium and 400 for sodium. The choice is made with a small part of a large bill.
+
+@problem core The electron for comparison
+What is $\lambda$ for an electron at 310 K, in nm?
+@answer $\lambda =$ | 4.23 | 0.02 | nm
+@verify h/sqrt(2*PI*me*kB*310)*1e9
+@hint
+$m = 9.109\times10^{-31}$ kg and $k_BT = 4.280\times10^{-21}$ J. The root is $1.565\times10^{-25}$.
+@solution
+$\dfrac{6.626\times10^{-34}}{1.565\times10^{-25}} = 4.23\times10^{-9}$ m.
+@plain
+That is as thick as the whole membrane. Electrons in proteins *are* quantum objects (Chapter 163). Ions are not electrons.
+
+@problem core A strong field
+A nerve cell holds 70 mV across a filter 1.2 nm long. If all of it falls there, how strong is the field, in millions of volts per metre?
+@answer field | 58.3 | 0.3 | MV/m
+@verify 0.07/1.2e-9/1e6
+@hint
+$\dfrac{0.070}{1.2\times10^{-9}}$.
+@solution
+$5.83\times10^7$ V/m.
+@plain
+Air sparks at 3 million. And yet the energy per ion is just $2.6\,k_BT$. Large fields over tiny ways are gentle.
+
+@problem core What would a heavier twin do?
+In classical physics, speeds go like $\dfrac1{\sqrt m}$. By how many percent is ³⁹K faster than ⁴¹K at most?
+@answer difference | 2.53 | 0.05 | %
+@verify 100*(sqrt(40.962/38.964)-1)
+@hint
+$\sqrt{\dfrac{40.96}{38.96}}$.
+@solution
+$1.0253$, so 2.53%.
+@plain
+In a crowd of water and protein it is even less. A difference of 20% would be a sensation, and a real sign for something quantum. This is the kind of test that is missing.
+
+@problem stretch A free walk
+How long does an ion need for 1.2 nm by a random walk with $D = 2.0\times10^{-9}$ m²/s, in ns?
+@answer time | 0.36 | 0.003 | ns
+@verify (1.2e-9)**2/(2*2e-9)*1e9
+@hint
+$\dfrac{1.44\times10^{-18}}{4.0\times10^{-9}}$.
+@solution
+$3.6\times10^{-10}$ s.
+@plain
+The real channel takes nearly thirty times longer. So the riddle is not "how can it be so fast?" It is "how can it be so choosy and still not hold them tight?" The answer lies in the pushing of the neighbours.
+
+@sources D. A. Doyle et al., Science 280, 69 (1998). B. Hille, Ion Channels of Excitable Membranes, 3rd ed. (Sinauer, 2001). A. Vaziri and M. B. Plenio, New J. Phys. 12, 085001 (2010). D. A. Köpfer et al., Science 346, 352 (2014).
