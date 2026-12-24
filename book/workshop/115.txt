@@ -1,0 +1,160 @@
+# Finding a needle by turning
+
+One card out of a million is marked. You turn over card after card. A quantum computer does something else: it slowly turns one arrow until it points at the marked card. In this workshop you do this with four cards, then with a million, and then see why it cannot be any faster.
+
+You need amplitudes and a little trigonometry.
+
+## Derivation 1: flip about the average
+
+### Begin with four cards
+
+All amplitudes are $\tfrac12$. The box marks one with a minus sign:
+
+$$\tfrac12,\ \tfrac12,\ -\tfrac12,\ \tfrac12$$
+
+### Mirror everything at the average
+
+The average is $\tfrac14$. Mirroring turns $a$ into $2\times\tfrac14-a$:
+
+$$0,\ 0,\ 1,\ 0$$
+
+After one question you are certain. With cards you would need up to three looks.
+
+### Why is this allowed?
+
+"Mirror at the average" is $2|s\rangle\langle s|-1$, where $|s\rangle$ is the equal mix. It is a reflection, so it is a proper quantum operation.
+
+@viz grover Sixteen cards. Each round marks one and then mirrors all amplitudes at their average. Do not go too far.
+
+## Derivation 2: it is a turn
+
+### Find the plane
+
+Only two directions matter: the marked card, and the equal mix of all others. At the start the arrow lies at the angle $\theta$ above the second, with
+
+$$\sin\theta = \frac1{\sqrt N}$$
+
+### Do two reflections
+
+One after the other they make a turn by twice the angle between the mirrors, $2\theta$. After $k$ rounds:
+
+$$P = \sin^2\left((2k+1)\theta\right)$$
+
+### Stop at the top
+
+$(2k+1)\theta = 90^\circ$ gives, for large $N$,
+
+$$k\approx\frac\pi4\sqrt N$$
+
+> Tuning an old radio. Turn the knob slowly until the station is loud. If you go on turning, it fades again.
+
+## Derivation 3: why √N and not faster
+
+### Think of amplitudes, not chances
+
+One question can only change the sign of the marked amplitude. At first it is $\tfrac1{\sqrt N}$. So one question moves the state by at most $\tfrac2{\sqrt N}$, averaged over where the mark is.
+
+### Add up
+
+To be sure where the mark is, the state must have moved by an amount of about 1. After $k$ questions it has moved by at most $\tfrac{2k}{\sqrt N}$. So
+
+$$k\gtrsim\frac{\sqrt N}2$$
+
+The strict proof follows the same idea.
+
+### Compare with luck
+
+A classical search adds *chances*, $\tfrac1N$ per look. A quantum search adds *amplitudes*, $\tfrac1{\sqrt N}$ per look. That is the whole difference.
+
+## Derivation 4: improve any method
+
+### Start from a method that seldom works
+
+It succeeds with the chance $p$. Call its result $|s\rangle$, and set $\sin\theta = \sqrt p$. The same two mirrors turn it by $2\theta$ per round. So about
+
+$$\frac\pi{4\sqrt p}$$
+
+rounds are enough, in place of $\tfrac1p$ tries.
+
+? Can this break passwords? || It halves the length of the key in bits. A key with 128 bits is then as strong as one with 64. The cure is simple: use 256 bits.
+
+## Problems
+
+@problem warm A large pile
+About how many rounds do you need for $N = 2^{40}$, in thousands?
+@answer rounds | 824 | 2 | thousand
+@verify PI/4*2**20/1000
+@hint
+$\tfrac\pi4\times2^{20}$.
+@solution
+$0.7854\times1{,}048{,}576 = 823{,}550$.
+@plain
+A classical search needs half a trillion looks on average.
+
+@problem warm Several needles
+Of $2^{20}$ cards, 16 are marked. How many rounds are best, $\tfrac\pi4\sqrt{N/M}$?
+@answer rounds | 201 | 1 |
+@verify PI/4*sqrt(2**20/16)
+@hint
+$\sqrt{65{,}536} = 256$.
+@solution
+$0.7854\times256 = 201$.
+@plain
+Sixteen times more needles, and only four times faster.
+
+@problem core Eight cards
+What is the chance of success for $N = 8$ after 2 rounds?
+@answer $P =$ | 0.945 | 0.002 |
+@verify sin(5*asin(1/sqrt(8)))**2
+@hint
+$\theta = 20.70^\circ$, and you need $\sin^25\theta$.
+@solution
+$\sin^2103.5^\circ = 0.945$.
+@plain
+The arrow has gone a little past the top. A third round would make it worse: 0.33.
+
+@problem core Too much of a good thing
+For $N = 10^6$ you do 1,570 rounds in place of 785. What is the chance of success, about? Give it to two decimals.
+@answer $P =$ | 0.00 | 0.005 |
+@verify sin(3141*asin(0.001))**2
+@hint
+The arrow has turned by nearly 180°.
+@solution
+$\sin^2(3.141) \approx 0$.
+@plain
+Twice the work, and you are back where you began. You must know when to stop.
+
+@problem core Help a weak method
+A method succeeds in 1% of cases. How many rounds of amplification bring it near certainty?
+@answer rounds | 7.8 | 0.15 |
+@verify PI/4/asin(0.1)
+@hint
+$\dfrac\pi{4\sqrt{0.01}}$.
+@solution
+$0.7854/0.10 = 7.85$, or 7.84 with the exact angle. In practice 7 or 8.
+@plain
+Repeating it in the usual way would take about 100 tries for one success.
+
+@problem core Break even
+A classical computer tests $10^9$ cards per second, half of them on average. A quantum computer does $10^4$ rounds per second. From which $N$ on is the quantum computer faster, in units of $10^{10}$?
+@answer $N =$ | 2.47 | 0.03 | ×10¹⁰
+@verify (2e9*PI/4/1e4)**2/1e10
+@hint
+$\dfrac N{2\times10^9} = \dfrac{0.7854\sqrt N}{10^4}$.
+@solution
+$\sqrt N = 1.571\times10^5$, so $N = 2.47\times10^{10}$. Both then take about 12 seconds.
+@plain
+But a classical computer can use a million processors at once. That moves the point very far out.
+
+@problem stretch A strong key
+To search all 128-bit keys takes about $\tfrac\pi42^{64}$ rounds. At a million rounds per second, how many thousand years is that? A year has $3.156\times10^7$ s.
+@answer time | 459 | 3 | thousand years
+@verify PI/4*2**64/1e6/3.156e7/1e3
+@hint
+$1.449\times10^{19}$ rounds.
+@solution
+$1.449\times10^{13}$ s $= 4.59\times10^5$ years.
+@plain
+Even with a quantum computer this key is safe today. What falls is the kind of key that rests on factoring.
+
+@sources L. K. Grover, Proc. 28th ACM STOC, 212 (1996). C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, SIAM J. Comput. 26, 1510 (1997). M. Boyer, G. Brassard, P. Høyer and A. Tapp, Fortsch. Phys. 46, 493 (1998). G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002).

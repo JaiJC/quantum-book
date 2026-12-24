@@ -1,0 +1,159 @@
+# One recipe for many algorithms
+
+Search, simulation and solving equations look like different inventions. In this workshop you see that they are the same dance: turn, wait, turn, wait. The turns are fixed by the problem. The waits are up to you, and they decide what the machine calculates.
+
+You need the qubit rotations of Chapter 97 and $\cos$ of multiple angles.
+
+## Derivation 1: repeat a turn
+
+### Hide a number in a turn
+
+Write $x = \cos\theta$ and
+
+$$W = \begin{pmatrix}x&i\sqrt{1-x^2}\\i\sqrt{1-x^2}&x\end{pmatrix} = \begin{pmatrix}\cos\theta&i\sin\theta\\i\sin\theta&\cos\theta\end{pmatrix}$$
+
+### Do it d times
+
+Turns about one axis add up. So the corner entry of $W^d$ is
+
+$$\cos d\theta = T_d(x)$$
+
+### See that it is a polynomial
+
+$$T_2 = 2x^2-1, \qquad T_3 = 4x^3-3x$$
+
+From "use $x$ a few times" you got a polynomial in $x$. These are the Chebyshev polynomials.
+
+> A piano string knows only one tone. By pressing it at the right moments you get a melody.
+
+## Derivation 2: put waits in between
+
+### Take two turns and one wait
+
+Between two $W$ put $\text{diag}(e^{i\phi},e^{-i\phi})$. Multiply out the corner:
+
+$$P(x) = x^2e^{i\phi}-(1-x^2)e^{-i\phi}$$
+
+### Try some waits
+
+- $\phi = 0$: $P = 2x^2-1$. That is $T_2$.
+- $\phi = 90^\circ$: $P = i\left(x^2+1-x^2\right) = i$. It is always 1 in size, whatever $x$ is. The second turn undoes the first.
+
+So by the wait alone you go from a parabola to a constant. With $d$ turns and $d+1$ waits you can make almost every polynomial of degree $d$ that is even or odd and never larger than 1.
+
+@viz twotap Two turns with a wait between. The curve is the chance to come back, for every hidden number x.
+
+## Derivation 3: from a number to a matrix
+
+### Hide a matrix
+
+Let $A$ be a matrix that is not too large. Build a bigger operation that has $A$ in its corner:
+
+$$U = \begin{pmatrix}A&\sqrt{1-A^2}\\\sqrt{1-A^2}&-A\end{pmatrix}$$
+
+(for a symmetric $A$). It is a proper quantum operation, since $U^2 = 1$.
+
+### Take one eigenvector at a time
+
+For an eigenvector with the eigenvalue $\lambda$, everything happens in a plane of two dimensions, with $x = \lambda$. So the same dance with the same waits gives $P(\lambda)$, for *all* eigenvalues at once:
+
+$$A\to P(A)$$
+
+### Choose the polynomial
+
+- close to $\tfrac1x$: solve equations;
+- close to $e^{-ixt}$: follow a system in time;
+- close to a step: keep the low energies and remove the high ones.
+
+## Derivation 4: search is one of them
+
+### Look at the amplitude
+
+In a search the hidden number is the small overlap $x = \sin\theta = \tfrac1{\sqrt N}$. After $k$ rounds the amplitude is $\sin((2k+1)\theta)$. That is, apart from a sign, $T_{2k+1}(x)$.
+
+### Read it
+
+Near zero, $T_d(x)\approx\pm d\,x$ for odd $d$. No polynomial of degree $d$ that stays below 1 can be much steeper. So $d\approx\sqrt N$ is needed. The limit of Grover's search is a fact about polynomials.
+
+? Who finds the right waits? || An ordinary computer does, beforehand. For a given polynomial there are fast and stable methods for thousands of waits.
+
+## Problems
+
+@problem warm Five times
+What is $T_5(0.5)$? Use $x = \cos60^\circ$.
+@answer $T_5 =$ | 0.5 | 0.005 |
+@verify cos(5*PI/3)
+@hint
+$\cos300^\circ$.
+@solution
+$0.5$.
+@plain
+You did not need the polynomial itself, $16x^5-20x^3+5x$. The angle does the work.
+
+@problem warm Twice
+What is $T_2(0.6)$?
+@answer $T_2 =$ | -0.28 | 0.003 |
+@verify 2*0.36-1
+@hint
+$2x^2-1$.
+@solution
+$0.72-1 = -0.28$.
+@plain
+Negative values are fine. They are amplitudes, not chances.
+
+@problem core A wait in the middle
+Two turns with the wait $\phi = 45^\circ$ and $x^2 = \tfrac12$. What is $|P|^2$?
+@answer chance | 0.5 | 0.005 |
+@verify sin(PI/4)**2
+@hint
+$P = \tfrac12\left(e^{i\phi}-e^{-i\phi}\right) = i\sin\phi$.
+@solution
+$\sin^245^\circ = 0.5$.
+@plain
+Without the wait it would be 0, with 90° it would be 1. You steer the answer without knowing $x$.
+
+@problem core Boost a small overlap
+The hidden number is $x = 0.10$. How many turns $d$ bring the amplitude to 1, $d\,\arcsin x = 90^\circ$?
+@answer $d =$ | 15.7 | 0.1 |
+@verify PI/2/asin(0.1)
+@hint
+$\arcsin0.10 = 5.739^\circ$.
+@solution
+$90/5.739 = 15.7$. In practice you take 15, which gives 0.998 in amplitude.
+@plain
+That is 7 Grover rounds. The same number came out in Chapter 115.
+
+@problem core Fit a matrix in
+$A = 0.5\,X+0.3\,Z$ is built as a sum of two gates. Then the corner holds $A/\alpha$ with $\alpha = 0.5+0.3$. What is the largest eigenvalue of $A/\alpha$?
+@answer eigenvalue | 0.729 | 0.003 |
+@verify sqrt(0.34)/0.8
+@hint
+The eigenvalues of $A$ are $\pm\sqrt{0.25+0.09}$.
+@solution
+$0.5831/0.8 = 0.729$.
+@plain
+You lose a bit of size, and later you pay for it with more turns. A tight packing saves gates.
+
+@problem core Solve equations
+To invert a matrix with the condition number $\kappa$ to the accuracy $\varepsilon$ takes a degree of about $\kappa\ln\dfrac\kappa\varepsilon$. How large is that for $\kappa = 100$ and $\varepsilon = 0.01$?
+@answer degree | 921 | 3 |
+@verify 100*log(1e4)
+@hint
+$\ln10^4 = 9.210$.
+@solution
+$100\times9.210 = 921$.
+@plain
+A hundred times better accuracy adds only half as much again. The condition number is what hurts.
+
+@problem stretch Remove what you do not want
+Outside of $[-1,1]$ Chebyshev polynomials shoot up: $T_d(x) = \cosh(d\,\text{arcosh}\,x)$. What is $T_{10}(1.1)$?
+@answer $T_{10} =$ | 42.2 | 0.3 |
+@verify Math.cosh(10*Math.acosh(1.1))
+@hint
+$\text{arcosh}\,1.1 = 0.44357$.
+@solution
+$\cosh4.4357 = 42.2$.
+@plain
+So put all the unwanted energies between $-1$ and 1, and the wanted one just outside. After ten turns it stands out forty times. Divide by this number to stay below 1, and you have a filter for the ground state.
+
+@sources G. H. Low and I. L. Chuang, Phys. Rev. Lett. 118, 010501 (2017). A. Gilyén, Y. Su, G. H. Low and N. Wiebe, Proc. 51st ACM STOC, 193 (2019). J. M. Martyn et al., PRX Quantum 2, 040203 (2021).

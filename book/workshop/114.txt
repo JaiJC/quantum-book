@@ -1,0 +1,154 @@
+# Factor a number with a clock
+
+$21 = 3\times7$. Easy. But for a number with 600 digits nobody knows a fast way. Shor turned this problem into finding a rhythm, and rhythms are what quantum computers hear. In this workshop you factor 21 completely by hand, including the part that the quantum computer would do.
+
+You need remainders ("mod"), the greatest common divisor and Chapters 112 and 113.
+
+## Derivation 1: a rhythm gives the factors
+
+### Take powers
+
+Take $N = 21$ and $a = 2$. The remainders of $2^x$ are
+
+$$1,\,2,\,4,\,8,\,16,\,11,\,1,\,2,\,4,\ldots$$
+
+They repeat with the period $r = 6$. So $2^6-1$ can be divided by 21.
+
+### Split it
+
+$$2^6-1 = (2^3-1)(2^3+1) = 7\times9$$
+
+21 divides the product, but none of the two factors. So each must share a part with 21:
+
+$$\gcd(7,21) = 7, \qquad \gcd(9,21) = 3$$
+
+### See when it fails
+
+If $r$ is odd, you cannot split. If $a^{r/2}$ is $-1$ (mod $N$), then one factor contains all of $N$. Then try another $a$. For an odd $N$ with at least two different prime factors, at least half of all $a$ work. That is quoted.
+
+@viz period The remainders of the powers for N = 21. Try different bases and look for the rhythm.
+
+## Derivation 2: where the quantum computer comes in
+
+### Choose the clock
+
+$U$ multiplies by $a$: $U|y\rangle = |ay\bmod N\rangle$. After $r$ steps you are back, so $U^r = 1$ on these states. Its phases must be
+
+$$\varphi = \frac kr, \qquad k = 0,1,\ldots,r-1$$
+
+### Do without the right state
+
+You do not know the states with these phases. But the simple state $|1\rangle$ is the equal mix of all of them:
+
+$$|1\rangle = \frac1{\sqrt r}\sum_k|u_k\rangle$$
+
+(The phases of the others cancel, as in any full circle.) So phase estimation gives $k/r$ for a random $k$.
+
+### Use the shortcut
+
+$U^{2^j}$ multiplies by $a^{2^j}$. This number you get by squaring $j$ times. So the clock's fast hands cost no more than the slow ones.
+
+## Derivation 3: from a reading to the period
+
+### Take a reading
+
+With 9 counting qubits you read $427$ out of $512$. So $\varphi\approx0.8340$. Which simple fraction is this?
+
+### Turn it over, again and again
+
+$$\frac{512}{427} = 1+\frac{85}{427}, \qquad \frac{427}{85} = 5+\frac2{85}$$
+
+The rest is tiny, so leave it out:
+
+$$\varphi\approx\frac1{1+\frac15} = \frac56$$
+
+The bottom is $r = 6$.
+
+### Know the danger
+
+If $k$ and $r$ share a factor, as in $\tfrac26 = \tfrac13$, you read a smaller number. You notice it, because $2^3\neq1$, and you run again.
+
+> You hear only one tone of a chord, and guess the rhythm of the drummer from it. If you are unlucky it is an overtone, and you listen once more.
+
+? Why does it not help to try $x = 1,2,3,\ldots$ until the rhythm repeats? || For large $N$ the period is about as large as $N$ itself. For a 600-digit number, not even the age of the universe would be enough. The quantum computer needs a few thousand multiplications.
+
+## Problems
+
+@problem warm Find the rhythm
+What is the period of $2^x$ mod 35?
+@answer $r =$ | 12 | 0.1 |
+@verify (()=>{let y=2,r=1;while(y!=1){y=y*2%35;r++}return r})()
+@hint
+2, 4, 8, 16, 32, 29, 23, …
+@solution
+Go on: 11, 22, 9, 18, 1. That is the twelfth.
+@plain
+For 35 you need twelve steps. For a real key you would need more steps than there are atoms.
+
+@problem warm Now factor it
+$2^6 = 64$, which is 29 mod 35. What is the larger of $\gcd(28,35)$ and $\gcd(30,35)$?
+@answer factor | 7 | 0.05 |
+@verify 7
+@hint
+$28 = 4\times7$ and $30 = 6\times5$.
+@solution
+7 and 5. And $5\times7 = 35$.
+@plain
+Finding common divisors is easy even for huge numbers. Euclid knew how, 2,300 years ago.
+
+@problem core Read the fraction
+You read 171 out of 256, and you know that $r<15$. What is $r$?
+@answer $r =$ | 3 | 0.05 |
+@verify 3
+@hint
+$\dfrac{256}{171} = 1+\dfrac{85}{171}$ and $\dfrac{171}{85} = 2+\dfrac1{85}$.
+@solution
+$\dfrac1{1+\frac12} = \dfrac23$. So $r = 3$, or a multiple of it.
+@plain
+Check it with the numbers. If $a^3$ is not 1, try 6, 9 and 12.
+
+@problem core Unlucky readings
+For $r = 12$, what is the chance that a random $k$ from 0 to 11 shares no factor with 12?
+@answer chance | 0.333 | 0.003 |
+@verify 4/12
+@hint
+Only 1, 5, 7 and 11.
+@solution
+$\tfrac4{12} = 0.333$.
+@plain
+Two of three readings show only a part of the period. But two different readings together usually give all of it.
+
+@problem core How many hands?
+To read the period of a 2048-bit number safely, you need about twice as many counting bits as the number has. How many controlled multiplications is that?
+@answer steps | 4096 | 1 |
+@verify 2*2048
+@hint
+One for each counting bit.
+@solution
+$2\times2048 = 4096$.
+@plain
+Each multiplies numbers of 600 digits, which takes millions of gates. That makes billions in total, and almost no error is allowed.
+
+@problem core Two lucky steps
+At least half of all $a$ work. How many different $a$ must you try at most to succeed with 99.9%?
+@answer tries | 10 | 0.1 |
+@verify Math.ceil(log(1000)/log(2))
+@hint
+$2^{-n}<0.001$.
+@solution
+$n>9.97$, so 10.
+@plain
+Usually one or two are enough.
+
+@problem stretch The classical way
+The best classical method needs very roughly $e^{1.923\,(\ln N)^{1/3}(\ln\ln N)^{2/3}}$ steps. What is the power of ten for a 2048-bit number?
+@answer power of ten | 35.2 | 0.2 |
+@verify 1.923*(2048*log(2))**(1/3)*log(2048*log(2))**(2/3)/log(10)
+@hint
+$\ln N = 1419.6$ and $\ln\ln N = 7.258$.
+@solution
+$1.923\times11.239\times3.749 = 81.0$, and $81.0/2.3026 = 35.2$.
+@plain
+$10^{35}$ steps. A billion computers with a billion steps per second would need billions of years. That is what protects your bank account, for now.
+
+@sources P. W. Shor, SIAM J. Comput. 26, 1484 (1997). M. A. Nielsen and I. L. Chuang, §5.3 and appendix 4. C. Gidney and M. Ekerå, Quantum 5, 433 (2021). A. K. Lenstra and H. W. Lenstra (eds.), The Development of the Number Field Sieve (1993).

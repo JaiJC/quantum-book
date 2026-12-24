@@ -161,4 +161,86 @@ ok("109 CNOT", near(np.einsum('cCx,xtT->CTct',dot(3,0,0),red).reshape(4,4), CX/m
 tw = np.einsum('axy,xyb->ab',dot(3,0,0),red); ok("109 two wires fall away", near(tw, np.outer(dot(1,0,0),dot(1,0,1))/2))
 u = rv(2); ok("109 straight wire", near(np.einsum('ab,a,bc->c',np.eye(2)/math.sqrt(2),u,np.eye(2)/math.sqrt(2)), u/2))
 ok("109 Toffoli phases", all((x_+y_+z_+(x_^y_^z_)-(x_^y_)-(y_^z_)-(x_^z_)) == 4*x_*y_*z_ for x_,y_,z_ in itertools.product((0,1),repeat=3)))
+# 110, 111
+def Hn(n):
+    M = np.ones((1,1))
+    for _ in range(n): M = np.kron(M,H.real)
+    return M
+for m_ in (0,2,8,13): sgn = np.ones(16); sgn[rng.choice(16,m_,replace=False)] = -1; ok("110 zeros with %d yes"%m_, near((Hn(4)@(sgn/4))[0]**2, (1-m_/8)**2))
+ok("110 hidden word", all(near((Hn(4)@np.array([(-1)**bin(x_&s_).count("1") for x_ in range(16)])/4)[s_],1) for s_ in range(16)))
+s_ = 11; x0 = 6; v_ = np.zeros(16); v_[[x0,x0^s_]] = 1/math.sqrt(2); p_ = (Hn(4)@v_)**2; ok("111 only even clues", all((p_[y_] > 1e-12) == (bin(y_&s_).count("1")%2==0) for y_ in range(16)) and near(p_.max(), 1/8))
+def runs():
+    span, k_ = {0}, 0
+    while len(span) < 8:
+        y_ = int(rng.integers(8)); k_ += 1
+        if y_ not in span: span |= {a_^y_ for a_ in span}
+    return k_
+ok("111 average runs", near(np.mean([runs() for _ in range(40000)]), 4.476, .04))
+# 112, 113
+F_ = lambda N: np.exp(2j*math.pi*np.outer(np.arange(N),np.arange(N))/N)/math.sqrt(N)
+def qft(n):
+    M = np.eye(2**n,dtype=complex); g_ = 0
+    for q_ in range(n):
+        M = np.kron(np.kron(np.eye(2**q_),H),np.eye(2**(n-q_-1)))@M; g_ += 1
+        for c_ in range(q_+1,n): M = np.diag([np.exp(1j*math.pi/2**(c_-q_)) if (i>>(n-1-q_))&1 and (i>>(n-1-c_))&1 else 1 for i in range(2**n)])@M; g_ += 1
+    return M[[int(format(i,"0%db"%n)[::-1],2) for i in range(2**n)]], g_
+M,g_ = qft(5); ok("112 circuit and gate count", near(M,F_(32)) and g_ == 15)
+v_ = np.zeros(64); v_[::5] = 1/math.sqrt(13); ok("112 blurred peak", near(abs(F_(64)@v_)[13]**2, .17715, 1e-4))
+v1 = np.zeros(64); v1[1::4] = .25; v0 = np.zeros(64); v0[::4] = .25; ok("112 the start does not matter", near(abs(F_(64)@v1),abs(F_(64)@v0)))
+pe = lambda phi,t_: abs(F_(2**t_).conj().T@np.exp(2j*math.pi*phi*np.arange(2**t_))/math.sqrt(2**t_))**2; ok("113 off the mark", near(pe(.2,3)[2], .5773, 5e-4) and near(pe(.625,3)[5],1) and all(pe(a_,7).max() >= 4/math.pi**2 for a_ in rng.random(300)))
+# 114
+U21 = np.zeros((21,21)); 
+for y_ in range(21): U21[2*y_%21,y_] = 1
+e1_ = np.zeros(21); e1_[1] = 1; tot = 0; ph = np.exp(2j*math.pi/6); orb = [pow(2,j,21) for j in range(6)]; us = []
+for k_ in range(6): u = np.zeros(21,complex); u[orb] = [ph**(-j*k_)/math.sqrt(6) for j in range(6)]; us.append(u); tot += near(U21@u, ph**k_*u)
+ok("114 the clock and its states", tot == 6 and near(sum(us)/math.sqrt(6), e1_))
+from fractions import Fraction as Fr; ok("114 fractions", Fr(427,512).limit_denominator(20)==Fr(5,6) and Fr(171,256).limit_denominator(14)==Fr(2,3))
+pr = sum(pe(k_/6,9) for k_ in range(6))/6; ok("114 427 is a likely reading", pr[427] == max(pr[420:434]) and pr[427] > .1)
+def ordr(a_,N_):
+    y_,r_ = a_%N_,1
+    while y_ != 1: y_ = y_*a_%N_; r_ += 1
+    return r_
+half = True
+for N_ in (15,21,35,33,91,105):
+    cs = [a_ for a_ in range(2,N_) if math.gcd(a_,N_)==1]; good = sum(ordr(a_,N_)%2==0 and pow(a_,ordr(a_,N_)//2,N_)!=N_-1 for a_ in cs); half = half and good >= len(cs)/2
+ok("114 at least half of all bases work", half); ok("114 mod 35", ordr(2,35)==12 and {math.gcd(28,35),math.gcd(30,35)}=={5,7})
+# 115, 116
+def gro(N_,k_,M_=1):
+    v_ = np.ones(N_)/math.sqrt(N_)
+    for _ in range(k_): v_[:M_] *= -1; v_ = 2*v_.mean()-v_
+    return (v_[:M_]**2).sum()
+ok("115 turn", all(near(gro(N_,k_), math.sin((2*k_+1)*math.asin(1/math.sqrt(N_)))**2) for N_ in (4,8,50) for k_ in (1,2,3)) and near(gro(4,1),1) and near(gro(8,3),.33,.005) and gro(10**6,1570) < 1e-5)
+ok("116 share after one round", near(gro(5,1), .968))
+# 117
+def walk(T_):
+    w_ = np.zeros((2,2*T_+3),complex); w_[0,T_+1] = 1
+    for _ in range(T_): c_ = H@w_; w_ = np.stack([np.roll(c_[0],-1),np.roll(c_[1],1)])
+    return (abs(w_)**2).sum(0)
+w3 = walk(3); ok("117 three steps", near(w3[[1,3,5,7]], [1/8,5/8,1/8,1/8]))
+w1k = walk(1000); xs = np.arange(-1001,1002); ok("117 spread", near(math.sqrt((w1k*xs**2).sum()), 1000*math.sqrt(1-1/math.sqrt(2)), 3) and w1k[abs(xs) > 730].sum() < 1e-3)
+om = lambda k_: math.asin(math.sin(k_)/math.sqrt(2)); ok("117 wave condition and speed", all(np.min(abs(np.linalg.eigvals(np.diag([np.exp(1j*k_),np.exp(-1j*k_)])@H)-s_*np.exp(1j*s_*om(k_)))) < 1e-9 for k_ in (.3,1.,2.) for s_ in (1,-1)) and near((om(1.0472+1e-6)-om(1.0472-1e-6))/2e-6, .4472, 1e-3))
+def glued(d_):
+    L = 2**(d_+1)-1; A_ = np.zeros((2*L,2*L))
+    for o in (0,L):
+        for i in range(2**d_-1): 
+            for c_ in (2*i+1,2*i+2): A_[o+i,o+c_] = A_[o+c_,o+i] = 1
+    a_ = list(range(2**d_-1,L)); b_ = [L+int(q_) for q_ in rng.permutation(a_)]; 
+    for j in range(len(a_)): 
+        for q_ in (b_[j],b_[(j+1)%len(b_)]): A_[a_[j],q_] = A_[q_,a_[j]] = 1
+    return A_, [[i for i in range(2**l-1,2**(l+1)-1)] for l in range(d_+1)]+[[L+i for i in range(2**l-1,2**(l+1)-1)] for l in range(d_,-1,-1)]
+A_,ly = glued(5); st = np.array([[1/math.sqrt(len(l)) if i in l else 0 for i in range(len(A_))] for l in map(set,ly)]); red_ = st@A_@st.T; want = np.zeros((12,12))
+for i in range(11): want[i,i+1] = want[i+1,i] = 2 if i == 5 else math.sqrt(2)
+ok("117 the maze is a line", near(red_, want) and near(A_@st.T, st.T@red_) and len(A_) == 2*(2**6-1))
+# 118
+def ex(M_): w_,V_ = np.linalg.eigh(M_); return V_@np.diag(np.exp(-1j*w_))@V_.conj().T
+nrm = lambda M_: np.linalg.norm(M_,2)
+ok("118 one simple step", near(nrm(ex(.1*(X+Z))-ex(.1*X)@ex(.1*Z)), .00998, 1e-5) and near(nrm(cm(X,Z)),2))
+er = lambda r_,sy: nrm(ex(X+Z)-np.linalg.matrix_power((ex(X/2/r_)@ex(Z/r_)@ex(X/2/r_)) if sy else ex(X/r_)@ex(Z/r_),r_)); ok("118 orders", near(er(100,0)/er(200,0),2,.02) and near(er(100,1)/er(200,1),4,.02) and er(710,0) < 1e-3 < er(690,0))
+# 119
+Wx = lambda x_: np.array([[x_,1j*math.sqrt(1-x_*x_)],[1j*math.sqrt(1-x_*x_),x_]]); ok("119 repeated turn", near(np.linalg.matrix_power(Wx(.3),5)[0,0], math.cos(5*math.acos(.3))))
+for f_ in (0,.7,math.pi/2): ok("119 one wait %.2f"%f_, near((Wx(.3)@np.diag([np.exp(1j*f_),np.exp(-1j*f_)])@Wx(.3))[0,0], .09*np.exp(1j*f_)-.91*np.exp(-1j*f_)))
+Am = np.array([[.3,.2],[.2,-.4]]); w_,V_ = np.linalg.eigh(np.eye(2)-Am@Am); C_ = V_@np.diag(np.sqrt(w_))@V_.T; Ub = np.block([[Am,C_],[C_,-Am]]); ok("119 matrix in the corner", near(Ub@Ub,np.eye(4))); zz = np.diag([1,1,-1,-1]); ok("119 polynomial of a matrix", near((Ub@zz@Ub)[:2,:2], 2*Am@Am-np.eye(2)))
+ok("119 fifteen turns", near(math.sin(15*math.asin(.1)), .998, 1e-3))
+# 120
+Ae = np.array([[1.5,.5],[.5,1.5]]); ok("120 example", near(np.linalg.solve(Ae,[1,0]),[.75,-.25]) and near(np.linalg.eigvalsh(Ae),[1,2])); K1d = 2*np.eye(100)-np.eye(100,k=1)-np.eye(100,k=-1); ok("120 chain of points", near(np.linalg.cond(K1d), 1/math.tan(math.pi/202)**2, 1e-4))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

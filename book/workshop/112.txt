@@ -1,0 +1,154 @@
+# Hearing the period
+
+Tap a steady rhythm in a big hall, and some tones come back loud while others vanish. The quantum Fourier transform does this with amplitudes. In this workshop you build it from two kinds of gates and see why a rhythm becomes a few sharp peaks.
+
+You need complex phases and sums like $1+q+q^2+\dots$
+
+## Derivation 1: the whole transform falls into single qubits
+
+### Write down the goal
+
+For $N = 2^n$,
+
+$$|j\rangle\to\frac1{\sqrt N}\sum_ke^{2\pi ijk/N}|k\rangle$$
+
+### Write k in bits
+
+Take $n = 3$ and $k = 4k_1+2k_2+k_3$. The exponential of a sum is a product:
+
+$$e^{2\pi ij\frac{k_1}2}\;e^{2\pi ij\frac{k_2}4}\;e^{2\pi ij\frac{k_3}8}$$
+
+### Sort by qubits
+
+So the result is a product of three separate qubits:
+
+$$\left(|0\rangle+e^{2\pi ij/2}|1\rangle\right)\left(|0\rangle+e^{2\pi ij/4}|1\rangle\right)\left(|0\rangle+e^{2\pi ij/8}|1\rangle\right)$$
+
+### Read off the gates
+
+The first depends only on the last bit of $j$: a Hadamard. The second needs one more bit: a Hadamard and one controlled turn by 90°. The third needs two turns, 90° and 45°. For $n$ qubits that makes
+
+$$1+2+\dots+n = \tfrac12n(n+1)$$
+
+> The hands of a clock. The first qubit turns half a round for each step of $j$, the next a quarter, the next an eighth.
+
+## Derivation 2: a rhythm makes peaks
+
+### Take a rhythm
+
+Amplitudes only at $x_0,\,x_0+r,\,x_0+2r,\ldots$, with $M$ of them. The amplitude at $k$ is
+
+$$\frac{e^{2\pi ix_0k/N}}{\sqrt{MN}}\sum_{m=0}^{M-1}\left(e^{2\pi irk/N}\right)^m$$
+
+### Look at the sum
+
+If $rk/N$ is a whole number, all $M$ terms are 1. They add up fully. Otherwise they point in all directions and nearly cancel. So the peaks are at
+
+$$k = 0,\ \frac Nr,\ \frac{2N}r,\ \ldots$$
+
+### See what became of the start
+
+$x_0$ appears only in the phase in front. In the chance it drops out. So you learn the rhythm even if you do not know where it began.
+
+@viz qftpeaks Choose the period of the rhythm. If it does not divide 64, the peaks get a little wider but stay in place.
+
+> A swing goes high if you push at the right moments. When you *began* pushing does not matter.
+
+## Derivation 3: leave out what is too small
+
+### Look at the smallest turns
+
+A turn between qubits that are $d$ places apart has the angle $\pi/2^d$. For 20 qubits the smallest is six millionths of a radian. No machine can do this accurately.
+
+### Add up what you lose
+
+Each left-out turn changes the state by at most its angle. If you drop all with $d>b$, there are fewer than $n$ of them for each $d$:
+
+$$\text{error}\le n\left(\frac\pi{2^{b+1}}+\frac\pi{2^{b+2}}+\dots\right) < \frac{n\pi}{2^b}$$
+
+### Read it
+
+With $b$ a little above $\log_2n$ the error is small. So $n\log n$ gates are enough in place of $n^2$.
+
+? Is this a faster way to do Fourier transforms of data? || No. The result sits in the amplitudes, and you cannot read them all. You get one $k$ per run. It is good only if a few such $k$ tell you what you want, as with a period.
+
+## Problems
+
+@problem warm Count the gates
+How many Hadamards and controlled turns does the transform on 20 qubits need?
+@answer gates | 210 | 0.5 |
+@verify 20*21/2
+@hint
+$\tfrac12n(n+1)$.
+@solution
+$\tfrac12\times20\times21 = 210$.
+@plain
+Two hundred gates act on a million amplitudes.
+
+@problem warm Where are the peaks?
+A register has $N = 2048$ and the rhythm is $r = 16$. How far apart are the peaks?
+@answer distance | 128 | 0.5 |
+@verify 2048/16
+@hint
+$N/r$.
+@solution
+$128$.
+@plain
+A fast rhythm has peaks far apart, a slow one close together. That is Fourier's old rule.
+
+@problem core One phase
+For $N = 16$, which phase does the term from $j = 3$ to $k = 5$ carry, in degrees?
+@answer phase | 337.5 | 0.5 | °
+@verify 360*15/16
+@hint
+$360^\circ\times\dfrac{jk}N$.
+@solution
+$360^\circ\times\tfrac{15}{16} = 337.5^\circ$.
+@plain
+All entries of the transform have the same size. Only their directions differ.
+
+@problem core A tiny turn
+What is the smallest turn in the full transform on 20 qubits, $\pi/2^{19}$, in units of $10^{-6}$ rad?
+@answer angle | 5.99 | 0.03 | ×10⁻⁶ rad
+@verify PI/2**19*1e6
+@hint
+$2^{19} = 524{,}288$.
+@solution
+$3.1416/524{,}288 = 5.99\times10^{-6}$.
+@plain
+Leaving it out is better than doing it badly.
+
+@problem core How many turns to keep?
+For $n = 1000$ qubits you want an error below 0.01. Which $b$ does the bound $\dfrac{n\pi}{2^b}$ ask for?
+@answer $b =$ | 19 | 0.1 |
+@verify Math.ceil(log(1000*PI/0.01)/log(2))
+@hint
+$2^b>3.14\times10^5$.
+@solution
+$\log_2(314{,}159) = 18.3$, so $b = 19$.
+@plain
+Nineteen turns per qubit in place of up to 999. The transform is then the cheapest part of Shor's algorithm.
+
+@problem core Against the classical way
+The fast classical transform of $2^{30}$ numbers takes about $N\log_2N$ steps. How many, in units of $10^{10}$?
+@answer steps | 3.22 | 0.02 | ×10¹⁰
+@verify 2**30*30/1e10
+@hint
+$1.074\times10^9\times30$.
+@solution
+$3.22\times10^{10}$. The quantum circuit has 465 gates.
+@plain
+But the classical computer hands you a billion numbers, and the quantum one hands you a single one.
+
+@problem stretch A blurred peak
+$N = 64$ and $r = 5$: there are 13 taps, at 0, 5, …, 60. What is the chance to read $k = 13$?
+@answer chance | 0.177 | 0.003 |
+@verify sin(PI*65*13/64)**2/(sin(PI*65/64)**2*13*64)
+@hint
+$\dfrac1{MN}\left(\dfrac{\sin(\pi rkM/N)}{\sin(\pi rk/N)}\right)^2$ with $M = 13$.
+@solution
+$\sin^2(\pi\times13.203) = 0.355$ and $\sin^2(\pi\times1.0156) = 0.002407$. So $\dfrac{0.355}{832\times0.002407} = 0.177$.
+@plain
+The true place is 12.8, and with sharp peaks each would get 0.20. Most of the chance still sits on the nearest whole number.
+
+@sources D. Coppersmith, arXiv:quant-ph/0201067 (1994). M. A. Nielsen and I. L. Chuang, §5.1. R. de Wolf, Quantum Computing: Lecture Notes.

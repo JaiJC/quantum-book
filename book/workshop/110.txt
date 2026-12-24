@@ -1,0 +1,160 @@
+# Ask once, about everything
+
+You may ask a sealed box only yes-or-no questions, one input at a time. A quantum computer can put one question that touches all inputs together. But it gets back only one short answer. In this workshop you find out which questions fit into that one answer.
+
+You need phase kickback (Chapter 98) and the Hadamard gate.
+
+## Derivation 1: turn answers into signs
+
+### Ask with all inputs
+
+Put $n$ qubits into the equal mix of all $N = 2^n$ inputs. By kickback, one question gives each input a sign:
+
+$$\frac1{\sqrt N}\sum_x|x\rangle\to\frac1{\sqrt N}\sum_x(-1)^{f(x)}|x\rangle$$
+
+### Look with Hadamards
+
+The last row of Hadamards turns the equal mix back into $|00\ldots0\rangle$. So the amplitude to find all zeros is the overlap with the equal mix:
+
+$$\frac1N\sum_x(-1)^{f(x)}$$
+
+It is the *average of the signs*.
+
+### Read it
+
+If all signs are equal, the average is $\pm1$: you always read zeros. If half are plus and half minus, it is 0: you never do. If $m$ of the $N$ answers are 1,
+
+$$P(00\ldots0) = \left(1-\frac{2m}N\right)^2$$
+
+@viz signs Choose how many of the 16 answers are "yes". The chance to read all zeros is the square of the average sign.
+
+> A stadium where everybody holds up a white or a black card. One photograph from far away shows only the average grey, but it shows it at once.
+
+## Derivation 2: read a hidden word at one glance
+
+### Take a special box
+
+$f(x) = s\cdot x$ adds up (even or odd) the bits of $x$ that are marked by a hidden word $s$.
+
+### Split it into single qubits
+
+The sign is a product: $(-1)^{s_1x_1}(-1)^{s_2x_2}\cdots$ So each qubit is on its own:
+
+$$\frac{|0\rangle+(-1)^{s_i}|1\rangle}{\sqrt2}$$
+
+This is $|+\rangle$ for $s_i = 0$ and $|-\rangle$ for $s_i = 1$.
+
+### Look
+
+One Hadamard on each qubit turns this into $|s_i\rangle$. So you read the whole word after one question.
+
+### Compare
+
+A classical question has a yes-or-no answer. That is at most one bit. The word has $n$ bits, so you need at least $n$ questions, guessing or not.
+
+## Derivation 3: be fair to the classical side
+
+### Allow small mistakes
+
+For the "all equal or half and half" box, ask $k$ random inputs. If all answers are equal, say "all equal". For a half-and-half box this happens by accident with the chance
+
+$$2\times\left(\tfrac12\right)^k = 2^{1-k}$$
+
+### Conclude
+
+Twenty-one questions, and the risk is one in a million, for a box of any size. The quantum advantage is huge only if not even the smallest risk is allowed.
+
+## Derivation 4: two at a time, and no more
+
+### Find the parity of two bits
+
+For one input bit, one question tells whether $f(0)$ and $f(1)$ are equal. That is one question instead of two.
+
+### Go on to N bits
+
+To know if the total number of "yes" is even or odd, group the $N$ inputs into pairs. That takes $N/2$ questions. It has been proved that nothing does better.
+
+So a quantum computer cannot swallow every question at one go. For this one it gains only a factor of 2.
+
+? Does the quantum computer calculate $f$ for all inputs at once? || In a way, yes, but you can read only one answer. The art lies in making all these values interfere so that the one answer is about the whole.
+
+## Problems
+
+@problem warm To be completely sure
+A box has 20 input bits. How many questions does a classical computer need in the worst case, to be completely sure?
+@answer questions | 524289 | 1 |
+@verify 2**19+1
+@hint
+One more than half of all inputs.
+@solution
+$2^{19}+1 = 524{,}289$.
+@plain
+With a risk of one in a million, 21 are enough. The last bit of certainty is what costs so much.
+
+@problem warm A small risk
+What is the risk after 21 random questions, in units of $10^{-6}$?
+@answer risk | 0.954 | 0.005 | ×10⁻⁶
+@verify 2**(-20)*1e6
+@hint
+$2^{1-21}$.
+@solution
+$2^{-20} = 9.54\times10^{-7}$.
+@plain
+Lower than the chance that a cosmic ray flips a bit in your computer meanwhile.
+
+@problem core Neither nor
+A box with 16 inputs breaks the promise: 2 answers are "yes". What is the chance to read all zeros?
+@answer chance | 0.5625 | 0.002 |
+@verify (1-4/16)**2
+@hint
+The average sign is $1-\tfrac4{16}$.
+@solution
+$0.75^2 = 0.5625$.
+@plain
+Without the promise, one look is not a proof. The algorithm is only as good as what you know in advance.
+
+@problem core Ask too few
+A hidden word has 10 bits. You have asked 7 good classical questions. With what chance do you guess the word?
+@answer chance | 0.125 | 0.001 |
+@verify 2**(-3)
+@hint
+Three bits are still open.
+@solution
+$2^{-3} = 0.125$.
+@plain
+Each question halves the number of words that are left. None can do more.
+
+@problem core On a real machine
+Each of 50 qubits shows its bit correctly in 99% of cases. What is the chance to read the whole hidden word without a mistake?
+@answer chance | 0.605 | 0.003 |
+@verify 0.99**50
+@hint
+$0.99^{50}$.
+@solution
+$0.605$.
+@plain
+Run it a few times and take the majority for each bit. This algorithm forgives errors, so it is used to test new machines.
+
+@problem core Even or odd
+How many quantum questions do you need for the parity of 1,000 bits?
+@answer questions | 500 | 1 |
+@verify 1000/2
+@hint
+Two at a time.
+@solution
+$500$.
+@plain
+Finding one marked bit among 1,000 takes about 25 questions. Whether it is a big gain depends entirely on what you want to know.
+
+@problem stretch How fast do you notice?
+A box with $N$ inputs has a quarter of its answers "yes". After how many runs have you read something other than zeros at least once with a chance above 99.9%?
+@answer runs | 5 | 0.1 |
+@verify Math.ceil(log(0.001)/log(0.25))
+@hint
+Each run gives zeros with the chance $\left(1-\tfrac12\right)^2 = \tfrac14$.
+@solution
+$\left(\tfrac14\right)^n<0.001$ gives $n>4.98$, so 5.
+@plain
+The size of the box does not matter. Averages are what this machine sees best.
+
+@sources D. Deutsch and R. Jozsa, Proc. R. Soc. A 439, 553 (1992). E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). For the parity bound: R. Beals et al., J. ACM 48, 778 (2001); E. Farhi et al., Phys. Rev. Lett. 81, 5442 (1998).
