@@ -1,0 +1,158 @@
+# Is the bump real?
+
+Flip a coin ten times and get eight heads. Is the coin unfair? Now let a thousand people flip coins and look only at the best result. The second question is very different from the first. Most false discoveries come from mixing them up.
+
+You need the bell curve (Chapter 10) and logarithms.
+
+## Derivation 1: signal over noise
+
+### Know the natural scatter
+
+If you expect $b$ events, the count varies by about $\sqrt b$. This is the Poisson law.
+
+### Compare
+
+An extra $s$ is significant if it is large compared with that:
+
+$$Z\approx\frac{s}{\sqrt b}$$
+
+### Take more data
+
+With $k$ times as much data both $s$ and $b$ grow by $k$. So $Z$ grows by $\sqrt k$. For twice the significance you need four times the data.
+
+> To hear a whisper at a party you can listen longer. But the noise also adds up, and so patience pays only as its square root.
+
+## Derivation 2: a better formula for few events
+
+### Compare two stories
+
+Story one: only background, $b$ expected. Story two: signal as well, $s+b$ expected. The chance to count $n$ is $\lambda^ne^{-\lambda}/n!$. Take the logarithm of the ratio:
+
+$$\ln\frac{P_2}{P_1} = n\ln\frac{s+b}{b}-s$$
+
+### Put in the typical count
+
+If the signal exists, $n$ is about $s+b$. Wilks' theorem says that twice this logarithm behaves like the square of a bell-curve distance:
+
+$$Z^2 = 2\left[(s+b)\ln\left(1+\frac sb\right)-s\right]$$
+
+### Check it for a small signal
+
+With $\ln(1+x)\approx x-\tfrac12x^2$ you get back $Z^2 = s^2/b$.
+
+## Derivation 3: looking in many places
+
+### One place
+
+The chance that noise alone reaches $Z$ is $p$. For $3\sigma$, $p = 0.00135$.
+
+### N places
+
+The chance that *none* of them reaches it is $(1-p)^N$. So
+
+$$p_\text{global} = 1-(1-p)^N\approx Np$$
+
+@viz lookelse Choose how impressive the bump is and in how many places you looked. The dot shows how often pure noise would do as well.
+
+> Someone wins the lottery every week. It would be odd only if you had named the winner beforehand.
+
+## Derivation 4: what p does not tell you
+
+### Ask the right question
+
+$p$ is the chance of such data *if there is nothing*. You want the chance that there is nothing, *given* such data. For this you need to know how likely the idea was at the start, $\pi$.
+
+### Count cases
+
+Suppose a true effect always shows up. Then
+
+$$P(\text{real}\,|\,\text{bump}) = \frac{\pi}{\pi+(1-\pi)\,p}$$
+
+### Read it
+
+If $\pi$ is much smaller than $p$, the bump is probably noise, however good it looks.
+
+? Why do physicists ask for 5σ and not for 3σ? || Because they look in thousands of places, because small systematic errors are easily missed, and because most new ideas are wrong. Five is a custom and no law of nature.
+
+## Problems
+
+@problem warm A first look
+You expect 400 background events and find 450. What is $s/\sqrt b$?
+@answer $Z =$ | 2.5 | 0.02 |
+@verify 50/20
+@hint
+$s = 50$.
+@solution
+$50/20 = 2.5$.
+@plain
+Interesting, but no reason to call the newspapers.
+
+@problem warm How much longer?
+You have $2.5\sigma$ and want $5\sigma$. How many times as much data do you need in total, if the effect is real?
+@answer factor | 4 | 0.02 |
+@verify (5/2.5)**2
+@hint
+$Z\propto\sqrt{\text{data}}$.
+@solution
+$2^2 = 4$.
+@plain
+The first hint often comes quickly. The proof then takes years.
+
+@problem core Few events
+Eight signal events are expected over a background of 2. What is $Z$ by the better formula?
+@answer $Z =$ | 4.02 | 0.02 |
+@verify sqrt(2*(10*log(5)-8))
+@alt 5.66~That is the simple formula. It fails when b is small.
+@hint
+$10\ln5 = 16.09$.
+@solution
+$\sqrt{2\times(16.09-8)} = \sqrt{16.19} = 4.02$.
+@plain
+The simple formula would say 5.7 and announce a discovery. The better one says: not yet.
+
+@problem core A hundred places
+You scan 100 independent places. What is the chance that pure noise gives a $3\sigma$ bump somewhere?
+@answer chance | 0.126 | 0.002 |
+@verify 1-(1-0.0013499)**100
+@hint
+$1-0.99865^{100}$.
+@solution
+$1-0.8736 = 0.126$.
+@plain
+One time in eight, an impressive bump comes from nothing. Large experiments make hundreds of such scans.
+
+@problem core Nothing seen
+You expect no background and you see zero events. Which signal $s$ would give zero events only 5% of the time?
+@answer $s =$ | 3.00 | 0.01 |
+@verify -log(0.05)
+@hint
+The chance of zero events is $e^{-s}$.
+@solution
+$s = -\ln0.05 = 3.00$.
+@plain
+This "rule of three" also works in medicine. If none of 100 patients has a side effect, the true rate may still be up to about 3%.
+
+@problem core Believe it?
+One in 1,000 ideas of a certain kind is right. One of them now shows a $3\sigma$ effect. How likely is it to be real? Assume that a true effect always shows up.
+@answer chance | 0.426 | 0.004 |
+@verify 0.001/(0.001+0.999*0.0013499)
+@hint
+$\dfrac{0.001}{0.001+0.999\times0.00135}$.
+@solution
+$0.001/0.002349 = 0.426$.
+@plain
+Less than half, although the result looks like "99.9% sure". Surprising claims need stronger proof.
+
+@problem stretch When more data does not help
+A search finds 100 extra events above 1,000. But the background is known only to 5%. The two errors, $\sqrt{1000}$ and $50$, add like the sides of a right triangle. What is the significance?
+@answer $Z =$ | 1.69 | 0.01 |
+@verify 100/sqrt(1000+2500)
+@alt 3.16~You used only the random error.
+@hint
+$\sqrt{1000+50^2} = 59.2$.
+@solution
+$100/59.2 = 1.69$ and not $3.16$. With unlimited data it could reach only $\dfrac{0.10}{0.05} = 2$.
+@plain
+Random errors shrink with patience. Errors in your understanding do not. That is why most of the work in physics goes into the background.
+
+@sources G. Cowan, K. Cranmer, E. Gross and O. Vitells, Eur. Phys. J. C 71, 1554 (2011). E. Gross and O. Vitells, Eur. Phys. J. C 70, 525 (2010). Particle Data Group, review of statistics.

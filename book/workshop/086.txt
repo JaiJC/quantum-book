@@ -1,0 +1,174 @@
+# How to build a very fast race track
+
+To see small things you need high energy (Chapter 65). To reach high energy you must push a particle many times, so you bend its path into a ring. Then two enemies appear: the beam spreads, and it shines its energy away. You will meet both, and see why the largest machines look as they do.
+
+You need the magnetic force and relativity from Chapter 55.
+
+## Derivation 1: the bend
+
+### Balance the force
+
+A charge $e$ in a field $B$ feels $evB$ across its path. Its momentum $p$ turns at the rate $pv/\rho$ on a circle of radius $\rho$. So
+
+$$p = eB\rho$$
+
+This also holds near light speed.
+
+### Use practical units
+
+With $p$ in GeV, $B$ in tesla and $\rho$ in metres:
+
+$$p = 0.2998\,B\rho$$
+
+The number is that of the speed of light, 0.2998 m per nanosecond.
+
+> There are only two ways to more energy in a ring: stronger magnets or a longer tunnel.
+
+## Derivation 2: the light tax
+
+### Start with a slow charge
+
+A charge with acceleration $a$ radiates the power $\dfrac{e^2a^2}{6\pi\epsilon_0c^3}$. This is Larmor's formula.
+
+### Let it move fast
+
+In the frame of the particle, a sideways acceleration is $\gamma^2$ times larger, because time there runs $\gamma$ times more slowly and enters twice. Power itself is the same in both frames. With $a = c^2/\rho$:
+
+$$P = \frac{e^2c\,\gamma^4}{6\pi\epsilon_0\rho^2}$$
+
+### Multiply by the time of one lap
+
+A lap takes $2\pi\rho/c$:
+
+$$U_0 = \frac{e^2\gamma^4}{3\epsilon_0\rho}, \qquad \gamma = \frac{E}{mc^2}$$
+
+### Read it
+
+Twice the energy costs 16 times more. A particle 1,836 times heavier loses $1836^4\approx10^{13}$ times less.
+
+> A car that throws off mud in every bend. Electrons are covered in mud. Protons are nearly clean.
+
+## Derivation 3: two wrong lenses make a right one
+
+### State the problem
+
+A magnet that pulls particles together from left and right pushes them apart up and down. Maxwell's equations leave no choice.
+
+### Try one of each
+
+A lens of strength $1/f$ changes the slope of a ray by $-x/f$. Put a focusing lens, a gap $d$ and a defocusing lens in a row. A ray enters parallel at height $x$:
+
+- After the first lens the slope is $-x/f$.
+- After the gap the height is $x(1-d/f)$, which is smaller.
+- The second lens changes the slope by $+x(1-d/f)/f$.
+
+### Add up
+
+$$-\frac xf+\frac xf\left(1-\frac df\right) = -\frac{x\,d}{f^2}$$
+
+The result is focusing. If you swap the two lenses, you get the same slope.
+
+@viz fodo Rays pass through lenses that focus (amber) and defocus (red) in turn. Make them too strong and the beam is lost.
+
+> The ray is always further from the middle in the good lens than in the bad one. So the good one wins, whichever comes first.
+
+? Why are the magnets not made as strong as possible? || If a lens is too strong, the ray crosses the axis and arrives at the next one further out than before. The swings then grow from lens to lens. The limit is $d = 2f$ for a long row of equal lenses.
+
+## Derivation 4: how many collisions?
+
+### Shoot one particle at a bunch
+
+A bunch has $N$ particles spread over an area. A single particle that crosses it collides with the chance $\sigma N/A$.
+
+### Send a whole bunch
+
+$N$ particles do this, $n_b$ bunches in each lap and $f$ laps per second:
+
+$$\text{rate} = \sigma\,\frac{f\,n_bN^2}{A}$$
+
+### Find the area
+
+For two beams with a bell-shaped profile of width $\sigma_x$ and $\sigma_y$, averaging one profile over the other gives $A = 4\pi\sigma_x\sigma_y$.
+
+## Problems
+
+@problem warm Bend a proton at the LHC
+The magnets have 8.33 T and the bending radius is 2,804 m. What is the momentum, in GeV?
+@answer momentum | 7003 | 20 | GeV
+@verify 0.299792458*8.33*2804
+@hint
+$0.2998\times8.33\times2804$.
+@solution
+$7.00\times10^3$ GeV, or 7 TeV.
+@plain
+The tunnel existed already. So the magnets had to be the strongest that could be built in large numbers.
+
+@problem warm Twice the energy
+An electron ring runs with twice the energy. By what factor does the loss per lap grow?
+@answer factor | 16 | 0.1 |
+@verify 2**4
+@hint
+Fourth power.
+@solution
+$2^4 = 16$.
+@plain
+This law ended the age of ever larger electron rings.
+
+@problem core Why collide head-on?
+A proton with 7,000 GeV hits a proton at rest. How much energy is available for new particles, $\sqrt{2Em_p}$, in GeV?
+@answer energy | 114.6 | 0.5 | GeV
+@verify sqrt(2*7000*0.93827+2*0.93827**2)
+@hint
+$m_p = 0.938$ GeV.
+@solution
+$\sqrt{2\times7000\times0.938} = 114.6$ GeV.
+@plain
+Two such beams against each other give 14,000 GeV. A head-on crash is worth more than a hundred times as much as hitting a parked car.
+
+@problem core The tax for a Higgs factory
+A planned ring has a bending radius of about 10 km. What does an electron of 120 GeV lose per lap, in GeV? Use $U_0 = 88.5\ \text{keV}\times E^4/\rho$, with $E$ in GeV and $\rho$ in m.
+@answer loss | 1.84 | 0.02 | GeV
+@verify 88.5e-6*120**4/1e4
+@hint
+$120^4 = 2.074\times10^8$.
+@solution
+$88.5\times10^{-6}\times2.074\times10^8/10^4 = 1.84$ GeV.
+@plain
+That is 1.5% of its energy in each lap, thousands of times per second. The power for this sets the size of the electricity bill.
+
+@problem core Collisions in the LHC
+Take $f = 11{,}245$ per second, $n_b = 2808$, $N = 1.15\times10^{11}$ and a width of 16.7 µm in both directions. What is the luminosity, in units of $10^{34}\ \text{cm}^{-2}\text{s}^{-1}$?
+@answer luminosity | 1.19 | 0.01 | ×10³⁴
+@verify 11245*2808*1.15e11**2/(4*PI*(16.7e-4)**2)/1e34
+@hint
+The area is
+
+$$\begin{aligned}4\pi\times(16.7\times10^{-4}\ \text{cm})^2&=3.50\times10^{-5}\ \text{cm}^2\end{aligned}$$
+@solution
+$\dfrac{4.18\times10^{29}}{3.50\times10^{-5}} = 1.19\times10^{34}$.
+@plain
+The beams really cross at a small angle, which takes away about 15%. That gives the design value of 1.0.
+
+@problem core The energy in the beam
+How much energy is in one LHC beam with 2,808 bunches of $1.15\times10^{11}$ protons at 7 TeV, in MJ?
+@answer energy | 362 | 2 | MJ
+@verify 2808*1.15e11*7e12*1.602176634e-19/1e6
+@hint
+$3.23\times10^{14}$ protons with $1.12\times10^{-6}$ J each.
+@solution
+$$\begin{aligned}3.23\times10^{14}\times1.1215\times10^{-6}&=3.62\times10^8\ \text{J}\end{aligned}$$
+@plain
+Each proton has only the energy of a flying mosquito. All together have that of a fast train, and it must be steered to within a fraction of a millimetre.
+
+@problem stretch Race against decay
+A muon lives 2.197 µs at rest and has a mass of 0.10566 GeV. How many laps does it manage on average in a ring of 10 km at 5,000 GeV?
+@answer laps | 3117 | 20 |
+@verify 299792458*2.1969811e-6*5000/0.1056583755/1e4
+@hint
+$c\tau = 658.6$ m, stretched by $\gamma = E/m$.
+@solution
+$\gamma = 47{,}300$. The path is $658.6\times47{,}300 = 3.12\times10^7$ m, which is 3,117 laps of $10^4$ m.
+@plain
+A tenth of a second is enough for thousands of chances to collide. That is why people think seriously about a machine whose particles are dying all the time.
+
+@sources E. D. Courant, M. S. Livingston and H. S. Snyder, Phys. Rev. 88, 1190 (1952). LHC Design Report, CERN-2004-003. Particle Data Group, review of accelerator physics.

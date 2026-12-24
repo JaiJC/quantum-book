@@ -203,4 +203,29 @@ Hk = np.array([[0,5.29/2],[5.29/2,0]])*1-0j; Gk = np.array([[1,1],[1,1]])/2/.089
 def prop(t_): w2, V2 = np.linalg.eig(He); return V2@np.diag(np.exp(-1j*w2*t_))@np.linalg.inv(V2)
 ok("84 kaon oscillation", near(abs(prop(.2)[1,0])**2, .25*(math.exp(-.2/.0895)+math.exp(-.2/51.16)-2*math.exp(-.1*(1/.0895+1/51.16))*math.cos(5.29*.2)), 1e-9))
 ok("84 two paths", near(abs(1+.3*np.exp(1j*(.5-.9)))**2-abs(1+.3*np.exp(1j*(.5+.9)))**2, 1.2*math.sin(.5)*math.sin(.9)))
+# 85
+Hm = lambda E_, V_: (lambda U_: U_@np.diag([0,7.5e-5])@U_.T/(2*E_)+np.diag([V_,0]))(np.array([[math.sqrt(.691),math.sqrt(.309)],[-math.sqrt(.309),math.sqrt(.691)]]))
+def pvac(L_, E_): w2, V2 = np.linalg.eigh(Hm(E_, 0)); return abs((V2@np.diag(np.exp(-1j*w2*L_/1.973269804e-7))@V2.T)[0,0])**2
+ok("85 oscillation from the Hamiltonian", near(pvac(52.5e3, 4e6), 1-4*.309*.691*math.sin(1.26693*7.5e-5*52.5/.004)**2, 1e-4)); ok("85 factor 1.267", near(1e3/(4*1.973269804e-7*1e9), 1.267, 1e-4))
+hv = lambda E_: np.linalg.eigh(Hm(E_, 7.632e-12))[1][:,1]; ok("85 heavy state in the core", hv(1e8)[0]**2 > .999 and near(hv(1.8769e6)[0]**2, .5, 1e-3))
+# 86
+cr = lambda f_, n_: np.linalg.matrix_power(np.array([[1,1],[0,1.]])@np.array([[1,0],[1/f_,1]])@np.array([[1,1],[0,1.]])@np.array([[1,0],[-1/f_,1]]), n_)
+ok("86 lens row stable for d < 2f", np.abs(cr(.51,400)).max() < 1e2 and np.abs(cr(.49,400)).max() > 1e6 and near(np.trace(cr(1.3,1)), 2-1/1.69)); xx, ff, dd = symbols("xx ff dd"); ok("86 two lenses", simplify(-xx/ff+xx*(1-dd/ff)/ff+xx*dd/ff**2) == 0 and simplify(xx/ff-xx*(1+dd/ff)/ff+xx*dd/ff**2) == 0)
+qe, e0, cc_ = 1.602176634e-19, 8.8541878128e-12, 299792458.; ok("86 88.5 keV", near(qe/(3*e0)*(1/.51099895e-3)**4/1e3, 88.46, .02))
+ov = np.linspace(-12, 12, 4801); gs = np.exp(-ov**2/2)/math.sqrt(2*math.pi); ok("86 overlap area", near((gs*gs).sum()*(ov[1]-ov[0]), 1/math.sqrt(4*math.pi), 1e-9))
+# 87, 88
+Rr = 100/(.299792458*3.8); ok("87 sagitta", near((Rr-math.sqrt(Rr*Rr-.55**2))*1e3, 1.7231, 1e-3)); ok("87 largest transverse mass", near(max(math.sqrt(2*(40.2*math.sin(t_))**2*2) for t_ in np.linspace(0,math.pi,2001)), 80.4, 1e-4))
+ps3 = .5*math.erfc(3/math.sqrt(2)); mx = np.random.default_rng(3).normal(size=(40000,100)).max(1); ok("88 look elsewhere by simulation", near((mx > 3).mean(), 1-(1-ps3)**100, .008)); po = np.random.default_rng(4).poisson(2, 4000000); ok("88 Poisson scatter", near(po.std(), math.sqrt(2), .003))
+pk = lambda n_, l_: math.exp(-l_)*l_**n_/math.factorial(n_); ok("88 likelihood ratio", near(2*math.log(pk(10,10)/pk(10,2)), 2*(10*math.log(5)-8), 1e-12))
+# 89, 90
+k1 = 70*np.array([1,1,0,0.]); th = math.radians(150); k2 = 60*np.array([1,math.cos(th),math.sin(th),0]); K_ = k1+k2; ok("89 photon pair mass", near(math.sqrt(K_[0]**2-(K_[1:]**2).sum()), 125.2, .01)); E_h = math.hypot(125.2,100)/2; ok("89 Higgs in flight", near(2*E_h*math.cos(math.radians(102.8/2)), 100, .1))
+Yh = Fr(3,5); dirY = 3*(6*Fr(1,36)+3*Fr(4,9)+3*Fr(1,9)+2*Fr(1,4)+1); ok("90 slopes of the Standard Model", Yh*(Fr(2,3)*dirY+Fr(1,3)*2*Fr(1,4)) == Fr(41,10) and -Fr(22,3)+Fr(2,3)*Fr(1,2)*12+Fr(1,6) == -Fr(19,6) and -11+Fr(2,3)*6 == -7)
+ok("90 slopes with supersymmetry", Yh*(dirY+2*2*Fr(1,4)) == Fr(33,5) and -6+Fr(1,2)*12+Fr(1,2)*2 == 1 and -9+Fr(1,2)*12 == -3)
+# 91, 92
+import sympy as sy8
+aa = np.linspace(0, 1, 400001)[1:]-1/800000; ok("91 age of the universe", near((1/np.sqrt(.315/aa+.685*aa**2)).sum()/400000, 2/(3*math.sqrt(.685))*math.asinh(math.sqrt(.685/.315)), 1e-5))
+m1_, m2_ = 100., 122.; vcm = m1_/(m1_+m2_); ok("91 recoil", near(.5*m2_*(2*vcm)**2, 2*(m1_*m2_/(m1_+m2_))**2/m2_))
+rr_, L2 = symbols("rr_ L2", positive=True); Vg = (1-2/rr_)*(1+L2/rr_**2); ok("92 last orbit", simplify(diff(Vg,rr_).subs(L2,12).subs(rr_,6)) == 0 and simplify(diff(Vg,rr_,2).subs(L2,12).subs(rr_,6)) == 0 and simplify(Vg.subs({L2:12,rr_:6})) == sy8.Rational(8,9) and simplify(diff(Vg,rr_)*rr_**4/2-(rr_**2-L2*rr_+3*L2)) == 0)
+rh = symbols("rh", positive=True); eps_ = symbols("eps_", positive=True); ok("92 near the horizon", simplify((sy8.series(1-1/(1+eps_), eps_, 0, 2).removeO()) - eps_) == 0 and near((lambda r_: math.sqrt(1-2/r_)/(math.sqrt(r_*(r_-2))+2*math.log((math.sqrt(r_)+math.sqrt(r_-2))/math.sqrt(2))))(2+1e-7), 1/4, 1e-5))
+ok("92 black-body evaporation", near((lambda G_,h_,c_,M_: M_*c_**2/3/((math.pi**2/60)*(h_*c_**3/(8*math.pi*G_*M_))**4/(h_**3*c_**2)*4*math.pi*(2*G_*M_/c_**2)**2) / (5120*math.pi*G_**2*M_**3/(h_*c_**4)))(1.3,.7,2.1,3.), 1, 1e-9))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

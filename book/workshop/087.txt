@@ -1,0 +1,168 @@
+# Reading the traces
+
+A detective never sees the crime. They see footprints, broken glass and an open window. A particle detector works in the same way. Here you learn to read four kinds of trace: a bend, a trail, a shower and a gap.
+
+You need $p = 0.3\,BR$ from Chapter 86 and a little about collisions.
+
+## Derivation 1: the bend
+
+### Measure the bow of an arc
+
+A track of length $L$ is part of a circle with radius $R$. The middle of the arc lies away from the straight line between its ends by the *sagitta* $s$. From Pythagoras,
+
+$$R^2 = (R-s)^2+\left(\tfrac L2\right)^2 \;\Rightarrow\; s\approx\frac{L^2}{8R}$$
+
+### Put in the momentum
+
+With $R = \dfrac{p}{0.3B}$:
+
+$$s = \frac{0.3\,BL^2}{8p}$$
+
+### See how the error grows
+
+If $s$ is measured with a fixed error $\delta s$, then
+
+$$\frac{\delta p}{p} = \frac{\delta s}{s} = \frac{8p}{0.3\,BL^2}\,\delta s$$
+
+Fast particles are measured worst. Length helps twice, field only once.
+
+> It is easy to see that a small wheel is round. The horizon at sea is part of a circle too, but you must look very carefully.
+
+## Derivation 2: the trail
+
+### Pass one electron
+
+A particle with charge $ze$ flies past an electron at the distance $b$. The force acts during a time of about $2b/v$. The kick sideways is
+
+$$\Delta p = \frac{ze^2}{4\pi\epsilon_0b^2}\times\frac{2b}{v} = \frac{2ze^2}{4\pi\epsilon_0\,bv}$$
+
+### Find the energy given
+
+$$\Delta E = \frac{(\Delta p)^2}{2m_e}\propto\frac{z^2}{v^2}$$
+
+Slow particles lose more, since they stay longer beside each electron. Summing over all distances only adds a slowly changing logarithm.
+
+### Follow it to the end
+
+For a slow particle $v^2\propto E$, so roughly $dE/dx = -k/E$. Then $E^2$ falls in a straight line, and the range is $R = E_0^2/2k$. The loss is largest just before the end.
+
+> A skier who gets slower and slower sinks deeper into the snow, and so gets slower still. The deepest hole is where the track ends.
+
+## Derivation 3: the shower
+
+### Let it double
+
+In every step of about one radiation length each particle makes two, and each gets half the energy:
+
+$$\text{number} = 2^t, \qquad \text{energy of each} = \frac{E}{2^t}$$
+
+### Stop it
+
+Below the critical energy $E_c$ the particles only lose energy to atoms. So the shower is largest at
+
+$$t_\text{max} = \log_2\frac{E}{E_c}$$
+
+### Count
+
+The total number is $E/E_c$. That is why the light tells you the energy. A random number $n$ varies by $\sqrt n$, so the relative error goes as
+
+$$\frac{\delta E}{E}\propto\frac{1}{\sqrt E}$$
+
+@viz shower Double the energy and the shower grows by only one step. That is why a detector for the highest energies need not be huge.
+
+> A rumour. One person tells two, and each of those tells two more. After ten rounds a thousand know it. For a million you need only ten rounds more.
+
+? Trackers get worse at high energy and calorimeters get better. What does this mean for an electron? || A detector uses both. A slow electron is measured by its bend and a fast one by its shower.
+
+## Derivation 4: the gap
+
+### Add all arrows
+
+Before the collision nothing moves sideways. So all sideways momenta must add to zero afterwards. If the visible ones do not, something invisible took the rest:
+
+$$\vec p_T^{\;\text{miss}} = -\sum_\text{visible}\vec p_T$$
+
+### Know the limit
+
+Along the beam you cannot do this, because you do not know how much each quark had at the start.
+
+## Problems
+
+@problem warm How small is the bow?
+A track with 100 GeV runs 1.1 m through a field of 3.8 T. What is its sagitta, in mm? (Use 0.2998 for 0.3.)
+@answer sagitta | 1.72 | 0.01 | mm
+@verify 0.299792458*3.8*1.1**2/(8*100)*1e3
+@hint
+$s = \dfrac{0.2998\,BL^2}{8p}$.
+@solution
+$\dfrac{0.2998\times3.8\times1.21}{800} = 1.72\times10^{-3}$ m.
+@plain
+About the thickness of a coin, over more than a metre. The position of each sensor must be known to better than the width of a hair.
+
+@problem warm How well is it known?
+That sagitta is measured to 20 µm. What is the error of the momentum, in percent?
+@answer error | 1.16 | 0.02 | %
+@verify 0.02/1.7231*100
+@hint
+$0.020/1.72$.
+@solution
+$0.0116 = 1.16\%$. At 1,000 GeV it would be ten times larger.
+@plain
+Even so, the sign of the charge is still clear at 1,000 GeV: you can see which way the track bends.
+
+@problem core How deep is a shower?
+An electron of 100 GeV enters a CMS crystal. $E_c$ is about 10 MeV and one radiation length is 0.89 cm. At what depth is the shower largest in our simple picture, in cm?
+@answer depth | 11.8 | 0.1 | cm
+@verify log(1e4)/log(2)*0.89
+@hint
+$\log_210^4 = 13.3$.
+@solution
+$13.3\times0.89 = 11.8$ cm.
+@plain
+The simple picture puts the peak a little too deep. The crystals are 23 cm long, so nearly everything stays inside.
+
+@problem core How sharp is a photon?
+The error of a crystal calorimeter has two parts: $2.8\%/\sqrt E$ (with $E$ in GeV) and a constant 0.30%. They add like the sides of a right triangle. What is the error at 60 GeV, in percent?
+@answer error | 0.470 | 0.003 | %
+@verify sqrt(2.8**2/60+0.09)
+@hint
+$2.8/\sqrt{60} = 0.361$.
+@solution
+$\sqrt{0.361^2+0.30^2} = 0.470\%$.
+@plain
+This sharpness made the photon pairs of the Higgs boson visible as a narrow bump.
+
+@problem core Aim at a tumour
+In water the range of protons is about $R = 0.0022\,E^{1.77}$, with $R$ in cm and $E$ in MeV. Which energy reaches 10 cm deep, in MeV?
+@answer energy | 116.5 | 1 | MeV
+@verify (10/0.0022)**(1/1.77)
+@hint
+$E = (R/0.0022)^{1/1.77}$.
+@solution
+$4545^{0.565} = 116.5$ MeV.
+@plain
+By changing the energy in small steps, the doctors paint the tumour layer by layer. The simple derivation gave an exponent of 2. The logarithm lowers it to 1.77.
+
+@problem core Something is missing
+The visible sideways momenta are $(30,-10)$, $(-45,25)$ and $(5,20)$ GeV. How large is the missing momentum, in GeV?
+@answer missing | 36.4 | 0.2 | GeV
+@verify sqrt(100+35**2)
+@hint
+Add them first: $(-10,35)$.
+@solution
+$\sqrt{10^2+35^2} = 36.4$ GeV, in the direction $(10,-35)$.
+@plain
+Perhaps a neutrino, perhaps something new, perhaps a jet that was measured badly. To tell them apart is hard work.
+
+@problem stretch Weigh a W with one eye closed
+A W turned into an electron with a sideways momentum of 40 GeV and a neutrino with 38 GeV, at an angle of 170° to each other. Compute the "transverse mass" $\sqrt{2p_1p_2(1-\cos\varphi)}$, in GeV.
+@answer $m_T =$ | 77.7 | 0.3 | GeV
+@verify sqrt(2*40*38*(1-cos(170*PI/180)))
+@hint
+$\cos170^\circ = -0.9848$.
+@solution
+$\sqrt{3040\times1.9848} = 77.7$ GeV.
+@plain
+It can never be larger than the true mass, apart from measurement errors and the W's own width. So the edge of many such values shows the mass of the W, 80.4 GeV, although one particle is never seen.
+
+@sources Particle Data Group, reviews of particle detectors and of the passage of particles through matter. CMS Collaboration, JINST 3, S08004 (2008). T. Bortfeld, Med. Phys. 24, 2024 (1997).
