@@ -1,0 +1,150 @@
+# Lost on a flat plain
+
+You want to walk down into a valley, but the land is flat in every direction as far as you can see. The valley is there, only very narrow and very far away. That is what happens to large quantum circuits with many knobs. In this workshop you calculate how flat it is.
+
+You need averages of sines and cosines.
+
+## Derivation 1: in many dimensions everything is perpendicular
+
+### Take a random state
+
+A random state $|\psi\rangle$ in $N$ dimensions, and any basis. The chances $|\langle k|\psi\rangle|^2$ add up to 1.
+
+### Use fairness
+
+No basis state is special. So on average each gets
+
+$$\langle|\langle k|\psi\rangle|^2\rangle = \frac1N$$
+
+For 20 qubits that is one in a million. So a circuit that is random enough makes a state that hardly looks like *anything* you are searching for.
+
+> In a village you often meet people you know. In a city of ten million never. Both are only a matter of numbers.
+
+## Derivation 2: a landscape you can calculate
+
+### Take the simplest circuit
+
+$n$ qubits, each with one knob $\theta_i$. The cost asks if *all* are 0:
+
+$$C = \cos^2\tfrac{\theta_1}2\,\cos^2\tfrac{\theta_2}2\cdots\cos^2\tfrac{\theta_n}2$$
+
+### Find the slope of one knob
+
+$$\frac{\partial C}{\partial\theta_1} = -\tfrac12\sin\theta_1\;\cos^2\tfrac{\theta_2}2\cdots\cos^2\tfrac{\theta_n}2$$
+
+### Average its square
+
+Over all angles: $\langle\tfrac14\sin^2\theta\rangle = \tfrac18$ and $\langle\cos^4\tfrac\theta2\rangle = \tfrac38$. So
+
+$$\left\langle\left(\frac{\partial C}{\partial\theta_1}\right)^2\right\rangle = \tfrac18\left(\tfrac38\right)^{n-1}$$
+
+It shrinks by the factor $\tfrac38$ with each qubit. There is not even any entanglement here. The question alone, "are *all* right?", makes it flat.
+
+@viz gorge A cut through the landscape. With more qubits the valley gets narrow, and all the rest is flat.
+
+## Derivation 3: ask a gentler question
+
+### Average instead of multiply
+
+$$C = \frac1n\sum_i\cos^2\tfrac{\theta_i}2$$
+
+### Find the slope
+
+$$\left\langle\left(\frac{\partial C}{\partial\theta_1}\right)^2\right\rangle = \frac1{8n^2}$$
+
+That falls only slowly. Both questions have the same best point, all angles zero. But only the second tells you on the way if you are getting warmer.
+
+> A lock with ten wheels that clicks for each right wheel is quickly open. One that opens only when all are right is safe.
+
+## Derivation 4: what flatness costs
+
+### Compare slope and noise
+
+$M$ shots know a cost to about $\dfrac1{\sqrt M}$. To see a slope of size $g$ you need
+
+$$M\gtrsim\frac1{g^2}$$
+
+If $g^2$ falls exponentially, the number of shots grows exponentially. Then the quantum computer has lost its advantage before the walk begins.
+
+? Can you not start close to the valley? || Yes, if you know where it is. That helps in chemistry, where simple methods already give a good start. But the circuits that provably have no flat plains can very often be calculated on an ordinary computer.
+
+## Problems
+
+@problem warm A chance meeting
+What is the average chance that a random state of 20 qubits is found in one given basis state, in units of $10^{-7}$?
+@answer chance | 9.54 | 0.05 | ×10⁻⁷
+@verify 2**(-20)*1e7
+@hint
+$1/2^{20}$.
+@solution
+$9.54\times10^{-7}$.
+@plain
+Two random strangers in a big space are perpendicular, nearly always and nearly exactly.
+
+@problem warm Ten qubits, all or nothing
+What is the average squared slope for $n = 10$, in units of $10^{-5}$?
+@answer slope² | 1.83 | 0.02 | ×10⁻⁵
+@verify 0.125*0.375**9*1e5
+@hint
+$\tfrac18\left(\tfrac38\right)^9$.
+@solution
+$0.125\times1.466\times10^{-4} = 1.83\times10^{-5}$.
+@plain
+With one qubit it is 0.125, about seven thousand times larger.
+
+@problem core See the slope
+How many thousand shots do you need at least to see this slope, $1/g^2$?
+@answer shots | 54.6 | 0.3 | thousand
+@verify 1/(0.125*0.375**9)/1000
+@hint
+One over the last answer.
+@solution
+$1/1.83\times10^{-5} = 54{,}600$.
+@plain
+For *one* knob at *one* place. For 30 qubits it would be some twenty trillion.
+
+@problem core Ask gently
+What is the squared slope for $n = 10$ with the gentle question, in units of $10^{-3}$?
+@answer slope² | 1.25 | 0.01 | ×10⁻³
+@verify 1/800*1e3
+@hint
+$\dfrac1{8n^2}$.
+@solution
+$1/800 = 1.25\times10^{-3}$.
+@plain
+Seventy times more than before, and only 800 shots. The right question is half the work.
+
+@problem core Noise flattens too
+Each layer of a circuit loses 1% of the signal. What is left after 500 layers, in percent?
+@answer left | 0.657 | 0.005 | %
+@verify 0.99**500*100
+@hint
+$0.99^{500}$.
+@solution
+$0.00657$.
+@plain
+Even a landscape with fine valleys is ironed flat by noise. Longer circuits do not help if they are not protected.
+
+@problem core Which layer is too much?
+At 1% loss per layer, after how many layers is only half of the signal left?
+@answer layers | 69 | 0.5 |
+@verify log(0.5)/log(0.99)
+@hint
+$0.99^L = 0.5$.
+@solution
+$L = 0.6931/0.01005 = 69$.
+@plain
+This is the true depth of an unprotected machine: some dozens of layers, not thousands.
+
+@problem stretch How narrow is the gorge?
+Turn all knobs together: $C = \cos^{2n}\tfrac\theta2$. At which $\theta$ has $C$ fallen to $\tfrac12$ for $n = 100$, in degrees?
+@answer $\theta =$ | 9.54 | 0.05 | °
+@verify 2*acos(0.5**(1/200))*180/PI
+@hint
+$\cos\tfrac\theta2 = 2^{-1/200}$.
+@solution
+$\cos\tfrac\theta2 = 0.99654$, so $\theta = 9.54^\circ$.
+@plain
+A hundred knobs, each to be set to within ten degrees at the same time, before you feel anything. By chance you will never get there.
+
+@sources J. R. McClean et al., Nat. Commun. 9, 4812 (2018). M. Cerezo et al., Nat. Commun. 12, 1791 (2021). S. Wang et al., Nat. Commun. 12, 6961 (2021).

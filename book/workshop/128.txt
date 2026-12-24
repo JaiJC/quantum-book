@@ -1,0 +1,146 @@
+# Adding up all the ways
+
+What can a quantum computer do that others cannot? To answer, one must first know how others can imitate it. In this workshop you calculate a circuit as Feynman would, by adding up all paths. It takes almost no memory, but a terrible amount of time.
+
+You need the Hadamard gate and complex arrows.
+
+## Derivation 1: a circuit is a sum over paths
+
+### Split a Hadamard
+
+Each Hadamard sends a 0 or a 1 to both 0 and 1, with the amplitude $\tfrac1{\sqrt2}$, and a minus sign for $1\to1$. All other gates send one basis state to one basis state, perhaps with a phase.
+
+### Follow the ways
+
+So a path is a list of 0s and 1s: one choice after each Hadamard. With $T$ Hadamards there are $2^T$ paths, and each has the size $2^{-T/2}$ and some phase.
+
+### Try two Hadamards
+
+From 0 to 1: the path over 0 gives $\tfrac12$, the path over 1 gives $-\tfrac12$. The sum is 0. From 0 to 0 it is $\tfrac12+\tfrac12 = 1$. Two Hadamards do nothing, as you know.
+
+@viz pathsum A chain of Hadamards with a phase gate between them. Each little arrow is one path. The long one is the sum.
+
+> All roads from home to work, each with a small arrow. Only when all arrows are laid end to end do you see where you arrive.
+
+## Derivation 2: little memory, much time
+
+### Add them one by one
+
+You need to remember the present path ($T$ bits), and the sum so far. When a path is done, forget it. So the memory is tiny.
+
+### Pay in time
+
+There are $2^T$ paths. So the time doubles with every Hadamard.
+
+### Conclude
+
+Whatever a quantum computer does in reasonable time, an ordinary one can do with reasonable *memory*. In the language of Chapter 93: BQP lies inside PSPACE. So quantum computers cannot solve everything.
+
+## Derivation 3: a vote with a tiny majority
+
+### Compare plus and minus
+
+If all phases are $\pm1$, the answer is the number of plus paths minus the number of minus paths.
+
+### Vote
+
+Pick a path at random and let it vote. The majority is always right. But the majority may be as thin as one vote in $2^T$.
+
+### See the price
+
+To notice a tilt of $\delta$ you need about $\tfrac1{\delta^2}$ votes. So this "machine" exists on paper only. It is the class PP. A quantum computer lies between the machine with a clear majority, BPP, and the one with a hopelessly thin one, PP.
+
+## Derivation 4: a proof made of qubits
+
+### Think of a puzzle with a hint
+
+For a Sudoku the hint is the solution, and you check it. In the quantum world the hint can be a *state*. A machine measures it and says yes or no.
+
+### Can the checker be made safer?
+
+Measuring destroys the hint, and you cannot copy it. So ask for many copies of the hint at once. If someone cheats and sends copies that are entangled with one another, that does not help them: for each copy, whatever the results of the others were, the chance to pass is no larger than for the best honest hint.
+
+So the errors shrink exponentially here too.
+
+? Is it proved that quantum computers are faster? || Not in the strict sense. If it were proved that they are, it would also be proved that P is different from PSPACE, and nobody can do that. All that we have are strong signs, such as factoring, and proofs in the world of sealed boxes.
+
+## Problems
+
+@problem warm Two gates
+What is the amplitude from 0 to 0 for Hadamard, Z, Hadamard?
+@answer amplitude | 0 | 0.01 |
+@verify 0.5-0.5
+@hint
+Z puts a minus on the path over 1.
+@solution
+$\tfrac12-\tfrac12 = 0$.
+@plain
+So the qubit always ends in 1. Together the three gates are an X.
+
+@problem warm A phase in the middle
+And what is the *chance* from 0 to 0 for Hadamard, S, Hadamard?
+@answer chance | 0.5 | 0.005 |
+@verify (1+1)/4
+@hint
+The amplitude is $\tfrac12(1+i)$.
+@solution
+$\left|\tfrac12(1+i)\right|^2 = \tfrac12$.
+@plain
+Two arrows at right angles add up to neither all nor nothing.
+
+@problem core Add for a long time
+A circuit has 60 Hadamards. How many years does it take to add all paths, at $10^9$ per second?
+@answer time | 36.5 | 0.2 | years
+@verify 2**60/1e9/3.156e7
+@hint
+$2^{60} = 1.153\times10^{18}$.
+@solution
+$1.153\times10^9$ s $= 36.5$ years.
+@plain
+The memory would fit on a wristwatch. If you allow more memory, you can be much faster. That is the trade that supercomputers make.
+
+@problem core A better vote
+A machine is right in $\tfrac23$ of cases. What is the chance that the majority of three runs is right?
+@answer chance | 0.741 | 0.002 |
+@verify 20/27
+@hint
+$1-\tfrac7{27}$.
+@solution
+$\tfrac{20}{27} = 0.741$.
+@plain
+With a clear lead a few votes go a long way.
+
+@problem core A very thin majority
+A vote leans by only $\delta = 2^{-20}$. About how many votes do you need to notice, $1/\delta^2$, in units of $10^{12}$?
+@answer votes | 1.10 | 0.01 | ×10¹²
+@verify 2**40/1e12
+@hint
+$2^{40}$.
+@solution
+$1.10\times10^{12}$.
+@plain
+A trillion voters to see a lead of one in a million. That is why PP is not a class of practical problems.
+
+@problem core Count the hint
+A hint has 10 qubits, and you ask for 50 copies. Each check lets a wrong claim pass with a chance of at most $\tfrac13$. What is the chance that *all* 50 pass, as a power of ten?
+@answer power of ten | -23.9 | 0.1 |
+@verify -50*log(3)/log(10)
+@hint
+$3^{-50}$.
+@solution
+$-50\times0.4771 = -23.9$.
+@plain
+In practice you demand only that more than half pass, since honest hints may fail too. The chance to be cheated is still tiny.
+
+@problem stretch Paths that cancel
+For three Hadamards with a T gate in both gaps, the amplitude from 0 to 0 is $\tfrac1{2\sqrt2}\left(1+2\omega-\omega^2\right)$ with $\omega = e^{i\pi/4}$. What is the chance?
+@answer chance | 0.75 | 0.003 |
+@verify ((1+sqrt(2))**2+(sqrt(2)-1)**2)/8
+@hint
+$\omega = \tfrac{1+i}{\sqrt2}$ and $\omega^2 = i$. So the bracket is $(1+\sqrt2)+i(\sqrt2-1)$.
+@solution
+$2.414^2+0.414^2 = 5.828+0.172 = 6$, and $\tfrac68 = 0.75$.
+@plain
+Four paths, four arrows, one of them turned around. This is all that a quantum computer does, only with more arrows than you can count.
+
+@sources E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). L. M. Adleman, J. DeMarrais and M.-D. A. Huang, SIAM J. Comput. 26, 1524 (1997). J. Watrous, arXiv:0804.3401 (2008).

@@ -1,0 +1,163 @@
+# Proving that it cannot be faster
+
+To show that something can be done, you do it. But how do you show that it *cannot* be done, by nobody, ever? For questions to a sealed box this is possible, with a surprising tool: the curves of school mathematics. In this workshop you do it twice.
+
+You need polynomials and the idea of a query (Chapter 110).
+
+## Derivation 1: questions make polynomials
+
+### Write the inputs as numbers
+
+The box holds $x_1,\ldots,x_N$, each 0 or 1. A question multiplies some amplitudes by $(-1)^{x_i} = 1-2x_i$.
+
+### Watch the degree
+
+- At the start the amplitudes do not depend on $x$: degree 0.
+- One question multiplies by something of degree 1.
+- The gates in between only mix amplitudes. The degree stays.
+
+After $T$ questions each amplitude has a degree of at most $T$. The chance to say "yes" is a square, so its degree is at most $2T$.
+
+### Simplify
+
+If the answer depends only on *how many* $x_i$ are 1, average over all orders. What is left is a polynomial $p(w)$ in one variable, $w = 0,1,\ldots,N$. Its degree is still at most $2T$.
+
+> You do not have to look into the machine. It is enough to know that whatever comes out is a smooth curve with few bends.
+
+## Derivation 2: even or odd
+
+### Say what is needed
+
+For parity, $p(0)$ must be small, $p(1)$ large, $p(2)$ small, and so on. So the curve must cross the middle line between each two whole numbers: $N$ times.
+
+### Count
+
+A polynomial that crosses a line $N$ times has at least the degree $N$. So
+
+$$2T\ge N \;\Rightarrow\; T\ge\frac N2$$
+
+And Chapter 110 showed that $\tfrac N2$ is enough. So this is the exact answer.
+
+## Derivation 3: is there at least one?
+
+### Say what is needed
+
+$p(0)$ must be small and $p(1),p(2),\ldots,p(N)$ all large and never above 1. So the curve must climb steeply, and then stay flat for a long time.
+
+### Use a fact about bounded curves
+
+A polynomial of degree $d$ that stays between 0 and 1 on a stretch of length $N$ cannot be steeper than about $\dfrac{d^2}N$ (Markov, quoted). It needs a slope of at least $\tfrac13$. So
+
+$$d\gtrsim\sqrt{\frac N3}, \qquad T\gtrsim\tfrac12\sqrt{\frac N3}$$
+
+### Compare
+
+Grover's search needs about $0.79\sqrt N$. So its $\sqrt N$ cannot be beaten, only the number in front.
+
+@viz ordegree The best curves of this kind. With too low a degree the error is too large. See where it falls below one third.
+
+> A road that must climb a wall at the start and then run level for a hundred miles needs a lot of steel.
+
+## Derivation 4: the other way, by pairs
+
+### Look for hard neighbours
+
+Take inputs with the answer "no" and with "yes" that differ in only one place.
+
+- Each "no" has $m$ such "yes" neighbours.
+- Each "yes" has $m'$ such "no" neighbours.
+
+### Use the rule of Ambainis (quoted)
+
+If each single place is used only once per input, you need about
+
+$$\sqrt{m\,m'}$$
+
+questions.
+
+### Try it
+
+For "at least one": the input with no 1 has $N$ neighbours, and each of them has 1. So $\sqrt N$ again.
+
+? If such proofs are possible, why is P versus NP still open? || Because there we do not have a sealed box. A program may look at *how* the problem is written, and nobody knows how to exclude all clever ways of doing so.
+
+## Problems
+
+@problem warm Even or odd, 64 bits
+How many questions are needed at least for the parity of 64 bits?
+@answer questions | 32 | 0.1 |
+@verify 64/2
+@hint
+$\tfrac N2$.
+@solution
+$32$.
+@plain
+No quantum trick of the future will ever do it with 31.
+
+@problem warm From degree to questions
+A polynomial for some task needs at least the degree 12. How many questions are needed at least?
+@answer questions | 6 | 0.05 |
+@verify 12/2
+@hint
+$d\le2T$.
+@solution
+$T\ge6$.
+@plain
+The factor 2 comes from squaring amplitudes. It is the reason why quantum computers win at least a little here.
+
+@problem core A steep polynomial
+What is $T_3(1.1) = 4x^3-3x$ at $x = 1.1$?
+@answer $T_3 =$ | 2.02 | 0.01 |
+@verify 4*1.331-3.3
+@hint
+$1.1^3 = 1.331$.
+@solution
+$5.324-3.300 = 2.024$.
+@plain
+Between $-1$ and 1 it never leaves $\pm1$, and one tenth further out it has already doubled. No other cubic curve can do better.
+
+@problem core Good enough?
+For $N = 36$ the best such curve has the error $1/T_d\left(1+\tfrac1{35}\right)$. What is it for $d = 8$?
+@answer error | 0.290 | 0.003 |
+@verify 1/Math.cosh(8*Math.acosh(1+1/35))
+@hint
+$\text{arcosh}\,1.02857 = 0.2385$.
+@solution
+$1/\cosh(1.908) = 1/3.44 = 0.290$.
+@plain
+Below one third, and with $d = 7$ it is still 0.364. So this family needs 8, which is about $1.25\sqrt{36}$.
+
+@problem core Markov's limit
+What degree does the rule $d\approx\sqrt{N/3}$ ask for at least, for $N = 300$?
+@answer degree | 10 | 0.05 |
+@verify sqrt(100)
+@hint
+$\sqrt{100}$.
+@solution
+$10$, so at least 5 questions.
+@plain
+The true number is larger, about 14 for Grover's search. But the rule has the right shape, and that is what counts.
+
+@problem core More than half?
+Is the number of ones among 100 bits above 50? Take inputs with 50 ones and with 51 ones. A "no" has 50 neighbours, and a "yes" has 51. What is $\sqrt{mm'}$?
+@answer questions | 50.5 | 0.1 |
+@verify sqrt(50*51)
+@hint
+$\sqrt{2550}$.
+@solution
+$50.5$.
+@plain
+So for a vote that is as close as possible, a quantum computer needs about as many looks as there are voters. There is no quantum shortcut for democracy.
+
+@problem stretch Approximate counting
+Tell apart inputs with 100 ones and with 110 ones among $N = 10^6$. A rule of the same kind gives about $\dfrac{\sqrt{Nw}}{\Delta}$ questions, with $w = 100$ and $\Delta = 10$. How many are that?
+@answer questions | 1000 | 5 |
+@verify sqrt(1e6*100)/10
+@hint
+$\sqrt{10^8} = 10^4$.
+@solution
+$10^4/10 = 1{,}000$.
+@plain
+Classical counting needs about $\dfrac{Nw}{\Delta^2} = 10^6$ looks. The quantum way needs the square root of that. This is Chapter 116 again, now with the proof that it is the best.
+
+@sources R. Beals et al., J. ACM 48, 778 (2001). A. Ambainis, J. Comput. Syst. Sci. 64, 750 (2002). A. Nayak and F. Wu, Proc. 31st ACM STOC, 384 (1999), for counting. R. de Wolf, Quantum Computing: Lecture Notes, arXiv:1907.09415.

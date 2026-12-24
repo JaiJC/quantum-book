@@ -1,0 +1,147 @@
+# Learning from quantum data
+
+A machine learns by comparing: this picture is like that one. A quantum computer can compare in a space with more dimensions than there are atoms. That sounds good, but there everything looks equally different. In this workshop you see why, and then find something that a quantum learner really does well.
+
+You need overlaps, averages and the Pauli matrices.
+
+## Derivation 1: too much room
+
+### Turn data into states
+
+Put each number $x_i$ of a data point into the angle of its own qubit. Two points $x$ and $y$ then have the overlap
+
+$$k(x,y) = \prod_i\cos^2\frac{x_i-y_i}2$$
+
+### Take typical points
+
+For random angles each factor is some number below 1. If its average is $c$, the average of the product is $c^n$. With random angles on the full circle $c = \tfrac12$.
+
+### Read it
+
+For 40 qubits all points look like strangers to each other. The machine learns each example by heart and understands nothing.
+
+> Describe people by a hundred exact numbers and ask who is *exactly* alike. Nobody is. You learn nothing about groups.
+
+## Derivation 2: a shadow of a state
+
+### Measure in a random direction
+
+Take a fresh copy of a qubit. Choose x, y or z at random and measure. Write down the direction and the result $\pm1$.
+
+### Guess any direction afterwards
+
+Now somebody asks for $\langle Z\rangle$. For each copy write
+
+- $3\times$ result, if you happened to measure along z,
+- 0, if not.
+
+The average is $\tfrac13\times3\langle Z\rangle = \langle Z\rangle$. It is right for *every* direction, although you did not know the question when you measured.
+
+### Go to several qubits
+
+For a product such as $Z_1X_2$ you need both directions right, with the chance $\tfrac19$. So write $9\times$ the product, or 0. For $k$ qubits:
+
+$$\text{variance}\le3^k$$
+
+### Count copies
+
+For an error $\varepsilon$ you need about $\dfrac{3^k}{\varepsilon^2}$ copies. The size of the whole system does not matter! And for $M$ questions at once the number grows only like $\log M$.
+
+@viz shadows Choose the number of copies. The bars show the error for questions about one, two or more qubits.
+
+> A photographer takes pictures from random sides, before knowing what they will be used for. Later you can answer nearly any question about the object.
+
+## Derivation 3: two copies tell more than one plus one
+
+### Compare a state with itself
+
+Take two copies and let a control qubit in $|+\rangle$ decide if they are swapped. Swapping gives $+1$ if the two are symmetric and $-1$ if not. By kickback the control is found in 0 with
+
+$$P(0) = \tfrac12\left(1+\text{Tr}\rho^2\right)$$
+
+### Read it
+
+$\text{Tr}\rho^2$ says how pure the state is. One simple measurement on *two copies together* gives it. With single copies the work grows exponentially with the number of qubits. This is a proven advantage, and it needs quantum data and a quantum memory.
+
+? Will quantum computers make artificial intelligence better? || For pictures and texts there is no good sign of it so far. Such data are classical, and loading them eats up the gain. For data that come from quantum experiments the case is strong.
+
+## Problems
+
+@problem warm Similar points
+Two data points differ by 60° in each of 5 angles. What is their overlap?
+@answer $k =$ | 0.237 | 0.002 |
+@verify 0.75**5
+@hint
+$\cos^230^\circ = 0.75$.
+@solution
+$0.75^5 = 0.237$.
+@plain
+With 50 angles it would be less than one in a million, although the points are just as similar.
+
+@problem warm Strangers
+What is the average overlap for 20 qubits and $c = 0.703$, in units of $10^{-4}$?
+@answer overlap | 8.7 | 0.1 | ×10⁻⁴
+@verify 0.703**20*1e4
+@hint
+$0.703^{20}$.
+@solution
+$e^{20\times(-0.3524)} = 8.7\times10^{-4}$.
+@plain
+To measure so small a number well you need more than a thousand shots for each pair, and there are many pairs.
+
+@problem core How noisy is a shadow?
+A qubit is in $|0\rangle$. Each copy gives 3 with the chance $\tfrac13$, and otherwise 0. What is the variance?
+@answer variance | 2 | 0.02 |
+@verify 9/3-1
+@hint
+Average of the squares minus the square of the average.
+@solution
+$\tfrac93-1^2 = 2$.
+@plain
+If you had known the question, the variance would be 0. You pay a little for being ready for every question.
+
+@problem core Pairs of qubits
+How many copies do you need to know a product of two Paulis to within 0.05?
+@answer copies | 3600 | 10 |
+@verify 9/0.0025
+@hint
+$\dfrac{3^k}{\varepsilon^2}$.
+@solution
+$9/0.0025 = 3{,}600$.
+@plain
+For a system of two qubits or of two thousand. And from the same record you can read all other pairs too.
+
+@problem core How much is there to know?
+How many different products of Pauli matrices are there for 10 qubits (without the trivial one)?
+@answer products | 1048575 | 1 |
+@verify 4**10-1
+@hint
+Four choices for each qubit.
+@solution
+$4^{10}-1 = 1{,}048{,}575$.
+@plain
+To know a state completely you need them all. Usually you do not want that. You want a few hundred facts.
+
+@problem core Is it pure?
+The swap test shows 0 in 90% of cases. What is $\text{Tr}\rho^2$?
+@answer purity | 0.80 | 0.005 |
+@verify 2*0.9-1
+@hint
+$P = \tfrac12(1+\text{Tr}\rho^2)$.
+@solution
+$2\times0.90-1 = 0.80$.
+@plain
+You found out how clean the state is without knowing which state it is.
+
+@problem stretch Many questions
+For $M$ questions about $k$ qubits the number of copies grows like $\dfrac{3^k\ln M}{\varepsilon^2}$. By which factor does it grow from $M = 100$ to $M = 1{,}000{,}000$?
+@answer factor | 3 | 0.03 |
+@verify log(1e6)/log(100)
+@hint
+$\ln10^6/\ln10^2$.
+@solution
+$6/2 = 3$.
+@plain
+Ten thousand times more questions for three times the work. That is a bargain, and it works on machines of today.
+
+@sources H.-Y. Huang, R. Kueng and J. Preskill, Nat. Phys. 16, 1050 (2020). H.-Y. Huang et al., Science 376, 1182 (2022). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024). H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, Phys. Rev. Lett. 87, 167902 (2001), for the swap test.

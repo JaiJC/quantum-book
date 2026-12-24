@@ -243,4 +243,50 @@ Am = np.array([[.3,.2],[.2,-.4]]); w_,V_ = np.linalg.eigh(np.eye(2)-Am@Am); C_ =
 ok("119 fifteen turns", near(math.sin(15*math.asin(.1)), .998, 1e-3))
 # 120
 Ae = np.array([[1.5,.5],[.5,1.5]]); ok("120 example", near(np.linalg.solve(Ae,[1,0]),[.75,-.25]) and near(np.linalg.eigvalsh(Ae),[1,2])); K1d = 2*np.eye(100)-np.eye(100,k=1)-np.eye(100,k=-1); ok("120 chain of points", near(np.linalg.cond(K1d), 1/math.tan(math.pi/202)**2, 1e-4))
+# 121, 122
+xv,yv = rng.normal(size=9),rng.normal(size=9); xv /= np.linalg.norm(xv); yv /= np.linalg.norm(yv); ok("121 dice give the overlap", near((xv**2*(yv/xv)).sum(), xv@yv) and near((xv**2*(yv/xv)**2).sum()-(xv@yv)**2, 1-(xv@yv)**2))
+Hh = -1.0524*I4+.3979*(kr2(one,Z)-kr2(Z,one))-.0113*kr2(Z,Z)+.1809*kr2(X,X); ok("122 hydrogen block", near(Hh[1:3,1:3], [[-1.8369,.1809],[.1809,-.2453]], 1e-4) and near(np.linalg.eigvalsh(Hh)[0], -1.8572, 2e-4))
+Ek = lambda t_: -1.0411-.7958*math.cos(2*t_)+.1809*math.sin(2*t_); ok("122 slope from two points", near(Ek(.3+math.pi/4)-Ek(.3-math.pi/4), (Ek(.3+1e-5)-Ek(.3-1e-5))/2e-5, 1e-7))
+def qaoa(g_,b_,n_=6):
+    xs_ = np.arange(2**n_); bt = [(xs_>>i)&1 for i in range(n_)]; ct = sum(bt[i]^bt[(i+1)%n_] for i in range(n_)); v_ = np.exp(-1j*g_*ct)/2**(n_/2); Rx = np.array([[math.cos(b_),-1j*math.sin(b_)],[-1j*math.sin(b_),math.cos(b_)]]); v_ = v_.reshape((2,)*n_)
+    for i in range(n_): v_ = np.moveaxis(np.tensordot(Rx,v_,(1,i)),0,i)
+    return (abs(v_.ravel())**2*ct).sum()/n_
+ok("122 ring formula", all(near(qaoa(g_,b_), .5+.25*math.sin(4*b_)*math.sin(2*g_)) for g_,b_ in ((.3,.2),(.8,.4),(1.1,.7))))
+# 123, 124
+th = rng.uniform(0,2*math.pi,(400000,4)); gr = -.5*np.sin(th[:,0])*np.prod(np.cos(th[:,1:]/2)**2,1); ok("123 squared slope", near((gr**2).mean(), .125*.375**3, 2e-4)); ok("123 gentle question", near(((np.sin(th[:,0])/8)**2).mean(), 1/(8*16), 1e-4))
+u = rv(4); r2 = np.outer(u,u.conj()); est = 0; sq_ = 0
+for A1_ in (X,Y,Z):
+    for A2_ in (X,Y,Z):
+        for s1_ in (1,-1):
+            for s2_ in (1,-1): p_ = np.trace(r2@np.kron((one+s1_*A1_)/2,(one+s2_*A2_)/2)).real/9; vl = 9*s1_*s2_ if (A1_ is Z and A2_ is X) else 0; est += p_*vl; sq_ += p_*vl*vl
+ok("124 shadows", near(est, np.vdot(u,np.kron(Z,X)@u).real) and near(sq_, 9)); r1_ = dm(np.array([.3,.2,.6])); sw = np.eye(4)[[0,2,1,3]]; ok("124 swap test", near(np.trace(sw@np.kron(r1_,r1_)).real, np.trace(r1_@r1_).real))
+# 125
+def lz(D_,v_,T_=60,n_=60000):
+    lev = lambda t_: np.linalg.eigh(.5*np.array([[v_*t_,D_],[D_,-v_*t_]]))[1]; ps_ = lev(-T_)[:,0].astype(complex); dt = 2*T_/n_; ts = -T_+dt*(np.arange(n_)+.5); a_ = .5*v_*ts; b_ = D_/2; e_ = np.sqrt(a_*a_+b_*b_); c_,s_ = np.cos(e_*dt),np.sin(e_*dt)/e_
+    for i in range(n_): ps_ = np.array([(c_[i]-1j*s_[i]*a_[i])*ps_[0]-1j*s_[i]*b_*ps_[1], -1j*s_[i]*b_*ps_[0]+(c_[i]+1j*s_[i]*a_[i])*ps_[1]])
+    return abs(lev(T_)[:,1]@ps_)**2
+ok("125 Landau-Zener", near(lz(1.,1.), math.exp(-math.pi/2), 1e-3) and near(lz(.5,1.), math.exp(-math.pi/8), 1e-3))
+Ng = 64; pj = np.ones((Ng,Ng))/Ng; tg = np.zeros((Ng,Ng)); tg[0,0] = 1; gaps = [np.diff(np.linalg.eigvalsh((1-s_)*(np.eye(Ng)-pj)+s_*(np.eye(Ng)-tg))[:2])[0] for s_ in np.linspace(0,1,101)]; ok("125 gap of the search", near(min(gaps), 1/8, 1e-3))
+# 126
+Lc = 24
+def pairK(U_,m_):  # relative motion at total wave number K = 2 pi m / L, m even
+    K_ = 2*math.pi*m_/Lc; hr = np.zeros((Lc,Lc)); 
+    for i in range(Lc): hr[i,(i+1)%Lc] += -2*math.cos(K_/2); hr[(i+1)%Lc,i] += -2*math.cos(K_/2)
+    hr[0,0] = U_; return np.linalg.eigvalsh(hr)[-1]
+ok("126 bound pair", near(pairK(8,0), math.sqrt(80), 1e-6) and near(pairK(8,6), math.sqrt(64+16*math.cos(math.pi/4)**2), 1e-6))
+# 127
+Gz = rng.normal(size=(200,2048))+1j*rng.normal(size=(200,2048)); pt_ = abs(Gz)**2; pt_ /= pt_.sum(1,keepdims=True); xx = pt_*2048; ok("127 grains", near((xx>3).mean(), math.exp(-3), 2e-3) and near((pt_*xx).sum(1).mean(), 2, .02)); ok("127 score of 2019", near(.9984**1113*.9938**430*.962**53, .0015, 1e-4))
+# 128, 129
+Pp = lambda a_: np.diag([1,np.exp(1j*a_)]); ok("128 three Hadamards", near(abs((H@T@H@T@H)[0,0])**2, .75) and near(abs((H@Sg@H)[0,0])**2, .5) and near((H@H)[1,0],0))
+Tn = 7; Hc = np.eye(Tn+1); Hc[0,0] = Hc[-1,-1] = .5
+for i in range(Tn): Hc[i,i+1] = Hc[i+1,i] = -.5
+ok("129 clock energies", near(np.linalg.eigvalsh(Hc), [1-math.cos(math.pi*j/(Tn+1)) for j in range(Tn+1)]))
+Us = [H,T,H,X]; Hp = np.zeros((10,10),complex)
+for t_,U_ in enumerate(Us,1): e1c,e0c = np.eye(5)[t_],np.eye(5)[t_-1]; Hp += .5*(np.kron(np.outer(e1c,e1c)+np.outer(e0c,e0c),one)-np.kron(np.outer(e1c,e0c),U_)-np.kron(np.outer(e0c,e1c),U_.conj().T))
+ok("129 the computation does not change the energies", near(np.linalg.eigvalsh(Hp), np.repeat([1-math.cos(math.pi*j/5) for j in range(5)],2)))
+S3 = sum(np.kron(np.kron(a_,b_),c_)/4 for P in (X,Y,Z) for a_,b_,c_ in ((P,P,one),(one,P,P),(P,one,P))); ok("129 three quarrelling spins", near(np.linalg.eigvalsh(S3)[0], -.75))
+# 130, 131
+Tc = lambda d_,x_: np.where(np.abs(x_)<=1, np.cos(d_*np.arccos(np.clip(x_,-1,1))), np.cosh(d_*np.arccosh(np.maximum(1,np.abs(x_))))*np.sign(x_)**d_)
+ww_ = np.arange(37); po_ = 1-Tc(8,(36-ww_)/35)/Tc(8,np.array(36/35)); ok("130 curve for at least one", abs(po_[0]) < 1e-9 and near(np.abs(po_[1:]-1).max(), 1/math.cosh(8*math.acosh(36/35)), 1e-9)); ok("130 degree 7 is not enough", 1/math.cosh(7*math.acosh(36/35)) > 1/3)
+ok("131 hidden angle", all(sorted((ph_+t_+4*r_)%8 for t_ in range(8) for r_ in (0,1)) == sorted(list(range(8))*2) for ph_ in range(8)))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

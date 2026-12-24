@@ -1,0 +1,152 @@
+# Judging a machine by its noise
+
+Shine a laser on a rough wall, and you see a pattern of bright and dark grains. A random quantum circuit makes such a pattern among all its possible outputs. If your machine produces the right grains, it is quantum. In this workshop you find the law of the grains and the test that is built on it.
+
+You need the bell curve and simple integrals with $e^{-x}$.
+
+## Derivation 1: the law of the grains
+
+### Look at one amplitude
+
+After a random circuit, an amplitude is a sum of very many small arrows with random directions. So its real part and its imaginary part both follow a bell curve, with the same width.
+
+### Go to the chance
+
+$p = a^2+b^2$. The area of a thin ring in the $(a,b)$ plane is $\pi\,dp$. So the density in $p$ is just $e^{-\text{const}\cdot p}$. With the average $\tfrac1N$ and $x = Np$:
+
+$$\text{share of outputs with this }x = e^{-x}\,dx$$
+
+### Read it
+
+Many outputs are nearly dark. A few are several times brighter than average.
+
+## Derivation 2: a score for the machine
+
+### Watch a perfect machine
+
+It picks an output with its own chance. So bright grains come up more often, by the factor $x$. The density of $x$ among its *samples* is $xe^{-x}$, and the average is
+
+$$\int_0^\infty x\cdot xe^{-x}\,dx = 2$$
+
+### Watch a broken one
+
+It picks at random. The average of $x$ is 1.
+
+### Define the score
+
+$$F = \langle x\rangle-1$$
+
+It is 1 for a perfect machine and 0 for a broken one. If the machine works in a share $F$ of its runs and gives noise otherwise, the score is just $F$.
+
+@viz porter Turn down the quality. The samples move from the bright grains towards the dark ones.
+
+> A music test. Someone who knows the song claps on the strong beats. Someone who does not claps anywhere.
+
+## Derivation 3: predict the score
+
+### Multiply the chances
+
+A run is good only if no gate, and no reading, went wrong:
+
+$$F\approx(1-e_1)^{G_1}(1-e_2)^{G_2}(1-e_r)^n$$
+
+### Put in the numbers of 2019
+
+$e_1 = 0.16\%$ and 1,113 gates, $e_2 = 0.62\%$ and 430 gates, $e_r = 3.8\%$ and 53 qubits:
+
+$$0.168\times0.069\times0.128 = 0.0015$$
+
+The measured score was about 0.002. So the simplest picture of independent errors works.
+
+## Derivation 4: photons instead of qubits
+
+### Send two photons into a beam splitter
+
+"Both go through" has the amplitude $\tfrac1{\sqrt2}\times\tfrac{-1}{\sqrt2}$. "Both are reflected" has $\tfrac1{\sqrt2}\times\tfrac1{\sqrt2}$. The sum is 0: they always leave together (Chapter 60).
+
+### Do it for n photons
+
+The amplitude is the sum over all $n!$ ways to connect inputs with outputs, all with a *plus* sign. This sum is called the permanent. The determinant, with alternating signs, is easy to calculate. The permanent is not: the best known methods need about $2^n$ steps.
+
+? What is such a random sample good for? || For almost nothing, apart from certified random numbers. It is a test, like a first flight of twelve seconds. It shows that the thing gets off the ground.
+
+## Problems
+
+@problem warm Bright grains
+What share of all outputs is more than three times brighter than average, in percent?
+@answer share | 4.98 | 0.03 | %
+@verify exp(-3)*100
+@hint
+$\int_3^\infty e^{-x}dx$.
+@solution
+$e^{-3} = 4.98\%$.
+@plain
+One in twenty. In a fair lottery there would be none.
+
+@problem warm How often are they hit?
+How often does a perfect machine hit such a grain? $\int_3^\infty xe^{-x}dx = 4e^{-3}$. In percent.
+@answer share | 19.9 | 0.1 | %
+@verify 4*exp(-3)*100
+@hint
+$4\times0.0498$.
+@solution
+$19.9\%$.
+@plain
+Four times more often than a broken machine. This difference is all that the test looks at.
+
+@problem core The heavy half
+Half of all outputs have $x>\ln2$. What share of the samples of a perfect machine falls there: $\tfrac12(1+\ln2)$?
+@answer share | 0.847 | 0.002 |
+@verify 0.5*(1+log(2))
+@hint
+$\int_{\ln2}^\infty xe^{-x}dx = (\ln2+1)e^{-\ln2}$.
+@solution
+$0.5\times1.6931 = 0.847$.
+@plain
+A broken machine reaches 0.5. In the "quantum volume" test a machine must stay above two thirds.
+
+@problem core How many samples?
+The score is 0.002, and its error is about $1/\sqrt k$. How many million samples do you need to see it at five standard errors?
+@answer samples | 6.25 | 0.05 | million
+@verify (5/0.002)**2/1e6
+@hint
+$\dfrac1{\sqrt k} = \dfrac{0.002}5$.
+@solution
+$k = 2500^2 = 6.25$ million.
+@plain
+At some thousand samples per second this takes less than an hour. So even a machine that fails in 99.8% of runs can be judged.
+
+@problem core Better gates
+What would the 2019 formula give if the two-qubit error were 0.30% in place of 0.62%, with all else equal? Use $0.168\times0.128$ for the rest.
+@answer $F =$ | 0.0059 | 0.0001 |
+@verify 0.168*0.128*0.997**430
+@hint
+$0.997^{430} = 0.275$.
+@solution
+$0.0215\times0.275 = 0.0059$.
+@plain
+Half the error in one kind of gate, and the score is four times better. With hundreds of gates small gains count a lot.
+
+@problem core A permanent by hand
+What is the permanent of a 3 × 3 table in which every entry is 1?
+@answer permanent | 6 | 0.05 |
+@verify 6
+@hint
+Add up all $3!$ ways.
+@solution
+$3! = 6$. The determinant of the same table is 0.
+@plain
+One sign makes the difference between easy and hopeless. Electrons follow determinants, photons permanents.
+
+@problem stretch Fifty photons
+The best known general method takes about $n2^n$ steps. How long do 50 photons take at $10^{15}$ steps per second, in seconds?
+@answer time | 56.3 | 0.3 | s
+@verify 50*2**50/1e15
+@hint
+$2^{50} = 1.126\times10^{15}$.
+@solution
+$50\times1.126 = 56.3$ s for a *single* output.
+@plain
+The photon machine gives an output in microseconds. Ten more photons, and the big computer needs 19 hours for each one. But methods get better too, and so the border keeps moving.
+
+@sources F. Arute et al., Nature 574, 505 (2019). S. Aaronson and A. Arkhipov, Theory Comput. 9, 143 (2013). C. E. Porter and R. G. Thomas, Phys. Rev. 104, 483 (1956). A. W. Cross et al., Phys. Rev. A 100, 032328 (2019).

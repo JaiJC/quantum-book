@@ -1,0 +1,144 @@
+# Beating a quantum computer with dice
+
+A quantum algorithm for film recommendations was exponentially faster than anything known. Then a student looked closely and saw that a classical computer with good dice can do nearly the same. In this workshop you learn the trick. It is simple, and it tells you where a quantum computer can really win.
+
+You need averages, squares and vectors.
+
+## Derivation 1: throw dice by size
+
+### Set the task
+
+Two vectors $\mathbf x$ and $\mathbf y$ with a billion entries, both of length 1. You want $\mathbf x\cdot\mathbf y$, but you will not look at all of them.
+
+### Choose places by weight
+
+Pick the place $i$ with the chance $x_i^2$, and write down the number $\dfrac{y_i}{x_i}$. The average is
+
+$$\sum_ix_i^2\,\frac{y_i}{x_i} = \sum_ix_iy_i = \mathbf x\cdot\mathbf y$$
+
+### Find the scatter
+
+The average of the square is $\sum_ix_i^2\dfrac{y_i^2}{x_i^2} = 1$. So the scatter of one throw is
+
+$$1-(\mathbf x\cdot\mathbf y)^2\le1$$
+
+### Read it
+
+After $s$ throws the error is at most $\dfrac1{\sqrt s}$. The length of the vectors does not appear at all! A quantum computer that measures an overlap has the same error.
+
+> To know whether two orchestras play the same piece, you listen to the loud instruments. The one triangle at the back hardly matters.
+
+## Derivation 2: such dice are cheap
+
+### Build a tree
+
+Write $x_1^2,x_2^2,\ldots$ in a row. Above each pair write its sum, and so on, up to the total.
+
+### Throw
+
+Start at the top. Go left or right with the chances given by the two numbers. For $N$ entries you need only $\log_2N$ steps.
+
+@viz sampletree Move the random number and follow the path down to a place. Large entries are found more often.
+
+### See the point
+
+The quantum algorithm needs exactly this tree to load its state. So if you give it to one side, you must give it to the other as well.
+
+## Derivation 3: a large table from a few rows
+
+### Do the same with rows
+
+Pick rows of a matrix $A$ with a chance in proportion to their squared length, and scale them properly. After $s$ rows
+
+$$A^TA\approx\text{(sum over the chosen rows)}, \qquad \text{error}\lesssim\frac{\|A\|_F^2}{\sqrt s}$$
+
+where $\|A\|_F^2$ is the sum of the squares of all entries.
+
+### When is this good?
+
+Compare the error with the largest eigenvalue of $A^TA$. If a few directions carry nearly everything, as with tastes in films, then $\|A\|_F^2$ is only a few times larger. A few hundred rows are enough.
+
+If *all* directions matter equally, $\|A\|_F^2$ is $N$ times larger, and you need more rows than there are.
+
+? So where can a quantum computer still win? || Where the matrix has many important directions but follows a short rule, so that nobody has to store it. The best example is nature itself: the Hamiltonian of a molecule or a magnet.
+
+## Problems
+
+@problem warm Which place?
+A row has the entries 3, 4, 0 and 12. With what chance do the dice choose the last place?
+@answer chance | 0.852 | 0.002 |
+@verify 144/169
+@hint
+The squares are 9, 16, 0 and 144.
+@solution
+$144/169 = 0.852$.
+@plain
+The large entry is chosen almost always, and the empty one never.
+
+@problem warm Down the tree
+How many steps does one throw take for $2^{30}$ entries (about a billion)?
+@answer steps | 30 | 0.1 |
+@verify 30
+@hint
+Each step halves what is left.
+@solution
+$\log_22^{30} = 30$.
+@plain
+That is why the classical side can keep up: thirty steps are nothing.
+
+@problem core How many throws?
+You want an overlap with an error of at most 0.05. How many throws are enough?
+@answer throws | 400 | 2 |
+@verify 1/0.0025
+@hint
+$\dfrac1{\sqrt s} = 0.05$.
+@solution
+$s = 1/0.0025 = 400$.
+@plain
+For vectors with a billion entries, or with a trillion. The same 400.
+
+@problem core Do it by hand
+$\mathbf x = (0.6,\,0.8)$ and $\mathbf y = (0.8,\,0.6)$. What is the scatter (the variance) of a single throw?
+@answer variance | 0.0784 | 0.0005 |
+@verify 1-0.96**2
+@hint
+$1-(\mathbf x\cdot\mathbf y)^2$.
+@solution
+$\mathbf x\cdot\mathbf y = 0.96$, so $1-0.9216 = 0.0784$. You can check it: the throws give 1.333 in 36% and 0.75 in 64% of cases.
+@plain
+The more alike the two are, the smaller the scatter. For equal vectors a single throw is exact.
+
+@problem core Films
+A table of tastes has $\|A\|_F^2$ five times larger than its largest eigenvalue. How many rows give an error of 10% of that eigenvalue?
+@answer rows | 2500 | 10 |
+@verify (5/0.1)**2
+@hint
+$\dfrac5{\sqrt s} = 0.10$.
+@solution
+$s = 50^2 = 2{,}500$.
+@plain
+Out of a hundred million viewers. The table is huge, but there is little in it that is really new.
+
+@problem core A matrix full of surprises
+In a table with $N = 10^6$ rows all directions are equally important, so the factor 5 becomes $10^6$. How many rows does the formula ask for at 10%, in units of $10^{14}$?
+@answer rows | 1.0 | 0.01 | ×10¹⁴
+@verify (1e6/0.1)**2/1e14
+@hint
+$\left(\dfrac{10^6}{0.1}\right)^2$.
+@solution
+$10^{14}$, a hundred million times more than there are.
+@plain
+Here the dice are useless. This is the ground on which quantum algorithms still stand.
+
+@problem stretch The price of "only a polynomial"
+A quantum algorithm needs $k^{1/2}$ steps and its classical copy needs $k^6$, with $k$ the number of important directions. By which power of ten do they differ for $k = 100$?
+@answer power of ten | 11 | 0.05 |
+@verify 6*2-1
+@hint
+$100^6 = 10^{12}$ and $100^{1/2} = 10$.
+@solution
+$10^{12}/10 = 10^{11}$.
+@plain
+"No exponential advantage" does not mean "no advantage". It means that you must look closely, case by case.
+
+@sources E. Tang, Proc. 51st ACM STOC, 217 (2019). A. Frieze, R. Kannan and S. Vempala, J. ACM 51, 1025 (2004). N.-H. Chia et al., Proc. 52nd ACM STOC, 387 (2020).
