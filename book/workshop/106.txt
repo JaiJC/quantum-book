@@ -1,0 +1,162 @@
+# Counting and cleaning entanglement
+
+Entanglement is something you can use up, share and count, like fuel. In this workshop you find out why you cannot make it over the phone, how to test for it, and how to turn many dirty pairs into a few clean ones.
+
+You need the CNOT, the density matrix and Chapter 99.
+
+## Derivation 1: a test with negative numbers
+
+### Turn one half around
+
+Take the density matrix of a pair, and swap rows and columns for the second qubit only. For a product $\rho_A\otimes\rho_B$ this gives $\rho_A\otimes\rho_B^T$. That is still a proper state, with no negative eigenvalue. The same holds for all mixtures of products.
+
+### Try it on a Bell state
+
+The Bell state becomes $\tfrac12$ times the swap of the two qubits. The swap has the eigenvalues $1,1,1,-1$. So one eigenvalue is
+
+$$-\tfrac12$$
+
+A mixture of products can never show this. So the pair is entangled.
+
+### Add noise
+
+With the chance $p$ for the Bell state and noise otherwise:
+
+$$-\frac p2+\frac{1-p}4 = \frac{1-3p}4$$
+
+It is negative for $p>\tfrac13$.
+
+> A coin with a negative chance of landing on its edge. If your bookkeeping gives you that, you have assumed something wrong: here, that the two were separate.
+
+## Derivation 2: local work cannot help
+
+### Look at the amount
+
+For a pure pair with weights $\lambda$ and $1-\lambda$, the entanglement is the entropy $H(\lambda)$.
+
+### Let Alice measure
+
+Bob's qubit was $\rho$. After Alice's result $i$ it is $\rho_i$. But on average it must stay the same, or she could send signals:
+
+$$\sum_iP_i\,\rho_i = \rho$$
+
+### Use one fact about entropy
+
+Mixing never lowers entropy. So the average entropy of the parts is not larger than that of the whole:
+
+$$\sum_iP_i\,S(\rho_i)\le S(\rho)$$
+
+So Alice cannot raise the entanglement on average. She may be lucky once, but then she must be unlucky at other times.
+
+## Derivation 3: two dirty pairs make one clean one
+
+### Take a simple kind of dirt
+
+Each pair is $|\Phi^+\rangle$, but with the chance $e$ it is flipped to $|\Psi^+\rangle$.
+
+### Compare two pairs
+
+Alice and Bob each apply a CNOT from pair 1 to pair 2, measure pair 2, and phone each other. If their results are equal, the two pairs had the same fault: none or both. If not, exactly one was bad, and they throw both away.
+
+### Find the new error
+
+They keep pair 1 with the chance $(1-e)^2+e^2$. The error is then
+
+$$e' = \frac{e^2}{(1-e)^2+e^2}$$
+
+For small $e$ this is about $e^2$. That is much better.
+
+### With all kinds of dirt
+
+For general noise and fidelity $F$, the same steps give a similar formula (quoted, with $x = \tfrac{1-F}3$):
+
+$$F' = \frac{F^2+x^2}{F^2+2Fx+5x^2}$$
+
+It improves every pair with $F>\tfrac12$.
+
+@viz distill Start with a fidelity and go up the staircase. Below one half it leads down.
+
+> Two unreliable witnesses. If they agree, you trust them more. If they do not, you send both home.
+
+? Is some entanglement impossible to clean? || Yes. In larger systems there are states that are entangled but from which no clean pair can be made, however many you have. They are called bound entangled. For two qubits this does not happen.
+
+## Problems
+
+@problem warm Test it
+What is the smallest eigenvalue after turning one half around, for $p = 0.60$?
+@answer eigenvalue | -0.20 | 0.003 |
+@verify (1-1.8)/4
+@hint
+$\dfrac{1-3p}4$.
+@solution
+$-0.80/4 = -0.20$.
+@plain
+Below zero, so it is entangled. But such a pair does not violate Bell's inequality of Chapter 99, which needs $p>0.707$.
+
+@problem warm One round
+Two pairs with a flip error of 10% are compared. What is the new error, in percent?
+@answer $e' =$ | 1.22 | 0.01 | %
+@verify 0.01/(0.81+0.01)*100
+@hint
+$\dfrac{0.01}{0.81+0.01}$.
+@solution
+$0.01/0.82 = 1.22\%$.
+@plain
+Eight times better in one step.
+
+@problem core What does it cost?
+You start with 1,000 pairs with $e = 0.10$ and do one round. How many pairs are left on average?
+@answer pairs | 410 | 2 |
+@verify 500*0.82
+@hint
+500 comparisons, of which 82% succeed.
+@solution
+$500\times0.82 = 410$.
+@plain
+More than half are gone. Quality is paid for with quantity.
+
+@problem core The full formula
+A pair has $F = 0.75$. What is it after one round, for general noise?
+@answer $F' =$ | 0.789 | 0.002 |
+@verify (0.75**2+(0.25/3)**2)/(0.75**2+2*0.75*0.25/3+5*(0.25/3)**2)
+@hint
+$x = 0.0833$.
+@solution
+$$\begin{aligned}\dfrac{0.5625+0.0069}{0.5625+0.1250+0.0347}&=\dfrac{0.5694}{0.7222}\\&=0.789\end{aligned}$$
+@plain
+A small gain. With all kinds of dirt the cleaning is much slower than with only one kind.
+
+@problem core Make it stronger
+A pure pair with the weights 0.7 and 0.3 is to become one with 0.6 and 0.4. That cannot be done for certain. The best chance is $\dfrac{0.3}{0.4}$. What is it?
+@answer chance | 0.75 | 0.005 |
+@verify 0.3/0.4
+@hint
+Compare the smaller weights.
+@solution
+$0.75$. In the other direction it would always work.
+@plain
+Going down is free. Going up is a matter of luck.
+
+@problem core Concentrate
+A thousand pure pairs have the weights 0.9 and 0.1. How many perfect pairs can you make from them, at best?
+@answer pairs | 469 | 2 |
+@verify -(0.9*log(0.9)+0.1*log(0.1))/log(2)*1000
+@hint
+The entropy $H(0.1)$ per pair.
+@solution
+$1000\times0.469 = 469$.
+@plain
+Chapter 99 got only 200 by filtering one pair at a time. Working on all of them together more than doubles the harvest.
+
+@problem stretch How many rounds?
+Pairs start with $F = 0.75$. After how many rounds of the full formula is $F$ above 0.95?
+@answer rounds | 7 | 0.1 |
+@verify (()=>{let F=0.75,n=0;while(F<=0.95){const x=(1-F)/3;F=(F*F+x*x)/(F*F+2*F*x+5*x*x);n++}return n})()
+@hint
+The first values are 0.789, 0.827, 0.864.
+@solution
+Then come 0.896, 0.923, 0.945 and 0.961. So 7 rounds.
+@plain
+Each round uses up at least half of the pairs. Seven rounds leave less than one in 128. That is why networks need many pairs, and better methods than this first one.
+
+@sources R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). C. H. Bennett et al., Phys. Rev. Lett. 76, 722 (1996); Phys. Rev. A 53, 2046 (1996). M. A. Nielsen, Phys. Rev. Lett. 83, 436 (1999). G. Vidal, Phys. Rev. Lett. 83, 1046 (1999).

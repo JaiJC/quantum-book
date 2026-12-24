@@ -1,0 +1,157 @@
+# Track the rules, not the state
+
+A thousand entangled qubits would need more numbers than there are atoms. Yet for some of them a page of notes is enough. The trick: do not write down the state. Write down what leaves it unchanged. In this workshop you learn to do this with pen and paper.
+
+You need the Pauli matrices, H, S and CNOT.
+
+## Derivation 1: a state from its rules
+
+### Find the rules of the Bell state
+
+Apply $X\otimes X$ to $|00\rangle+|11\rangle$: the two terms change places. Apply $Z\otimes Z$: nothing changes. So
+
+$$XX\,|\Phi^+\rangle = |\Phi^+\rangle, \qquad ZZ\,|\Phi^+\rangle = |\Phi^+\rangle$$
+
+### See that this is enough
+
+Two qubits have four dimensions. "$XX = +1$" is true for half of them, and "$ZZ = +1$" for half of these:
+
+$$4\to2\to1$$
+
+One state is left. So the two rules *are* the state. For $n$ qubits you need $n$ rules, each with $n$ letters.
+
+> You can describe a person by a photograph with millions of points. Or by ten questions that only this person answers with yes.
+
+## Derivation 2: how a gate changes a rule
+
+### Push the gate through
+
+If $g|\psi\rangle = |\psi\rangle$, then after the gate $U$
+
+$$(UgU^\dagger)\,U|\psi\rangle = U|\psi\rangle$$
+
+So the new rule is $UgU^\dagger$.
+
+### Make the table
+
+- H: $X\leftrightarrow Z$.
+- S: $X\to Y$, $Z\to Z$.
+- CNOT: $X1\to XX$, $1X\to1X$, $Z1\to Z1$, $1Z\to ZZ$.
+
+Each time a Pauli rule becomes a Pauli rule. Gates that do this are called Clifford gates.
+
+### Follow a circuit
+
+Start with $|00\rangle$: the rules are $Z1$ and $1Z$. After H on the first: $X1$ and $1Z$. After the CNOT: $XX$ and $ZZ$. That is the Bell state, and you never wrote an amplitude.
+
+@viz tabsize Add qubits. Amber: the notes with rules. Red: the list of all amplitudes.
+
+## Derivation 3: measuring by the rules
+
+### Take a question M
+
+Say $M = Z1$, on the state with the rules $XX$ and $ZZ$.
+
+### Does M go with all rules?
+
+- If $M$ commutes with all of them, the answer is already fixed by the rules.
+- If $M$ anticommutes with one rule $g$, then $\langle M\rangle = \langle gMg\rangle = -\langle M\rangle$. So it is zero, and the result is an honest coin flip.
+
+### Update
+
+After the result $\pm1$, throw out $g$ and write down $\pm M$. Here $XX$ goes and $\pm Z1$ comes in. Together with $ZZ$ this is $|00\rangle$ or $|11\rangle$.
+
+## Derivation 4: where it breaks
+
+### Push the T gate through
+
+$$TXT^\dagger = \frac{X+Y}{\sqrt2}$$
+
+That is no longer one Pauli rule but a sum of two. The next T gives four terms, and so on.
+
+### Pay the price
+
+T can be written as a sum of two Clifford gates, $T = a\,1+b\,S$. So a circuit with $t$ T gates is a sum of $2^t$ easy circuits. Better methods lower the base, but as far as anyone knows it stays exponential.
+
+? Is entanglement then not the source of quantum power? || It is needed, but it is not enough. Circuits of Clifford gates make as much entanglement as you like, and a laptop can follow them.
+
+## Problems
+
+@problem warm Take notes
+The rules for $n$ qubits take about $2n^2$ bits. How many megabytes are that for 1,000 qubits (1 MB = $8\times10^6$ bits)?
+@answer memory | 0.25 | 0.003 | MB
+@verify 2e6/8e6
+@hint
+$2\times10^6$ bits.
+@solution
+$2/8 = 0.25$ MB.
+@plain
+Less than a photo, for a thousand entangled qubits. The amplitudes would need $2^{1000}$ numbers.
+
+@problem warm Ask half a pair
+You measure $Z$ on the first qubit of a GHZ state with the rules XXX, ZZI and IZZ. What is the chance of $+1$?
+@answer chance | 0.5 | 0.005 |
+@verify 1/2
+@hint
+ZII anticommutes with XXX.
+@solution
+A coin flip: $\tfrac12$.
+@plain
+Afterwards the rule XXX is replaced by $\pm$ZII, and with the other two rules all three qubits are fixed.
+
+@problem core Count the turns
+A one-qubit Clifford gate sends X to one of $\pm X,\pm Y,\pm Z$, and Z to any that is perpendicular to it. How many such gates are there?
+@answer gates | 24 | 0.1 |
+@verify 6*4
+@hint
+6 choices, then 4.
+@solution
+$6\times4 = 24$.
+@plain
+These are the ways to put a dice back into its box.
+
+@problem core Count the easy states
+For $n$ qubits there are $2^n\prod_{k=1}^n(2^k+1)$ states with Pauli rules. How many are that for two qubits?
+@answer states | 60 | 0.5 |
+@verify 4*3*5
+@hint
+$4\times3\times5$.
+@solution
+60. Of these, 36 are products of one-qubit states and 24 are entangled.
+@plain
+Sixty points in an endless space of states. Clifford gates only jump among these.
+
+@problem core After a T gate
+What is $\langle X\rangle$ after a T gate on $|+\rangle$?
+@answer $\langle X\rangle =$ | 0.707 | 0.003 |
+@verify cos(PI/4)
+@hint
+The arrow has turned by 45° in the equator.
+@solution
+$\cos45^\circ = 0.707$.
+@plain
+States with Pauli rules can only have $0$ or $\pm1$ here. So 0.707 shows at once that you have left the easy world.
+
+@problem core How far outside?
+The state $T|+\rangle$ lies 45° from its nearest easy neighbours. What is the squared overlap with one of them?
+@answer overlap | 0.854 | 0.003 |
+@verify cos(PI/8)**2
+@hint
+$\cos^222.5^\circ$.
+@solution
+$0.854$.
+@plain
+It is called a magic state. Prepare many of these, and Clifford gates alone can do everything (Chapter 140).
+
+@problem stretch Pay for the T gates
+A circuit has 40 T gates. A laptop does $10^9$ easy circuits of this kind per second (an optimistic guess). How many minutes does the sum of $2^{40}$ terms take?
+@answer time | 18.3 | 0.1 | minutes
+@verify 2**40/1e9/60
+@hint
+$1.0995\times10^{12}$ terms.
+@solution
+$1099.5$ s, so 18.3 minutes.
+@plain
+Twenty more T gates, and it takes 36 years. A useful quantum computation has billions of them. That is where the hardness lives.
+
+@sources D. Gottesman, arXiv:quant-ph/9807006 (1998). S. Aaronson and D. Gottesman, Phys. Rev. A 70, 052328 (2004). S. Bravyi and A. Kitaev, Phys. Rev. A 71, 022316 (2005). M. A. Nielsen and I. L. Chuang, §10.5.

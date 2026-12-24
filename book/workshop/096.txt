@@ -1,0 +1,163 @@
+# A sphere of states, and one bit
+
+A qubit has as many states as there are places on the Earth. Yet when you ask it, it says only "0" or "1". In this workshop you find the sphere, learn to calculate every answer from it, and prove in four lines why the riches inside cannot be taken out.
+
+You need complex numbers and the Born rule (Chapter 27).
+
+## Derivation 1: from four numbers to a sphere
+
+### Count
+
+$\alpha|0\rangle+\beta|1\rangle$ has two complex numbers, so four real ones. The sizes must fulfil $|\alpha|^2+|\beta|^2 = 1$, which removes one. A phase common to both cannot be seen, which removes another. Two are left, like latitude and longitude.
+
+### Choose them
+
+Call the sizes $\cos\tfrac\theta2$ and $\sin\tfrac\theta2$, and the phase between them $\phi$.
+
+### Why the half?
+
+$|0\rangle$ and $|1\rangle$ are perpendicular as states, at 90°. On the sphere they are the two poles, at 180°. So angles on the sphere are twice as large.
+
+## Derivation 2: every probability from one picture
+
+### Measure along the pole
+
+$$P(0) = \cos^2\tfrac\theta2 = \tfrac12(1+\cos\theta)$$
+
+And $\cos\theta$ is the height of the point above the equator.
+
+### Turn the axis
+
+No direction is special. So for a measurement along any arrow $\hat n$, the "height" along that arrow counts:
+
+$$P(+) = \tfrac12(1+\hat n\cdot\mathbf r)$$
+
+> Hold a torch along the axis and look at the shadow of the point on it. The higher the shadow, the more often the answer is yes.
+
+## Derivation 3: telling two states apart
+
+### Set the task
+
+You get $|a\rangle$ or $|b\rangle$, with equal chance. The angle between them on the sphere is $\Theta$. What is the best measurement?
+
+### Choose the axis well
+
+By symmetry the axis lies in the plane of the two, and it is perpendicular to the line halfway between them. Then $|a\rangle$ is at the angle $90^\circ-\tfrac\Theta2$ from the axis:
+
+$$P(\text{right}) = \tfrac12\left(1+\sin\tfrac\Theta2\right)$$
+
+### Write it with the overlap
+
+$|\langle a|b\rangle|^2 = \cos^2\tfrac\Theta2$. So
+
+$$P = \tfrac12\left(1+\sqrt{1-|\langle a|b\rangle|^2}\right)$$
+
+That no other measurement does better was shown by Helstrom.
+
+@viz guess Move the two states apart. Only opposite points can be told apart with certainty.
+
+> Two very similar twins. One look is never enough to be sure, however good your eyes are. And in the quantum world you may look only once.
+
+## Derivation 4: why one qubit carries one bit
+
+### Set up a guessing game
+
+Alice picks one of $N$ messages and sends a state $\rho_i$ for it. Bob measures. Result $i$ belongs to a positive matrix $E_i$, and $\sum_iE_i = 1$.
+
+### Write Bob's chance
+
+$$P = \frac1N\sum_i\text{Tr}(E_i\rho_i)$$
+
+### Use one simple fact
+
+No state is larger than the identity, so $\text{Tr}(E_i\rho_i)\le\text{Tr}(E_i)$. Therefore
+
+$$P\le\frac1N\text{Tr}\sum_iE_i = \frac dN$$
+
+### Read it
+
+For a qubit $d = 2$. With four messages Bob is right at most half of the time. That is no better than sending one honest bit and guessing the other.
+
+? Then why is a qubit better than a bit at all? || Because you may work with it before you look. The amplitudes can add and cancel. What cannot be increased is what comes out at the end.
+
+## Problems
+
+@problem warm Near the north pole
+What is $P(0)$ for $\theta = 40^\circ$?
+@answer $P(0) =$ | 0.883 | 0.003 |
+@verify cos(20*PI/180)**2
+@hint
+$\cos^220^\circ$.
+@solution
+$0.9397^2 = 0.883$.
+@plain
+Although the point is almost halfway to the equator, the answer is mostly 0. The half angle makes the poles "sticky".
+
+@problem warm How far apart?
+Two states are 90° apart on the sphere. What is $|\langle a|b\rangle|^2$?
+@answer overlap | 0.5 | 0.005 |
+@verify cos(PI/4)**2
+@alt 0~Right angles on the sphere are not right angles between states.
+@hint
+$\cos^2\tfrac\Theta2$.
+@solution
+$\cos^245^\circ = \tfrac12$.
+@plain
+For example $|0\rangle$ and $|+\rangle$. They are neither equal nor truly different.
+
+@problem core Measure along x
+A qubit has $\theta = 60^\circ$ and $\phi = 45^\circ$. What is the chance of "+" along the x axis?
+@answer $P(+) =$ | 0.806 | 0.003 |
+@verify 0.5*(1+sin(PI/3)*cos(PI/4))
+@hint
+The x part of the arrow is $\sin\theta\cos\phi$.
+@solution
+$\tfrac12(1+0.866\times0.7071) = 0.806$.
+@plain
+Along z the chance would be 0.75. One state, different answers to different questions.
+
+@problem core The best guess
+You get $|0\rangle$ or $|+\rangle$, each half of the time. How often can you be right at best?
+@answer chance | 0.854 | 0.003 |
+@verify 0.5*(1+sqrt(0.5))
+@hint
+The squared overlap is $\tfrac12$.
+@solution
+$\tfrac12(1+0.7071) = 0.854$.
+@plain
+You will be wrong in one case out of seven, for ever. Quantum key distribution lives on this uncertainty.
+
+@problem core Four messages in one qubit
+Alice uses the four states $|0\rangle,|1\rangle,|+\rangle,|-\rangle$ for four messages. What is the largest chance that Bob names the right one?
+@answer chance | 0.5 | 0.005 |
+@verify 2/4
+@hint
+$d/N$.
+@solution
+$2/4 = 0.5$. Measuring along z reaches it. Bob names $|0\rangle$ or $|1\rangle$, whichever he sees. He is always right for these two messages and never for the other two.
+@plain
+Two bits do not fit into one qubit, however cleverly you choose the states.
+
+@problem core How many copies?
+You estimate a chance near 0.5 by measuring many copies. How many do you need for an error of 0.01? The error is $\sqrt{p(1-p)/N}$.
+@answer copies | 2500 | 10 |
+@verify 0.25/1e-4
+@hint
+$N = 0.25/0.01^2$.
+@solution
+$0.25/0.0001 = 2{,}500$.
+@plain
+And that is for one axis only. Learning a state is slow work. Reading out a quantum computer has the same problem.
+
+@problem stretch Never wrong, sometimes silent
+Bob gets $|0\rangle$ or $|+\rangle$. He may say "I don't know", but he must never be wrong. The best chance of an answer is $1-|\langle a|b\rangle|$. What is it?
+@answer chance | 0.293 | 0.002 |
+@verify 1-sqrt(0.5)
+@hint
+$|\langle0|+\rangle| = 0.7071$.
+@solution
+$1-0.7071 = 0.293$.
+@plain
+Often wrong or often silent: you can choose, but you cannot escape. The overlap of the two states sets the price either way.
+
+@sources A. S. Holevo, Problems Inf. Transm. 9, 177 (1973). C. W. Helstrom, Quantum Detection and Estimation Theory (1976). M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 9. The silent measurement: I. D. Ivanovic, Phys. Lett. A 123, 257 (1987).

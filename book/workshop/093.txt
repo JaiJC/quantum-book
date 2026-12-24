@@ -1,0 +1,165 @@
+# Easy, hard, impossible
+
+Some tasks are quick. Some are slow, however clever you are. And some cannot be done by any computer at all. In this workshop you learn to tell them apart with nothing more than counting, and you prove that one famous problem has no solution.
+
+You need powers, logarithms and some patience with "suppose that…".
+
+## Derivation 1: why faster computers do not help
+
+### Compare two growth laws
+
+A computer does $S$ steps in the time you are willing to wait. If a problem of size $n$ needs $n^3$ steps, you can solve sizes up to $S^{1/3}$. If it needs $2^n$ steps, you can solve sizes up to $\log_2S$.
+
+### Buy a better machine
+
+Let the new one be 1,000 times faster:
+
+- For $n^3$: the size grows by the factor $1000^{1/3} = 10$.
+- For $2^n$: the size grows by *adding* $\log_21000\approx10$.
+
+@viz growth Move the size of the problem. Each bar shows the waiting time on a scale of powers of ten.
+
+> Folding paper. Each fold doubles the thickness. A sheet twice as thin gives you just one more fold.
+
+## Derivation 2: a machine that errs can be trusted
+
+### Ask it three times
+
+A randomized method is wrong with the chance $p = \tfrac13$. Run it three times and take the majority. It fails if two or three runs are wrong:
+
+$$3p^2(1-p)+p^3 = \tfrac{6}{27}+\tfrac{1}{27} = \tfrac{7}{27}\approx0.26$$
+
+That is a little better than $\tfrac13$.
+
+### Ask it n times
+
+The number of wrong runs is about $n/3$, with a scatter of only about $\sqrt n$. To fail, it would have to reach $n/2$. Hoeffding's inequality, quoted here, says
+
+$$P(\text{fail})\le e^{-2n\left(\frac12-\frac13\right)^2} = e^{-n/18}$$
+
+### Read it
+
+Each extra run multiplies the risk by the same number below 1. So a small effort makes the error smaller than the chance of a hardware fault.
+
+> One witness who is right two times out of three is not worth much. A hundred independent ones are almost never wrong together.
+
+## Derivation 3: turn one puzzle into another
+
+### Start with a logic puzzle
+
+In 3-SAT you must choose true or false for some variables so that every clause, such as "$x$ or not $y$ or $z$", has at least one true part.
+
+### Draw a network
+
+Make a dot for every part of every clause. Join two dots if they are in different clauses and do not contradict each other (such as $x$ and not $x$).
+
+### See the link
+
+A solution makes at least one part true in each of the $m$ clauses. Pick one from each. They never contradict one another, so all are joined. That is a group of $m$ dots that all know each other, a *clique*. And from such a clique you can read off a solution.
+
+### Conclude
+
+If someone could find cliques quickly, you could solve 3-SAT quickly. So finding cliques is at least as hard.
+
+> A translator does not need to understand the book. It is enough that every sentence has a match in the other language.
+
+## Derivation 4: a problem that no computer can solve
+
+### Suppose the opposite
+
+Suppose a program $H$ could look at any program and any input, and always say correctly: "stops" or "runs for ever".
+
+### Build a troublemaker
+
+Program $D$ takes a program $P$ and asks $H$: does $P$ stop when it reads its own text? If $H$ says "stops", $D$ runs for ever. If $H$ says "runs for ever", $D$ stops.
+
+### Feed it to itself
+
+Does $D$ stop on its own text? If yes, then $H$ said "stops", and so $D$ runs for ever. If no, then $H$ said "runs for ever", and so $D$ stops. Both are impossible.
+
+### Conclude
+
+$H$ cannot exist.
+
+? Can a quantum computer solve the halting problem? || No. A classical computer can simulate every quantum computer, only slowly. So a quantum computer can never do what is impossible in principle. It can only be faster.
+
+## Problems
+
+@problem warm Try all combinations
+A lock has 40 switches. A computer tests $10^9$ settings per second. How many minutes does it need for all of them?
+@answer time | 18.3 | 0.1 | minutes
+@verify 2**40/1e9/60
+@hint
+$2^{40} = 1.0995\times10^{12}$.
+@solution
+$1099.5$ s $= 18.3$ minutes.
+@plain
+Ten more switches, and it takes almost 13 days. Twenty more, and it takes 36 years.
+
+@problem warm Buy a faster one
+Your computer becomes 1,000 times faster. By how many can $n$ grow, for a task with $2^n$ steps in the same time?
+@answer increase | 9.97 | 0.05 |
+@verify log(1000)/log(2)
+@hint
+$\log_21000$.
+@solution
+$\ln1000/\ln2 = 9.97$.
+@plain
+Twenty years of progress buy you ten more switches. This is why people look for better methods and not only for better chips.
+
+@problem core How many runs?
+A method is right two times out of three. For how many runs does Hoeffding's bound $e^{-n/18}$ guarantee an error below one in a million?
+@answer runs | 249 | 1.5 |
+@verify Math.ceil(18*log(1e6))
+@hint
+$n = 18\ln10^6$.
+@solution
+$18\times13.8155 = 248.7$, so 249 runs.
+@plain
+For one in a trillion you need only twice as many. That is why nobody minds a method that sometimes errs.
+
+@problem core Work of the counting machine
+A machine adds 1 to a long random binary number. It flips the last digit always, the next one if there was a carry, and so on. How many digits does it change on average?
+@answer digits | 2 | 0.02 |
+@verify 1/(1-0.5)
+@hint
+A carry goes on with the chance $\tfrac12$ each time: $1+\tfrac12+\tfrac14+\dots$
+@solution
+The sum is 2.
+@plain
+The worst case is a long row of ones, where all digits change. But on average the work is tiny. Worst case and typical case can be very different.
+
+@problem core How many solutions?
+A random 3-SAT puzzle has 20 variables and 91 clauses. Each clause is true for 7 out of 8 choices of its three variables. How many solutions do you expect on average?
+@answer solutions | 5.5 | 0.1 |
+@verify 2**20*(7/8)**91
+@hint
+$2^{20}\times\left(\tfrac78\right)^{91}$.
+@solution
+$1{,}048{,}576\times5.28\times10^{-6} = 5.5$.
+@plain
+A handful among a million. With more clauses there is usually none, with fewer there are plenty. The hardest puzzles lie near the border between the two.
+
+@problem core Is finding harder than checking?
+A Sudoku of size 100 × 100 has 10,000 cells. To check it you look at every cell three times: in its row, its column and its box. How long does that take at $10^9$ looks per second, in microseconds?
+@answer time | 30 | 0.3 | µs
+@verify 3*1e4/1e9*1e6
+@hint
+30,000 looks.
+@solution
+$3\times10^4/10^9 = 3\times10^{-5}$ s.
+@plain
+Checking takes a blink. Finding may take longer than the age of the universe. Whether that gap is really there is the P versus NP question.
+
+@problem stretch Cleverness against brute force
+The best proven methods for 3-SAT need about $1.308^n$ steps instead of $2^n$. How many minutes is that for $n = 100$ at $10^9$ steps per second (leaving out smaller factors)?
+@answer time | 7.6 | 0.1 | minutes
+@verify 1.308**100/1e9/60
+@hint
+$100\ln1.308 = 26.85$.
+@solution
+$e^{26.85} = 4.58\times10^{11}$ steps, so 458 s or 7.6 minutes. The simple method would need $4\times10^{13}$ years.
+@plain
+It is still exponential, and for $n = 200$ it is hopeless again. But a smaller base can change what is possible today. Quantum search (Chapter 115) is of this kind.
+
+@sources A. M. Turing, Proc. London Math. Soc. 42, 230 (1936). R. M. Karp, in Complexity of Computer Computations (1972). M. Sipser, Introduction to the Theory of Computation. T. Hertli, SIAM J. Comput. 43, 718 (2014), for 3-SAT.

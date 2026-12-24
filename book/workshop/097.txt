@@ -1,0 +1,155 @@
+# Turning the ball
+
+Take a ball and mark a point. Every quantum gate on one qubit turns this ball about some axis. That is all. In this workshop you see why, learn what happens when you do two turns, and find that two simple turns make a strange one whose angle never repeats.
+
+You need the Pauli matrices (Chapter 40) and the sphere of Chapter 96.
+
+## Derivation 1: the exponential of a matrix
+
+### Square an axis
+
+Let $A = \hat n\cdot\boldsymbol\sigma$ for a unit arrow $\hat n$. The Pauli matrices have $\sigma_i^2 = 1$, and different ones change sign when you swap them. So
+
+$$A^2 = 1$$
+
+### Write out the series
+
+In $e^{-i\theta A/2}$ all even powers of $A$ are 1 and all odd ones are $A$. The even terms make a cosine and the odd ones a sine:
+
+$$R_{\hat n}(\theta) = \cos\tfrac\theta2-i\sin\tfrac\theta2\,A$$
+
+### See it turn
+
+About z this is $\text{diag}(e^{-i\theta/2},e^{i\theta/2})$. The phase between $|0\rangle$ and $|1\rangle$ grows by $\theta$. That is a turn of the sphere by $\theta$.
+
+## Derivation 2: the Hadamard swaps two axes
+
+### Find its axis
+
+$H = \dfrac{X+Z}{\sqrt2}$ is a half turn about the arrow halfway between x and z (up to a phase).
+
+### Follow the axes
+
+A half turn about this arrow swaps x and z, and turns y into its opposite. So
+
+$$HZH = X, \qquad HXH = Z, \qquad HYH = -Y$$
+
+> Turn a book by 180° about its diagonal. The long and the short edge have changed places, and the cover faces down.
+
+## Derivation 3: how far can a tilted turn take you?
+
+### Start at the north pole
+
+Turn about an axis that is tilted by the angle $\beta$ from the pole. The formula of Derivation 1 has the entry from 0 to 1 equal to $-i\sin\tfrac\theta2\sin\beta$ (up to a phase):
+
+$$P(1) = \sin^2\beta\,\sin^2\tfrac\theta2$$
+
+### Read it
+
+Only an axis in the equator, $\beta = 90^\circ$, can bring the point all the way down.
+
+@viz rotor The path of the state as you turn it. Tilt the axis and see why a badly tuned pulse never reaches the south pole.
+
+> A door that hangs straight opens fully. One with a crooked hinge swings, but gets stuck halfway.
+
+## Derivation 4: two turns make one
+
+### Multiply
+
+Multiply $R_{\hat n}(a)$ and $R_{\hat m}(b)$, and look only at the part without Pauli matrices. Since $(\hat n\cdot\boldsymbol\sigma)(\hat m\cdot\boldsymbol\sigma)$ contains $\hat n\cdot\hat m$:
+
+$$\cos\tfrac\gamma2 = \cos\tfrac a2\cos\tfrac b2-\sin\tfrac a2\sin\tfrac b2\;\hat n\cdot\hat m$$
+
+$\gamma$ is the angle of the total turn.
+
+### Use it for T and HTH
+
+T turns by 45° about z. $HTH$ turns by 45° about x. The axes are perpendicular, so
+
+$$\cos\tfrac\gamma2 = \cos^2\tfrac\pi8 = 0.8536$$
+
+This $\gamma$ is not a simple fraction of a full turn. In fact it is an irrational one. So repeating it never brings you back exactly, and that is why H and T together can reach everything (Chapter 100).
+
+? If a full turn gives −1 and not 1, is a qubit different after 360°? || On its own, no: a common sign cannot be seen. But if the turn happens only when a second qubit is 1, the sign sits *between* two branches, and then you can see it.
+
+## Problems
+
+@problem warm Undo an S
+S is two T gates. How many T gates in a row *undo* an S?
+@answer gates | 6 | 0.05 |
+@verify 8-2
+@hint
+Eight T gates are a full turn.
+@solution
+$8-2 = 6$.
+@plain
+You can go back by going forward long enough. On a circle, that always works.
+
+@problem warm A small push
+A qubit starts in $|0\rangle$ and is turned by 60° about x. What is $P(1)$?
+@answer $P(1) =$ | 0.25 | 0.003 |
+@verify sin(PI/6)**2
+@hint
+$\sin^2\tfrac\theta2$.
+@solution
+$\sin^230^\circ = 0.25$.
+@plain
+A third of a half turn gives only a quarter of the chance. Near the pole things start slowly.
+
+@problem core H, T, H
+You apply H, then T, then H to $|0\rangle$. What is $P(0)$?
+@answer $P(0) =$ | 0.854 | 0.003 |
+@verify cos(PI/8)**2
+@hint
+Together this is a turn by 45° about x.
+@solution
+$\cos^222.5^\circ = 0.854$.
+@plain
+T alone changes no probability at all. Put between two Hadamards, its phase becomes visible. That is an interferometer.
+
+@problem core Two quarter turns
+Turn by 90° about x and then by 90° about z. By which angle has the ball been turned in total, in degrees?
+@answer angle | 120 | 0.5 | °
+@verify 2*acos(0.5)*180/PI
+@alt 180~Turns about different axes do not simply add.
+@hint
+$\cos\tfrac\gamma2 = \cos^245^\circ$.
+@solution
+$\cos\tfrac\gamma2 = \tfrac12$, so $\gamma = 120^\circ$.
+@plain
+Try it with a dice. The new axis goes through a corner, and after three such moves the dice is back.
+
+@problem core A slightly wrong pulse
+A half turn is 1% too long: 181.8° instead of 180°. What is the chance of ending in the wrong state, in units of $10^{-4}$?
+@answer error | 2.47 | 0.03 | ×10⁻⁴
+@verify sin(0.9*PI/180)**2*1e4
+@hint
+$\sin^20.9^\circ$.
+@solution
+$(0.01571)^2 = 2.47\times10^{-4}$.
+@plain
+A mistake of 1% in the pulse costs only 0.025% in the result, for one gate. But if the same mistake is repeated a hundred times, the angles add up, and the state is completely wrong.
+
+@problem core Out of tune
+A pulse turns the ball about an axis 60° away from the pole. What is the largest $P(1)$ that it can reach?
+@answer $P(1) =$ | 0.75 | 0.005 |
+@verify sin(PI/3)**2
+@hint
+$\sin^2\beta$.
+@solution
+$\sin^260^\circ = 0.75$.
+@plain
+This happens when the frequency of the pulse is a little off. More patience does not help. You must tune it.
+
+@problem stretch The strange turn
+By which angle does T followed by HTH turn the ball, in degrees?
+@answer $\gamma =$ | 62.8 | 0.1 | °
+@verify 2*acos(cos(PI/8)**2)*180/PI
+@hint
+$\cos\tfrac\gamma2 = 0.85355$.
+@solution
+$\tfrac\gamma2 = 31.40^\circ$, so $\gamma = 62.80^\circ$.
+@plain
+It looks like an innocent number. But no matter how often you repeat it, you never land exactly where you began. From this one fact comes the power to build every gate.
+
+@sources M. A. Nielsen and I. L. Chuang, §4.2 and §4.5. A. Barenco et al., Phys. Rev. A 52, 3457 (1995).

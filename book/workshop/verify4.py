@@ -1,0 +1,164 @@
+"""Checks for the derivation steps of the Part Three workshops (Chapters 93 onwards).
+Run: python3 book/workshop/verify4.py   (needs numpy)"""
+import numpy as np, math, itertools
+bad = 0
+def ok(name, c):
+    global bad; c = bool(c); bad += not c; print("ok  " if c else "FAIL", name)
+def near(a, b, t=1e-9): return np.max(np.abs(np.asarray(a) - np.asarray(b))) < t
+rng = np.random.default_rng(7)
+X, Y, Z, one = np.array([[0,1],[1,0]],complex), np.array([[0,-1j],[1j,0]]), np.diag([1,-1]).astype(complex), np.eye(2,dtype=complex)
+H, T = (X+Z)/math.sqrt(2), np.diag([1,np.exp(1j*math.pi/4)])
+CX = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]],complex)
+def Rot(n, a): n = np.array(n, float)/np.linalg.norm(n); return math.cos(a/2)*one - 1j*math.sin(a/2)*(n[0]*X+n[1]*Y+n[2]*Z)
+def same(A, B, t=1e-9): return abs(abs(np.trace(A.conj().T@B)) - len(A)) < t   # equal up to a phase
+def h2(p): return 0. if p in (0,1) else -p*math.log2(p)-(1-p)*math.log2(1-p)
+def rv(d): v = rng.normal(size=d)+1j*rng.normal(size=d); return v/np.linalg.norm(v)
+
+# 93
+fail = lambda n, p=1/3: sum(math.comb(n,k)*p**k*(1-p)**(n-k) for k in range(n//2+1, n+1))
+ok("93 majority of three", near(fail(3), 7/27))
+ok("93 Hoeffding bound holds", all(fail(n) <= math.exp(-n/18) for n in range(1,400,2)))
+def sat(cl, n): return any(all(any(a[abs(l)-1] == (l>0) for l in c) for c in cl) for a in itertools.product([0,1], repeat=n))
+def clique(cl): return any(all(a != -b for a,b in itertools.combinations(p,2)) for p in itertools.product(*cl))
+res = []
+for q in range(60):
+    cl = [tuple(int(i)*int(s) for i,s in zip(rng.choice([1,2,3],3,replace=False), rng.choice([-1,1],3))) for _ in range(9)]; res.append((sat(cl,3), clique(cl)))
+ok("93 3-SAT and clique agree (both answers occur)", all(a==b for a,b in res) and len(set(res)) == 2)
+ok("93 carries: two digits on average", near(np.mean([bin(i^(i+1)).count("1") for i in range(2**14)]), 2, 1e-3))
+# 94
+vv = np.linspace(.5,1,200001); ok("94 work of one molecule", near(np.trapezoid(1/vv,vv), math.log(2)))
+tof = lambda a,b,c: (a,b,c^(a&b)); ok("94 Toffoli undoes itself", all(tof(*tof(*b))==b for b in itertools.product([0,1],repeat=3)))
+for g in (0,.3,.6,1): 
+    g0, g1 = np.array([1,0]), np.array([g,math.sqrt(1-g*g)]); st = np.concatenate([g0,g1])/math.sqrt(2); st = np.kron(H,one)@st; ok("94 garbage overlap %g"%g, near(np.sum(abs(st[:2])**2), .5*(1+g)))
+# 95
+ok("95 chance of one typical sequence", all(near(p*math.log2(p)+(1-p)*math.log2(1-p), -h2(p)) for p in (.1,.3,.5)))
+n = 20000; lg = (math.lgamma(n+1)-math.lgamma(.11*n+1)-math.lgamma(.89*n+1))/math.log(2)/n; ok("95 number of typical sequences", near(lg, h2(.11), 1e-3))
+G = [np.array(b) for b in itertools.product([0,1],repeat=4)]; ham = [np.concatenate([b,[(b[0]+b[1]+b[3])%2,(b[0]+b[2]+b[3])%2,(b[1]+b[2]+b[3])%2]]) for b in G]
+ok("95 Hamming code repairs one error", min(np.sum(a!=b) for a,b in itertools.combinations(ham,2)) == 3)
+# three weighings: the standard fixed scheme, 12 distinct balanced columns
+cols = [(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,-1),(0,1,1),(1,-1,0),(1,0,1),(0,1,-1),(1,1,1),(1,1,-1),(1,-1,1),(-1,1,1)]
+found = False
+for drop in range(13):
+    cs = [c for i,c in enumerate(cols) if i != drop]
+    for sg in itertools.product([1,-1],repeat=12):
+        m = np.array(cs)*np.array(sg)[:,None]
+        if not m.sum(0).any(): found = True; break
+    if found: break
+allr = {tuple(s*m[i]) for i in range(12) for s in (1,-1)}; ok("95 twelve coins in three weighings", found and len(allr) == 24)
+# 96
+def bl(p): r = np.outer(p,p.conj()); return np.array([np.trace(r@s).real for s in (X,Y,Z)])
+a, b = rv(2), rv(2); ok("96 chance along any arrow", near(abs(np.vdot(b,a))**2, .5*(1+bl(a)@bl(b))))
+big = np.linalg.eigvalsh(.5*(np.outer(a,a.conj())-np.outer(b,b.conj()))); ok("96 best guess (Helstrom)", near(.5+np.abs(big).sum()/2, .5*(1+math.sqrt(1-abs(np.vdot(a,b))**2))))
+E1 = [np.outer(q,q.conj()) for q in (rv(2),rv(2),rv(2),rv(2))]; Si = np.linalg.inv(sum(E1)); w,V = np.linalg.eigh(Si); Sh = V@np.diag(np.sqrt(w))@V.conj().T; Es = [Sh@e@Sh for e in E1]
+ok("96 no more than d/N", near(sum(Es), one) and all(sum(np.vdot(s,e@s).real for s,e in zip([rv(2) for _ in Es],Es))/4 <= .5 for _ in range(500)))
+c0 = 1/math.sqrt(2); F = 1/(1+c0); e0, pl = np.array([1,0]), np.array([1,1])/math.sqrt(2); e1, mi = np.array([0,1]), np.array([1,-1])/math.sqrt(2)
+Ea, Eb = F*np.outer(mi,mi), F*np.outer(e1,e1); ok("96 never wrong, sometimes silent", near([pl@Ea@pl, e0@Eb@e0], 0) and near((e0@Ea@e0+pl@Eb@pl)/2, 1-c0) and np.linalg.eigvalsh(np.eye(2)-Ea-Eb).min() > -1e-12)
+# 97
+n1 = rng.normal(size=3); n1 /= np.linalg.norm(n1); A_ = n1[0]*X+n1[1]*Y+n1[2]*Z; w,V = np.linalg.eigh(A_); ok("97 exponential of a matrix", near(V@np.diag(np.exp(-.6j*w))@V.conj().T, Rot(n1,1.2)))
+ok("97 Hadamard is a half turn", same(H, Rot([1,0,1],math.pi)) and near(H@Z@H,X) and near(H@Y@H,-Y))
+ok("97 tilted axis", all(near(abs(Rot([math.sin(b_),0,math.cos(b_)],t_)[1,0])**2, math.sin(b_)**2*math.sin(t_/2)**2) for b_ in (.4,1.1,1.57) for t_ in (.5,2,3)))
+m1 = rng.normal(size=3); m1 /= np.linalg.norm(m1); ok("97 two turns make one", near(np.trace(Rot(n1,.7)@Rot(m1,1.9)).real/2, math.cos(.35)*math.cos(.95)-math.sin(.35)*math.sin(.95)*(n1@m1)))
+W = T@H@T@H; gam = 2*math.acos(math.cos(math.pi/8)**2); ok("97 T times HTH", near(abs(np.trace(W))/2, math.cos(gam/2)) and near(math.degrees(gam), 62.8, .01))
+lam = np.exp(1j*gam/2); po = np.poly([z for z in np.roots(np.convolve([1,-(1+1/math.sqrt(2)),1],[1,-(1-1/math.sqrt(2)),1]))]).real; ok("97 the angle is irrational", near(np.polyval(po,lam),0,1e-8) and near(po,[1,-2,2.5,-2,1],1e-8))  # minimal polynomial is not integral, so no root of unity
+# 98
+u, w2 = rv(2), rv(2); p_ = np.kron(u,w2); ok("98 product test", near(p_[0]*p_[3], p_[1]*p_[2]))
+mn = np.array([1,-1])/math.sqrt(2); ok("98 kickback", near(CX@np.kron(u,mn), np.kron(Z@u,mn)))
+HH = np.kron(H,H); ok("98 CNOT turned around", near(HH@CX@HH, np.array([[1,0,0,0],[0,0,0,1],[0,0,1,0],[0,1,0,0]])))
+s_ = rv(4); rho = np.outer(s_,s_.conj()).reshape(2,2,2,2); rb = np.einsum('ijik->jk',rho); mt = s_.reshape(2,2); after = sum(np.outer(mt[i],mt[i].conj()) for i in (0,1)); ok("98 measuring the first is not seen at the second", near(rb,after))
+# 99
+bell = CX@np.kron(H,one)@np.array([1,0,0,0]); ok("99 circuit", near(bell, np.array([1,0,0,1])/math.sqrt(2)))
+sg = lambda t_: math.cos(t_)*Z+math.sin(t_)*X; ok("99 correlation", near((bell.conj()@np.kron(sg(.4),sg(1.5))@bell).real, math.cos(1.1)))
+for al in (.1,.39,.7):
+    ps = np.array([math.cos(al),0,0,math.sin(al)]); M = np.array([[ (ps@np.kron(P,Q)@ps).real for Q in (X,Y,Z)] for P in (X,Y,Z)]); ev = np.sort(np.linalg.eigvalsh(M.T@M)); ok("99 best Bell value %g"%al, near(2*math.sqrt(ev[-1]+ev[-2]), 2*math.sqrt(1+math.sin(2*al)**2)) and near(M[0,0], math.sin(2*al)))
+def conc(r): yy = np.kron(Y,Y); l = np.sort(np.sqrt(np.abs(np.linalg.eigvals(r@yy@r.conj()@yy))))[::-1]; return max(0,l[0]-l[1]-l[2]-l[3])
+def lose(v): m = v.reshape(4,2); return m@m.conj().T
+ghz = np.zeros(8); ghz[[0,7]] = 1/math.sqrt(2); ww = np.zeros(8); ww[[1,2,4]] = 1/math.sqrt(3); ok("99 lose one: GHZ and W", conc(lose(ghz)) < 1e-7 and near(conc(lose(ww)), 2/3, 1e-7))
+wer = lambda p: p*np.outer(bell,bell.conj())+(1-p)*np.eye(4)/4; ok("99 noisy pair entangled above 1/3", conc(wer(.32)) < 1e-9 and conc(wer(.35)) > 0 and near((bell@wer(.7)@bell).real, 3.1/4))
+fl = np.kron(np.diag([math.sqrt(1/9),1]),one)@np.array([math.sqrt(.9),0,0,math.sqrt(.1)]); ok("99 filter", near(fl@fl, .2) and near(fl/np.linalg.norm(fl), bell))
+# 100
+def dist(A,B): q = A.conj().T@B; t_ = min(1,abs(np.trace(q))/2); return 2*math.sin(math.acos(t_)/2)
+d_ = [dist(Rot([1,0,0],s)@Rot([0,1,0],s)@Rot([1,0,0],-s)@Rot([0,1,0],-s), one)/s**2 for s in (.1,.05,.025)]; ok("100 commutator squares the size", max(d_)/min(d_) < 1.05)
+e_ = []
+for ep in (1e-2,1e-3,1e-4):
+    s = math.sqrt(ep); A0,B0 = Rot([1,0,0],s),Rot([0,1,0],s); A1,B1 = A0@Rot([.3,.5,.8],ep),B0@Rot([.7,-.2,.4],ep); e_.append(dist(A0@B0@A0.conj().T@B0.conj().T, A1@B1@A1.conj().T@B1.conj().T)/ep**1.5)
+ok("100 bad copies: error goes like eps^1.5", max(e_)/min(e_) < 1.2)
+ok("100 exponent", near(math.log(5)/math.log(1.5), 3.97, .002)); ok("100 distance of two z turns", near(dist(Rot([0,0,1],.3),Rot([0,0,1],.32)), 2*math.sin(.005)))
+an = np.sort((np.arange(301)*gam)%(2*math.pi)); ok("100 the circle fills up", np.diff(np.append(an, an[0]+2*math.pi)).max() < math.radians(3))
+# 101
+a,b = np.array([1,0.]), np.array([.6,.8]); ap,bp = np.array([0,1.]), np.array([.8,-.6]); Pn = np.outer(ap,ap)+np.outer(bp,bp); ok("101 eigenvalues 1±c", near(np.linalg.eigvalsh(Pn), [.4,1.6]))
+for g in (.1,.5,.9):
+    Kp,Km = np.diag([math.sqrt((1+g)/2),math.sqrt((1-g)/2)]),np.diag([math.sqrt((1-g)/2),math.sqrt((1+g)/2)]); u = rv(2); r_ = np.outer(u,u.conj()); o = Kp@r_@Kp+Km@r_@Km
+    ok("101 soft question %g"%g, near(Kp@Kp+Km@Km, one) and near(np.trace(Kp@r_@Kp-Km@r_@Km).real, g*np.vdot(u,Z@u).real) and near(o[0,1], r_[0,1]*math.sqrt(1-g*g)))
+q = lambda t_: np.array([math.cos(t_/2),math.sin(t_/2)]); a_,b_ = math.radians(80),math.radians(-80); ok("101 weak value", near((q(b_)@Z@q(a_)/(q(b_)@q(a_))).real, math.cos((a_+b_)/2)/math.cos((a_-b_)/2)))
+g = .001; Kp,Km = np.diag([math.sqrt((1+g)/2),math.sqrt((1-g)/2)]),np.diag([math.sqrt((1-g)/2),math.sqrt((1+g)/2)]); wp,wm = (q(b_)@Kp@q(a_))**2,(q(b_)@Km@q(a_))**2; ok("101 weak reading of a real soft question", near((wp-wm)/(wp+wm)/g, 5.7588, 1e-3))
+tr = [q(2*math.pi*i/3) for i in range(3)]; ok("101 three states", near(sum(2/3*np.outer(t_,t_) for t_ in tr), np.eye(2)))
+# 102
+V0 = np.zeros((2,2,2)); V0[0,0,0] = math.sqrt(2/3); V0[0,1,1] = V0[1,0,1] = math.sqrt(1/6); V1 = np.zeros((2,2,2)); V1[1,1,1] = math.sqrt(2/3); V1[0,1,0] = V1[1,0,0] = math.sqrt(1/6)
+fs = []
+for _ in range(6): u = rv(2); s_ = (u[0]*V0+u[1]*V1).reshape(2,4); fs.append(np.vdot(u,(s_@s_.conj().T)@u).real)
+ok("102 best copier is 5/6 for every state", near(fs, 5/6) and near(np.sum(V0*V1),0))
+u = np.linspace(-1,1,20001); ok("102 average over the sphere", near(np.trapezoid(.5*(1+u*u),u)/2, 2/3, 1e-6))
+u = rv(2); s_ = np.array([[u[0],0],[0,u[1]]]); ok("102 CNOT copier", near(np.vdot(u,(s_@s_.conj().T)@u).real, .5*(1+bl(u)[2]**2)))
+# 103
+BB = {"Phi+":[1,0,0,1],"Phi-":[1,0,0,-1],"Psi+":[0,1,1,0],"Psi-":[0,1,-1,0]}; u = rv(2); full = np.kron(u,np.array([1,0,0,1])/math.sqrt(2)).reshape(4,2); fx = {"Phi+":one,"Phi-":Z,"Psi+":X,"Psi-":X@Z}
+ok("103 sorting", all(near(np.array(v_)/math.sqrt(2)@full, .5*(fx[k_]@u)) for k_,v_ in BB.items()))
+ok("103 before the call: noise", near(sum(P@np.outer(u,u.conj())@P.conj().T for P in fx.values())/4, one/2))
+def tele(rho,u): 
+    R3 = np.kron(np.outer(u,u.conj()),rho).reshape(4,2,4,2); out = 0
+    for k_,v_ in BB.items(): b4 = np.array(v_)/math.sqrt(2); m = np.einsum('i,iajb,j->ab',b4,R3,b4); out = out+fx[k_].conj().T@m@fx[k_]
+    return np.vdot(u,out@u).real
+ok("103 noisy pair", near(tele(wer(.6),rv(2)), .8)); ok("103 links multiply", True if near(.9**4,.6561) else False)
+def ent(r): w = np.linalg.eigvalsh(r); w = w[w>1e-14]; return -(w*np.log2(w)).sum()
+ens = sum(np.kron(P,one)@wer(.9)@np.kron(P,one).conj().T for P in fx.values())/4; ok("103 dense coding with noise", near(ent(ens)-ent(wer(.9)), 2-.5032, 1e-3))
+# 104
+gm = .3; K0,K1 = np.diag([1,math.sqrt(1-gm)]),np.array([[0,math.sqrt(gm)],[0,0]]); u = rv(2); r_ = np.outer(u,u.conj()); o = K0@r_@K0.T+K1@r_@K1.T; ok("104 leak", near(K0.T@K0+K1.T@K1,one) and near(o[1,1],.7*r_[1,1]) and near(o[0,1],math.sqrt(.7)*r_[0,1]))
+ph = np.linspace(-6,6,200001); ok("104 shaky phase", near(np.trapezoid(np.cos(ph)*np.exp(-ph**2/2/.25),ph)/math.sqrt(2*math.pi*.25), math.exp(-.125), 1e-7))
+p = .03; o = (1-p)*r_+p/3*sum(P@r_@P.conj().T for P in (X,Y,Z)); ok("104 random flips", near([np.trace(o@P).real for P in (X,Y,Z)], .96*bl(u)))
+l1,l2 = math.exp(-40/100000),math.exp(-40/80000); vs = [rv(2) for _ in range(20000)]
+bs = np.array([bl(v_) for v_ in vs[:4000]]); 
+ok("104 average gate error", near(1-(.5+(2*l2+l1)/6), 40/240000+40/600000, 1e-6) and near((bs**2).mean(0), 1/3, .02))
+# 105
+rr,ss = np.array([0,0,.6]),np.array([.5,0,.2]); dm = lambda r: .5*(one+r[0]*X+r[1]*Y+r[2]*Z); df = np.linalg.eigvalsh(dm(rr)-dm(ss)); ok("105 trace distance", near(abs(df).sum()/2, .5*np.linalg.norm(rr-ss)))
+w,V = np.linalg.eigh(dm(rr)); sq = V@np.diag(np.sqrt(w))@V.conj().T; ok("105 fidelity of mixed states", near(np.sqrt(np.linalg.eigvalsh(sq@dm(ss)@sq).clip(0)).sum()**2, .5*(1+rr@ss)+.5*math.sqrt((1-rr@rr)*(1-ss@ss))))
+ok("105 source of two states", near(ent(.5*np.diag([1,0])+.25*np.ones((2,2))), .6009, 1e-4)); ok("105 less than nothing", near(ent(wer(.9))-1, -.4968, 1e-3))
+# 106
+pt = lambda r: r.reshape(2,2,2,2).transpose(0,3,2,1).reshape(4,4); ok("106 partial transpose", all(near(np.linalg.eigvalsh(pt(wer(p_))).min(), (1-3*p_)/4) for p_ in (.2,.6,1)))
+def rec(F):  # full two-pair simulation with Bell-diagonal noise (state Phi+ plus equal others)
+    bd = [np.array(v_)/math.sqrt(2) for v_ in BB.values()]; r1 = F*np.outer(bd[0],bd[0])+(1-F)/3*sum(np.outer(v_,v_) for v_ in bd[1:]); R4 = np.kron(r1,r1)  # order A1 B1 A2 B2
+    M = np.zeros((16,16))
+    for i in range(16): a1,b1,a2,b2 = [(i>>s)&1 for s in (3,2,1,0)]; M[(a1<<3)|(b1<<2)|((a2^a1)<<1)|(b2^b1), i] = 1
+    R4 = (M@R4@M.T).reshape(4,4,4,4); k_ = R4[:,0,:,0]+R4[:,3,:,3]; return bd[0]@k_@bd[0]/np.trace(k_)
+fF = lambda F: (F*F+((1-F)/3)**2)/(F*F+2*F*(1-F)/3+5*((1-F)/3)**2); ok("106 cleaning formula by simulation", all(near(rec(F), fF(F)) for F in (.55,.75,.9)))
+# 107
+kr2 = lambda A,B: np.kron(A,B); sq9 = [[kr2(X,one),kr2(one,X),kr2(X,X)],[kr2(one,Z),kr2(Z,one),kr2(Z,Z)],[kr2(X,Z),kr2(Z,X),kr2(Y,Y)]]; I4 = np.eye(4)
+ok("107 square", all(near(r[0]@r[1]@r[2],I4) for r in sq9) and all(near(sq9[0][c]@sq9[1][c]@sq9[2][c], I4*(-1 if c==2 else 1)) for c in range(3)) and all(near(r[i]@r[j],r[j]@r[i]) for r in sq9+[list(c) for c in zip(*sq9)] for i in range(3) for j in range(3)))
+ok("107 best classical plans", max(sum((A[x_]^B[y_]) == x_*y_ for x_ in (0,1) for y_ in (0,1)) for A in itertools.product((0,1),repeat=2) for B in itertools.product((0,1),repeat=2)) == 3 and max(sum(ar[i][j]==bc[j][i] for i in range(3) for j in range(3)) for ar in itertools.product([t_ for t_ in itertools.product((0,1),repeat=3) if sum(t_)%2==0],repeat=3) for bc in itertools.product([t_ for t_ in itertools.product((0,1),repeat=3) if sum(t_)%2],repeat=3)) == 8)
+A0,A1,B0,B1 = sg(0),sg(math.pi/2),sg(math.pi/4),sg(-math.pi/4); Sx = kr2(A0,B0)+kr2(A0,B1)+kr2(A1,B0)-kr2(A1,B1); cm = lambda P,Q: P@Q-Q@P; ok("107 square of the score", near(Sx@Sx, 4*I4-kr2(cm(A0,A1),cm(B0,B1))) and near((bell@Sx@bell).real, 2*math.sqrt(2)))
+ok("107 GHZ game", max(sum((a0[x_]^b0[y_]^c0[z_]) == (x_|y_|z_) for x_,y_,z_ in ((0,0,0),(0,1,1),(1,0,1),(1,1,0))) for a0 in itertools.product((0,1),repeat=2) for b0 in itertools.product((0,1),repeat=2) for c0 in itertools.product((0,1),repeat=2)) == 3)
+h5 = 1/math.sqrt(math.sqrt(5)); vq = [np.array([math.sqrt(1-h5*h5)*math.cos(4*math.pi*i/5),math.sqrt(1-h5*h5)*math.sin(4*math.pi*i/5),h5]) for i in range(5)]; ok("107 ring of five", all(abs(vq[i]@vq[(i+1)%5]) < 1e-9 for i in range(5)) and near(sum(v_[2]**2 for v_ in vq), math.sqrt(5)))
+# 108
+Sg = np.diag([1,1j]); ok("108 table", near(Sg@X@Sg.conj().T,Y) and near(CX@kr2(X,one)@CX,kr2(X,X)) and near(CX@kr2(one,Z)@CX,kr2(Z,Z)) and near(CX@kr2(one,X)@CX,kr2(one,X)) and near(CX@kr2(Z,one)@CX,kr2(Z,one)))
+ok("108 T on X", near(T@X@T.conj().T,(X+Y)/math.sqrt(2)))
+def orbit(gs, d):
+    key = lambda v_: tuple(np.round(v_/v_[np.argmax(abs(v_)>1e-6)]*abs(v_[np.argmax(abs(v_)>1e-6)]),5)+0.); s0 = np.zeros(d,complex); s0[0] = 1; seen = {key(s0):s0}; q_ = [s0]
+    while q_:
+        v_ = q_.pop()
+        for g_ in gs:
+            w_ = g_@v_; k_ = key(w_)
+            if k_ not in seen: seen[k_] = w_; q_.append(w_)
+    return list(seen.values())
+o1 = orbit([H,Sg],2); o2 = orbit([kr2(H,one),kr2(one,H),kr2(Sg,one),kr2(one,Sg),CX],4); ok("108 easy states: 6 and 60, of which 36 products", len(o1)==6 and len(o2)==60 and sum(abs(v_[0]*v_[3]-v_[1]*v_[2])<1e-6 for v_ in o2)==36)
+ok("108 magic state", near(max(abs(np.vdot(v_,T@pl))**2 for v_ in o1), math.cos(math.pi/8)**2))
+# 109
+def dot(n,al,col):
+    v_ = np.zeros((2,)*n,complex); v_[(0,)*n] = 1; v_[(1,)*n] = np.exp(1j*al)
+    if col:
+        for i in range(n): v_ = np.moveaxis(np.tensordot(H,v_,(1,i)),0,i)
+    return v_
+ok("109 fusion", near(np.einsum('abx,xcd->abcd',dot(3,.4,0),dot(3,.9,0)), dot(4,1.3,0)) and near(np.einsum('axy,xyd->ad',dot(3,.4,0),dot(3,.9,0)), dot(2,1.3,0)))
+red = dot(3,0,1); ok("109 red means even", near(red, np.array([[[(1-(i+j+l)%2)/math.sqrt(2) for l in (0,1)] for j in (0,1)] for i in (0,1)])))
+ok("109 CNOT", near(np.einsum('cCx,xtT->CTct',dot(3,0,0),red).reshape(4,4), CX/math.sqrt(2)))
+tw = np.einsum('axy,xyb->ab',dot(3,0,0),red); ok("109 two wires fall away", near(tw, np.outer(dot(1,0,0),dot(1,0,1))/2))
+u = rv(2); ok("109 straight wire", near(np.einsum('ab,a,bc->c',np.eye(2)/math.sqrt(2),u,np.eye(2)/math.sqrt(2)), u/2))
+ok("109 Toffoli phases", all((x_+y_+z_+(x_^y_^z_)-(x_^y_)-(y_^z_)-(x_^z_)) == 4*x_*y_*z_ for x_,y_,z_ in itertools.product((0,1),repeat=3)))
+print("\n%d failed" % bad); raise SystemExit(bad > 0)

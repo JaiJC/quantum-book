@@ -1,0 +1,169 @@
+# No copies, no backups
+
+You copy files all day long. For quantum states there is no copier, and there never will be. In this workshop you prove it in one line, find out what goes wrong if somebody claims to have one, and see how good the best bad copier is.
+
+You need inner products and the Bell state (Chapter 99).
+
+## Derivation 1: one line is enough
+
+### Suppose it works
+
+A copier takes $|\psi\rangle|0\rangle$ to $|\psi\rangle|\psi\rangle$, for every $\psi$. It is a quantum operation, so it keeps all inner products.
+
+### Compare two states
+
+Before: $\langle\psi|\phi\rangle\,\langle0|0\rangle = \langle\psi|\phi\rangle$. Afterwards: $\langle\psi|\phi\rangle^2$. So
+
+$$c = c^2 \;\Rightarrow\; c = 0\ \text{or}\ c = 1$$
+
+### Read it
+
+The copier works only if all states on offer are equal or perpendicular. For anything in between it must fail.
+
+> A key-cutting machine that works for house keys and for car keys, but for nothing between the two.
+
+## Derivation 2: you cannot even learn something unnoticed
+
+### Suppose a spy tries
+
+The spy lets the qubit meet a helper and gives it back undamaged:
+
+$$|\psi\rangle|0\rangle\to|\psi\rangle|s_\psi\rangle$$
+
+### Compare again
+
+$$\langle\psi|\phi\rangle = \langle\psi|\phi\rangle\,\langle s_\psi|s_\phi\rangle$$
+
+If the two states are not perpendicular, divide by their overlap: $\langle s_\psi|s_\phi\rangle = 1$. So the helper ends in the same state for both. The spy has learned nothing.
+
+### Conclude
+
+Whoever learns something leaves a trace. This is the whole basis of quantum key distribution (Chapter 132).
+
+## Derivation 3: a copier would beat light
+
+### Share a pair
+
+Alice and Bob share a Bell pair. Alice measures along z for "0" and along x for "1".
+
+### Let Bob copy
+
+Bob makes $M$ copies of his qubit and measures them all along z.
+
+- Alice used z: his qubit is $|0\rangle$ or $|1\rangle$. All results are equal.
+- Alice used x: it is $|+\rangle$ or $|-\rangle$. All are equal only with the chance $2\times2^{-M}$.
+
+So Bob would know at once what Alice did, at any distance. Without copies, he sees half and half in both cases.
+
+## Derivation 4: the best bad copier
+
+### Say what it does
+
+Bužek and Hillery found this one ($|A\rangle$ and $|A'\rangle$ are perpendicular states of the machine):
+
+$$|0\rangle\to\sqrt{\tfrac23}\,|00\rangle|A\rangle+\sqrt{\tfrac16}\left(|01\rangle+|10\rangle\right)|A'\rangle$$
+
+and the same for $|1\rangle$ with all roles exchanged.
+
+### Look at one copy
+
+It is right in the first part, and in one of the two terms of the second:
+
+$$F = \tfrac23+\tfrac16 = \tfrac56$$
+
+It gives the same for all states of the sphere. Nothing can do better. That part is quoted.
+
+### Ask for many copies
+
+The best machine for $M$ copies has
+
+$$F = \frac{2M+1}{3M}$$
+
+For very many copies this goes to $\tfrac23$. That is what you get if you simply measure the qubit and prepare new ones from the result.
+
+@viz cloner The more copies you want, the worse each one is.
+
+> Butter on bread: you can spread it over two slices, but there is no more butter than before.
+
+? Then how can a quantum computer be protected against errors, if there are no backups? || By spreading one qubit over many in an entangled way. No single one of them holds a copy, and yet the loss of one can be repaired (Chapter 137).
+
+## Problems
+
+@problem warm The simple copier
+The CNOT copier has the fidelity $\tfrac12(1+\cos^2\theta)$. What is it for $\theta = 60^\circ$?
+@answer $F =$ | 0.625 | 0.003 |
+@verify (1+0.25)/2
+@hint
+$\cos^260^\circ = 0.25$.
+@solution
+$\tfrac12\times1.25 = 0.625$.
+@plain
+Perfect at the poles, a coin flip at the equator. It copies one bit of the state and ruins the rest.
+
+@problem warm Three copies
+How good can each of three copies be at best?
+@answer $F =$ | 0.778 | 0.004 |
+@verify 7/9
+@hint
+$\dfrac{2M+1}{3M}$ with $M = 3$.
+@solution
+$\tfrac79 = 0.778$.
+@plain
+Two copies: 0.833. Three: 0.778. The good news is that it never falls below two thirds.
+
+@problem core Bob is not sure
+Bob has $M = 10$ copies. Alice measured along x. What is the chance that all his results are equal anyway, so that he is misled? Give it in percent.
+@answer chance | 0.195 | 0.002 | %
+@verify 2*2**(-10)*100
+@hint
+$2\times2^{-10}$.
+@solution
+$2/1024 = 0.195\%$.
+@plain
+With only ten copies a message faster than light would be almost certain. So nature had to forbid even a machine that makes ten.
+
+@problem core How much shorter is the arrow?
+A copy with fidelity $F$ has a Bloch arrow shortened to $2F-1$. What is this for the best two copies?
+@answer length | 0.667 | 0.004 |
+@verify 2*5/6-1
+@hint
+$2\times\tfrac56-1$.
+@solution
+$\tfrac23$.
+@plain
+Both copies point in the right direction. They are just less sure of it.
+
+@problem core Catch the spy
+A spy measures every qubit of a key in a random one of two bases and sends on what was found. In each compared bit this makes an error with the chance $\tfrac14$. What is the chance that 20 compared bits show no error, in percent?
+@answer chance | 0.317 | 0.003 | %
+@verify 0.75**20*100
+@hint
+$0.75^{20}$.
+@solution
+$0.00317$, so 0.317%.
+@plain
+After 20 bits the spy is almost surely found out. After 100 bits the chance to escape is below one in a trillion.
+
+@problem core Copy only the equator
+If you know that the state lies on the equator, the best two copies have $F = \tfrac12\left(1+\tfrac1{\sqrt2}\right)$. What is it?
+@answer $F =$ | 0.854 | 0.002 |
+@verify 0.5*(1+1/sqrt(2))
+@hint
+$\tfrac12\times1.7071$.
+@solution
+$0.854$, a little better than 0.833.
+@plain
+The more you know in advance, the better you can copy. If you knew everything, you could simply make a new one.
+
+@problem stretch The average over the sphere
+What is the average of $\tfrac12(1+\cos^2\theta)$ over the whole sphere?
+@answer average | 0.667 | 0.004 |
+@verify 0.5*(1+1/3)
+@hint
+Equal bands of height have equal area on a sphere. So average $u^2$ for $u = \cos\theta$ from $-1$ to 1.
+@solution
+The average of $u^2$ is $\tfrac13$. So $\tfrac12\times\tfrac43 = \tfrac23$.
+@plain
+That is the same as measuring the qubit and making new ones. The CNOT copier *is* a measurement, only without anyone looking.
+
+@sources W. K. Wootters and W. H. Zurek, Nature 299, 802 (1982). D. Dieks, Phys. Lett. A 92, 271 (1982). V. Bužek and M. Hillery, Phys. Rev. A 54, 1844 (1996). N. Gisin and S. Massar, Phys. Rev. Lett. 79, 2153 (1997). D. Bruß et al., Phys. Rev. A 62, 012302 (2000).

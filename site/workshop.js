@@ -367,6 +367,94 @@
       V: function (l, r) { return (1 - 2 / r) * (1 + l * l / r / r); },
       draw: function (k, v) { var me = this, ax = axes(k, 40, 22, k.W - 54, k.H - 62, [2, 30], [0.8, 1.2], { xl: "distance r (GM/c²)", yl: "effective potential", xt: [2, 6, 10, 20, 30], yt: [0.9, 1, 1.1] }), D = v.l * v.l * v.l * v.l - 12 * v.l * v.l; k.plot(ax, function (r) { var y = me.V(v.l, r); return y > 1.2 || y < 0.8 ? NaN : y; }, [2.01, 30], A, 2.5, 500); if (D >= 0) { var q = Math.sqrt(D), o = (v.l * v.l + q) / 2, i = (v.l * v.l - q) / 2; k.circle(ax.X(o), ax.Y(me.V(v.l, o)) - 6, 6, INK); if (me.V(v.l, i) < 1.2) k.circle(ax.X(i), ax.Y(me.V(v.l, i)), 4, RED); } },
       read: function (v) { var D = Math.pow(v.l, 4) - 12 * v.l * v.l; if (D < 0) return "no hill, no valley: everything falls in"; var q = Math.sqrt(D); return "stable orbit at " + f((v.l * v.l + q) / 2, 1) + " · top of the hill at " + f((v.l * v.l - q) / 2, 1); } },
+    /* 93 */
+    growth: { s: [["n", "size n", 5, 100, 1, 40, 0]],
+      L: function (n) { return [["n", Math.log10(n)], ["n²", 2 * Math.log10(n)], ["n³", 3 * Math.log10(n)], ["1.308ⁿ", n * Math.log10(1.308)], ["2ⁿ", n * Math.log10(2)]].map(function (q) { return [q[0], q[1] - 9]; }); },
+      say: function (g) { var s = Math.pow(10, g), y = s / 3.156e7; return s < 1e-6 ? f(s * 1e9, 0) + " ns" : s < 1e-3 ? f(s * 1e6, 0) + " µs" : s < 1 ? f(s * 1e3, 0) + " ms" : s < 120 ? f(s, 0) + " s" : s < 7200 ? f(s / 60, 0) + " min" : s < 172800 ? f(s / 3600, 0) + " h" : y < 1 ? f(s / 86400, 0) + " days" : y < 1e4 ? f(y, 0) + " years" : "10^" + f(Math.log10(y), 0) + " years"; },
+      draw: function (k, v) { var me = this, x0 = 62, w = k.W - x0 - 14, X = function (g) { return x0 + w * (g + 9) / 31; }, h = (k.H - 46) / 5; [[0, "1 s"], [7.5, "1 year"], [17.64, "age of universe"]].forEach(function (q, i) { k.line(X(q[0]), 22, X(q[0]), k.H - 20, DIM, 1, [3, 4]); k.text(q[1], i === 2 ? Math.min(X(q[0]), k.W - 48) : X(q[0]), i === 2 ? 14 : k.H - 5, { size: 11 }); });
+        this.L(v.n).forEach(function (q, i) { var y = 24 + i * h, e = Math.max(X(q[1]), x0 + 2); k.rr(x0, y, e - x0, h * 0.55, 3, i > 2 ? RED : A); k.text(q[0], 30, y + h * 0.42, { size: 13, color: INK }); var s = me.say(q[1]), far = e > k.W * 0.62; k.text(s, far ? e - 8 : e + 8, y + h * 0.42, { size: 12, color: far ? "#14120f" : INK, align: far ? "right" : "left" }); }); },
+      read: function (v) { return "2ⁿ steps at a billion per second: " + this.say(v.n * Math.log10(2) - 9); } },
+    /* 94 */
+    garbage: { s: [["g", "overlap of the garbage", 0, 1, 0.01, 0.6, 2], ["p", "phase between the paths", 0, 360, 5, 0, 0, "°"]],
+      P: function (g, p) { return 0.5 * (1 + g * Math.cos(p * PI / 180)); },
+      draw: function (k, v) { var me = this, ax = axes(k, 40, 22, k.W - 58, k.H - 62, [0, 360], [0, 1.05], { xl: "phase between the two paths (degrees)", yl: "chance to read 0", xt: [0, 90, 180, 270, 360], yt: [0, 0.5, 1] }); k.plot(ax, function (p) { return me.P(1, p); }, [0, 360], DIM, 1.5); k.plot(ax, function (p) { return me.P(v.g, p); }, [0, 360], A, 2.5); k.circle(ax.X(v.p), ax.Y(this.P(v.g, v.p)), 6, A); },
+      read: function (v) { return "P(0) = " + f(this.P(v.g, v.p), 3) + (v.g === 0 ? " · only a coin flip is left" : v.g === 1 ? " · clean: full interference" : " · faint line: without garbage"); } },
+    /* 95 */
+    capacity: { s: [["p", "share of flipped bits", 0, 1, 0.01, 0.11, 2]],
+      C: function (p) { return p <= 0 || p >= 1 ? 1 : 1 + p * Math.log2(p) + (1 - p) * Math.log2(1 - p); },
+      draw: function (k, v) { var ax = axes(k, 40, 22, k.W - 58, k.H - 62, [0, 1], [0, 1.05], { xl: "share of flipped bits", yl: "useful bits per bit sent", xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.5, 1] }), c = this.C(v.p); k.plot(ax, this.C, [0, 1], A, 2.5, 300); k.line(ax.X(v.p), ax.Y(0), ax.X(v.p), ax.Y(c), DIM, 1.5, [3, 4]); k.circle(ax.X(v.p), ax.Y(c), 6, A); },
+      read: function (v) { var c = this.C(v.p); return "capacity " + f(c, 3) + " · a megabit carries " + f(c * 1000, 0) + " useful kilobits"; } },
+    /* 96 */
+    guess: { s: [["t", "angle between the states", 0, 180, 2, 90, 0, "°"]],
+      draw: function (k, v) { var R = Math.min(k.W * 0.36, k.H * 0.36), x = k.W / 2, y = k.H / 2, h = v.t * PI / 360; k.circle(x, y, R, null, DIM); k.line(x - R - 16, y, x + R + 16, y, DIM, 1.5, [5, 4]); k.text("say b", x - R + 6, y + 20, { size: 12, align: "left" }); k.text("say a", x + R - 6, y + 20, { size: 12, align: "right" }); [["a", 1, A], ["b", -1, INK]].forEach(function (q) { var ex = x + q[1] * R * Math.sin(h), ey = y - R * Math.cos(h); arrow(k, x, y, ex, ey, q[2], 2.5); k.line(ex, ey, ex, y, q[2], 1, [2, 4]); k.text(q[0], ex + q[1] * 12, ey - 8, { size: 15, color: q[2] }); }); },
+      read: function (v) { var s = Math.sin(v.t * PI / 360); return "right in " + f(50 * (1 + s), 1) + "% of all cases · overlap |⟨a|b⟩|² = " + f(1 - s * s); } },
+    /* 97 */
+    rotor: { s: [["b", "tilt of the axis", 0, 180, 5, 60, 0, "°"], ["t", "turned by", 0, 360, 5, 140, 0, "°"]],
+      at: function (b, t) { var nx = Math.sin(b), nz = Math.cos(b), c = Math.cos(t), s = Math.sin(t); return [nx * nz * (1 - c), -nx * s, c + nz * nz * (1 - c)]; },
+      draw: function (k, v) { var me = this, R = Math.min(k.W * 0.34, k.H * 0.38), x = k.W / 2, y = k.H / 2, P = function (q) { return [x + R * (q[0] * 0.94 + q[1] * 0.34), y - R * (q[2] * 0.95 + q[1] * 0.2 - q[0] * 0.1)]; }, b = v.b * PI / 180, i, o, n; k.circle(x, y, R * 1.02, null, DIM); for (o = null, i = 0; i <= 72; i++) { n = P([Math.cos(i * PI / 36), Math.sin(i * PI / 36), 0]); if (o) k.line(o[0], o[1], n[0], n[1], "rgba(236,230,218,.2)", 1); o = n; }
+        n = P([Math.sin(b) * 1.2, 0, Math.cos(b) * 1.2]); o = P([-Math.sin(b) * 1.2, 0, -Math.cos(b) * 1.2]); k.line(o[0], o[1], n[0], n[1], RED, 2, [6, 4]); k.text("axis", n[0] + 20, n[1] + 4, { size: 12, color: RED }); for (o = null, i = 0; i <= 72; i++) { n = P(me.at(b, i * PI / 36)); if (o) k.line(o[0], o[1], n[0], n[1], "rgba(255,181,71,.3)", 1.5); o = n; } for (o = null, i = 0; i <= 60; i++) { n = P(me.at(b, v.t * PI / 180 * i / 60)); if (o) k.line(o[0], o[1], n[0], n[1], A, 3); o = n; }
+        k.circle(n[0], n[1], 6, A); k.text("0", P([0, 0, 1])[0] - 14, P([0, 0, 1])[1] - 6, { size: 14, color: INK }); k.text("1", P([0, 0, -1])[0] - 14, P([0, 0, -1])[1] + 14, { size: 14, color: INK }); },
+      read: function (v) { var b = v.b * PI / 180; return "P(1) = " + f((1 - this.at(b, v.t * PI / 180)[2]) / 2, 3) + " · highest possible " + f(Math.pow(Math.sin(b), 2), 3); } },
+    /* 98 */
+    partial: { s: [["p", "chance that the first is 1", 0, 1, 0.01, 0.5, 2], ["a", "second, if the first is 0", 0, 360, 5, 0, 0, "°"], ["b", "second, if the first is 1", 0, 360, 5, 180, 0, "°"]],
+      amp: function (v) { var c = Math.sqrt(1 - v.p), s = Math.sqrt(v.p), a = v.a * PI / 360, b = v.b * PI / 360; return [c * Math.cos(a), c * Math.sin(a), s * Math.cos(b), s * Math.sin(b)]; },
+      draw: function (k, v) { var q = this.amp(v), w = k.W, R = Math.min(w * 0.13, k.H * 0.17); [["first = 0", v.a, 0.27, 1 - v.p], ["first = 1", v.b, 0.73, v.p]].forEach(function (u) { var y = k.H * (u[2]), x = w * 0.2, t = u[1] * PI / 180; k.circle(x, y, R, null, DIM); if (u[3] > 0) arrow(k, x, y, x + R * Math.sin(t), y - R * Math.cos(t), A, 2.5); k.text(u[0], x, y - R - 10, { size: 12, color: INK }); });
+        q.forEach(function (m, i) { var h = k.H * 0.68 * m * m, x = w * (0.44 + i * 0.135), y = k.H - 32; k.rr(x, y - h, w * 0.09, Math.max(1, h), 3, i < 2 ? "rgba(255,181,71,.55)" : A); k.text(["00", "01", "10", "11"][i], x + w * 0.045, y + 18, { size: 13, color: INK }); k.text(f(m * m), x + w * 0.045, y - h - 8, { size: 12 }); }); },
+      read: function (v) { var q = this.amp(v), c = 2 * Math.abs(q[0] * q[3] - q[1] * q[2]); return "2|ps − qr| = " + f(c) + (c < 0.005 ? " · independent" : c > 0.995 ? " · as entangled as possible" : " · entangled"); } },
+    /* 99 */
+    pairs: { s: [["a", "balance angle α", 0, 90, 1, 22, 0, "°"]],
+      draw: function (k, v) { var ax = axes(k, 40, 22, k.W - 58, k.H - 62, [0, 90], [0, 3], { xl: "balance angle α (degrees)", yl: "best Bell value and agreement", xt: [0, 22.5, 45, 67.5, 90], yt: [0, 1, 2, 3] }), S = function (a) { return 2 * Math.sqrt(1 + Math.pow(Math.sin(a * PI / 90), 2)); }, E = function (a) { return Math.sin(a * PI / 90); }; k.line(ax.X(0), ax.Y(2), ax.X(90), ax.Y(2), RED, 1.5, [5, 4]); k.text("classical limit", ax.X(45), ax.Y(2) + 17, { size: 12, color: RED }); k.line(ax.X(0), ax.Y(1), ax.X(90), ax.Y(1), DIM, 1.5); k.plot(ax, E, [0, 90], INK, 2); k.plot(ax, S, [0, 90], A, 2.5); k.circle(ax.X(v.a), ax.Y(S(v.a)), 6, A); k.circle(ax.X(v.a), ax.Y(E(v.a)), 5, INK); },
+      read: function (v) { var s = Math.sin(v.a * PI / 90); return "Bell value " + f(2 * Math.sqrt(1 + s * s), 3) + " (amber) · along z: 1 · along x: " + f(s) + " (white)"; } },
+    /* 100 */
+    fillcircle: { s: [["n", "number of turns", 1, 300, 1, 12, 0]],
+      g: 2 * Math.acos(Math.pow(Math.cos(PI / 8), 2)),
+      gap: function (n) { var a = [], i, m = 0; for (i = 0; i <= n; i++) a.push((i * this.g) % (2 * PI)); a.sort(function (x, y) { return x - y; }); for (i = 0; i <= n; i++) m = Math.max(m, i < n ? a[i + 1] - a[i] : a[0] + 2 * PI - a[n]); return m; },
+      draw: function (k, v) { var R = Math.min(k.W, k.H) * 0.4, x = k.W / 2, y = k.H / 2, i, t; k.circle(x, y, R, null, "rgba(236,230,218,.2)"); for (i = 0; i <= v.n; i++) { t = i * this.g; k.line(x + R * 0.9 * Math.sin(t), y - R * 0.9 * Math.cos(t), x + R * Math.sin(t), y - R * Math.cos(t), i === v.n ? RED : A, i === v.n ? 3 : 1.3); } arrow(k, x, y, x + R * 0.84 * Math.sin(t), y - R * 0.84 * Math.cos(t), RED, 2); k.text("each turn: 62.8°", x, y + R * 0.45, { size: 12 }); },
+      read: function (v) { return "largest gap: " + f(this.gap(v.n) * 180 / PI, 1) + "° · every angle is reached to within " + f(this.gap(v.n) * 90 / PI, 1) + "°"; } },
+    /* 101 */
+    gentle: { s: [["g", "strength of the question", 0, 1, 0.01, 0.3, 2]],
+      draw: function (k, v) { var R = Math.min(k.W * 0.22, k.H * 0.36), x = k.W * 0.3, y = k.H * 0.47, q = Math.sqrt(1 - v.g * v.g), c = k.ctx; k.circle(x, y, R, null, DIM); c.beginPath(); c.ellipse(x, y, Math.max(1, R * q), R, 0, 0, 2 * PI); c.fillStyle = "rgba(255,181,71,.25)"; c.fill(); c.strokeStyle = A; c.lineWidth = 2; c.stroke(); k.text("states afterwards", x, k.H - 8, { size: 12 }); [["learned", v.g, A], ["link left", q, INK]].forEach(function (u, i) { var X = k.W * (0.66 + i * 0.2), h = 2 * R; k.rr(X - 14, y - R, 28, h, 4, "rgba(255,255,255,.06)"); k.rr(X - 14, y + R - h * u[1], 28, Math.max(1, h * u[1]), 4, u[2]); k.text(u[0], X, k.H - 8, { size: 12 }); k.text(f(u[1]), X, y - R - 8, { size: 12, color: INK }); }); },
+      read: function (v) { return "learned " + f(v.g) + " · damage to the link " + f(100 * (1 - Math.sqrt(1 - v.g * v.g)), 1) + "%"; } },
+    /* 102 */
+    cloner: { s: [["m", "copies wanted", 1, 20, 1, 2, 0]],
+      F: function (m) { return (2 * m + 1) / (3 * m); },
+      draw: function (k, v) { var ax = axes(k, 40, 22, k.W - 56, k.H - 62, [0.5, 20.5], [0.4, 1.05], { xl: "number of copies", yl: "quality of each copy", xt: [1, 5, 10, 15, 20], yt: [0.5, 0.75, 1] }), i; k.line(ax.X(0.5), ax.Y(2 / 3), ax.X(20.5), ax.Y(2 / 3), RED, 1.5, [5, 4]); k.text("measure and make new ones", ax.X(12), ax.Y(2 / 3) + 18, { size: 12, color: RED }); for (i = 1; i <= 20; i++) k.circle(ax.X(i), ax.Y(this.F(i)), i === v.m ? 7 : 3, i === v.m ? A : DIM); },
+      read: function (v) { return v.m === 1 ? "one: simply keep the original" : v.m + " copies, each with fidelity " + f(this.F(v.m), 3); } },
+    /* 103 */
+    teleport: { s: [["p", "quality of the pair", 0, 1, 0.01, 0.6, 2]],
+      draw: function (k, v) { var ax = axes(k, 40, 22, k.W - 56, k.H - 62, [0, 1], [0.45, 1.03], { xl: "quality p of the shared pair", yl: "how well the state arrives", xt: [0, 0.333, 0.6, 1], yt: [0.5, 0.75, 1] }), F = function (p) { return (1 + p) / 2; }; k.line(ax.X(0), ax.Y(2 / 3), ax.X(1), ax.Y(2 / 3), RED, 1.5, [5, 4]); k.text("telephone only", ax.X(0.79), ax.Y(2 / 3) + 18, { size: 12, color: RED }); k.plot(ax, F, [0, 1], A, 2.5); k.circle(ax.X(v.p), ax.Y(F(v.p)), 6, A); },
+      read: function (v) { return "fidelity " + f((1 + v.p) / 2, 3) + (v.p > 1 / 3 ? " · better than any phone call" : " · the pair is not entangled"); } },
+    /* 104 */
+    decay: { s: [["a", "T₁ (energy lost)", 10, 200, 5, 50, 0, "µs"], ["b", "Tφ (phase drifts)", 10, 400, 5, 80, 0, "µs"]],
+      t2: function (v) { return 1 / (0.5 / v.a + 1 / v.b); },
+      draw: function (k, v) { var T = this.t2(v), ax = axes(k, 40, 22, k.W - 56, k.H - 62, [0, 200], [0, 1.05], { xl: "time (µs)", yl: "what is left", xt: [0, 50, 100, 150, 200], yt: [0, 0.5, 1] }); k.plot(ax, function (t) { return Math.exp(-t / v.a); }, [0, 200], A, 2.5); k.plot(ax, function (t) { return Math.exp(-t / T); }, [0, 200], INK, 2.5); k.line(ax.X(0), ax.Y(Math.exp(-1)), ax.X(200), ax.Y(Math.exp(-1)), DIM, 1, [4, 4]); if (T < 200) k.circle(ax.X(T), ax.Y(Math.exp(-1)), 5, INK); k.circle(ax.X(v.a), ax.Y(Math.exp(-1)), 5, A); },
+      read: function (v) { var T = this.t2(v); return "T₂ = " + f(T, 1) + " µs · limit 2T₁ = " + f(2 * v.a, 0) + " µs"; } },
+    /* 105 */
+    copies: { s: [["f", "fidelity of the two states", 0.5, 0.999, 0.001, 0.99, 3], ["n", "copies (powers of ten)", 0, 4, 0.02, 1, 2]],
+      P: function (F, n) { return 0.5 * (1 + Math.sqrt(1 - Math.pow(F, n))); },
+      draw: function (k, v) { var me = this, ax = axes(k, 40, 22, k.W - 56, k.H - 62, [0, 4], [0.48, 1.02], { xl: "copies (powers of ten)", yl: "chance to guess right", xt: [0, 1, 2, 3, 4], yt: [0.5, 0.75, 1] }); k.plot(ax, function (n) { return me.P(v.f, Math.pow(10, n)); }, [0, 4], A, 2.5, 300); k.circle(ax.X(v.n), ax.Y(this.P(v.f, Math.pow(10, v.n))), 6, A); },
+      read: function (v) { var n = Math.round(Math.pow(10, v.n)); return n + (n === 1 ? " copy" : " copies") + ": right in " + f(100 * this.P(v.f, n), 1) + "% of cases"; } },
+    /* 106 */
+    distill: { s: [["f", "fidelity at the start", 0.3, 0.98, 0.01, 0.75, 2]],
+      g: function (F) { var x = (1 - F) / 3; return (F * F + x * x) / (F * F + 2 * F * x + 5 * x * x); },
+      draw: function (k, v) { var me = this, s = Math.min(k.W - 60, k.H - 62), x0 = (k.W - s) / 2 + 10, ax = axes(k, x0, 22, s, k.H - 62, [0.25, 1], [0.25, 1], { xl: "fidelity before", yl: "fidelity after one round", xt: [0.25, 0.5, 0.75, 1], yt: [0.5, 0.75, 1] }), F = v.f, i, n; k.line(ax.X(0.25), ax.Y(0.25), ax.X(1), ax.Y(1), DIM, 1.5); k.plot(ax, this.g, [0.25, 1], A, 2.5); for (i = 0; i < 12; i++) { n = me.g(F); k.line(ax.X(F), ax.Y(F), ax.X(F), ax.Y(n), INK, 1.5); k.line(ax.X(F), ax.Y(n), ax.X(n), ax.Y(n), INK, 1.5); F = n; } k.circle(ax.X(v.f), ax.Y(v.f), 5, INK); },
+      read: function (v) { var F = v.f, o = [F], i; for (i = 0; i < 4; i++) { F = this.g(F); o.push(F); } return o.map(function (q) { return f(q); }).join(" → "); } },
+    /* 107 */
+    chshgame: { s: [["b", "Bob's angle β", 0, 90, 1, 30, 0, "°"]],
+      P: function (b) { b *= PI / 180; return 0.5 + (Math.cos(b) + Math.sin(b)) / 4; },
+      draw: function (k, v) { var me = this, R = Math.min(k.W * 0.15, k.H * 0.24), x = k.W * 0.19, y = k.H * 0.45, b = v.b * PI / 180; k.circle(x, y, R, null, DIM); [[0, INK, "A₀"], [PI / 2, INK, "A₁"], [b, A, "B₀"], [-b, A, "B₁"]].forEach(function (u) { arrow(k, x, y, x + R * Math.sin(u[0]), y - R * Math.cos(u[0]), u[1], 2); }); k.text("white: Alice", x, y + R + 20, { size: 12, color: INK }); k.text("amber: Bob", x, y + R + 37, { size: 12, color: A });
+        var ax = axes(k, k.W * 0.47, 22, k.W * 0.49, k.H - 62, [0, 90], [0.7, 0.9], { xl: "angle β", yl: "chance to win", xt: [0, 45, 90], yt: [0.75, 0.85] }); k.line(ax.X(0), ax.Y(0.75), ax.X(90), ax.Y(0.75), RED, 1.5, [5, 4]); k.text("classical", ax.X(45), ax.Y(0.75) + 17, { size: 12, color: RED }); k.plot(ax, function (q) { return me.P(q); }, [0, 90], A, 2.5); k.circle(ax.X(v.b), ax.Y(this.P(v.b)), 6, A); },
+      read: function (v) { return "wins " + f(100 * this.P(v.b), 1) + "% · classical limit 75% · quantum limit 85.4%"; } },
+    /* 108 */
+    tabsize: { s: [["n", "qubits", 1, 100, 1, 30, 0]],
+      say: function (b) { var u = [[1e18, "EB"], [1e15, "PB"], [1e12, "TB"], [1e9, "GB"], [1e6, "MB"], [1e3, "kB"]], i; if (b >= 1e21) return "10^" + Math.floor(Math.log10(b)) + " bytes"; for (i = 0; i < u.length; i++) if (b >= u[i][0]) return f(b / u[i][0], b / u[i][0] < 10 ? 1 : 0) + " " + u[i][1]; return Math.ceil(b) + " bytes"; },
+      draw: function (k, v) { var ax = axes(k, 40, 22, k.W - 56, k.H - 62, [1, 100], [0, 33], { xl: "number of qubits", yl: "memory (powers of ten, bytes)", xt: [1, 25, 50, 75, 100], yt: [0, 10, 20, 30] }), a = function (n) { return Math.log10(16) + n * Math.log10(2); }, b = function (n) { return Math.log10(Math.max(1, 2 * n * n / 8)); }; k.line(ax.X(1), ax.Y(16), ax.X(100), ax.Y(16), DIM, 1, [4, 4]); k.text("largest computers", ax.X(80), ax.Y(16) + 16, { size: 12 }); k.plot(ax, a, [1, 100], RED, 2.5); k.plot(ax, b, [1, 100], A, 2.5); k.circle(ax.X(v.n), ax.Y(a(v.n)), 5, RED); k.circle(ax.X(v.n), ax.Y(b(v.n)), 5, A); },
+      read: function (v) { return "amplitudes: " + this.say(16 * Math.pow(2, v.n)) + " · rules: " + this.say(2 * v.n * v.n / 8); } },
+    /* 109 */
+    spiders: { s: [["a", "first phase", 0, 315, 45, 45, 0, "°"], ["b", "second phase", 0, 315, 45, 45, 0, "°"]],
+      nm: function (d) { return { 0: "nothing", 45: "T", 90: "S", 135: "S and T", 180: "Z", 225: "Z and T", 270: "Z and S", 315: "T backwards" }[d]; },
+      draw: function (k, v) { var w = k.W, y = [k.H * 0.28, k.H * 0.74], r = Math.min(24, w * 0.065), s = (v.a + v.b) % 360; k.line(w * 0.08, y[0], w * 0.92, y[0], INK, 2); k.line(w * 0.08, y[1], w * 0.92, y[1], INK, 2); [[w * 0.33, y[0], v.a], [w * 0.67, y[0], v.b], [w * 0.5, y[1], s]].forEach(function (u) { k.circle(u[0], u[1], r, A); k.text(u[2] + "°", u[0], u[1] + 4, { size: 12, color: "#14120f" }); }); arrow(k, w * 0.5, y[0] + r + 12, w * 0.5, y[1] - r - 12, DIM, 2); k.text("fuse", w * 0.5 + 24, (y[0] + y[1]) / 2 + 4, { size: 13 }); },
+      read: function (v) { var s = (v.a + v.b) % 360, c = function (d) { return d / 45 % 2; }; return "result: " + this.nm(s) + " · expensive T gates " + (c(v.a) + c(v.b)) + " → " + c(s); } },
     /* 38 */
     veff: { s: [["l", "angular momentum ℓ", 0, 3, 1, 1, 0]],
       draw: function (k, v) { var ax = axes(k, 46, 22, k.W - 62, k.H - 60, [0.05, 20], [-15, 8], { xl: "r / a₀", yl: "energy (eV)", xt: [0, 5, 10, 15, 20], yt: [-10, 0], zeroY: true }), cl = clip(-15, 8); k.plot(ax, function (r) { return cl(-27.211 / r); }, [0.05, 20], RED, 1.5, 600); if (v.l) k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r); }, [0.05, 20], DIM, 1.5, 600); k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r - 27.211 / r); }, [0.05, 20], A, 2.5, 600); },

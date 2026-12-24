@@ -1,0 +1,163 @@
+# What noise does
+
+A qubit is never alone. Something is always leaking out or creeping in. In this workshop you start with one honest picture, a qubit that meets its surroundings, and get from it all the noise that hardware makers put into their data sheets.
+
+You need the measurement with a helper from Chapter 101.
+
+## Derivation 1: noise is a measurement that nobody reads
+
+### Start as before
+
+The qubit meets its surroundings and the state becomes $\sum_kK_k|\psi\rangle|k\rangle$. Nobody looks at the surroundings.
+
+### Add up all cases
+
+You have the state $K_k|\psi\rangle$ in each case, and you do not know which. So the density matrix becomes
+
+$$\rho\to\sum_kK_k\,\rho\,K_k^\dagger, \qquad \sum_kK_k^\dagger K_k = 1$$
+
+The second rule says that the chances still add to 1.
+
+> A diary in which someone writes down what you do. It changes your life even if it is never read.
+
+## Derivation 2: a lost quantum of energy
+
+### Say what can happen
+
+An atom in $|1\rangle$ gives its energy to the empty surroundings with the chance $\gamma$:
+
+$$|1\rangle|0\rangle\to\sqrt{1-\gamma}\,|1\rangle|0\rangle+\sqrt\gamma\,|0\rangle|1\rangle$$
+
+$|0\rangle$ stays as it is.
+
+### Read off the two matrices
+
+$$K_0 = \begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix}, \qquad K_1 = \begin{pmatrix}0&\sqrt\gamma\\0&0\end{pmatrix}$$
+
+### Apply them
+
+The population of $|1\rangle$ is multiplied by $1-\gamma$. The link between $|0\rangle$ and $|1\rangle$ is multiplied by $\sqrt{1-\gamma}$ only.
+
+### Let it go on
+
+Many small steps make $1-\gamma = e^{-t/T_1}$. So the link falls like $e^{-t/2T_1}$: half as fast.
+
+## Derivation 3: a clock that runs unevenly
+
+### Shake the energy
+
+If the energy gap trembles, the relative phase picks up a random part $\varphi$. If it has a bell-shaped distribution of width $\sigma$, the average is
+
+$$\left\langle e^{i\varphi}\right\rangle = e^{-\sigma^2/2}$$
+
+The population does not change at all. Only the link suffers.
+
+### Put both together
+
+If the scatter grows like $\sigma^2 = \dfrac{2t}{T_\phi}$, the two effects multiply:
+
+$$\frac1{T_2} = \frac1{2T_1}+\frac1{T_\phi}$$
+
+So $T_2$ can never be longer than $2T_1$.
+
+@viz decay Amber is the energy, white is the link. Change the two causes and watch which one limits you.
+
+> A choir whose singers slowly drift apart. Nobody stops singing, and yet the sound of the choir is gone.
+
+## Derivation 4: noise as random flips
+
+### Flip at random
+
+Apply X, Y or Z, each with the chance $p/3$, and otherwise nothing. X keeps the x part of the arrow and turns the other two around. So each part survives one of the three and is reversed by two:
+
+$$1-p+\tfrac p3-\tfrac{2p}3 = 1-\tfrac{4p}3$$
+
+The arrow shrinks by the same factor in all directions.
+
+### See the use
+
+A smooth, continuous disturbance can thus be written as a mixture of "nothing" and three definite errors. That is why error correction needs to handle only three kinds of error (Chapter 137).
+
+? Can noise ever be undone? || Not by the qubit itself. The information has gone into the surroundings. But if you have spread it over many qubits beforehand, you can find out *what* leaked without learning *which state* it was.
+
+## Problems
+
+@problem warm Leaking
+A qubit has $T_1 = 50$ µs. What is the chance that it loses its energy within 10 µs?
+@answer $\gamma =$ | 0.181 | 0.001 |
+@verify 1-exp(-0.2)
+@hint
+$1-e^{-t/T_1}$.
+@solution
+$1-e^{-0.2} = 0.181$.
+@plain
+In 10 µs a fast processor does some hundreds of steps. So it must be quick, or it must repair as it goes.
+
+@problem warm Two in a row
+Two leaks with $\gamma = 0.30$ follow each other. What is the total $\gamma$?
+@answer $\gamma =$ | 0.51 | 0.004 |
+@verify 1-0.7**2
+@alt 0.6~The chances to survive multiply; the losses do not add.
+@hint
+The chance to survive is $0.70^2$.
+@solution
+$1-0.49 = 0.51$.
+@plain
+What is already lost cannot be lost again.
+
+@problem core From the data sheet
+A qubit has $T_1 = 50$ µs and $T_\phi = 80$ µs. What is $T_2$, in µs?
+@answer $T_2 =$ | 44.4 | 0.3 | µs
+@verify 1/(1/100+1/80)
+@hint
+$\dfrac1{T_2} = \dfrac1{100}+\dfrac1{80}$.
+@solution
+$1/0.0225 = 44.4$ µs.
+@plain
+Even without any trembling it could not be more than 100 µs.
+
+@problem core A shaky phase
+The phase scatters by 0.50 rad. By which factor does the link shrink?
+@answer factor | 0.882 | 0.002 |
+@verify exp(-0.125)
+@hint
+$e^{-\sigma^2/2}$.
+@solution
+$e^{-0.125} = 0.882$.
+@plain
+Almost 30° of scatter costs only 12%. But the scatter grows with time.
+
+@problem core The same as random flips
+Random Z flips with the chance $q$ shrink the link by $1-2q$. Which $q$ does the same as the shaky phase with 0.882?
+@answer $q =$ | 0.0588 | 0.0005 |
+@verify (1-exp(-0.125))/2
+@hint
+$q = \tfrac12(1-0.8825)$.
+@solution
+$0.0588$.
+@plain
+Nothing really flipped. But nobody who holds only the qubit can tell the difference. That is what "the same channel" means.
+
+@problem core Shrink the ball
+A gate makes one of the three flips with a total chance of 3%. By which factor does the arrow shrink?
+@answer factor | 0.96 | 0.002 |
+@verify 1-4*0.03/3
+@hint
+$1-\tfrac{4p}3$.
+@solution
+$1-0.04 = 0.96$.
+@plain
+After 17 such gates, only half of the arrow is left.
+
+@problem stretch The best possible gate
+A gate takes 40 ns, and $T_1 = 100$ µs, $T_2 = 80$ µs. Averaged over all states, the error is $\dfrac t{3T_2}+\dfrac t{6T_1}$. What is it, in units of $10^{-4}$?
+@answer error | 2.33 | 0.02 | ×10⁻⁴
+@verify (0.04/240+0.04/600)*1e4
+@hint
+$40/240{,}000+40/600{,}000$.
+@solution
+In units of $10^{-4}$: $1.667+0.667 = 2.33$.
+@plain
+However well you steer, this gate cannot be better than 99.977%. Real chips are close to such limits, and the only ways out are longer times or faster gates.
+
+@sources K. Kraus, States, Effects, and Operations (1983). M. A. Nielsen and I. L. Chuang, ch. 8. M. M. Wilde, Quantum Information Theory, ch. 4. J. Preskill, Caltech Ph219 notes, ch. 3.

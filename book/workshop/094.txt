@@ -1,0 +1,172 @@
+# The price of forgetting
+
+A phone gets warm when it works. Some of this heat could be avoided by better engineering, but not all of it, as long as the phone forgets things. You will find the smallest possible price of forgetting one bit, and then learn to compute without paying it.
+
+You need the entropy $S = k_B\ln W$ (Chapter 18) and the Hadamard gate for the last part.
+
+## Derivation 1: a one-molecule engine
+
+### Let it push
+
+One molecule is in a box at temperature $T$. For a single molecule the gas law says $PV = k_BT$. Let it push a wall from volume $V/2$ to $V$:
+
+$$W = \int_{V/2}^V\frac{k_BT}{V'}\,dV' = k_BT\ln2$$
+
+### Say where the energy comes from
+
+The molecule keeps its average speed, so the work comes from the heat around it. Knowing one bit ("left" or "right") has been turned into work.
+
+## Derivation 2: the bill arrives
+
+### Reset the memory
+
+To start again you must reset the memory to 0, whatever it held. Before, there were two possibilities, and afterwards there is one. Its entropy falls by
+
+$$\Delta S = k_B\ln2$$
+
+### Use the second law
+
+The total entropy cannot fall. So the surroundings must gain at least as much, and they do so by taking up heat:
+
+$$Q\ge T\,\Delta S = k_BT\ln2$$
+
+The engine wins $k_BT\ln2$ and the memory costs $k_BT\ln2$. Nothing is gained.
+
+### See what is free
+
+Copying a bit into an empty memory, flipping it or moving it does not merge possibilities. So none of these has a smallest price.
+
+> A white board can be written on for free. Wiping it is what costs.
+
+## Derivation 3: compute without wiping
+
+### See the problem
+
+An AND gate has two inputs and one output. If the output is 0, you cannot tell which of three inputs it was. So the gate forgets.
+
+### Keep the inputs
+
+The Toffoli gate has three wires:
+
+$$(a,b,c)\to(a,b,\,c\oplus ab)$$
+
+Do it twice and everything is as before, since $ab\oplus ab = 0$. So it forgets nothing.
+
+### Get all other gates
+
+- $c = 0$ gives $ab$: this is AND.
+- $a = b = 1$ gives $c\oplus1$: this is NOT.
+- $b = 1,\ c = 0$ gives $a$: this is a copy.
+
+With AND, NOT and copies you can build every computation.
+
+## Derivation 4: garbage destroys interference
+
+### Put a qubit through two Hadamards
+
+$|0\rangle\to\dfrac{|0\rangle+|1\rangle}{\sqrt2}\to|0\rangle$. The two paths to 1 cancel. You always read 0.
+
+### Leave some garbage behind
+
+Suppose that in between a helper bit takes the state $|g_0\rangle$ or $|g_1\rangle$, depending on the path. The second Hadamard now gives
+
+$$\tfrac12|0\rangle\left(|g_0\rangle+|g_1\rangle\right)+\tfrac12|1\rangle\left(|g_0\rangle-|g_1\rangle\right)$$
+
+### Find the chance
+
+With real overlap $g = \langle g_0|g_1\rangle$,
+
+$$P(0) = \tfrac14\left(1+1+2g\right) = \tfrac12(1+g)$$
+
+If the garbage is the same on both paths, $g = 1$ and all is well. If it differs completely, $g = 0$ and you get a coin flip.
+
+@viz garbage Move the overlap of the two garbage states. The interference fades as they become different.
+
+### Clean up
+
+Compute, copy the answer, and run the computation backwards. The helper bits are 0 again on both paths.
+
+> A burglar who leaves footprints can be followed. A quantum computation that leaves footprints has told the world which path it took, and then it no longer interferes.
+
+? Does a quantum computer therefore need no energy? || Its gates have no smallest price, since they are reversible. But resetting qubits and correcting errors means forgetting, and that costs. In practice, cooling and control cost far more.
+
+## Problems
+
+@problem warm Forget in the cold
+What is $k_BT\ln2$ at 4.2 K, in units of $10^{-23}$ J?
+@answer heat | 4.02 | 0.03 | ×10⁻²³ J
+@verify kB*4.2*log(2)*1e23
+@hint
+$k_B = 1.381\times10^{-23}$ J/K.
+@solution
+$1.381\times4.2\times0.6931 = 4.02$.
+@plain
+Seventy times less than at room temperature. But pumping this heat out of the cold costs at least as much as you saved.
+
+@problem warm Follow the gate
+Three wires carry (1, 1, 1) into a Toffoli gate. What is on the third wire afterwards?
+@answer third wire | 0 | 0.01 |
+@verify (1+1)%2
+@hint
+$c\oplus ab$.
+@solution
+$1\oplus1 = 0$.
+@plain
+The first two are both 1, so the third one is flipped.
+
+@problem core Wipe a disk
+What is the least heat for wiping a random gigabyte ($8\times10^9$ bits) at 300 K, in units of $10^{-11}$ J?
+@answer heat | 2.30 | 0.02 | ×10⁻¹¹ J
+@verify 8e9*kB*300*log(2)*1e11
+@hint
+$k_BT\ln2 = 2.871\times10^{-21}$ J.
+@solution
+$8\times2.871 = 22.97$, so the heat is $2.30\times10^{-11}$ J.
+@plain
+A flea needs far more for one jump. Real devices are many thousands of times above the limit.
+
+@problem core Forget something you half know
+A bit is 1 in 90% of cases. Its entropy is then only 0.469 bits. What is the least heat for wiping it at 300 K, in zeptojoules ($10^{-21}$ J)?
+@answer heat | 1.35 | 0.01 | zJ
+@verify kB*300*log(2)*(-(0.9*log(0.9)+0.1*log(0.1))/log(2))*1e21
+@hint
+Multiply $2.871$ zJ by the entropy in bits.
+@solution
+$2.871\times0.469 = 1.35$ zJ.
+@plain
+The price depends on what you did not know. That ties Landauer's heat to Shannon's entropy in the next chapter.
+
+@problem core Half-clean garbage
+Two garbage states have the overlap 0.60. What is the chance to read 0 after the second Hadamard?
+@answer $P(0) =$ | 0.80 | 0.005 |
+@verify 0.5*(1+0.6)
+@hint
+$\tfrac12(1+g)$.
+@solution
+$\tfrac12\times1.6 = 0.80$.
+@plain
+Interference does not switch off suddenly. It fades in step with how well the garbage tells the paths apart.
+
+@problem core Count the gates
+A reversible circuit has 1,000 gates and an answer of 8 bits. How many gates does the clean version have: compute, copy, uncompute?
+@answer gates | 2008 | 0.5 |
+@verify 2*1000+8
+@hint
+One CNOT for each bit of the answer.
+@solution
+$1000+8+1000 = 2008$.
+@plain
+Twice the work, and nothing is forgotten. Every quantum search and every factoring circuit pays this price.
+
+@problem stretch Why real chips waste energy
+A bit sits behind an energy wall of height $E$. Heat kicks it over the wall with a chance of about $e^{-E/k_BT}$. How many times $k_BT\ln2$ must $E$ be for a chance of $10^{-15}$?
+@answer factor | 49.8 | 0.3 |
+@verify log(1e15)/log(2)
+@hint
+$E/k_BT = \ln10^{15}$.
+@solution
+$34.54/0.6931 = 49.8$.
+@plain
+A bit that must be reliable needs a wall, and if you throw the energy of the wall away in each step, you are fifty times above the limit. Reliability has its own price.
+
+@sources R. Landauer, IBM J. Res. Dev. 5, 183 (1961). C. H. Bennett, IBM J. Res. Dev. 17, 525 (1973). A. Bérut et al., Nature 483, 187 (2012). T. Toffoli, MIT/LCS/TM-151 (1980).
