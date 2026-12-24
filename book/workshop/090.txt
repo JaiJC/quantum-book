@@ -1,0 +1,168 @@
+# Hints beyond the edge of the map
+
+The Standard Model works and yet it looks unfinished. In this workshop you handle the hints yourself: a Higgs mass that ought to be huge, three lines that nearly meet, a proton that ought to die, and a gravity that is far too weak. None of these is a proof. You will see exactly how strong each argument is.
+
+You need the running couplings of Chapters 70 and 79.
+
+## Derivation 1: a mass that will not stay small
+
+### Add up a loop
+
+A top quark loop changes the Higgs mass squared. Each momentum $k$ up to a limit $\Lambda$ contributes. There are about $k^3dk$ of them, and two propagators give $1/k^2$:
+
+$$\delta m_h^2\propto-y_t^2\int^\Lambda\frac{k^3\,dk}{k^2}\propto-y_t^2\Lambda^2$$
+
+The complete result is
+
+$$\delta m_h^2 = -\frac{3y_t^2}{8\pi^2}\Lambda^2$$
+
+### Add a partner
+
+A loop of bosons has the opposite sign. If a boson partner of the top has the matching coupling, the $\Lambda^2$ cancels. Only a part that grows with the mass difference is left. This is the idea of supersymmetry.
+
+### See the weak point
+
+The cutoff $\Lambda$ is a stand-in for unknown physics. The Standard Model alone predicts nothing wrong. The problem appears only if there really is heavy new physics that couples to the Higgs.
+
+> A bank balance of 125 pounds, which is the difference of two bills of many billions. It is possible. But you would ask whether somebody arranged it.
+
+## Derivation 2: do three lines meet?
+
+### Draw straight lines
+
+At one loop each inverse coupling is a straight line in $t = \ln(\mu/M_Z)$:
+
+$$\frac{1}{\alpha_i} = \frac{1}{\alpha_i(M_Z)}-\frac{b_i}{2\pi}\,t$$
+
+### Put in the numbers
+
+At $M_Z$ the three values are 59.0, 29.6 and 8.47. The slopes follow from the list of particles:
+
+- Standard Model: $b = \left(\tfrac{41}{10},-\tfrac{19}6,-7\right)$
+- with supersymmetry: $b = \left(\tfrac{33}5,1,-3\right)$
+
+### Test it
+
+Two lines always cross somewhere. The third one is the test. You will do it in the problems.
+
+> Three hikers start from different villages and walk in straight lines. That two of them meet is no surprise. If the third one arrives at the same place at the same time, you suspect an appointment.
+
+## Derivation 3: how long does a proton live?
+
+### Exchange a very heavy boson
+
+In a unified theory quarks and leptons belong to one family, so a boson of mass $M_X$ can turn a quark into a lepton. The amplitude goes as $\alpha/M_X^2$.
+
+### Fix the units
+
+The rate goes as $\alpha^2/M_X^4$. A rate has the dimension of an energy, so five powers are missing. Only the proton's mass can supply them:
+
+$$\tau\approx\frac{M_X^4}{\alpha^2m_p^5}$$
+
+> The boson is so heavy that a proton can borrow the energy for it only for an absurdly short time. So it hardly ever succeeds.
+
+## Derivation 4: is gravity weak because it leaks?
+
+### Use Gauss's law
+
+In three dimensions the field lines of a mass spread over a sphere of area $r^2$. If there are $n$ more directions, curled up with size $R$, then close by they spread over $r^{2+n}$.
+
+### Match the two at r = R
+
+Up close, gravity has its true strength, set by an energy $M_*$. Beyond $R$ it looks diluted. In natural units
+
+$$M_\text{Pl}^2\approx M_*^{\,2+n}R^n$$
+
+### Solve for the size
+
+$$R\approx\frac{\hbar c}{M_*}\left(\frac{M_\text{Pl}}{M_*}\right)^{2/n}$$
+
+@viz extradim Gravity against distance. Below the size of the extra directions the force would grow faster. Experiments have found no bend down to about 0.05 mm.
+
+> A long garden hose looks like a line from far away. An ant on it knows that you can also walk around it.
+
+? Has any of this been found? || No. All four are ideas with a reason behind them. The LHC has excluded the simplest versions with new particles near 1 TeV, and no proton has been seen to decay.
+
+## Problems
+
+@problem warm A natural Higgs?
+What is $\dfrac{3y_t^2}{8\pi^2}\Lambda^2$ in units of $m_h^2$, for $y_t = 0.94$, $\Lambda = 1.0$ TeV and $m_h = 125$ GeV?
+@answer ratio | 2.15 | 0.02 |
+@verify 3*0.94**2/(8*PI**2)*1e6/125**2
+@hint
+$\dfrac{3y_t^2}{8\pi^2} = 0.03357$.
+@solution
+$0.03357\times10^6/15{,}625 = 2.15$.
+@plain
+With new physics at 1 TeV nothing would be strange. That is why so many expected it to be found at the LHC.
+
+@problem warm Large extra dimensions
+How large would two extra directions be, for $M_* = 1.0$ TeV, in mm? Use $M_\text{Pl} = 1.22\times10^{19}$ GeV and $\hbar c = 1.973\times10^{-16}$ GeV m.
+@answer size | 2.41 | 0.03 | mm
+@verify 1.973269804e-16/1000*(1.22e16)*1e3
+@hint
+For $n = 2$ the power is 1.
+@solution
+$$\begin{aligned}1.973\times10^{-19}\ \text{m}\times1.22\times10^{16}&=2.41\times10^{-3}\ \text{m}\end{aligned}$$
+@plain
+When this was proposed in 1998, gravity had not been tested well below a millimetre. Now it has been done, down to about 0.05 mm, and Newton's law still holds. This version is dead.
+
+@problem core Where two lines meet
+In the Standard Model, at which energy do the first and second line cross? Give $\log_{10}$ of the energy in GeV. $M_Z = 91.19$ GeV.
+@answer $\log_{10}\mu =$ | 13.0 | 0.05 |
+@verify (log(91.19)+29.4*2*PI/(41/10+19/6))/log(10)
+@hint
+$t = \dfrac{2\pi\,(59.0-29.6)}{4.1+3.167}$.
+@solution
+$t = 25.42$. Then $\log_{10}\mu = 1.96+25.42/2.3026 = 13.0$.
+@plain
+The third line is then at 36.8, but the other two are at 42.4. In the Standard Model there is no appointment.
+
+@problem core The same with supersymmetry
+Now use $b = \left(\tfrac{33}5,1,-3\right)$ all the way from $M_Z$. Where do the first two cross? Again give $\log_{10}$.
+@answer $\log_{10}\mu =$ | 16.3 | 0.05 |
+@verify (log(91.19)+29.4*2*PI/(33/5-1))/log(10)
+@hint
+$t = 2\pi\times29.4/5.6$.
+@solution
+$t = 32.99$, so $1.96+14.33 = 16.3$.
+@plain
+$2\times10^{16}$ GeV is only a few hundred times below the Planck scale. It is a remarkable place for an appointment.
+
+@problem core Does the third one come?
+At $t = 32.99$ the first two lines are at 24.35. Where is the third, $\dfrac1{\alpha_3} = 8.47+\dfrac{3}{2\pi}t$?
+@answer $1/\alpha_3 =$ | 24.2 | 0.1 |
+@verify 8.47+3/(2*PI)*(29.4*2*PI/5.6)
+@hint
+$\dfrac{3}{2\pi} = 0.4775$.
+@solution
+$8.47+15.75 = 24.2$.
+@plain
+Three lines meet to within one percent. This is one of the best hints for supersymmetry. It could also be chance.
+
+@problem core The life of a proton
+What is $\tau = \dfrac{M_X^4}{\alpha^2m_p^5}$ for $M_X = 2\times10^{16}$ GeV and $\alpha = 1/24.3$, in units of $10^{36}$ years? Use $\hbar = 6.582\times10^{-25}$ GeV s and $3.156\times10^7$ s per year.
+@answer lifetime | 2.71 | 0.04 | ×10³⁶ years
+@verify (2e16)**4*24.3**2/0.938272**5*6.582119569e-25/3.156e7/1e36
+@hint
+$m_p^5 = 0.727\ \text{GeV}^5$. First find $\tau$ in $\text{GeV}^{-1}$.
+@solution
+
+$$\tau = \frac{1.6\times10^{65}\times590.5}{0.727} = 1.30\times10^{68}\ \text{GeV}^{-1}$$
+
+Times $\hbar$ that is $8.55\times10^{43}$ s, or $2.71\times10^{36}$ years.
+@plain
+This is only a rough size. Because of the fourth power, a boson ten times lighter would give ten thousand times less, and that is already excluded.
+
+@problem stretch Wait for one to die
+Super-Kamiokande watches 22,500 tonnes of water. Count the 10 protons in each molecule (18 g/mol). If the lifetime were $2.4\times10^{34}$ years, how many decays would it see in 10 years with an efficiency of 40%?
+@answer decays | 1.25 | 0.02 |
+@verify 22.5e9/18*6.02214e23*10*10/2.4e34*0.4
+@hint
+$22.5\times10^9\ \text{g}/18 = 1.25\times10^9$ mol.
+@solution
+There are $7.53\times10^{33}$ protons. In 10 years $\dfrac{7.53\times10^{33}\times10}{2.4\times10^{34}} = 3.14$ decay, and 1.25 are seen.
+@plain
+You cannot wait $10^{34}$ years. But you can watch $10^{34}$ protons. None has been caught so far.
+
+@sources H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974). N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B 429, 263 (1998). J. G. Lee et al., Phys. Rev. Lett. 124, 101101 (2020) (gravity at 52 µm). Super-Kamiokande, Phys. Rev. D 102, 112011 (2020).

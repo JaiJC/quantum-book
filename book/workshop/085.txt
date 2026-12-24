@@ -1,0 +1,171 @@
+# Particles that change their name in flight
+
+Two singers hold almost the same note. The sound swells and fades, although neither singer changes. A neutrino is such a pair, or rather a trio. In this workshop you will turn a swelling and fading into the first proof that neutrinos have mass.
+
+You need beats between two phases (Chapter 31) and the idea of a tilted pair (Chapter 83).
+
+## Derivation 1: the oscillation formula
+
+### Split the flavour into masses
+
+$$\nu_\mu = \nu_1\cos\theta+\nu_2\sin\theta$$
+
+(Which one is called 1 does not matter here.)
+
+### Let each part travel
+
+Both parts have practically the speed of light. For a particle with a tiny mass,
+
+$$p = \sqrt{E^2-m^2}\approx E-\frac{m^2}{2E}$$
+
+So over a length $L$ each part gets its own phase, $e^{-im^2L/2E}$, besides a common one.
+
+### Ask for the old flavour
+
+Each part must be there at the start and at the end, so $\cos\theta$ and $\sin\theta$ enter twice:
+
+$$A = \cos^2\theta+\sin^2\theta\,e^{-i\varphi}, \qquad \varphi = \frac{\Delta m^2L}{2E}$$
+
+### Square it
+
+$$P = 1-\sin^22\theta\,\sin^2\frac\varphi2$$
+
+@viz nuphase Two arrows with fixed lengths. The second one turns as the neutrino flies. Their sum is the amplitude to find the old flavour.
+
+> Think of a two-tone paint that is mixed for each step of the way in a slightly different proportion. Blue slowly turns to green and back to blue.
+
+## Derivation 2: the number 1.267
+
+### Put the constants back
+
+$$\frac\varphi2 = \frac{\Delta m^2c^4L}{4\hbar cE}$$
+
+### Use practical units
+
+$\Delta m^2$ is in $\text{eV}^2$, $L$ in km $= 10^3$ m, $E$ in GeV $= 10^9$ eV, and $\hbar c = 1.9733\times10^{-7}$ eV m:
+
+$$\frac{10^3}{4\times1.9733\times10^{-7}\times10^9} = 1.267$$
+
+## Derivation 3: what the oscillation can and cannot say
+
+### Look at the formula
+
+It contains only $\Delta m^2 = m_2^2-m_1^2$. If both masses were equal, $P$ would be 1 for ever. So at least one neutrino has mass.
+
+### Find a lower limit
+
+The larger measured value is about $2.5\times10^{-3}\ \text{eV}^2$. Even if the lightest neutrino had no mass, the heaviest would have at least $\sqrt{0.0025} = 0.05$ eV.
+
+> From the beat between two singers you learn how far apart their notes are. You do not learn how high they sing.
+
+? How do we know that neutrinos do not simply decay on the way? || Because they come back. KamLAND in Japan saw the number of reactor neutrinos fall and rise again with $L/E$. What has decayed does not return.
+
+## Derivation 4: inside the Sun
+
+### Add a potential
+
+Electrons around it give the electron neutrino an extra energy $V = \sqrt2\,G_Fn_e$. The other kinds do not feel this. Compare it with the difference that comes from the masses:
+
+$$\frac{\Delta m^2}{2E}\cos2\theta \quad\text{against}\quad V$$
+
+### Low energy
+
+Then $V$ hardly matters. The Sun is large and the phases are washed out, so $\sin^2\tfrac\varphi2$ averages to $\tfrac12$:
+
+$$P = 1-\tfrac12\sin^22\theta$$
+
+### High energy
+
+Then $V$ wins in the core. The electron neutrino is born as the pure *heavier* state in matter. The density falls slowly on the way out, and the neutrino stays in the heavier state. Outside, this is $\nu_2$, and it contains the electron kind with
+
+$$P = \sin^2\theta$$
+
+> You step onto a moving walkway at the start, and it turns gently on the way. You leave in a different direction, though you never changed lanes.
+
+## Problems
+
+@problem warm Tune an experiment
+The DUNE experiment has a distance of 1,300 km. At what energy is the first maximum, if it lies at $L/E = 496$ km/GeV?
+@answer energy | 2.62 | 0.02 | GeV
+@verify 1300/496
+@hint
+Divide.
+@solution
+$1300/496 = 2.62$ GeV.
+@plain
+The beam is built so that most neutrinos have about this energy. The experiment is a musical instrument tuned to one note.
+
+@problem warm How deep is the dip?
+For solar neutrinos $\sin^2\theta = 0.309$. What is $\sin^22\theta$?
+@answer $\sin^22\theta =$ | 0.854 | 0.003 |
+@verify 4*0.309*0.691
+@hint
+$\sin^22\theta = 4\sin^2\theta\,(1-\sin^2\theta)$.
+@solution
+$4\times0.309\times0.691 = 0.854$.
+@plain
+So up to 85% of the electron neutrinos can vanish at the right distance.
+
+@problem core A reactor 52.5 km away
+JUNO sits 52.5 km from two power stations. What fraction of antineutrinos with 4.0 MeV survive there? Use only $\Delta m^2 = 7.5\times10^{-5}\ \text{eV}^2$ and $\sin^22\theta = 0.854$.
+@answer fraction | 0.233 | 0.003 |
+@verify 1-0.854*sin(1.267*7.5e-5*52.5/0.004)**2
+@hint
+The phase is
+
+$$\begin{aligned}1.267\times7.5\times10^{-5}\times52.5/0.0040&=1.247\end{aligned}$$
+@solution
+$\sin1.247 = 0.948$, so $P = 1-0.854\times0.8985 = 0.233$.
+@plain
+Three out of four have changed their kind. The place was chosen because the effect is almost largest there.
+
+@problem core Two answers from one Sun
+What fraction of *low*-energy solar neutrinos still has the electron kind on Earth, for $\sin^22\theta = 0.854$?
+@answer fraction | 0.573 | 0.003 |
+@verify 1-0.854/2
+@hint
+$1-\tfrac12\sin^22\theta$.
+@solution
+$1-0.427 = 0.573$. At high energy it is $\sin^2\theta = 0.309$.
+@plain
+Experiments see just this: more than half at low energy and about a third at high energy. Matter in the Sun makes the difference.
+
+@problem core Where does the change happen?
+In the core of the Sun $V = 7.63\times10^{-12}$ eV (for an electron density of 100 mol/cm³). For which neutrino energy is $V$ equal to $\dfrac{\Delta m^2}{2E}\cos2\theta$? Use $\Delta m^2 = 7.5\times10^{-5}\ \text{eV}^2$ and $\cos2\theta = 0.382$. Answer in MeV.
+@answer energy | 1.88 | 0.02 | MeV
+@verify 7.5e-5*0.382/(2*7.632e-12)/1e6
+@hint
+$E = \dfrac{\Delta m^2\cos2\theta}{2V}$.
+@solution
+
+$$E = \frac{7.5\times10^{-5}\times0.382}{2\times7.63\times10^{-12}} = 1.88\times10^6\ \text{eV}$$
+
+@plain
+Neutrinos well below 2 MeV hardly notice the Sun. Those well above it are turned by it.
+
+@problem core Late by how much?
+In 1987 neutrinos arrived from a star that exploded 168,000 light years away. How much later than light does a neutrino of 10 MeV arrive if its mass is 0.45 eV, in milliseconds? One year has $3.156\times10^7$ s.
+@answer delay | 5.37 | 0.05 | ms
+@verify 168000*3.156e7*0.45**2/(2*1e14)*1e3
+@hint
+The delay is $\dfrac Lc\times\dfrac{m^2}{2E^2}$.
+@solution
+$$\begin{aligned}5.30\times10^{12}\ \text{s}\times\dfrac{0.2025}{2\times10^{14}}&=5.37\times10^{-3}\ \text{s}\end{aligned}$$
+@plain
+After 168,000 years on the road they are five thousandths of a second behind. That shows how close to light speed they fly.
+
+@problem stretch Calculate the Sun's push
+Find $V = \sqrt2\,G_Fn_e$ for $n_e = 6.022\times10^{25}\ \text{cm}^{-3}$. Use $G_F = 1.1664\times10^{-23}\ \text{eV}^{-2}$ and $\hbar c = 1.9733\times10^{-5}$ eV cm. Give it in units of $10^{-12}$ eV.
+@answer $V =$ | 7.63 | 0.05 | ×10⁻¹² eV
+@verify sqrt(2)*1.1663788e-23*6.02214e25*(1.973269804e-5)**3*1e12
+@hint
+Multiply the density by $(\hbar c)^3$ to get it in $\text{eV}^3$.
+@solution
+
+$$\begin{aligned}n_e(\hbar c)^3 &= 6.022\times10^{25}\times7.684\times10^{-15}\\&= 4.627\times10^{11}\ \text{eV}^3\end{aligned}$$
+
+Times $\sqrt2\,G_F = 1.650\times10^{-23}$ gives $7.63\times10^{-12}$ eV.
+@plain
+A push of a few million-millionths of an electronvolt decides what we see. It can do so because the mass differences are just as tiny.
+
+@sources Super-Kamiokande, Phys. Rev. Lett. 81, 1562 (1998). SNO, Phys. Rev. Lett. 89, 011301 (2002). KamLAND, Phys. Rev. Lett. 100, 221803 (2008). Particle Data Group, review of neutrino masses and mixing.

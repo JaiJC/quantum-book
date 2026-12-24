@@ -1,0 +1,149 @@
+# Finding one in a trillion
+
+At the LHC only about one collision in 1.5 billion makes a Higgs boson, and only about one in a trillion makes one that you recognize by two photons. It lives far too briefly to leave a trace. And yet its mass is known to about one part in a thousand. In this workshop you rebuild the discovery from two photons.
+
+You need four-vectors (Chapter 55), the Higgs couplings (Chapter 77) and statistics (Chapter 88).
+
+## Derivation 1: a mass from two flashes
+
+### Add the momenta
+
+A particle turns into two photons. Energy and momentum are conserved, so its mass is
+
+$$m^2 = (E_1+E_2)^2-|\vec p_1+\vec p_2|^2$$
+
+### Use that photons have no mass
+
+$|\vec p| = E$ for each. The squares cancel and what remains is
+
+$$m^2 = 2E_1E_2(1-\cos\theta)$$
+
+where $\theta$ is the angle between them.
+
+@viz diphoton Change the energies and the angle. Many different pairs of flashes belong to the same mass.
+
+> Two pieces of a broken plate fly apart. From their speeds and the angle you can tell what the plate was, even if you never saw it whole.
+
+### Collect many
+
+Pairs of unrelated photons have any mass. Pairs from a Higgs always have the same one. So they pile up in one place.
+
+## Derivation 2: how can massless gluons make a Higgs?
+
+### Take a detour
+
+Gluons have no mass and do not couple to the Higgs. But they can make a loop of quarks, and heavy quarks do couple to it, with strength $m/v$.
+
+### Follow the mass
+
+For a quark much heavier than the Higgs, the loop itself gives a factor $1/m$: one mass on top because the handedness must flip, and $1/m^2$ from the propagators. In total
+
+$$A\propto\frac mv\times\frac1m = \frac1v$$
+
+### Read it
+
+The mass drops out. *Every* heavy quark contributes the same amount, whatever its mass. Light quarks contribute almost nothing.
+
+> The heavier the quark, the harder it is to make for a moment, and the more it loves the Higgs. The two effects cancel exactly.
+
+? What does this tell us about undiscovered quarks? || A fourth generation like the first three would have added two more heavy quarks and made the rate about nine times larger. The measured rate agrees with the top quark alone. So such a generation does not exist.
+
+## Derivation 3: the rare channel wins
+
+### Compare the crowds
+
+Most Higgs bosons turn into bottom quarks. But bottom quarks are also made in other ways, millions of times more often.
+
+### Use the width of the peak
+
+Under a peak of width $w$ lies the background $b = \beta w$, where $\beta$ is the background per GeV. So
+
+$$Z = \frac{s}{\sqrt{\beta w}}$$
+
+A sharp detector is worth as much as more data. Halve $w$ and you gain as much as from twice the running time.
+
+### Conclude
+
+Photons are rare (0.23%) but sharp: $w$ is only a few GeV. That is why they were among the first to show the new particle.
+
+## Problems
+
+@problem warm The simplest case
+Two photons fly exactly back to back with 62.6 GeV each. What was the mass, in GeV?
+@answer mass | 125.2 | 0.3 | GeV
+@verify sqrt(2*62.6**2*2)
+@hint
+$1-\cos180^\circ = 2$.
+@solution
+$\sqrt{4\times62.6^2} = 125.2$ GeV.
+@plain
+A Higgs boson at rest turns all of its mass into two equal flashes.
+
+@problem warm How long does it live?
+Theory gives the Higgs boson a width of 4.1 MeV. What is its lifetime $\hbar/\Gamma$, in units of $10^{-22}$ s?
+@answer lifetime | 1.61 | 0.02 | ×10⁻²² s
+@verify 6.582119569e-22/4.1*1e22
+@hint
+$\hbar = 6.582\times10^{-22}$ MeV s.
+@solution
+$6.582\times10^{-22}/4.1 = 1.61\times10^{-22}$ s.
+@plain
+Even at light speed it would move only about 50 fm in this time, a few times the size of a heavy nucleus. Nobody will ever see its track.
+
+@problem core Two real flashes
+One photon has 70 GeV, the other 60 GeV, and the angle between them is 150°. What is the mass, in GeV?
+@answer mass | 125.2 | 0.3 | GeV
+@verify sqrt(2*70*60*(1-cos(150*PI/180)))
+@hint
+$\cos150^\circ = -0.8660$.
+@solution
+$\sqrt{8400\times1.8660} = \sqrt{15{,}675} = 125.2$ GeV.
+@plain
+This pair looks quite different from the one before. But it belongs into the same place in the plot.
+
+@problem core Four leptons
+Higgs bosons are made with 55,000 fb. A fraction of $1.24\times10^{-4}$ turns into four electrons or muons by way of two Z bosons. How many such decays happen in 140 fb⁻¹?
+@answer decays | 955 | 8 |
+@verify 55000*140*1.24e-4
+@hint
+Multiply all three.
+@solution
+$55{,}000\times140\times1.24\times10^{-4} = 955$.
+@plain
+Of nearly eight million Higgs bosons, fewer than a thousand go this way, and only some of them are caught. But almost nothing else looks like them.
+
+@problem core The second family
+Decays to $\mu^+\mu^-$ and $\tau^+\tau^-$ go as the square of the mass. What is the ratio $\mu\mu/\tau\tau$, in units of $10^{-3}$? The masses are 0.10566 and 1.7769 GeV.
+@answer ratio | 3.54 | 0.03 | ×10⁻³
+@verify (0.1056583755/1.77693)**2*1e3
+@hint
+$(0.05946)^2$.
+@solution
+$3.54\times10^{-3}$.
+@plain
+In every other respect the muon and the tau are treated alike by nature. Only the Higgs tells them apart, and the LHC has begun to see this.
+
+@problem core One family too many
+Suppose two more very heavy quarks existed. Each adds the same amplitude as the top quark. How many times larger would the production rate be?
+@answer factor | 9 | 0.05 |
+@verify 3**2
+@alt 3~Add the amplitudes first, then square.
+@hint
+The amplitude would be $1+1+1$.
+@solution
+$3^2 = 9$.
+@plain
+Something far too heavy to be made at the LHC would still have shown itself. Loops are a window to what is out of reach.
+
+@problem stretch A Higgs in flight
+A Higgs boson ($m = 125.2$ GeV) moves with a momentum of 100 GeV. It sends out two photons of equal energy. What is the angle between them, in degrees?
+@answer angle | 102.8 | 0.4 | °
+@verify 2*asin(125.2/sqrt(125.2**2+100**2))*180/PI
+@hint
+Each photon has $\tfrac12\sqrt{m^2+p^2}$, and for equal energies $m = 2E\sin\tfrac\theta2$.
+@solution
+$E = \tfrac12\times160.2 = 80.1$ GeV. $\sin\tfrac\theta2 = \dfrac{125.2}{160.2} = 0.7814$, so $\theta = 102.8^\circ$.
+@plain
+The faster the Higgs moves, the closer the two flashes are together, like the beams of a headlight that point forwards.
+
+@sources ATLAS Collaboration, Phys. Lett. B 716, 1 (2012). CMS Collaboration, Phys. Lett. B 716, 30 (2012). Particle Data Group, review of Higgs boson physics.

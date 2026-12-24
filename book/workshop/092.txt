@@ -1,0 +1,182 @@
+# Where the two theories meet
+
+Gravity bends space and time. Quantum physics makes everything jitter. At a black hole both speak at once. In this last workshop of Part Two you find the last safe orbit, see why gravitons cause trouble, and work out the temperature of a hole in space by drawing a circle.
+
+You need effective potentials (Chapter 38) and the link between imaginary time and temperature. You meet it here from scratch.
+
+## Derivation 1: the last safe orbit
+
+### Write the potential
+
+For a body moving around a mass $M$, general relativity gives an effective potential. In units $G = c = M = 1$:
+
+$$V(r) = \left(1-\frac2r\right)\left(1+\frac{L^2}{r^2}\right)$$
+
+This is quoted. Multiply out:
+
+$$V = 1-\frac2r+\frac{L^2}{r^2}-\frac{2L^2}{r^3}$$
+
+The first three terms are Newton. The last one is new. It pulls inwards and wins at small $r$.
+
+### Find circular orbits
+
+$V' = 0$ gives
+
+$$r^2-L^2r+3L^2 = 0 \;\Rightarrow\; r = \tfrac12\left(L^2\pm L\sqrt{L^2-12}\right)$$
+
+### Find the last one
+
+For $L^2<12$ there is no solution. At $L^2 = 12$ the valley and the hill merge at $r = 6$:
+
+$$r_\text{last} = \frac{6GM}{c^2}$$
+
+@viz vgr The hill keeps the body from falling in. Lower the angular momentum until valley and hill merge.
+
+> With Newton, spin always saves you: there is a wall at the centre. With Einstein the wall has a top, and behind it is a pit.
+
+## Derivation 2: why gravitons cause trouble
+
+### Compare two strengths
+
+For electricity the strength is a pure number, $\alpha$. For gravity the "charge" is the energy itself, so the strength at energy $E$ is
+
+$$\alpha_G = \frac{GE^2}{\hbar c^5}$$
+
+### Find where it becomes 1
+
+$$E_\text{Pl} = \sqrt{\frac{\hbar c^5}{G}} = 1.22\times10^{19}\ \text{GeV}$$
+
+### See what loops do
+
+Each loop brings one more factor $GE^2$. So each new order needs new constants that the theory cannot supply.
+
+> Each answer costs two new questions. As long as you stay far below the Planck energy, the unanswered ones are too small to matter.
+
+## Derivation 3: the temperature of a horizon
+
+### Go close to the horizon
+
+Let $\rho$ be the proper distance from the horizon. Close to it, the geometry in time $t$ and distance is
+
+$$ds^2 = -\kappa^2\rho^2dt^2+d\rho^2, \qquad \kappa = \frac{c^3}{4GM}$$
+
+$\kappa$ measures the pull at the horizon.
+
+### Turn time into an angle
+
+Put $t = -i\tau$. Then $ds^2 = \rho^2(\kappa\,d\tau)^2+d\rho^2$. This is a flat plane in polar coordinates, with the angle $\kappa\tau$.
+
+### Close the circle
+
+A plane has no sharp point at its centre only if the angle runs over exactly $2\pi$. So $\tau$ repeats after $2\pi/\kappa$.
+
+### Remember what this means
+
+Quantum physics evolves with $e^{-iHt/\hbar}$. A hot body has the weights $e^{-H/k_BT}$. So something that repeats after an imaginary time $\tau$ has the temperature $k_BT = \hbar/\tau$:
+
+$$k_BT = \frac{\hbar\kappa}{2\pi} = \frac{\hbar c^3}{8\pi GM}$$
+
+> Roll a sheet of paper into a cone and it has a point. Only one angle gives a flat sheet. That smoothness fixes the temperature.
+
+## Derivation 4: entropy and death
+
+### Add heat
+
+From $dS = \dfrac{dE}{T}$ with $E = Mc^2$:
+
+$$S = \int\frac{8\pi GM\,k_B}{\hbar c}\,dM = \frac{4\pi GM^2k_B}{\hbar c}$$
+
+With the area $A = 4\pi\left(\dfrac{2GM}{c^2}\right)^2$ this is $\dfrac{k_Bc^3A}{4G\hbar}$.
+
+### Let it shine
+
+The power goes as area times $T^4$, so as $M^2\times M^{-4} = M^{-2}$. Then
+
+$$\frac{dM}{dt}\propto-\frac1{M^2} \;\Rightarrow\; t\propto M^3$$
+
+With all the numbers, $t = \dfrac{5120\,\pi G^2M^3}{\hbar c^4}$, if it sends out only photons and is treated as a perfect black body.
+
+? Has anyone seen this radiation? || Not from a real black hole. Those that we know are colder than the sky around them, so they take in more than they send out. The calculation rests on two well-tested theories, but it is still untested itself.
+
+## Problems
+
+@problem warm Squeeze the Earth
+How large is the horizon $2GM/c^2$ for the mass of the Earth, $5.972\times10^{24}$ kg, in mm?
+@answer radius | 8.87 | 0.05 | mm
+@verify 2*6.6743e-11*5.972e24/299792458**2*1e3
+@hint
+$G = 6.674\times10^{-11}$ and $c^2 = 8.988\times10^{16}$.
+@solution
+$$\begin{aligned}\dfrac{2\times6.674\times10^{-11}\times5.972\times10^{24}}{8.988\times10^{16}}&=8.87\times10^{-3}\ \text{m}\end{aligned}$$
+@plain
+The whole Earth inside a marble. That is why black holes come only from the largest stars, or from times we do not know.
+
+@problem warm A small hot one
+A black hole has $1.0\times10^{12}$ kg, like a mountain. Its temperature is $1.227\times10^{23}\ \text{K}/M$, with $M$ in kg. What is it, in units of $10^{11}$ K?
+@answer temperature | 1.23 | 0.01 | ×10¹¹ K
+@verify hbar*299792458**3/(8*PI*6.6743e-11*1e12*kB)/1e11
+@hint
+Divide.
+@solution
+$1.23\times10^{11}$ K.
+@plain
+Thousands of times hotter than the centre of the Sun, and smaller than an atomic nucleus. Astronomers have searched for flashes from such dying holes and found none.
+
+@problem core The last orbit in our galaxy
+The black hole in the centre of the Milky Way has 4.3 million solar masses. How large is $6GM/c^2$, in millions of km? For the Sun $GM/c^2 = 1.4766$ km.
+@answer radius | 38.1 | 0.3 | million km
+@verify 6*1.4766*4.3
+@hint
+$6\times1.4766\times4.3\times10^6$ km.
+@solution
+$38.1\times10^6$ km. (This holds for a hole that does not spin.)
+@plain
+Smaller than the orbit of Mercury, and more than four million Suns inside.
+
+@problem core Brighter than fusion
+On the last orbit a body has the energy $\sqrt{8/9}$ of its rest energy. What percentage has it given off on the way in?
+@answer percentage | 5.72 | 0.03 | %
+@verify (1-sqrt(8/9))*100
+@hint
+You can check it: $V(6) = \left(1-\tfrac13\right)\left(1+\tfrac{12}{36}\right) = \tfrac89$.
+@solution
+$1-0.9428 = 0.0572$, or 5.72%.
+@plain
+Fusion in stars gives 0.7%. Falling into a black hole is the best power station after annihilation. It makes quasars shine across the universe.
+
+@problem core The most disordered thing
+What is $S/k_B = \dfrac{4\pi GM^2}{\hbar c}$ for a black hole of one solar mass ($1.988\times10^{30}$ kg), in units of $10^{77}$?
+@answer entropy | 1.05 | 0.01 | ×10⁷⁷
+@verify 4*PI*6.6743e-11*1.98841e30**2/(hbar*299792458)/1e77
+@hint
+$\hbar c = 3.1615\times10^{-26}$ J m.
+@solution
+$$\begin{aligned}\dfrac{8.387\times10^{-10}\times3.954\times10^{60}}{3.1615\times10^{-26}}&=1.05\times10^{77}\end{aligned}$$
+@plain
+The Sun itself has only about $10^{58}$. When a star collapses, almost everything we could know about it is hidden. What these $10^{77}$ stand for is the great question of quantum gravity.
+
+@problem core Who is dying now?
+Which mass has a lifetime of $13.8$ billion years, or $4.355\times10^{17}$ s? Give it in units of $10^{11}$ kg.
+@answer mass | 1.73 | 0.02 | ×10¹¹ kg
+@verify (4.355e17*hbar*299792458**4/(5120*PI*6.6743e-11**2))**(1/3)/1e11
+@hint
+$M^3 = \dfrac{t\,\hbar c^4}{5120\,\pi G^2}$.
+@solution
+$M^3 = \dfrac{3.71\times10^{17}}{7.165\times10^{-17}} = 5.18\times10^{33}$, so $M = 1.73\times10^{11}$ kg.
+@plain
+A black hole that hot also sends out other particles, not only light, and dies faster. Then the mass is a few times larger, about $5\times10^{11}$ kg.
+
+@problem stretch Einstein in your phone
+A GPS satellite circles at $r = 2.656\times10^7$ m from the centre of the Earth. Its clock runs faster because it is higher, and slower because it moves. In total the gain is $\dfrac{GM}{c^2}\left(\dfrac1R-\dfrac{3}{2r}\right)$, with $\dfrac{GM}{c^2} = 4.435\times10^{-3}$ m and $R = 6.371\times10^6$ m. How many microseconds is that per day (86,400 s)?
+@answer gain | 38.5 | 0.3 | µs
+@verify 4.43503e-3*(1/6.371e6-1.5/2.656e7)*86400*1e6
+@hint
+$\dfrac1R = 1.570\times10^{-7}$ and $\dfrac{3}{2r} = 0.565\times10^{-7}$ per metre.
+@solution
+$$\begin{aligned}4.435\times10^{-3}\times1.005\times10^{-7}&=4.457\times10^{-10}\end{aligned}$$
+
+Times 86,400 s this is $3.85\times10^{-5}$ s.
+@plain
+Light travels more than 11 km in this time. Without Einstein your map would be useless within a day. General relativity is not only about black holes.
+
+@sources S. W. Hawking, Nature 248, 30 (1974) and Commun. Math. Phys. 43, 199 (1975). G. W. Gibbons and S. W. Hawking, Phys. Rev. D 15, 2752 (1977). D. N. Page, Phys. Rev. D 13, 198 (1976). S. M. Carroll, Spacetime and Geometry, ch. 5 and 9.
