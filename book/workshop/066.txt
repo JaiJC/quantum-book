@@ -1,0 +1,176 @@
+# Photons, and a push from nothing
+
+The quantum theory of light began the whole story, in 1900. Now you can derive it: why light has two polarizations, what a photon is, and how two plain metal plates come to attract each other in empty space.
+
+You need the quantized field of Chapter 60 and Maxwell's equations.
+
+## Derivation 1: four minus two is two
+
+### Count the components
+
+The potential $A^\mu$ has four components. But $\Phi$ and $\mathbf A$ can be changed by $\mathbf A\to\mathbf A+\nabla\chi$ and $\Phi\to\Phi-\dot\chi$, without changing $\mathbf E$ or $\mathbf B$.
+
+### Use the freedom
+
+Choose $\chi$ so that $\nabla\cdot\mathbf A = 0$. For a wave $\mathbf A = \boldsymbol\epsilon\,e^{i\mathbf k\cdot\mathbf x}$ this says
+
+$$\mathbf k\cdot\boldsymbol\epsilon = 0$$
+
+One component is gone: the wave shakes only sideways.
+
+### Look at Gauss's law
+
+Without charges, $\nabla\cdot\mathbf E = 0$ becomes $\nabla^2\Phi = 0$. In empty space $\Phi = 0$. A second component is gone.
+
+### See what is left
+
+Two directions at right angles to the motion. Each obeys $\ddot{\mathbf A} = \nabla^2\mathbf A$, a massless wave.
+
+> Shake a long rope. You can shake it up and down or left and right, but you cannot send a shake *along* it. Light is the same, and polarized sunglasses use it.
+
+### Quantize
+
+Each $\mathbf k$ with each of the two directions is a spring with $\omega = c|\mathbf k|$. One step up is one photon, with
+
+$$E = \hbar\omega, \qquad p = \hbar k = E/c$$
+
+## Derivation 2: the energy between two plates
+
+### List the waves that fit
+
+Two perfect mirrors are a distance $d$ apart. Along the gap $k_z = n\pi/d$. Along the plates $\mathbf k_\parallel$ is free. Each $n\ge1$ has two polarizations and $n = 0$ has only one. Units are $\hbar = c = 1$.
+
+### Add up the zero-point energy
+
+Each spring gives $\tfrac12\omega$. With two polarizations, the energy per area is
+
+$$\frac EA = {\sum_{n=0}^\infty}{}^{\prime}\int\frac{d^2k_\parallel}{(2\pi)^2}\,\omega_n, \qquad \omega_n = \sqrt{k_\parallel^2+\tfrac{n^2\pi^2}{d^2}}$$
+
+The dash says that $n = 0$ counts half.
+
+### Tame the infinity
+
+No metal reflects waves of very high frequency. So put in a factor $e^{-\epsilon\omega}$ that switches them off. Since $k_\parallel\,dk_\parallel = \omega\,d\omega$,
+
+$$\frac EA = {\sum_n}{}^{\prime}\,f(n), \qquad f(n) = \frac1{2\pi}\int_{n\pi/d}^\infty\omega^2e^{-\epsilon\omega}\,d\omega$$
+
+### Subtract empty space
+
+Without plates the sum over $n$ would be an integral over $n$. The difference between a sum and an integral is given by the Euler–Maclaurin formula:
+
+$${\sum_n}{}^{\prime}\,f(n) - \int_0^\infty f\,dn = -\frac{f'(0)}{12} + \frac{f'''(0)}{720} - \cdots$$
+
+### Differentiate
+
+For $\epsilon\to0$, $f'(n) = -\dfrac{1}{2\pi}\dfrac{\pi}{d}\left(\dfrac{n\pi}{d}\right)^2$. So $f'(0) = 0$ and
+
+$$f'''(0) = -\frac{1}{2\pi}\cdot2\left(\frac\pi d\right)^3 = -\frac{\pi^2}{d^3}$$
+
+### Collect
+
+$$\frac EA = -\frac{\pi^2}{720}\,\frac{\hbar c}{d^3}$$
+
+> Two infinite numbers were subtracted, and a small, finite one was left. It does not depend on how you switched off the high frequencies. That is why you can trust it.
+
+## Derivation 3: the push
+
+### Take the slope
+
+Pressure is minus the change of energy per area with distance:
+
+$$P = -\frac{d}{dd}\left(\frac EA\right) = -\frac{\pi^2}{240}\,\frac{\hbar c}{d^4}$$
+
+The minus sign means attraction.
+
+@viz casimir The waves that fit between the plates, and the pressure on a scale where each step is a factor of ten. The dotted line is normal air pressure.
+
+### Bend one plate
+
+Flat plates are hard to keep parallel, so experiments use a ball or a lens near a flat plate. If the radius $R$ is much larger than $d$, add up thin rings. The answer is
+
+$$F = 2\pi R\,\frac EA = -\frac{\pi^3}{360}\,\frac{\hbar cR}{d^3}$$
+
+? Is this proof that empty space has energy? || Not by itself. The same force can be derived from the jittering charges in the two metals pulling on each other, without mentioning empty space. Both descriptions give the same number.
+
+## Problems
+
+@problem warm Photons in a pointer
+A red laser pointer gives 1.0 mW at 650 nm. How many photons leave each second, in units of $10^{15}$?
+@answer photons | 3.27 | 0.03 | × 10¹⁵
+@verify 1e-3*650e-9/(h*c)/1e15
+@hint
+The energy of one photon is $hc/\lambda$.
+@solution
+$$\frac{10^{-3}\times650\times10^{-9}}{1.986\times10^{-25}} = 3.27\times10^{15}$$
+@plain
+With so many quanta, light looks perfectly smooth. A dark-adapted eye can notice a flash of just a handful.
+
+@problem warm Closer plates
+The Casimir pressure is $\dfrac{\pi^2\hbar c}{240d^4}$. How large is it for $d = 200$ nm, in Pa?
+@answer pressure | 0.813 | 0.006 | Pa
+@verify PI*PI*hbar*c/240/(2e-7)**4
+@hint
+It is 1.30 mPa at 1 µm. The gap is 5 times smaller.
+@solution
+$1.300\ \text{mPa}\times5^4 = 1.300\times625 = 813$ mPa.
+@plain
+Five times closer means 625 times stronger. Few forces grow so steeply.
+
+@problem core Through the sunglasses
+A photon is polarized at 30° to the axis of a polarizing filter. What is the chance that it gets through?
+@answer chance | 0.75 | 0.005 |
+@verify cos(PI/6)**2
+@alt 0.866~That is the amplitude. Square it.
+@hint
+The part of $\boldsymbol\epsilon$ along the axis is $\cos30°$.
+@solution
+$\cos^230° = 0.75$.
+@plain
+One photon does not get dimmer. It passes whole or not at all. Dimming is what you see with many.
+
+@problem core The first note of the gap
+What is the lowest frequency $f = c/2d$ of a wave with $n = 1$ between plates 1.0 µm apart, in units of $10^{14}$ Hz?
+@answer $f =$ | 1.50 | 0.01 | × 10¹⁴ Hz
+@verify c/2e-6/1e14
+@hint
+Half a wavelength fits in the gap.
+@solution
+$\dfrac{2.998\times10^8}{2\times10^{-6}} = 1.50\times10^{14}$ Hz.
+@plain
+This is infrared light. The force at this distance comes from waves of about this size, and metals still reflect them well. That is why the ideal formula works.
+
+@problem core As strong as air
+At what gap would the ideal Casimir pressure equal normal air pressure, 101,325 Pa? Answer in nm.
+@answer $d =$ | 10.6 | 0.1 | nm
+@verify (PI*PI*hbar*c/240/101325)**0.25*1e9
+@hint
+$d^4 = \dfrac{1.300\times10^{-27}}{101\,325}$, in SI units.
+@solution
+$$d = \left(1.283\times10^{-32}\right)^{1/4} = 1.06\times10^{-8}\ \text{m}$$
+@plain
+Real metals are not perfect mirrors at such short wavelengths, so the true force there is weaker. It is still a serious nuisance for engineers who build tiny machines.
+
+@problem core The field in an empty box
+A microwave box of volume $0.70\ \text{cm}^3$ holds no photon at 51.1 GHz. Its electric field still jitters with size $\sqrt{\dfrac{\hbar\omega}{2\varepsilon_0V}}$. What is that, in mV/m? Use $\varepsilon_0 = 8.854\times10^{-12}$ F/m.
+@answer field | 1.65 | 0.02 | mV/m
+@verify sqrt(h*51.1e9/(2*8.8541878e-12*0.7e-6))*1e3
+@hint
+$\hbar\omega = hf = 3.386\times10^{-23}$ J.
+@solution
+$$\sqrt{\frac{3.386\times10^{-23}}{1.240\times10^{-17}}} = 1.65\times10^{-3}\ \text{V/m}$$
+@plain
+An atom flying through such an empty box can feel this field and leave a photon behind. Serge Haroche's group in Paris built experiments on it, and he shared the Nobel Prize in 2012.
+
+@problem stretch A ball and a plate
+A ball of radius 10 cm is held 0.60 µm from a flat plate. What is the ideal Casimir force, in nN?
+@answer force | 1.26 | 0.01 | nN
+@verify PI**3*hbar*c*0.1/(360*(6e-7)**3)*1e9
+@alt 6.3~The energy per area goes as 1/d³ with 720, not 240.
+@hint
+$F = \dfrac{\pi^3\hbar cR}{360\,d^3}$, with $\hbar c = 3.162\times10^{-26}$ J m.
+@solution
+$$\frac{31.01\times3.162\times10^{-26}\times0.10}{360\times2.16\times10^{-19}} = 1.26\times10^{-9}\ \text{N}$$
+@plain
+That is about the weight of a tenth of a microgram. In 1997 Steve Lamoreaux measured forces of this kind with a lens on a delicate twisting balance.
+
+@sources H. B. G. Casimir, Proc. K. Ned. Akad. Wet. 51, 793 (1948). S. K. Lamoreaux, Phys. Rev. Lett. 78, 5 (1997). R. L. Jaffe, Phys. Rev. D 72, 021301 (2005). Nobel Prize in Physics 2012, press release.

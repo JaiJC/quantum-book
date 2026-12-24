@@ -1,0 +1,199 @@
+# The equation Schrödinger threw away
+
+Take the energy rule of relativity, turn it into a wave equation, and you get the Klein–Gordon equation. It failed at the job it was invented for. Here you will find out exactly how it failed, including the wrong answer it gives for hydrogen, and why it was right all along about something else.
+
+You need the substitutions $E\to i\partial_t$ and $p\to-i\nabla$ from Chapter 31, and $\hbar = c = 1$.
+
+## Derivation 1: a flow that is conserved
+
+### Write the equation
+
+$E^2 = p^2 + m^2$ becomes
+
+$$\ddot\phi - \nabla^2\phi + m^2\phi = 0$$
+
+A dot means a time derivative.
+
+### Multiply by the conjugate
+
+Multiply the equation by $\phi^*$. Multiply the conjugate equation by $\phi$. Subtract. The mass terms are the same and vanish:
+
+$$\phi^*\ddot\phi - \phi\ddot\phi^* = \phi^*\nabla^2\phi - \phi\nabla^2\phi^*$$
+
+### Spot two total derivatives
+
+The left side is the time derivative of $\phi^*\dot\phi - \phi\dot\phi^*$, because the $\dot\phi^*\dot\phi$ terms cancel. The right side is the divergence of $\phi^*\nabla\phi - \phi\nabla\phi^*$ for the same reason. Multiply by $i$:
+
+$$\begin{gathered}\dot\rho + \nabla\cdot\mathbf j = 0\\[4pt] \rho = i(\phi^*\dot\phi - \phi\dot\phi^*)\\[4pt] \mathbf j = -i(\phi^*\nabla\phi - \phi\nabla\phi^*)\end{gathered}$$
+
+> This is the bookkeeping rule of a bathtub. The amount in any region changes only by what flows through its edge. So $\rho$ is the density of *something* that is never lost. But of what?
+
+## Derivation 2: why it is not a probability
+
+### Try a plane wave
+
+Put $\phi = Ne^{-i\omega t}$ into $\rho$. Then $\dot\phi = -i\omega\phi$ and
+
+$$\rho = i(-i\omega - i\omega)|N|^2 = 2\omega|N|^2$$
+
+### Use both signs
+
+The equation allows $\omega = +E$ and $\omega = -E$. The first gives $\rho > 0$. The second gives $\rho < 0$.
+
+### Mix them
+
+Take a particle at rest, $\phi = ae^{-imt} + be^{+imt}$ with real $a$ and $b$. Multiply out. The cross terms cancel, and
+
+$$\rho = 2m(a^2 - b^2)$$
+
+> A chance of minus 30% makes no sense. A *charge* of minus 30% does. In 1934 Pauli and Weisskopf read $\rho$ as charge: the $a$ part is particles and the $b$ part is antiparticles with the opposite charge.
+
+? Could you simply forbid the negative part? || Not once anything happens to the particle. A sharp or sudden force mixes the two parts, and Chapter 55 showed that the positive part alone leaks outside the light cone.
+
+## Derivation 3: the force carried by a heavy particle
+
+### Put in a source that never changes
+
+A point source of strength $g$ makes a still field:
+
+$$(-\nabla^2 + m^2)\phi = g\,\delta^3(\mathbf r)$$
+
+### Simplify with a trick
+
+For a round field, $\nabla^2\phi = \dfrac1r\dfrac{d^2}{dr^2}(r\phi)$. Call $u = r\phi$. Away from the source,
+
+$$u'' = m^2u \;\Rightarrow\; u = Ce^{-mr}$$
+
+The other solution $e^{+mr}$ grows without end, so it is dropped.
+
+### Fix the size
+
+Very near the source the mass does not matter, and the field must be that of a point charge, $g/4\pi r$. So $C = g/4\pi$:
+
+$$\phi = \frac{g}{4\pi}\,\frac{e^{-mr}}{r}$$
+
+@viz yukawa Raise the mass of the carrier and the well shrinks. The dashed line marks the range. The grey curve is the massless case.
+
+> A massless messenger can wander for ever, so its force fades gently. A heavy messenger lives on borrowed energy, and the more it borrows, the sooner it must be home.
+
+## Derivation 4: hydrogen, and Schrödinger's disappointment
+
+### Add the proton
+
+An attraction $V = -\alpha/r$ shifts the energy: $E\to E + \alpha/r$. With $u = r\phi$ and orbital number $l$,
+
+$$u'' + \left[\left(E + \frac\alpha r\right)^2 - m^2 - \frac{l(l+1)}{r^2}\right]u = 0$$
+
+### Multiply out the square
+
+$$u'' + \left[E^2 - m^2 + \frac{2E\alpha}{r} - \frac{l(l+1) - \alpha^2}{r^2}\right]u = 0$$
+
+### Recognize an old friend
+
+The ordinary hydrogen equation of Chapter 38 is
+
+$$u'' + \left[2m\varepsilon + \frac{2m\alpha}{r} - \frac{l(l+1)}{r^2}\right]u = 0$$
+
+and its energies obey $2m\varepsilon = -\dfrac{(m\alpha)^2}{n^2}$. Ours is the same, with $m\alpha\to E\alpha$ and a slightly smaller $l$. A smaller $l$ makes $n$ smaller by the same amount $\delta$:
+
+$$E^2 - m^2 = -\frac{E^2\alpha^2}{(n-\delta)^2}$$
+
+### Find the shift
+
+Lowering $l(l+1)$ by $\alpha^2$ lowers $l$ by $\delta\approx\dfrac{\alpha^2}{2l+1}$.
+
+### Expand
+
+$$E \approx m - \frac{m\alpha^2}{2n^2} - \frac{m\alpha^4}{2n^3}\left[\frac{1}{l+\frac12} - \frac{3}{4n}\right]$$
+
+The first correction is Bohr's energy. The second is the fine structure. The shape is right, but nature has $j + \tfrac12$ where this has $l + \tfrac12$. The electron has spin and this equation does not know it.
+
+> Schrödinger did nothing wrong. He had written the correct equation for a particle that electrons are not. Atoms in which a pion, which has no spin, replaces an electron follow this formula, apart from small effects of the strong force and the size of the nucleus.
+
+## Problems
+
+@problem warm A heavier messenger
+A force is carried by a particle of 500 MeV. What is its range $\hbar c/m$, in fm?
+@answer range | 0.395 | 0.004 | fm
+@verify hbarc/500
+@hint
+$197.327/500$.
+@solution
+$197.327/500 = 0.395$ fm.
+@plain
+Heavier messengers act only at closer quarters. Double the mass and you halve the reach.
+
+@problem warm Counting charge
+A particle at rest has $a^2 = 0.7$ and $b^2 = 0.3$. What is $\rho$, in units of $m$?
+@answer $\rho =$ | 0.8 | 0.01 | m
+@verify 2*(0.7-0.3)
+@alt 2~You added the two parts. The second carries the opposite sign.
+@hint
+$\rho = 2m(a^2-b^2)$.
+@solution
+$2\times(0.7-0.3) = 0.8$.
+@plain
+The antiparticle part cancels some of the charge. It does not cancel any of the energy, which is positive for both.
+
+@problem core Speed of a pion wave
+A charged pion, $m = 139.57$ MeV, has momentum 100 MeV. How fast does its packet travel, $dE/dp$, as a fraction of light's speed?
+@answer $v =$ | 0.582 | 0.005 |
+@verify 100/sqrt(1e4+139.57039**2)
+@hint
+Differentiate $E = \sqrt{p^2+m^2}$. You get $p/E$.
+@solution
+$$E = \sqrt{100^2 + 139.57^2} = 171.7, \qquad v = \frac{100}{171.7} = 0.582$$
+@plain
+The individual crests move at $E/p$, faster than light. The packet, which carries the pion, never does.
+
+@problem core Yukawa's guess
+Yukawa wanted a force that reaches 2.0 fm. How many electron masses must the messenger have? Use $m_e = 0.511$ MeV.
+@answer mass | 193 | 2 | electron masses
+@verify hbarc/2/0.51099895
+@hint
+First find the mass in MeV, $\hbar c/2.0$ fm.
+@solution
+$$\frac{197.327}{2.0} = 98.7\ \text{MeV}, \qquad \frac{98.7}{0.511} = 193$$
+@plain
+In 1935 no such particle was known. The pion turned up in cosmic rays in 1947, about 40% heavier than this estimate. A length measured in nuclei had predicted a new particle.
+
+@problem core How much is left?
+At $r = 2.0$ fm, what is the pion's potential divided by a massless one of the same strength? Use a range of 1.414 fm.
+@answer ratio | 0.243 | 0.003 |
+@verify exp(-2*139.57039/hbarc)
+@hint
+The ratio is $e^{-r/\text{range}}$.
+@solution
+$e^{-2.0/1.414} = e^{-1.415} = 0.243$.
+@plain
+Go out to 10 fm and the factor is below a thousandth. That is why nuclei do not tug at the nuclei of neighbouring atoms.
+
+@problem core Force, not potential
+The force is $-d\phi/dr$. At a distance equal to the range, what is the Yukawa force divided by the massless one?
+@answer ratio | 0.736 | 0.005 |
+@verify 2*exp(-1)
+@alt 0.368~That is the ratio of the potentials. Differentiating gives an extra factor 1 + mr.
+@hint
+Differentiate $e^{-mr}/r$ with the product rule.
+@solution
+$$-\frac{d}{dr}\,\frac{e^{-mr}}{r} = (1+mr)\,\frac{e^{-mr}}{r^2}$$
+
+At $mr = 1$ the ratio is $2/e = 0.736$.
+@plain
+The force holds up a little longer than the potential. "Range" is a scale and not a wall.
+
+@problem stretch Schrödinger's wrong answer
+For $n = 2$, find the gap that the Klein–Gordon formula gives between $l = 0$ and $l = 1$. Then divide it by $h$. Nature's fine-structure splitting is 10.95 GHz. What does the formula predict, in GHz? Use $m\alpha^4 = 1.449\times10^{-3}$ eV.
+@answer splitting | 29.2 | 0.3 | GHz
+@verify me*c*c*(1/137.035999)**4/12/h/1e9
+@alt 10.95~That is the measured value, which Dirac's equation gives. Use l + 1/2 here.
+@hint
+The gap is $\dfrac{m\alpha^4}{16}\left[\dfrac{1}{1/2} - \dfrac{1}{3/2}\right]$. And $h = 4.1357\times10^{-15}$ eV s.
+@solution
+$$\begin{aligned}\Delta E &= \frac{m\alpha^4}{16}\left(2 - \tfrac23\right) = \frac{m\alpha^4}{12}\\[6pt] &= 1.208\times10^{-4}\ \text{eV}\end{aligned}$$
+
+Divide by $h$: 29.2 GHz.
+@plain
+It is too big by a factor 8/3. Spectroscopists knew the right value, so Schrödinger put the equation away and published the slower, non-relativistic one that now bears his name.
+
+@sources O. Klein, Z. Phys. 37, 895 (1926). W. Pauli and V. Weisskopf, Helv. Phys. Acta 7, 709 (1934). H. Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935). Pion mass: Particle Data Group.

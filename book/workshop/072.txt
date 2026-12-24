@@ -1,0 +1,158 @@
+# The most careful measurement of all
+
+Dirac says that $g = 2$. Nature says 2.00232. You will do the last step of Schwinger's famous calculation, learn how a ring of magnets measures the difference, and see why a muon can feel particles too heavy for most machines.
+
+You need Chapter 57 for $g = 2$, and $\alpha = 1/137.036$.
+
+## Derivation 1: Schwinger's correction
+
+### Say what is being computed
+
+While the electron meets a magnetic field, it may send out a photon and take it back. This loop has one electron line before the meeting, one after, and one photon. Feynman's trick (Chapter 69) joins the three with weights $x$, $y$ and $z$ that add to 1.
+
+### Take the result of the loop
+
+The algebra of the Dirac matrices takes several pages. The magnetic part is
+
+$$a = \frac{\alpha}{2\pi}\int dx\,dy\,dz\;\delta(x+y+z-1)\,\frac{2z(1-z)}{(1-z)^2}$$
+
+where $z$ belongs to the photon and $g = 2(1+a)$. There is no infinity here: the loop falls off fast enough.
+
+### Do the easy part
+
+For a given $z$, the weights $x$ and $y$ share $1-z$. That leaves a length of $1-z$:
+
+$$a = \frac\alpha{2\pi}\int_0^1dz\,(1-z)\,\frac{2z}{1-z}$$
+
+### Watch it collapse
+
+$$a = \frac\alpha{2\pi}\int_0^12z\,dz = \frac{\alpha}{2\pi}$$
+
+> After pages of algebra everything cancels, and what is left is the area of a triangle. In 1948 this number, 0.00116, matched the experiments, and physicists began to trust their infinite theory.
+
+? Why is there no mass in the answer? || $a$ is a pure number, and with only one kind of particle in the diagram there is nothing to compare its mass with. So the one-loop answer is the same for electron, muon and tau.
+
+## Derivation 2: a clock made of a spinning muon
+
+### Let a muon circle in a field
+
+A slow muon goes around with the frequency $\omega_c = \dfrac{eB}{m}$. Its spin turns with $\omega_s = g\,\dfrac{eB}{2m}$.
+
+### Compare them
+
+$$\omega_a = \omega_s-\omega_c = \left(\frac g2-1\right)\frac{eB}{m} = a\,\frac{eB}{m}$$
+
+If $g$ were exactly 2, the spin would always point along the motion.
+
+### Go fast
+
+At high speed both frequencies change, but the difference stays $a\,\dfrac{eB}{m}$ as long as the field is at right angles to the motion.
+
+@viz muonring The outer dot is the muon and the arrow is its spin. After each turn the arrow is ahead by about 12 degrees. Measure that lead and you have measured a.
+
+> Two hands of a clock run at nearly the same speed. You do not measure either one. You measure how often one overtakes the other, and that gives you the small difference directly.
+
+### Remove the electric field
+
+Electric fields are needed to keep the muons in the ring, and they also turn the spin, by an amount proportional to $a-\dfrac{1}{\gamma^2-1}$. Choose the speed at which this is zero:
+
+$$\gamma = \sqrt{1+\frac1a}$$
+
+## Derivation 3: why the muon and not the electron
+
+### Put a heavy particle in the loop
+
+If the loop contains a particle of mass $M\gg m$, the loop momentum is about $M$. The magnetic part needs two factors of the light mass: one because the spin must flip, and one because $a$ is measured in units of $\dfrac{e}{2m}$. By units,
+
+$$\Delta a\sim\frac{\alpha}{\pi}\,\frac{m^2}{M^2}$$
+
+times a number that depends on the couplings.
+
+### Compare two leptons
+
+$$\frac{\Delta a_\mu}{\Delta a_e} = \left(\frac{m_\mu}{m_e}\right)^2$$
+
+> The muon listens forty thousand times better to heavy things. It also lives for only two millionths of a second, so you must listen quickly.
+
+## Problems
+
+@problem warm Schwinger's number
+What is $\dfrac{\alpha}{2\pi}$, in units of $10^{-3}$?
+@answer $a =$ | 1.1614 | 0.001 | × 10⁻³
+@verify 1/137.035999/(2*PI)*1e3
+@hint
+$1/(137.036\times6.2832)$.
+@solution
+$1/861.0 = 1.1614\times10^{-3}$.
+@plain
+The measured value for the electron is 1.15965. One diagram is right to 0.15%.
+
+@problem warm A better listener
+How many times more sensitive to heavy particles is the muon than the electron? The mass ratio is 206.77.
+@answer factor | 42750 | 200 |
+@verify 206.7682830**2
+@alt 206.77~The effect goes with the square of the mass.
+@hint
+Square the ratio.
+@solution
+$206.77^2 = 42\,750$.
+@plain
+The electron's value is measured about a thousand times more precisely, but for heavy particles the muon still wins.
+
+@problem core The next step
+Two loops add $-0.328479\left(\dfrac\alpha\pi\right)^2$. What is $a$ for the electron with one and two loops, in units of $10^{-3}$?
+@answer $a =$ | 1.15964 | 0.0002 | × 10⁻³
+@verify (1/137.035999/(2*PI)-0.328478966*(1/137.035999/PI)**2)*1e3
+@hint
+$(\alpha/\pi)^2 = 5.3954\times10^{-6}$.
+@solution
+$1.16141-0.00177 = 1.15964$.
+@plain
+The measured value is 1.15965. Two steps are right to about one part in 80,000. The next three loops bring the agreement to about one part in a billion.
+
+@problem core The magic speed
+With $a = 0.00116592$ for the muon, what is the "magic" $\gamma$?
+@answer $\gamma =$ | 29.3 | 0.2 |
+@verify sqrt(1+1/0.00116592)
+@hint
+$1/a = 857.7$.
+@solution
+$\sqrt{858.7} = 29.3$.
+@plain
+At this speed a muon has a momentum of 3.09 GeV, and electric fields do not disturb its spin. The experiments at CERN, Brookhaven and Fermilab all used exactly this speed.
+
+@problem core The tick of the clock
+What is $\dfrac{\omega_a}{2\pi} = \dfrac{a\,eB}{2\pi m}$ for a muon in 1.45 T, in kHz? The muon's mass is $1.8835\times10^{-28}$ kg.
+@answer frequency | 229 | 2 | kHz
+@verify 0.00116592*e*1.45/(2*PI*1.883531627e-28)/1e3
+@hint
+$eB/2\pi m = 1.963\times10^8$ Hz.
+@solution
+$$\begin{aligned}&0.00116592\times1.963\times10^8\\ &= 2.29\times10^5\ \text{Hz}\end{aligned}$$
+@plain
+When the muon decays, the electron prefers to fly out along the spin. So the number of fast electrons in a detector goes up and down 229,000 times a second.
+
+@problem core Do they agree?
+In 2025 the measurement was above the prediction by $38\times10^{-11}$. The combined uncertainty was $64\times10^{-11}$. How many standard deviations is that?
+@answer difference | 0.59 | 0.01 | σ
+@verify 38/64
+@hint
+Divide.
+@solution
+$38/64 = 0.59$.
+@plain
+There is no conflict. Some years earlier the same comparison gave about 4 or 5, because the strong-force part was taken from other data. A careful reader asks where each number comes from.
+
+@problem stretch How many beats in a lifetime?
+A muon at rest lives 2.197 µs on average. With $\gamma = 29.3$ and the clock at 229 kHz, how many full turns does the spin make relative to the motion in an average lifetime?
+@answer turns | 14.7 | 0.2 |
+@verify 29.3*2.197e-6*229e3
+@alt 0.503~You forgot that fast muons live longer.
+@hint
+In the laboratory the muon lives $\gamma$ times longer.
+@solution
+$29.3\times2.197\ \mu\text{s} = 64.4\ \mu\text{s}$, and $64.4\times10^{-6}\times2.29\times10^5 = 14.7$.
+@plain
+Without Einstein's slowing of time there would be only half a turn, and no experiment. Muons in the sky reach the ground for the same reason.
+
+@sources J. Schwinger, Phys. Rev. 73, 416 (1948). X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), for the electron. Muon g−2 Collaboration, final result (2025), and the Muon g−2 Theory Initiative white paper (2025).

@@ -1,0 +1,179 @@
+# Making friends with infinity
+
+A loop in a diagram asks you to add up all momenta, however large. Often the sum is infinite. This workshop shows with one simple integral where the infinity comes from, why it does no harm, and how professionals keep it under control.
+
+You need only integrals of powers and logarithms.
+
+## Derivation 1: meet a divergent integral
+
+### Simplify a loop
+
+After a standard trick (turning time into an imaginary direction), the simplest loop with two inside lines depends only on the size $k$ of the momentum. Apart from constants it is
+
+$$I = \int_0^\Lambda\frac{k^3\,dk}{(k^2+m^2)^2}$$
+
+The $k^3$ comes from the four directions of space and time. The cutoff $\Lambda$ is the largest momentum that you allow.
+
+### Do it
+
+Put $u = k^2+m^2$, so $k\,dk = \tfrac12du$ and $k^2 = u-m^2$:
+
+$$I = \frac12\int\left(\frac1u-\frac{m^2}{u^2}\right)du = \frac12\left[\ln u+\frac{m^2}{u}\right]$$
+
+For $\Lambda\gg m$:
+
+$$I = \ln\frac\Lambda m-\frac12$$
+
+### See how slowly it grows
+
+Make $\Lambda$ ten times larger and $I$ grows by only $\ln10 = 2.3$. It is infinite in the end, but in the laziest possible way.
+
+@viz plateau On this scale each step to the right is a factor of ten. The curve becomes flat: every factor of ten in momentum adds the same amount. That is what a logarithm looks like.
+
+> It is a staircase that never ends, with every step equally high. You never arrive, but you always know how much one more step adds.
+
+## Derivation 2: differences are finite
+
+### Compare two situations
+
+Take the same loop with two different masses, or at two different energies:
+
+$$I(m_1)-I(m_2) = \ln\frac{\Lambda}{m_1}-\ln\frac{\Lambda}{m_2} = \ln\frac{m_2}{m_1}$$
+
+$\Lambda$ is gone.
+
+### Say what that means
+
+Measure once, to fix the unknown constant. After that every other prediction is a difference, and it is finite.
+
+> You do not know the height of your garden above the centre of the Earth to the millimetre. You can still say exactly how much higher the roof is than the door.
+
+? Is that not cheating? || It would be if you had to do it again and again, with a new unknown each time. In QED two measured numbers, the electron's charge and mass, are enough for ever. Everything else is a prediction.
+
+## Derivation 3: joining two denominators
+
+### State the trick
+
+Loops contain products such as $\dfrac{1}{AB}$. Feynman's trick is
+
+$$\frac{1}{AB} = \int_0^1\frac{dx}{[xA+(1-x)B]^2}$$
+
+### Prove it
+
+The bottom is $B+x(A-B)$. Integrate directly:
+
+$$\int_0^1\frac{dx}{[B+x(A-B)]^2} = \frac{1}{A-B}\left[\frac1B-\frac1A\right] = \frac1{AB}$$
+
+### Use it
+
+With $A = k^2-m^2$ and $B = (k-q)^2-m^2$, the mixture is a perfect square plus a constant. Shift $k$, and the loop is the round integral of Derivation 1 with $m^2$ replaced by $m^2-x(1-x)q^2$.
+
+> Two lopsided hills become one round hill, at the price of one easy extra integral.
+
+## Derivation 4: a gentler way to be infinite
+
+### Change the number of dimensions
+
+A cutoff is crude and spoils the symmetry of Chapter 67. Instead, pretend that space-time has $4-2\epsilon$ dimensions. At large $k$ the integral then falls a little faster:
+
+$$\int_m^\infty\frac{dk}{k^{1+2\epsilon}} = \frac{m^{-2\epsilon}}{2\epsilon}$$
+
+### Expand for small ε
+
+$m^{-2\epsilon} = 1-2\epsilon\ln m+\cdots$, so
+
+$$\frac{m^{-2\epsilon}}{2\epsilon} = \frac1{2\epsilon}-\ln m+\cdots$$
+
+### Compare
+
+The infinity now sits in $\dfrac{1}{2\epsilon}$, where $\ln\Lambda$ was before. The part $-\ln m$ is the same. The difference for two masses is again $\ln(m_2/m_1)$.
+
+> Two very different ways to tame the integral give the same measurable answer. That is the best sign that the answer has nothing to do with the taming.
+
+## Problems
+
+@problem warm Which loop is worst?
+In QED the degree of divergence is $D = 4-E_\gamma-\tfrac32E_e$. What is $D$ for the loop inside a photon line, with two outside photons and no outside electrons?
+@answer $D =$ | 2 | 0.05 |
+@verify 4-2
+@hint
+$E_\gamma = 2$, $E_e = 0$.
+@solution
+$4-2 = 2$.
+@plain
+Counting suggests that it grows like $\Lambda^2$. Gauge symmetry forbids that part, and only a logarithm is left. Symmetry tames infinities.
+
+@problem warm One more step
+The cutoff in Derivation 1 goes up from $10^3m$ to $10^6m$. By how much does $I$ grow?
+@answer growth | 6.91 | 0.05 |
+@verify 3*log(10)
+@hint
+Each factor of ten adds $\ln10$.
+@solution
+$3\times2.303 = 6.91$.
+@plain
+You looked at distances a thousand times smaller, and the answer moved by 7.
+
+@problem core Only the difference counts
+Two particles have masses of 0.511 MeV and 105.66 MeV. What is $I(m_1)-I(m_2)$ for a huge cutoff?
+@answer difference | 5.33 | 0.03 |
+@verify log(105.6583755/0.51099895)
+@hint
+$\ln(m_2/m_1)$.
+@solution
+$\ln206.77 = 5.33$.
+@plain
+Such a difference really appears in the magnetism of the muon, where electron loops give a contribution with $\ln(m_\mu/m_e)$.
+
+@problem core Try the trick
+Use $A = 2$ and $B = 5$. What is $\displaystyle\int_0^1\frac{dx}{[2x+5(1-x)]^2}$?
+@answer value | 0.1 | 0.001 |
+@verify 1/(5-2)*(1/2-1/5)
+@hint
+It should be $1/AB$. Check it by integrating $\dfrac{1}{(5-3x)^2}$.
+@solution
+$$\left[\frac{1}{3(5-3x)}\right]_0^1 = \frac16-\frac1{15} = \frac1{10}$$
+@plain
+A formula that looks like magic is less frightening after one check with small numbers.
+
+@problem core How much does the vacuum change?
+An electron loop in a photon line changes the strength of electricity between two energies by $\dfrac{\alpha}{3\pi}\ln\dfrac{Q_2^2}{Q_1^2}$. What is that between 1 and 100 GeV, in units of $10^{-3}$?
+@answer change | 7.13 | 0.05 | × 10⁻³
+@verify 1/137.035999/(3*PI)*log(1e4)*1e3
+@alt 3.57~The logarithm contains Q squared.
+@hint
+$\ln10^4 = 9.21$ and $\alpha/3\pi = 7.743\times10^{-4}$.
+@solution
+$7.743\times10^{-4}\times9.21 = 7.13\times10^{-3}$.
+@plain
+It is less than one percent, and it has been measured. The other charged particles add to it.
+
+@problem core Is the infinity really big?
+The electron's mass is corrected by $\dfrac{\delta m}{m} = \dfrac{3\alpha}{2\pi}\ln\dfrac{\Lambda}{m}$. Let $\Lambda$ be the Planck energy, $1.22\times10^{22}$ MeV. How large is the correction?
+@answer $\delta m/m =$ | 0.180 | 0.002 |
+@verify 3/137.035999/(2*PI)*log(1.22e22/0.51099895)
+@hint
+$\ln(2.39\times10^{22}) = 51.5$.
+@solution
+$0.003484\times51.5 = 0.180$.
+@plain
+Even if you add up all momenta to the highest energy anybody can think of, the electron's mass changes by only 18%. "Infinite" was a worry about distances where no theory has been tested.
+
+@problem stretch The calculation on the train
+In 1947 Hans Bethe estimated the Lamb shift, on a train journey as the story goes. For the 2s level of hydrogen he got
+
+$$\Delta E = \frac{\alpha^3}{3\pi}\,\text{Ry}\,\ln\frac{mc^2}{16.6\ \text{Ry}}$$
+
+What frequency $\Delta E/h$ is that, in MHz? Use Ry = 13.606 eV.
+@answer frequency | 1048 | 7 | MHz
+@verify (1/137.035999)**3/(3*PI)*13.605693*log(510998.95/(16.6*13.605693))*e/h/1e6
+@hint
+$\alpha^3 = 3.886\times10^{-7}$ and the logarithm is 7.72. And $h = 4.1357\times10^{-15}$ eV s.
+@solution
+$$\begin{aligned}\Delta E &= 4.123\times10^{-8}\times13.606\times7.72\\ &= 4.33\times10^{-6}\ \text{eV}\end{aligned}$$
+
+Divide by $h$: about 1050 MHz.
+@plain
+The measured splitting is 1058 MHz. A cutoff at $mc^2$ and one subtraction gave the right answer to about one percent. It showed that the infinities could be handled.
+
+@sources H. A. Bethe, Phys. Rev. 72, 339 (1947). W. E. Lamb and R. C. Retherford, Phys. Rev. 72, 241 (1947). M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 16.

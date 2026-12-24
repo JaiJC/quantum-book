@@ -1,0 +1,187 @@
+# Particles are notes on a field
+
+You already know how to quantize one spring (Chapter 36) and you know that a field is many springs (Chapter 58). Put the two together and particles appear. They have the right energy, the right momentum and the right mass, and nobody put them in.
+
+To keep every step visible, work in one dimension, in a ring of length $L$. The allowed waves are then a list and not a blur. Units are $\hbar = c = 1$.
+
+## Derivation 1: a field is a list of springs
+
+### Break the field into waves
+
+Only whole waves fit in the ring, so $k = 2\pi n/L$:
+
+$$\phi(x,t) = \frac{1}{\sqrt L}\sum_k\phi_k(t)\,e^{ikx}$$
+
+### Put it into the Klein–Gordon equation
+
+Two space derivatives give $-k^2$. Each wave must obey the equation by itself:
+
+$$\ddot\phi_k = -(k^2+m^2)\,\phi_k$$
+
+### Recognize it
+
+This is a spring with frequency
+
+$$\omega_k = \sqrt{k^2+m^2}$$
+
+One spring for each wave. They ignore each other completely.
+
+> A choir where every singer has their own note and nobody listens to anybody else. To understand the choir, understand one singer.
+
+## Derivation 2: quantize each spring
+
+### Recall one spring
+
+In Chapter 36 a spring with unit mass had $x = \dfrac{1}{\sqrt{2\omega}}(a + a^\dagger)$, with $[a,a^\dagger] = 1$.
+
+### Do it for each wave
+
+$$\phi(x) = \sum_k\frac{1}{\sqrt{2\omega_kL}}\left(a_ke^{ikx} + a_k^\dagger e^{-ikx}\right)$$
+
+Its partner is $\pi = \dot\phi$. Since $a_k$ turns like $e^{-i\omega_kt}$,
+
+$$\pi(x) = \sum_k(-i)\sqrt{\frac{\omega_k}{2L}}\left(a_ke^{ikx} - a_k^\dagger e^{-ikx}\right)$$
+
+### Check the basic rule
+
+Use $[a_k,a_{k'}^\dagger] = \delta_{kk'}$. The square roots combine to $1/2L$:
+
+$$\begin{aligned}[\phi(x),\pi(y)] &= \frac{i}{2L}\sum_k\left(e^{ik(x-y)} + e^{-ik(x-y)}\right)\\[4pt] &= i\,\delta(x-y)\end{aligned}$$
+
+A sum over all waves is zero everywhere except where $x = y$. This is $[x,p] = i$, once for every point of space.
+
+## Derivation 3: one rung is one particle
+
+### Add up the energies
+
+$$H = \sum_k\omega_k\left(a_k^\dagger a_k + \tfrac12\right)$$
+
+### Climb one rung
+
+From the ladder rules, $H\,a_k^\dagger|0\rangle = (E_0 + \omega_k)\,a_k^\dagger|0\rangle$. The energy above the vacuum is
+
+$$\omega_k = \sqrt{k^2+m^2}$$
+
+### Find the momentum
+
+The momentum of the field, from Chapter 59, becomes $P = \sum_kk\,a_k^\dagger a_k$. So this state has momentum $k$.
+
+### Say what it is
+
+An object with momentum $k$ and energy $\sqrt{k^2+m^2}$ is a particle of mass $m$. The mass was the stiffness of the ground springs in Chapter 58.
+
+> A particle is not a small ball that lives in the field. It is the smallest possible ring of the field, one step above silence.
+
+? Why are all electrons exactly alike? || They are all one-step excitations of the same field. Two notes of the same pitch on the same violin do not carry name tags.
+
+## Derivation 4: the leak is sealed
+
+### Ask the right question
+
+Can a measurement at $y$ change what is seen at $x$? Only if the two operators fail to commute. So compute $[\phi(x),\phi(y)]$ for two events.
+
+### Work it out
+
+The two orders give the sum $D$ of Chapter 55's workshop, once each way:
+
+$$[\phi(x),\phi(y)] = D(x-y) - D(y-x)$$
+
+### Use what you know about D
+
+Outside the light cone $D$ depends only on the invariant distance $s$, which is the same both ways. So
+
+$$[\phi(x),\phi(y)] = 0 \quad\text{outside the cone}$$
+
+Inside the cone the time order is real, the two terms differ, and the answer is $-\tfrac i2J_0(m\tau)$ when the first event is the later one. Here $\tau = \sqrt{t^2-x^2}$, and $J_0$ is a Bessel function, a ripple that slowly dies away.
+
+@viz lightcone The size of the commutator (without the −i) at a fixed time. The amber line lies exactly on zero outside the shaded region, whatever the mass.
+
+> The particle leaks, and the antiparticle leaks by the same amount with the opposite sign. For this field the particle is its own antiparticle, so it seals its own leak.
+
+## Problems
+
+@problem warm One quantum
+A field has mass 8 in natural units. What is the energy of a quantum with momentum 15?
+@answer energy | 17 | 0.05 |
+@verify sqrt(64+225)
+@alt 23~Energy and momentum do not add like that. Square first.
+@hint
+$\sqrt{k^2+m^2}$.
+@solution
+$\sqrt{225+64} = \sqrt{289} = 17$.
+@plain
+The spring's frequency is the particle's energy. That is all that quantization needed to say.
+
+@problem warm Three quanta
+A field of mass 3 holds two quanta with $k = 4$ and one with $k = 0$. What is the total energy above the vacuum?
+@answer energy | 13 | 0.05 |
+@verify 2*5+3
+@alt 8~Did you count only one of the moving quanta?
+@hint
+$\omega = 5$ for the first two and 3 for the last.
+@solution
+$2\times5 + 3 = 13$.
+@plain
+There is no interaction energy. In this free field the particles pass through each other like beams of light.
+
+@problem core A pion in a ring
+The pion field, $m = 139.57$ MeV, lives in a ring of length 10 fm. What is the energy of one quantum in the first wave with $k\neq0$, in MeV?
+@answer energy | 186.7 | 1 | MeV
+@verify sqrt((2*PI*hbarc/10)**2+139.57039**2)
+@alt 152.8~You used half a wave. In a ring a whole wave must fit, so k = 2π/L.
+@hint
+$\hbar ck = 2\pi\times197.327/10$ MeV.
+@solution
+$$\hbar ck = 124.0\ \text{MeV}, \qquad \sqrt{124.0^2+139.6^2} = 186.7\ \text{MeV}$$
+@plain
+Computer calculations of the strong force really use boxes of a few fm. They must correct for exactly this effect of the walls.
+
+@problem core The field is never still
+In the vacuum, one wave contributes $\dfrac{1}{2\omega_kL}$ to the average of $\phi^2$. What is that for $\omega_k = 5$ and $L = 2$?
+@answer contribution | 0.05 | 0.0005 |
+@verify 1/(2*5*2)
+@hint
+Put in the numbers. To see where the formula comes from, work out $\langle0|\phi^2|0\rangle$: only $a\,a^\dagger$ survives.
+@solution
+$\dfrac{1}{2\times5\times2} = 0.05$.
+@plain
+"Empty" space has a field that averages to zero but whose square does not. It is the zero-point motion of Chapter 36, in every wave at once.
+
+@problem core Where the ripple crosses zero
+With $m = 1$ and $t = 4$, the function $J_0(m\sqrt{t^2-x^2})$ first vanishes when its argument is 2.405. At what positive $x$ is that?
+@answer $x =$ | 3.196 | 0.02 |
+@verify sqrt(16-2.404826**2)
+@hint
+Solve $16 - x^2 = 2.405^2$.
+@solution
+$$x = \sqrt{16 - 5.783} = 3.196$$
+@plain
+Check it on the picture. At this place two measurements happen not to disturb each other at all, although light could easily have linked them.
+
+@problem core The worst estimate in physics
+Add up the zero-point energy $\tfrac12k$ of all waves in three dimensions up to $k_\text{max}$, and the density is $\dfrac{k_\text{max}^4}{16\pi^2}$. Take $k_\text{max} = 1$ TeV. The measured dark-energy density is about $2.6\times10^{-11}\ \text{eV}^4$. How many powers of ten too big is the estimate?
+@answer powers of ten | 56.4 | 0.3 |
+@verify log10(1e48/(16*PI*PI)/2.6e-11)
+@hint
+1 TeV is $10^{12}$ eV. Take the logarithm at the end.
+@solution
+$$\frac{10^{48}}{158} = 6.3\times10^{45}, \qquad \frac{6.3\times10^{45}}{2.6\times10^{-11}} = 2.4\times10^{56}$$
+@plain
+This cutoff uses only energies that colliders have already explored. Going up to the Planck scale makes it about 120 powers. Nobody knows why the real number is so small.
+
+@problem stretch An energy that survives
+A massless field in one dimension is held at zero at two walls a distance $d$ apart. The zero-point sum is $\tfrac12\sum n\pi/d$. Damp it with $e^{-\epsilon n\pi/d}$, and it is $\dfrac{d}{2\pi\epsilon^2} - \dfrac{\pi}{24d}$ plus terms that vanish with $\epsilon$. The first term belongs to empty space of any length. What is the size of the second, in eV, for $d = 1.00$ µm?
+@answer size | 0.0258 | 0.0003 | eV
+@verify PI*0.1973269804/24
+@hint
+Restore $\hbar c = 0.19733$ eV µm.
+@solution
+$$\frac{\pi\times0.19733}{24\times1.00} = 0.0258\ \text{eV}$$
+
+To get the damped sum, use this with $u = \epsilon\pi/d$:
+
+$$\begin{aligned}\sum_n ne^{-nu} &= \frac{1}{4\sinh^2(u/2)}\\[4pt] &= \frac1{u^2} - \frac1{12} + \cdots\end{aligned}$$
+@plain
+The energy goes down as the walls come closer, so they attract. The infinite part was the same with or without walls, and a finite, measurable force was hiding behind it. Chapter 66 does this for real metal plates.
+
+@sources D. Tong, Lectures on Quantum Field Theory, ch. 2. M. E. Peskin and D. V. Schroeder, ch. 2. S. Weinberg, Rev. Mod. Phys. 61, 1 (1989). Dark-energy density from the Planck 2018 results.
