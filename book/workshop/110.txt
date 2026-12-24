@@ -100,7 +100,7 @@ $2^{1-21}$.
 @solution
 $2^{-20} = 9.54\times10^{-7}$.
 @plain
-Lower than the chance that a cosmic ray flips a bit in your computer meanwhile.
+That is as rare as twenty heads in a row.
 
 @problem core Neither nor
 A box with 16 inputs breaks the promise: 2 answers are "yes". What is the chance to read all zeros?

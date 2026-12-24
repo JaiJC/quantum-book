@@ -130,7 +130,7 @@ $0.9992^n = 0.5$.
 @solution
 $n = \dfrac{0.6931}{0.00080032} = 866$.
 @plain
-Among the best numbers of any machine, and still far from the billions that real programs need. No way around error correction.
+That was the average of a leading machine with 98 ions in 2025. It is still far from the billions that real programs need. No way around error correction.
 
 @problem stretch A bump in the road
 The mean pushing energy is $\dfrac{F^2}{4m\Omega^2}$. The shaking frequency is raised by half and the voltage stays the same. By which factor do the swings $\omega$ change?

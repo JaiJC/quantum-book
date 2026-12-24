@@ -143,6 +143,6 @@ $\sqrt{400} = 20$ and $\sqrt{160} = 12.65$.
 @solution
 $e^{20-12.65} = e^{7.35} = 1{,}558$. (A slowly changing factor in front is left out.)
 @plain
-And the bend of the steps, compared with the step itself, gets smaller by only $\sqrt{2.5}\approx1.6$. A very good bargain. This idea made the whole field possible.
+And the bend of the steps, compared with the step itself, gets smaller by only $\sqrt{2.5}\approx1.6$. A very good bargain. This idea is called the transmon, and most superconducting chips of today are built on it.
 
 @sources J. Koch et al., Phys. Rev. A 76, 042319 (2007). P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). A. Blais et al., Rev. Mod. Phys. 93, 025005 (2021).

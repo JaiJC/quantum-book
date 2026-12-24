@@ -64,7 +64,7 @@ This goes to zero for long threads if
 
 $$p<\frac1{36}\approx2.8\%$$
 
-So a limit *must* exist. The true value for this simple noise is about 10%, since we counted far too many ways. With errors in the questions too it is near 1%.
+So a limit *must* exist. The true value for this simple noise is about 10%, since we counted far too many ways. With errors in the questions and in every single gate too, it is near 1%.
 
 ? Why is this code so popular if others need fewer qubits? || Each qubit needs only its four neighbours on a flat chip, and the limit of 1% is generous. Other codes ask for wires across the chip.
 

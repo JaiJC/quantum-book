@@ -121,7 +121,7 @@ $0.0066$.
 Whatever that word had to say, the machine itself forgets it. So the imitator may forget it too.
 
 @problem core How deep?
-Each layer can at most double the number of links across a cut. After how many layers *at least* can a full computer memory with $\chi = 4096$ be exceeded?
+Each layer of CNOTs on a chain can at most double the number of links across a cut. After how many layers *at least* can a full computer memory with $\chi = 4096$ be exceeded?
 @answer layers | 13 | 0.05 |
 @verify Math.floor(log(4096)/log(2))+1
 @hint

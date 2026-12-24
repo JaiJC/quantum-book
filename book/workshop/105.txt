@@ -157,6 +157,6 @@ $0.503-1$.
 @solution
 $-0.497$.
 @plain
-In daily life you can never know more about the whole than about each part. Here you can. A negative value is a sure sign of entanglement, and it says how many perfect pairs you can gain from each noisy one.
+In daily life you can never know more about the whole than about each part. Here you can. A negative value is a sure sign of entanglement, and its size is a number of perfect pairs per noisy pair that you can always gain (sometimes even more).
 
 @sources B. Schumacher, Phys. Rev. A 51, 2738 (1995). C. A. Fuchs and J. van de Graaf, IEEE Trans. Inf. Theory 45, 1216 (1999). M. M. Wilde, Quantum Information Theory. J. Watrous, The Theory of Quantum Information.

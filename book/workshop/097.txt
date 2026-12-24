@@ -34,7 +34,7 @@ A half turn about this arrow swaps x and z, and turns y into its opposite. So
 
 $$HZH = X, \qquad HXH = Z, \qquad HYH = -Y$$
 
-> Turn a book by 180° about its diagonal. The long and the short edge have changed places, and the cover faces down.
+> Turn a square card by 180° about its diagonal. The two edges that meet in a corner have changed places, and the front faces down.
 
 ## Derivation 3: how far can a tilted turn take you?
 
