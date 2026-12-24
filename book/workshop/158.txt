@@ -1,0 +1,158 @@
+# Why two electrons are harder than one
+
+One electron and two protons: that is easy, and you see at once why atoms bind. Add a second electron, and the usual method makes an absurd mistake when you pull the atoms apart. In this workshop you find the mistake with a 2 × 2 matrix, repair it, and see why the repair becomes hopeless for large molecules.
+
+You need the variational principle (Chapter 46) and identical particles (Chapter 43).
+
+## Derivation 1: one electron, two homes
+
+### Mix the two homes
+
+$\phi_A$ and $\phi_B$ are the orbitals of the two atoms. By symmetry the good mixtures are $\phi_A\pm\phi_B$. Three numbers matter:
+
+- $\alpha$: the energy at home,
+- $\beta$: the link between the homes (negative),
+- $S$: the overlap of the two orbitals.
+
+### Normalise
+
+$\langle\phi_A\pm\phi_B|\phi_A\pm\phi_B\rangle = 2\pm2S$.
+
+### Take the average energy
+
+$$E_\pm = \frac{2\alpha\pm2\beta}{2\pm2S} = \frac{\alpha\pm\beta}{1\pm S}$$
+
+With $\beta<0$ the plus state lies lower. It has more electron between the nuclei, and that holds them together.
+
+> One dog with two owners who live next door. It is calmer when it may run back and forth.
+
+## Derivation 2: the absurd mistake
+
+### Put both electrons into the plus state
+
+The simplest picture gives both the same orbital. Multiply it out (left place: electron 1, right place: electron 2):
+
+$$(A+B)(A+B) = AB+BA+AA+BB$$
+
+### Read the four terms
+
+$AB$ and $BA$ mean: one electron at each atom. $AA$ and $BB$ mean: both at the same atom, and the other atom is naked.
+
+### Pull the atoms apart
+
+The four terms always have equal weight, however far apart the atoms are. So half of the time the picture says H⁺ and H⁻. In truth, two distant hydrogen atoms *never* do that. It costs 12.8 eV.
+
+> Two friends share one timetable: "half of the week at home, half at the office". That says nothing about never meeting, and yet it is what they want.
+
+## Derivation 3: the repair
+
+### Add a second configuration
+
+Use two basis states: "covalent" (one each) with the energy 0, and "ionic" (both at one atom) with the extra cost $U$. A hop with the strength $t$ links them. Both electrons can do it, to both sides, and the sum is $2t$:
+
+$$\begin{pmatrix}0&2t\\2t&U\end{pmatrix}$$
+
+### Find the lowest energy
+
+$$E = \tfrac12\left(U-\sqrt{U^2+16t^2}\right)$$
+
+### Find the ionic share
+
+$$P_\text{ionic} = \tfrac12\left(1-\frac U{\sqrt{U^2+16t^2}}\right)$$
+
+For $t\gg U$ it is 50%: the simple picture is right. When the atoms move apart, $t$ dies away, and the share goes to 0, as it must.
+
+@viz ionic158 Amber: both electrons at different atoms. Red: both at the same one. The white marks show the simple picture, which never moves.
+
+## Derivation 4: why the repair explodes
+
+### Count the choices
+
+$N$ electrons, half with each spin, in $M$ orbitals:
+
+$$\binom M{N/2}^2$$
+
+For most molecules nearly all weight sits in *one* choice, and small corrections are enough. If many choices have nearly the same energy, you need them all.
+
+? Which molecules are the bad ones? || Those with several nearly equal levels: stretched bonds, and above all groups of metal atoms with half-filled shells. The iron and molybdenum groups in some enzymes are the famous cases.
+
+## Problems
+
+@problem warm The right size
+For hydrogen at its usual distance $S = 0.659$. What is the factor in front of $\phi_A+\phi_B$, $\dfrac1{\sqrt{2+2S}}$?
+@answer factor | 0.549 | 0.002 |
+@verify 1/sqrt(2*(1+0.659))
+@hint
+$2\times1.659 = 3.318$.
+@solution
+$1/1.8215 = 0.549$.
+@plain
+Without overlap it would be 0.707. The two orbitals already share a good part of their space, so together they need less.
+
+@problem warm Down and up
+Take $\alpha = -1.00$, $\beta = -0.90$ and $S = 0.60$. What is $E_+$?
+@answer $E_+ =$ | -1.1875 | 0.002 |
+@verify (-1-0.9)/(1+0.6)
+@hint
+$\dfrac{\alpha+\beta}{1+S}$.
+@solution
+$-1.90/1.60 = -1.1875$.
+@plain
+And $E_- = -0.10/0.40 = -0.25$. The upper state goes up by 0.75, the lower one down by only 0.19. That is why two helium atoms do not bind: two electrons gain less than the other two lose.
+
+@problem core The missing energy
+For H₂ the two configurations lie $2\Delta = 1.578$ hartree apart, and the link is $K = 0.181$. The gain is $\sqrt{\Delta^2+K^2}-\Delta$. What is it in millihartree?
+@answer gain | 20.5 | 0.2 | mHa
+@verify 1000*(sqrt(0.789**2+0.181**2)-0.789)
+@hint
+$\sqrt{0.62252+0.03276} = 0.80950$.
+@solution
+$0.8095-0.7890 = 0.0205$ hartree.
+@plain
+The chapter found 20.6 with more digits. That is less than 2% of the energy, and yet more than ten times the accuracy that chemists need.
+
+@problem core How much of the second one?
+In the ground state the second configuration has the weight $\dfrac{r^2}{1+r^2}$ with $r = \dfrac K{\Delta+\sqrt{\Delta^2+K^2}} = 0.1132$. What is it in percent?
+@answer weight | 1.27 | 0.02 | %
+@verify 100*0.1132**2/(1+0.1132**2)
+@hint
+$r^2 = 0.01281$.
+@solution
+$0.01281/1.01281 = 1.27\%$.
+@plain
+At the usual distance the simple picture is 98.7% right. The trouble begins only when you pull.
+
+@problem core Count them
+A water molecule has 10 electrons, and you allow 24 orbitals. How many choices are there, in billions? $\binom{24}5 = 42{,}504$.
+@answer choices | 1.81 | 0.02 | billion
+@verify 42504**2/1e9
+@hint
+One factor for each spin.
+@solution
+$42{,}504^2 = 1.81\times10^9$.
+@plain
+For *one* small molecule. A computer can still do that. With twice the electrons and twice the orbitals it would be some $4\times10^{19}$.
+
+@problem core A bigger computer
+The best standard method costs $M^7$. A computer ten times faster lets you treat a molecule that is larger by which factor?
+@answer factor | 1.39 | 0.01 |
+@verify 10**(1/7)
+@hint
+$x^7 = 10$.
+@solution
+$10^{1/7} = 1.39$.
+@plain
+Ten times the money for 39% more molecule. In this trade, better ideas have always beaten better machines.
+
+@problem stretch Nearly torn apart
+A stretched bond has $U = 10$ and $t = 1$. What is the energy?
+@answer $E =$ | -0.385 | 0.003 |
+@verify (10-sqrt(116))/2
+@hint
+$\sqrt{100+16} = 10.770$.
+@solution
+$\tfrac12(10-10.770) = -0.385$.
+@plain
+The simple picture has an ionic share of 50% and gives $-2t+\tfrac U2 = +3$. It says that the bond is *worse* than two free atoms. This small number, about $-\dfrac{4t^2}U$, is also the force that aligns spins in magnets.
+
+@sources M. Born and R. Oppenheimer, Ann. Phys. 389, 457 (1927). A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996), ch. 3 and 4. T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000).

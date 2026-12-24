@@ -1,0 +1,146 @@
+# The dose that makes you sleep
+
+Xenon is a noble gas. It reacts with nothing, and yet it puts you to sleep. In one experiment, atoms with a spinning nucleus worked less well than those without. In this workshop you learn to read such a result: how a dose curve arises, how two drugs add up, and what is a good and what is a bad objection.
+
+You need Chapters 157 and 168.
+
+## Derivation 1: a curve like a cliff
+
+### Occupy one place
+
+A drug with the concentration $c$ sits at a place in a protein. As in Chapter 157, the share of occupied places is
+
+$$\frac c{K+c}$$
+
+That is a gentle curve. From 20% to 80% you need 16 times more.
+
+### Demand several at once
+
+If an effect needs $n$ places together, all or nothing, then
+
+$$P = \frac{c^n}{K^n+c^n}$$
+
+Now 20% to 80% takes only a factor of $16^{1/n}$.
+
+### Look at a whole animal
+
+An animal is asleep or awake. The curve for a group is very steep, with $n$ around 6 or more. It means that the animals are much alike, and that many nerve cells act together. It does not count places in a molecule any more.
+
+> One person who pushes the car does little. When the fifth joins in, it rolls.
+
+## Derivation 2: how two drugs add up
+
+### Use shares
+
+Suppose that drug X alone needs $X_0$ and drug I alone $I_0$. If both act in the same way, then half are asleep when the shares add to 1:
+
+$$\frac X{X_0}+\frac I{I_0} = 1$$
+
+### Check the xenon experiment
+
+All mice got 0.5% isoflurane. Without spin, xenon alone needs about 70%, and beside the isoflurane it was 15%. So the isoflurane had already done
+
+$$1-\frac{15}{70} = 0.79$$
+
+With spin: 100% alone and 22% beside it, so $1-0.22 = 0.78$. The two agree. The data fit together, at least within themselves.
+
+@viz isobole175 The straight lines show all mixtures that put half of the mice to sleep. White: xenon without spin. Red: with spin. Choose how much isoflurane there is.
+
+## Derivation 3: how could a nucleus matter?
+
+### Rule out chemistry
+
+The electrons of all xenon isotopes are the same. The masses differ by 2 or 4%. That does not explain a third.
+
+### Look at the spin
+
+By Chapter 168 a nuclear spin near a radical pair adds a field, and so changes the share of the products. This *could* explain why the direction depends on spin and not on mass.
+
+### Mark the gaps
+
+- Nobody has yet seen these radicals in a sleeping brain.
+- The model was built after the result was known.
+- The result comes from one laboratory.
+
+? What is the best next step? || Repeat it, elsewhere, with bottles whose labels nobody in the laboratory can read. All further theory can wait until then.
+
+## Problems
+
+@problem warm Without spin
+$n = 6$ and $K = 15\%$. What share of the mice sleeps at 18% xenon?
+@answer share | 0.749 | 0.003 |
+@verify 1.2**6/(1+1.2**6)
+@hint
+$\left(\tfrac{18}{15}\right)^6 = 2.986$.
+@solution
+$\dfrac{2.986}{3.986} = 0.749$.
+@plain
+Only a fifth above the middle dose, and already three of four sleep.
+
+@problem warm With spin
+The same 18%, but $K = 22\%$. What share sleeps?
+@answer share | 0.231 | 0.002 |
+@verify (18/22)**6/(1+(18/22)**6)
+@hint
+$\left(\tfrac{18}{22}\right)^6 = 0.300$.
+@solution
+$\dfrac{0.300}{1.300} = 0.231$.
+@plain
+The steep curve turns a moderate difference in dose into a big one in the result. So 18% is the best place for a comparison.
+
+@problem core How steep?
+By which factor must the dose grow from 20% to 80% sleepers, for $n = 6$?
+@answer factor | 1.587 | 0.005 |
+@verify 16**(1/6)
+@hint
+$\dfrac P{1-P}$ goes from $\tfrac14$ to 4.
+@solution
+$16^{1/6} = 1.587$.
+@plain
+Good for the experiment, and dangerous in the hospital. That is why someone sits beside you and watches.
+
+@problem core Isoflurane alone
+Use the shares: 0.5% isoflurane did 0.786 of the work. How much would be needed alone, in %?
+@answer $I_0 =$ | 0.636 | 0.004 | %
+@verify 0.5/(1-15/70)
+@hint
+$\dfrac{0.5}{I_0} = 0.786$.
+@solution
+$0.5/0.786 = 0.636\%$.
+@plain
+You found a number that was not in the question. Whoever wants to check the study can measure just this.
+
+@problem core The rule of the oil
+Drugs are said to work when a fixed amount is dissolved in fat. Xenon dissolves 1.9 times better in oil than in gas and works at 0.71 atm. Isoflurane dissolves 97 times better. At which share of 1 atm should it work, in %?
+@answer share | 1.39 | 0.01 | %
+@verify 100*1.9*0.71/97
+@hint
+$1.9\times0.71 = 1.35$.
+@solution
+$1.35/97 = 0.0139$.
+@plain
+In humans one finds about 1.2%. A rule from 1900 hits it to within 20%. But it sees no difference between isotopes at all.
+
+@problem core One group of ten
+In truth 50% fall asleep. You test 10 mice. By how much does the share scatter by chance?
+@answer scatter | 0.158 | 0.001 |
+@verify sqrt(0.25/10)
+@hint
+$\sqrt{\dfrac{0.25}{10}}$.
+@solution
+$0.158$.
+@plain
+So 34% and 66% are both quite normal results. A single small group proves nothing.
+
+@problem stretch Is chance a good objection?
+Two groups of 20 mice at 18%, with the true shares 0.749 and 0.231. By how many scatters do they differ? The scatter of a difference is $\sqrt{\dfrac{p_1(1-p_1)}{20}+\dfrac{p_2(1-p_2)}{20}}$.
+@answer scatters | 3.83 | 0.03 |
+@verify (0.749-0.231)/sqrt((0.749*0.251+0.231*0.769)/20)
+@hint
+The scatter is $0.135$.
+@solution
+$\dfrac{0.518}{0.135} = 3.83$.
+@plain
+So the effect, if it is that large, would hardly be hidden by chance. The serious doubts are others: impure gas, labels that people knew, one single laboratory. More mice do not help against them.
+
+@sources A. V. Hill, J. Physiol. 40, iv (1910), for the curve. N. Li et al., Anesthesiology 129, 271 (2018). J. Smith et al., Sci. Rep. 11, 6287 (2021). N. P. Franks and W. R. Lieb, Nature 310, 599 (1984).

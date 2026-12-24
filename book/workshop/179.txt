@@ -1,0 +1,142 @@
+# How did life choose a hand?
+
+Your proteins are all left-handed. Mirror life would be just as good. Who chose? A tiny force of nature, or a toss of a coin? In this workshop you see how a small lead becomes a total victory, how small a lead can be before chance drowns it, and why a molecule can keep a secret for thousands of years.
+
+You need the Boltzmann factor (Chapter 156) and random scatter (Chapter 10).
+
+## Derivation 1: the winner takes it all
+
+### Write the rules of the game
+
+$L$ and $R$ are the amounts of the two hands. Each copies itself (rate $a$), and when they meet, both are spoiled (rate $b$):
+
+$$\dot L = aL-bLR,\qquad\dot R = aR-bLR$$
+
+### Follow the ratio
+
+$$\frac d{dt}\ln\frac LR = \left(a-bR\right)-\left(a-bL\right) = b\,(L-R)$$
+
+### Read it
+
+If $L$ is a little ahead, the ratio grows. Then the difference grows, and the ratio grows faster still. Equality is like a pencil on its tip. *Any* lead ends in a total victory.
+
+@viz frank179 Amber: left. White: right. Both copy themselves and spoil each other. Even with a tiny lead one of them dies out. It only takes longer.
+
+> Two shops in a small street. The one with a few more guests looks livelier, and so gets still more.
+
+## Derivation 2: chance or a law?
+
+### Toss coins
+
+Make $N$ molecules without any preference. The difference of the numbers is about $\sqrt N$, so the lead is
+
+$$ee_\text{chance}\approx\frac1{\sqrt N}$$
+
+### Give nature a preference
+
+If one hand lies lower by $\Delta E$, then in balance
+
+$$ee_\text{law} = \tanh\frac{\Delta E}{2k_BT}\approx\frac{\Delta E}{2k_BT}$$
+
+### Compare
+
+The law decides only if $N$ is larger than
+
+$$N>\left(\frac{2k_BT}{\Delta E}\right)^2$$
+
+For the weak nuclear force, $\Delta E\approx10^{-17}k_BT$, and $N$ would be $4\times10^{34}$. That is not a pond but a sea, and it would have to act as *one* pot for a long time.
+
+## Derivation 3: how a molecule keeps a secret
+
+### Use Schrödinger's argument
+
+A molecule changes only if heat throws it over a hill $E$. It tries $\nu\approx10^{13}$ times per second. So it lasts
+
+$$t = \frac1\nu\,e^{E/k_BT}$$
+
+### See how steep it is
+
+At 30 $k_BT$ it is a second. At 50 it is sixteen years. At 60 it is several hundred thousand years. So a small rise in the hill turns a moment into eternity. Because the energy steps of a molecule are *not* continuous, there is no slow wearing away either. That was Schrödinger's point in 1944.
+
+? So did chance choose? || Nobody knows. The model shows that chance would be enough: another planet might then have chosen the other hand. Magnetic minerals or polarised light could also have given a push. A find of life elsewhere with the same hand would be a strong hint of a common cause.
+
+## Problems
+
+@problem warm The lead
+In a sample 60% are left-handed. What is the lead $\dfrac{L-R}{L+R}$?
+@answer lead | 0.20 | 0.002 |
+@verify 0.6-0.4
+@hint
+$0.60-0.40$.
+@solution
+$0.20$.
+@plain
+Meteorites have been found in which some amino acids have a left lead of a few to more than ten percent. So a push may have come before there was any life.
+
+@problem warm Only one hand by luck
+A protein of 100 pieces is put together with random hands. What is the chance that all are left, in units of $10^{-31}$?
+@answer chance | 7.89 | 0.03 | ×10⁻³¹
+@verify 2**-100*1e31
+@hint
+$2^{-100}$.
+@solution
+$7.89\times10^{-31}$.
+@plain
+So choosing the hand must have come early, or together with the first long chains. A mixed chain cannot fold neatly.
+
+@problem core The noise of chance
+A droplet holds $10^{12}$ molecules, made at random. How large is the lead by chance, in units of $10^{-6}$?
+@answer lead | 1.0 | 0.01 | ×10⁻⁶
+@verify 1/sqrt(1e12)*1e6
+@hint
+$\dfrac1{\sqrt N}$.
+@solution
+$10^{-6}$.
+@plain
+No force of nature is needed for this. And it is already far more than the weak nuclear force would give.
+
+@problem core How long until victory?
+A lead of $10^{-6}$ doubles again and again. After how many doublings is it about 1?
+@answer doublings | 19.9 | 0.1 |
+@verify log(1e6)/log(2)
+@hint
+$\log_210^6$.
+@solution
+$19.9$.
+@plain
+Only twenty steps from "practically equal" to "all". For a lead of $10^{-17}$ it would be 56. The size of the start hardly matters. What matters is its *sign*.
+
+@problem core How much soup?
+The law with $\Delta E = 10^{-17}k_BT$ needs $N = 4\times10^{34}$ molecules. In a soup with $10^{-3}$ mol per litre, how many cubic kilometres are that? ($N_A = 6.022\times10^{23}$, 1 km³ = $10^{12}$ L.)
+@answer volume | 66.4 | 0.5 | km³
+@verify 4e34/6.022e23/1e-3/1e12
+@hint
+$6.64\times10^{10}$ mol.
+@solution
+$\dfrac{6.64\times10^{10}}{10^{-3}} = 6.64\times10^{13}$ L $= 66.4$ km³.
+@plain
+More than all the water of Lake Constance, evenly stirred, with nothing else disturbing it. Not impossible, but every sunbeam and every grain of clay would be louder.
+
+@problem core A lasting secret
+A bond is held by a hill of 1.60 eV at 310 K ($k_BT = 0.02671$ eV). How long does it last, in thousands of years? ($\nu = 10^{13}$ per second, 1 year = $3.156\times10^7$ s.)
+@answer time | 325 | 4 | thousand years
+@verify exp(1.6/0.026714)/1e13/3.156e7/1000
+@hint
+$e^{59.90} = 1.03\times10^{26}$.
+@solution
+$1.03\times10^{13}$ s $= 325{,}000$ years.
+@plain
+With 1.30 eV it would be only four years. Your genes live in between: some damage happens every day, and your cells repair it.
+
+@problem stretch A clock in the bones
+After death nobody keeps the hands apart. The lead falls from 1 like $e^{-2kt}$. After 1,000 years it is 0.90. When is it 0.50, in years?
+@answer time | 6579 | 30 | years
+@verify 1000*log(2)/log(1/0.9)
+@hint
+$2k = \dfrac{\ln(1/0.90)}{1000}$.
+@solution
+$t = 1000\times\dfrac{0.6931}{0.10536} = 6579$ years.
+@plain
+In this way one estimates the age of old bones and teeth. It works like a clock, if you know how warm the ground was. And it shows that only living things keep one hand.
+
+@sources F. C. Frank, Biochim. Biophys. Acta 11, 459 (1953). E. Schrödinger, What Is Life? (CUP, 1944). M. Quack, Angew. Chem. Int. Ed. 41, 4618 (2002), for the weak force. D. P. Glavin et al., Chem. Rev. 120, 4660 (2020), for meteorites.

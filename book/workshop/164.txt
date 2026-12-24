@@ -1,0 +1,156 @@
+# A hydrogen slips through
+
+An enzyme has to move a hydrogen atom by half an ångström. The atom does not climb over the hill. It slips through, and only when the two sides come close for a moment. In this workshop you calculate the chance from two bell curves, and find out what it means that the protein breathes.
+
+You need the ground state of the oscillator (Chapter 35) and Chapter 162.
+
+## Derivation 1: two bell curves that touch
+
+### Draw the hydrogen as a wave
+
+A hydrogen atom in its bond is in the ground state of an oscillator. That is a bell curve:
+
+$$\psi(x)\propto e^{-m\omega x^2/2\hbar}$$
+
+Its next home, at the distance $d$, has the same shape.
+
+### Calculate the overlap
+
+Multiply the two curves. The exponent is $-\dfrac{m\omega}{2\hbar}\left(x^2+(x-d)^2\right)$. Write
+
+$$x^2+(x-d)^2 = 2\left(x-\tfrac d2\right)^2+\tfrac{d^2}2$$
+
+The first part integrates to the same as for $d = 0$. So the overlap is $e^{-m\omega d^2/4\hbar}$.
+
+### Square it
+
+The rate goes with the square:
+
+$$P = e^{-\alpha d^2},\qquad \alpha = \frac{m\omega}{2\hbar}$$
+
+For a C–H bond with 2,900 cm⁻¹, $\alpha = 43.3$ per Å². For deuterium $m\omega\propto\sqrt m$, and $\alpha = 61.2$.
+
+> Two people who whisper through a wall. Half a step further apart, and the words are gone.
+
+## Derivation 2: the protein breathes
+
+### Let the distance tremble
+
+The distance is $d_0$ on average, and it scatters by $\sigma$ like a bell curve. So the measured rate is the *average* of $P$.
+
+### Complete the square
+
+$$\langle P\rangle = \int e^{-\alpha d^2}\,\frac{e^{-(d-d_0)^2/2\sigma^2}}{\sqrt{2\pi}\,\sigma}\,dd$$
+
+The product of two bell curves is again one. With $s = 1+2\alpha\sigma^2$:
+
+$$\langle P\rangle = \frac1{\sqrt s}\;e^{-\alpha d_0^2/s}$$
+
+### Read it
+
+The exponent is divided by $s$. For $\sigma = 0.1$ Å that is 1.87 for hydrogen. The rare moments of closeness do nearly all the work.
+
+@viz gate164 White: how often each distance occurs. Red: the chance to get through. Amber: their product, where the transfers really happen. It lies far to the left of the usual distance.
+
+> A shy person speaks only when you stand close. What you hear is decided by the few moments when you do.
+
+## Derivation 3: what the twin tells you
+
+### Compare hydrogen and deuterium
+
+At a fixed distance
+
+$$\frac{P_H}{P_D} = e^{(\alpha_D-\alpha_H)d^2} = e^{17.9\,d^2}$$
+
+At $d = 0.5$ Å this is 88. At 0.6 Å it is 629.
+
+### Let it breathe
+
+Deuterium has the larger $\alpha$, so it gains more from the close moments. Its handicap shrinks. *Large scatter means a smaller ratio, small scatter a larger one at the same distance.*
+
+### Warm it up
+
+A soft protein has $\sigma^2 = \dfrac{k_BT}K$, with a spring $K$. Warmer means more scatter, so a smaller ratio. If the ratio hardly changes with temperature, then the two homes are held firmly at a good distance.
+
+? Did evolution build a special motion that pushes the hydrogen through? || That is the disputed part. That the distance trembles is sure, and that it matters too. Whether enzymes have *special* motions for it, or simply hold the partners well, is still argued about.
+
+## Problems
+
+@problem warm The chance for hydrogen
+$\alpha = 43.3$ per Å² and $d = 0.50$ Å. What is $P$, in units of $10^{-5}$?
+@answer $P =$ | 1.99 | 0.03 | ×10⁻⁵
+@verify exp(-43.3*0.25)*1e5
+@hint
+$e^{-10.825}$.
+@solution
+$1.99\times10^{-5}$.
+@plain
+Small, but the bond swings nearly $10^{14}$ times per second. There are chances enough.
+
+@problem warm The twin
+What is the ratio $\dfrac{P_H}{P_D}$ at 0.50 Å?
+@answer ratio | 87.8 | 1 |
+@verify exp((61.2-43.3)*0.25)
+@hint
+$e^{17.9\times0.25}$.
+@solution
+$e^{4.475} = 87.8$.
+@plain
+Soybean lipoxygenase shows about 80. That such a simple model gets so close is partly luck, but the message is sound: here the hydrogen does not climb.
+
+@problem core A tenth of an ångström
+What is the ratio at 0.60 Å?
+@answer ratio | 629 | 6 |
+@verify exp((61.2-43.3)*0.36)
+@hint
+$e^{6.444}$.
+@solution
+$629$.
+@plain
+A mutant of the same enzyme shows about 660. Seen through this model, the change in the protein has moved the partners apart by just one tenth of an ångström.
+
+@problem core A soft or a stiff spring
+The distance scatters by $\sigma = 0.10$ Å at 310 K ($k_BT = 4.28\times10^{-21}$ J). How stiff is the spring $K$, in N/m?
+@answer $K =$ | 42.8 | 0.3 | N/m
+@verify 4.28e-21/1e-22
+@hint
+$K = \dfrac{k_BT}{\sigma^2}$ with $\sigma = 10^{-11}$ m.
+@solution
+$4.28\times10^{-21}/10^{-22} = 42.8$.
+@plain
+A chemical bond has about 500. The contact between two molecules in a protein is ten times softer. So it lies in between: held, but alive.
+
+@problem core How much does breathing help?
+Near a fixed distance one may write $P\propto e^{-bd}$ with $b = 31$ per Å for hydrogen. The average then grows by $e^{b^2\sigma^2/2}$. What is this for $\sigma = 0.050$ Å?
+@answer factor | 3.32 | 0.03 |
+@verify exp(31**2*0.05**2/2)
+@hint
+$\tfrac12\times961\times0.0025 = 1.201$.
+@solution
+$e^{1.201} = 3.32$.
+@plain
+Coming closer helps more than moving away harms. This is always so with an exponential.
+
+@problem core The twin gains more
+For deuterium $b = 44$ per Å. By which factor does the breathing with $\sigma = 0.050$ Å *lower* the ratio H to D?
+@answer factor | 3.38 | 0.04 |
+@verify exp((44**2-31**2)*0.0025/2)
+@hint
+$\tfrac12\times(1936-961)\times0.0025 = 1.219$.
+@solution
+$e^{1.219} = 3.38$.
+@plain
+So a measured ratio alone does not give you the distance. You need the ratio at several temperatures. Then you can separate distance and softness.
+
+@problem stretch The rare close moments
+Now $d_0 = 0.70$ Å, $\sigma = 0.10$ Å and $\alpha = 43.3$. How many *thousand* times larger is the average $\langle P\rangle$ than $P(d_0)$?
+@answer factor | 13.8 | 0.2 | thousand
+@verify exp(43.3*0.49*(1-1/1.866))/sqrt(1.866)/1000
+@hint
+$s = 1.866$, so the exponent goes from 21.22 to 11.37.
+@solution
+$\dfrac{e^{21.217-11.370}}{\sqrt{1.866}} = 1.38\times10^4$.
+@plain
+Whoever calculates with the average structure is wrong by a factor of ten thousand here. The enzyme works at about 0.38 Å, where it is less than one time in a thousand.
+
+@sources A. M. Kuznetsov and J. Ulstrup, Can. J. Chem. 77, 1085 (1999), for the model. J. P. Klinman and A. Kohen, Annu. Rev. Biochem. 82, 471 (2013). S. Hammes-Schiffer, Biochemistry 52, 2012 (2013). S. Hu et al., J. Am. Chem. Soc. 136, 8157 (2014).

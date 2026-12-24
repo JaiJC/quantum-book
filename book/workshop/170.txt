@@ -1,0 +1,139 @@
+# Can a nose hear?
+
+What if a nose did not feel the shape of a molecule, but listened to its vibrations? The idea is bold, and it can be calculated. In this workshop you calculate what such a nose would do, what it should smell when you swap hydrogen for deuterium, and why dirt of a few parts in a million can decide the case.
+
+You need Chapter 163.
+
+## Derivation 1: an electron that must pay
+
+### Set the trap
+
+An electron sits at D and wants to go to A. A lies lower by the energy $\varepsilon$. In a quiet place it cannot jump, because it cannot get rid of $\varepsilon$.
+
+### Offer it a customer
+
+A molecule nearby has a vibration with the quantum $\hbar\omega$. If $\hbar\omega = \varepsilon$, the electron can give the energy to it, and jump.
+
+### Ask how willing the customer is
+
+The jump changes the force on the vibrating atoms. Their resting place shifts by $d$. The chance that a shifted oscillator is found with one quantum is, from Chapter 35,
+
+$$P_1 = S\,e^{-S},\qquad S = \frac{m\omega d^2}{2\hbar}$$
+
+For usual molecules $S$ is small, perhaps 0.01.
+
+> A lock that opens only if you sing the right note. But the singer is hoarse and hits it once in a hundred times.
+
+## Derivation 2: does the trap hold tight?
+
+### Let the protein tremble
+
+The levels tremble with the reorganization energy $\Lambda$ (Chapter 163). So both ways have a Marcus factor.
+
+- Without the molecule: $e^{-(\Lambda-\varepsilon)^2/4\Lambda k_BT}$
+- With one quantum: $S\,e^{-(\Lambda-\varepsilon+\hbar\omega)^2/4\Lambda k_BT}$
+
+### Find the condition
+
+The nose can only hear if the first is much smaller than the second. So $\varepsilon$ must be much larger than $\Lambda$, and $\Lambda$ must be very small. In usual proteins it is some 0.7 eV. The idea needs about 0.03 eV. That is not forbidden, but it is a strong demand.
+
+@viz nose170 Amber: how fast the electron jumps, against the vibration of the molecule. The trap is set to the C–H bond. Red: the jumps that happen without any molecule (at first below the picture). The marks show C–H and C–D. Raise Λ, and the nose goes deaf.
+
+## Derivation 3: the power of dirt
+
+### Mix a strong smell into a weak one
+
+An impurity with the share $x$ smells $F$ times stronger than the substance itself. Together:
+
+$$\text{smell}\propto(1-x)+Fx$$
+
+### See when it matters
+
+The dirt is as strong as the substance at $x\approx\dfrac1F$. There are substances that you smell a million times more easily than others. For these, one part per million is enough.
+
+### Think of the twin
+
+The deuterium version is made in another way, so its dirt is different too. An animal may then tell the two apart, and yet not smell the deuterium at all.
+
+? So is the idea dead? || It has not been ruled out by a law of physics. But human and mouse receptors tested one by one in cells showed no difference between the twins. The structures known today can be explained by shape and touch. Without new evidence there is no reason to prefer the idea.
+
+## Problems
+
+@problem warm How much energy?
+A C–H bond vibrates with 2,900 cm⁻¹. How much is one quantum in eV? (1 eV = 8,065.5 cm⁻¹.)
+@answer energy | 0.360 | 0.002 | eV
+@verify 2900/8065.54
+@hint
+Divide.
+@solution
+$2900/8065.5 = 0.360$ eV.
+@plain
+Fourteen times $k_BT$. At body temperature such a vibration is at rest. The electron would have to strike it itself.
+
+@problem warm Once in a while
+$S = 0.010$. What is the chance $S\,e^{-S}$ of handing over exactly one quantum, in percent?
+@answer chance | 0.99 | 0.01 | %
+@verify 100*0.01*exp(-0.01)
+@hint
+$e^{-0.01} = 0.990$.
+@solution
+$0.0099$, or $0.99\%$.
+@plain
+The signal is a hundred times weaker than a free jump. So the free jump must be shut *very* well.
+
+@problem core Is the door shut?
+Take $\varepsilon = 0.20$ eV, $\Lambda = 0.030$ eV and $k_BT = 0.0257$ eV. What is the factor for a jump without a molecule, in units of $10^{-5}$?
+@answer factor | 8.52 | 0.1 | ×10⁻⁵
+@verify exp(-(0.17**2)/(4*0.03*0.0257))*1e5
+@hint
+$\dfrac{0.17^2}{4\times0.030\times0.0257} = 9.371$.
+@solution
+$e^{-9.371} = 8.52\times10^{-5}$.
+@plain
+Shut quite well, if $\Lambda$ is really so small.
+
+@problem core Can you hear it?
+Now a molecule with $\hbar\omega = 0.20$ eV and $S = 0.010$. How many times faster is the jump with one quantum than the jump without?
+@answer times | 87.7 | 1 |
+@verify 0.01*exp(-0.0009/(4*0.03*0.0257))/exp(-(0.17**2)/(4*0.03*0.0257))
+@hint
+The factor is $0.010\times e^{-0.292} = 7.47\times10^{-3}$.
+@solution
+$\dfrac{7.47\times10^{-3}}{8.52\times10^{-5}} = 87.7$.
+@plain
+So with friendly numbers it *would* work. The 2007 calculation said just this: not impossible. It did not say that it happens.
+
+@problem core The same with an ordinary protein
+Now $\Lambda = 0.70$ eV. What is the factor for the jump *without* a molecule? (No need for units: it is no longer small.)
+@answer factor | 0.0310 | 0.0005 |
+@verify exp(-0.25/(4*0.7*0.0257))
+@hint
+$\dfrac{0.50^2}{4\times0.70\times0.0257} = 3.474$.
+@solution
+$e^{-3.474} = 0.031$.
+@plain
+With the quantum it is 0.0011 times $S$ = 0.01, so three thousand times *less*. In a normal protein the electron jumps anyway, molecule or not. The nose would be deaf.
+
+@problem core Swap the hydrogen
+A trap is set to C–H: $\varepsilon = 0.360$ eV, with $\Lambda = 0.030$. Then comes a molecule with C–D, 0.264 eV. By which factor does the jump become slower, at the same $S$?
+@answer factor | 3.07 | 0.03 |
+@verify exp((0.066**2-0.03**2)/(4*0.03*0.0257))
+@hint
+$\Lambda-\varepsilon+\hbar\omega$ is $0.030$ before and $-0.066$ after.
+@solution
+$e^{(0.004356-0.0009)/0.003084} = e^{1.121} = 3.07$.
+@plain
+A clear prediction: a receptor should respond three times less. The tests with single receptors would have seen that. They did not.
+
+@problem stretch Guessing with three bottles
+Three bottles, two alike, one different. By chance one finds the odd one in one of three cases. How likely are 8 or more hits in 12 tries by chance, in percent?
+@answer chance | 1.88 | 0.03 | %
+@verify 100*(495*16+220*8+66*4+12*2+1)/531441
+@hint
+Sum $\binom{12}j\,2^{12-j}$ for $j\ge8$ and divide by $3^{12} = 531{,}441$.
+@solution
+The sum is $7920+1760+264+24+1 = 9969$, and $\dfrac{9969}{531{,}441} = 1.88\%$.
+@plain
+A nose with 8 of 12 can really tell the bottles apart. But *what* it tells apart, the vibration or the dirt, this test cannot say.
+
+@sources L. Turin, Chem. Senses 21, 773 (1996). J. C. Brookes et al., Phys. Rev. Lett. 98, 038101 (2007). S. Gane et al., PLoS One 8, e55780 (2013). E. Block et al., Proc. Natl Acad. Sci. USA 112, E2766 (2015).

@@ -1,0 +1,152 @@
+# The warm, wet stage of life
+
+In a cell everything trembles, bumps and sticks. Before you ask what quantum mechanics can do there, you must know three things: how hard the trembling is, how far electric forces reach, and why even neutral molecules attract each other. In this workshop you derive all three.
+
+You need entropy (Chapter 18) and the oscillator (Chapter 35).
+
+## Derivation 1: how often heat reaches a higher step
+
+### Put a molecule into a bath
+
+A small molecule sits in a large amount of water. It can have the energy 0 or $\Delta E$. If it takes $\Delta E$, the water has that much less.
+
+### Count the ways of the water
+
+The number of ways in which the water can hold its energy is $W = e^{S/k_B}$. Taking away $\Delta E$ lowers the entropy $S$ by $\dfrac{\Delta E}T$. So the number of ways shrinks by
+
+$$\frac{P(\Delta E)}{P(0)} = e^{-\Delta E/k_BT}$$
+
+### Read it
+
+At body temperature $k_BT = 26.7$ meV. A step of one $k_BT$ is taken easily. A step of twenty is taken twice in a billion.
+
+> Asking a crowd for money. A coin somebody will always give you. A house nobody will.
+
+## Derivation 2: how far does a charge reach in salt water?
+
+### Let the salt react
+
+Put a charged wall into salt water. Near it the potential is $\phi$. Positive ions become rarer by $e^{-e\phi/k_BT}$, and negative ones more frequent by $e^{+e\phi/k_BT}$.
+
+### Take a weak potential
+
+For small $\phi$ the difference is a charge density of
+
+$$\rho = -\frac{2n_0e^2}{k_BT}\,\phi$$
+
+with $n_0$ ions of each kind per volume. It is always *against* the wall's own charge.
+
+### Use the law of electric fields
+
+Charge bends the potential: $\phi'' = -\dfrac\rho\varepsilon$. So
+
+$$\phi'' = \frac\phi{\lambda^2},\qquad \lambda = \sqrt{\frac{\varepsilon k_BT}{2n_0e^2}}$$
+
+The solution that dies away is $\phi = \phi_0\,e^{-x/\lambda}$. For salt in water at room temperature, $\lambda = \dfrac{0.304}{\sqrt I}$ nm, with $I$ in mol per litre.
+
+@viz screen156 Faint: the reach of a charge in pure water. Amber: the same charge in salt water. Add salt and the reach shrinks.
+
+> A celebrity in a crowd. Three rows away nobody sees them any more, because of all the people who gathered around.
+
+## Derivation 3: why neutral things attract
+
+### Model two atoms
+
+Each atom is an electron cloud on a spring, with the frequency $\omega$. If both clouds are shifted, the two small dipoles feel each other with a relative strength $\kappa$. This falls like $\dfrac1{r^3}$.
+
+### Find the two rhythms
+
+Two equal coupled springs swing in step or against each other:
+
+$$\omega_\pm = \omega\sqrt{1\pm\kappa}$$
+
+### Add the zero-point energies
+
+Even at rest each rhythm keeps $\tfrac12\hbar\omega$. Use $\sqrt{1\pm\kappa}\approx1\pm\tfrac\kappa2-\tfrac{\kappa^2}8$. The middle terms cancel:
+
+$$\Delta E = \tfrac12\hbar(\omega_++\omega_-)-\hbar\omega = -\tfrac18\hbar\omega\,\kappa^2$$
+
+It is negative, so they attract. And since $\kappa\propto\dfrac1{r^3}$, the energy falls like $\dfrac1{r^6}$.
+
+? So is this force a quantum effect? || Yes. Without zero-point motion there would be none between such atoms at rest. But it is the everyday kind that all chemistry rests on. Nobody needs a delicate superposition for it.
+
+## Problems
+
+@problem warm A broken bond of water
+A hydrogen bond costs 10 kJ/mol to open, and $RT = 2.577$ kJ/mol at body temperature. What is the ratio of open to closed, from the energy alone?
+@answer ratio | 0.0206 | 0.0003 |
+@verify exp(-10/2.577)
+@hint
+$e^{-\Delta E/RT}$.
+@solution
+$e^{-3.880} = 0.0206$.
+@plain
+One in fifty is open at any time. (The disorder won by opening raises the share further.) So such bonds are perfect for things that must open and close.
+
+@problem warm Fresh and salty
+What is the screening length in weak salt water with $I = 0.010$ mol/L, in nm?
+@answer $\lambda =$ | 3.04 | 0.02 | nm
+@verify 0.304/sqrt(0.01)
+@hint
+$\sqrt{0.010} = 0.1$.
+@solution
+$0.304/0.1 = 3.04$ nm.
+@plain
+In blood it is 0.78 nm. A protein in the test tube can therefore behave differently from the same protein in the body.
+
+@problem core Two charges in water
+Two single charges stand 1.0 nm apart in water ($\varepsilon_r = 78.5$, no salt). How large is their energy, in units of $k_BT = 25.7$ meV? In empty space it would be 1.44 eV.
+@answer energy | 0.714 | 0.005 | k_BT
+@verify 1440/78.5/25.7
+@hint
+Divide by 78.5.
+@solution
+$1440/78.5 = 18.3$ meV, and $18.3/25.7 = 0.714$.
+@plain
+In empty space it would be 56 $k_BT$. Water turns an iron grip into a gentle nudge.
+
+@problem core Add the salt
+Now with salt, $\lambda = 0.785$ nm. The energy gets the factor $e^{-r/\lambda}$. What is left, in $k_BT$?
+@answer energy | 0.200 | 0.002 | k_BT
+@verify 1440/78.5/25.7*exp(-1/0.785)
+@hint
+$e^{-1.274} = 0.280$.
+@solution
+$0.714\times0.280 = 0.200$.
+@plain
+At a distance of one nanometre two charges in a cell hardly know of each other. Molecules must practically touch to recognise one another.
+
+@problem core A motor's strength
+One ATP gives 50 kJ/mol. A motor protein uses it for a step of 8.0 nm. What is the largest force, in piconewtons? ($N_A = 6.022\times10^{23}$.)
+@answer force | 10.4 | 0.1 | pN
+@verify 50000/6.022e23/8e-9*1e12
+@hint
+Energy per molecule: $8.30\times10^{-20}$ J.
+@solution
+$\dfrac{8.30\times10^{-20}}{8.0\times10^{-9}} = 1.04\times10^{-11}$ N.
+@plain
+Real motors of this kind pull with some 6 pN. That is more than half of what is possible, among molecules that are shaken all the time.
+
+@problem core Over the hill
+A molecule tries $10^{13}$ times per second to cross an energy step of 20 $k_BT$. How often does it succeed, in thousands per second?
+@answer rate | 20.6 | 0.2 | thousand/s
+@verify 1e13*exp(-20)/1000
+@hint
+$e^{-20} = 2.06\times10^{-9}$.
+@solution
+$10^{13}\times2.06\times10^{-9} = 2.06\times10^4$.
+@plain
+Very rare per try, and still twenty thousand times per second. Life runs on rare events that are tried very often.
+
+@problem stretch Check the small-strength formula
+For $\kappa = 0.30$, what is $\Delta E$ exactly, in units of $\hbar\omega$? The short formula gives $-0.01125$.
+@answer $\Delta E =$ | -0.01158 | 0.0001 | ħω
+@verify (sqrt(1.3)+sqrt(0.7))/2-1
+@hint
+$\sqrt{1.3} = 1.140175$ and $\sqrt{0.7} = 0.836660$.
+@solution
+$\tfrac12(1.976835)-1 = -0.01158$.
+@plain
+Only 3% apart. The attraction is a small difference of two large numbers. That is why such forces are hard to calculate well.
+
+@sources P. Debye and E. Hückel, Phys. Z. 24, 185 (1923). F. London, Z. Phys. 63, 245 (1930). R. Phillips, J. Kondev and J. Theriot, Physical Biology of the Cell, 2nd ed. (Garland, 2012). P. Nelson, Biological Physics (Freeman, 2004).

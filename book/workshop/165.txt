@@ -1,0 +1,144 @@
+# Weighing a reaction with its twin
+
+Exchange one hydrogen atom for its heavy twin, deuterium. The chemistry stays the same, and yet the reaction becomes slower. How much slower tells you whether the atom climbed over the hill or went through. In this workshop you calculate the limit for climbing, add a little tunnelling, and see how a trace of dirt can spoil the whole measurement.
+
+You need zero-point energy (Chapter 35) and Chapter 162.
+
+## Derivation 1: the limit for climbers
+
+### Compare the two springs
+
+The bond is the same spring for both twins. The frequency goes like $\dfrac1{\sqrt\mu}$, where $\mu$ is the reduced mass. For C–H and C–D
+
+$$\frac{\nu_H}{\nu_D} = \sqrt{\frac{\mu_D}{\mu_H}} = 1.363$$
+
+So 2,900 cm⁻¹ becomes 2,128 cm⁻¹.
+
+### Start from different floors
+
+Even at rest a bond keeps half a quantum. Hydrogen starts higher by
+
+$$\tfrac12(2900-2128) = 386\ \text{cm}^{-1}$$
+
+### Climb the same hill
+
+If the bond is quite broken at the top, this difference is gone there. So hydrogen has the lower climb, and
+
+$$\frac{k_H}{k_D} = e^{386\,hc/k_BT} = 6.4\quad\text{at 298 K}$$
+
+> Two hikers climb the same peak. One starts from the valley, the other from a hut a bit higher up. The peak does not care, but their legs do.
+
+## Derivation 2: three twins, one rule
+
+### Use only the masses
+
+For hydrogen, deuterium and tritium, the zero-point energies go like $1$, $\dfrac1{\sqrt2}$ and $\dfrac1{\sqrt3}$. So
+
+$$\frac{\ln(k_H/k_T)}{\ln(k_D/k_T)} = \frac{1-1/\sqrt3}{1/\sqrt2-1/\sqrt3} = 3.26$$
+
+The bond, the hill and the temperature all cancel. This is a fixed number for climbers. If you measure something quite different, they did not all climb.
+
+## Derivation 3: a little tunnelling
+
+### Add up all energies
+
+For a hill with a round top, the chance at the energy $E$ is $P = \dfrac1{1+e^{2\pi(V-E)/\hbar\omega}}$. That is the formula of Chapter 162, but valid at the top as well. Weigh it with the heat, and divide by the result for a pure climber:
+
+$$Q = \frac1{k_BT}\int P(E)\,e^{(V-E)/k_BT}\,dE$$
+
+### Do the integral
+
+It is a standard one. With $u = \dfrac{\hbar\omega}{k_BT}$:
+
+$$Q = \frac{u/2}{\sin(u/2)}$$
+
+For a flat hill $u\to0$ and $Q = 1$. At $u = 2\pi$ it becomes infinite. That is exactly the temperature $T_c$ of Chapter 162, where the road changes.
+
+### Let the twins compete
+
+Deuterium has a smaller $\omega$ at the top, by $\sqrt2$. So its $Q$ is smaller, and the ratio grows beyond the climbers' limit.
+
+@viz kie165 Red: climbers only. Amber: with tunnelling near the top of a round hill. Make the hill sharper, and see the ratio rise and lean more on temperature.
+
+? But lipoxygenase has a ratio that hardly changes with temperature. Why? || There the atom does not go near the top at all. It goes straight through from the lowest state (Chapter 164). This formula is for the beginning of tunnelling. The enzyme is far beyond it.
+
+## Problems
+
+@problem warm In the cold
+What is the climbers' limit at 273 K? Use 386 cm⁻¹ and $\dfrac{hc}{k_B} = 1.4388$ cm K.
+@answer ratio | 7.65 | 0.05 |
+@verify exp(386*1.4388/273)
+@hint
+$e^{555.4/273}$.
+@solution
+$e^{2.034} = 7.65$.
+@plain
+In the cold the small difference counts more. Climbers always show this trend.
+
+@problem warm The third twin
+The C–T bond vibrates with 1,801 cm⁻¹. What is the limit of $\dfrac{k_H}{k_T}$ at 298 K?
+@answer ratio | 14.2 | 0.1 |
+@verify exp((2900-1801)/2*1.4388/298)
+@hint
+$\tfrac12(2900-1801) = 549.5$ cm⁻¹.
+@solution
+$e^{2.653} = 14.2$.
+@plain
+Check the rule: $\ln14.2 = 2.65$ and $\ln(14.2/6.45) = 0.79$. The quotient is 3.36. With reduced masses the number is a bit above 3.26.
+
+@problem core Far beyond the limit
+A ratio of 80 at 298 K: how large a difference in the hills would climbers need, in kJ/mol? ($RT = 2.479$.)
+@answer difference | 10.9 | 0.1 | kJ/mol
+@verify 2.4777*log(80)
+@hint
+$RT\ln80$.
+@solution
+$2.479\times4.382 = 10.9$.
+@plain
+The bond offers only 4.6. No climber can explain the missing 6. This simple subtraction is the core of the proof.
+
+@problem core Tunnelling near the top: hydrogen
+The top has $\omega = 1000$ cm⁻¹, so $\dfrac u2 = 2.414$ at 298 K. What is $Q$?
+@answer $Q_H =$ | 3.63 | 0.03 |
+@verify 2.414/sin(2.414)
+@hint
+$\sin2.414 = 0.6650$ (in radians).
+@solution
+$2.414/0.6650 = 3.63$.
+@plain
+Hydrogen goes nearly four times faster than a climber. No measuring device would show you that directly. You need the twin.
+
+@problem core Tunnelling near the top: deuterium
+For deuterium $\dfrac u2 = \dfrac{2.414}{\sqrt2} = 1.707$. What is the full ratio $6.45\times\dfrac{Q_H}{Q_D}$?
+@answer ratio | 13.6 | 0.1 |
+@verify 6.45*(2.414/sin(2.414))/(1.70696/sin(1.70696))
+@hint
+$Q_D = 1.707/0.9907 = 1.723$.
+@solution
+$6.45\times\dfrac{3.63}{1.723} = 13.6$.
+@plain
+Deuterium tunnels too, only less. So a ratio of 6 does not prove that nothing tunnels. A ratio of 13 does show that something did.
+
+@problem core Two temperatures
+Somebody measures a ratio of 80 at 300 K and of 70 at 320 K. Extend the line of $\ln$(ratio) against $\dfrac1T$ to $\dfrac1T = 0$. Which ratio do you get? (Climbers give about 1.)
+@answer ratio | 9.4 | 0.1 |
+@verify 80*exp(-log(80/70)/(1/300-1/320)/300)
+@hint
+The slope is $\dfrac{\ln(80/70)}{1/300-1/320} = 641$ K.
+@solution
+$80\,e^{-641/300} = 80\times0.118 = 9.4$.
+@plain
+At endless heat the twins should be equal. They would not be here. So this straight line does not describe climbers.
+
+@problem stretch A trace of dirt
+A true ratio is 80. But your "pure" deuterium sample contains 2.0% of ordinary hydrogen. You measure the speed at the start. Which ratio do you find?
+@answer ratio | 31.0 | 0.2 |
+@verify 80/(0.98+0.02*80)
+@hint
+The speed of the sample is $0.98\times1+0.02\times80$.
+@solution
+$\dfrac{80}{2.58} = 31.0$.
+@plain
+Two per cent of dirt hide more than half of the effect. The larger the true ratio, the cleaner you must work. That is one reason why very large ratios are hard to measure.
+
+@sources R. P. Bell, The Tunnel Effect in Chemistry (Chapman and Hall, 1980). C. G. Swain et al., J. Am. Chem. Soc. 80, 5885 (1958). M. J. Knapp, K. Rickert and J. P. Klinman, J. Am. Chem. Soc. 124, 3865 (2002).

@@ -1,0 +1,140 @@
+# A slip in the copy
+
+The letters of DNA are held together by hydrogen atoms. If two of them change sides at the wrong moment, the letter looks like another one, and a copy may go wrong. Does tunnelling cause mutations in this way? In this workshop you separate three questions that are often mixed up: how *many* wrong letters there are, how *fast* they come and go, and how many are *read*.
+
+You need the Boltzmann factor (Chapter 156) and Chapter 162.
+
+## Derivation 1: coming and going
+
+### Write the traffic
+
+Let $p$ be the share of wrong letters. They arise with the rate $k_+$ and vanish with $k_-$:
+
+$$\dot p = k_+(1-p)-k_-\,p$$
+
+### Solve
+
+Starting from none:
+
+$$p(t) = p_\infty\left(1-e^{-(k_++k_-)t}\right),\qquad p_\infty = \frac{k_+}{k_++k_-}$$
+
+### Ask what fixes the end
+
+In balance, heat fixes the ratio: $\dfrac{k_+}{k_-} = e^{-\Delta E/k_BT}$. For $\Delta E = 0.30$ eV that is $1.3\times10^{-5}$.
+
+> A shop with a revolving door. How many people are inside depends on how attractive it is. How quickly the door turns is another matter.
+
+## Derivation 2: what tunnelling can change
+
+### Open a second road
+
+Tunnelling adds a road *through* the hill. The same road leads back. In a warm place the way there and the way back always keep the same ratio:
+
+$$\frac{k_+^\text{tun}}{k_-^\text{tun}} = e^{-\Delta E/k_BT}$$
+
+If that were not so, one could build an engine that runs on one temperature only, against the second law.
+
+### Conclude
+
+Tunnelling makes *both* faster by the same factor. The number of wrong letters stays the same. Only the coming and going is quicker, and each single wrong letter lives *shorter*.
+
+@viz tauto171 The share of wrong letters after a sudden start. Red: over the hill only. Amber: with tunnelling. The amber curve is there sooner, and ends at the same height.
+
+## Derivation 3: who gets read?
+
+### Pull the strands apart
+
+A wrong letter counts only if the strands separate while it is wrong. Separation happens at the rate $k_s$, and turning back at $k_-$. The share that is caught in the wrong form:
+
+$$c = \frac{k_s}{k_s+k_-}$$
+
+### Put it together
+
+$$\text{errors} = p_\infty\times c\times(\text{what proofreading and repair let pass})$$
+
+### See the irony
+
+If tunnelling makes $k_-$ larger, $c$ becomes *smaller*. In this simple picture tunnelling even protects. More careful models differ in the details, since the hill changes while the strands separate. So the answer is still open.
+
+? But wrong letters were seen in experiments? || Yes. In 2015 it was shown that wrongly paired letters take on the look of a right pair for short moments. This proves that such forms exist and how frequent they are. It does not prove that tunnelling was needed for them.
+
+## Problems
+
+@problem warm A bit higher
+The wrong form lies 0.35 eV higher, and $k_BT = 0.02671$ eV. What is its share, in units of $10^{-6}$?
+@answer share | 2.04 | 0.03 | ×10⁻⁶
+@verify exp(-0.35/0.02671)*1e6
+@hint
+$e^{-13.10}$.
+@solution
+$2.04\times10^{-6}$.
+@plain
+Just 0.05 eV more, and six times fewer. Calculations of these energies are hardly more exact than that. So the predicted share is uncertain by a factor of ten.
+
+@problem warm How long does a wrong letter live?
+The hill on the way back is 0.30 eV high, and $\dfrac{k_BT}h = 6.46\times10^{12}$ per second. How long does the wrong form live, over the hill only, in ns?
+@answer life | 11.7 | 0.2 | ns
+@verify 1e9/(6.46e12*exp(-0.3/0.02671))
+@hint
+$k_- = 6.46\times10^{12}\times1.32\times10^{-5}$.
+@solution
+$k_- = 8.55\times10^7$ per second, so $11.7$ ns.
+@plain
+If tunnelling is a hundred times faster, it lives for a tenth of a nanosecond.
+
+@problem core Caught in the act
+The strands separate at a rate of $1.0\times10^6$ per second. What share of the wrong letters is caught, with $k_- = 8.55\times10^7$? Give percent.
+@answer share | 1.16 | 0.01 | %
+@verify 100/(1+85.5)
+@hint
+$\dfrac1{1+85.5}$.
+@solution
+$1.16\%$.
+@plain
+With tunnelling a hundred times faster, only 0.01% would be caught. The quicker the door turns, the fewer people get stuck in it.
+
+@problem core From the share to the energy
+A wrong form was found with the share $1.0\times10^{-5}$. How much higher does it lie, in eV?
+@answer $\Delta E =$ | 0.308 | 0.002 | eV
+@verify 0.02671*log(1e5)
+@hint
+$k_BT\ln10^5$.
+@solution
+$0.02671\times11.51 = 0.308$ eV.
+@plain
+So an experiment on *shares* weighs energies. It says nothing on the road that was taken.
+
+@problem core The guardians
+The copying machine takes a wrong letter in 1 of $10^5$ cases. Proofreading lets 1 in 100 of these pass, and repair 1 in 1,000. The DNA of a human cell has $6.4\times10^9$ letter pairs. How many errors remain per copy?
+@answer errors | 0.64 | 0.01 |
+@verify 6.4e9*1e-5*1e-2*1e-3
+@hint
+$10^{-5}\times10^{-2}\times10^{-3} = 10^{-10}$.
+@solution
+$6.4\times10^9\times10^{-10} = 0.64$.
+@plain
+One slip in ten billion letters. A typist as good as this could copy the Bible some three thousand times and make a single mistake.
+
+@problem core How fast is balance?
+$k_- = 8.55\times10^7$ per second, and $k_+$ is far smaller. After which time has the share of wrong letters reached 90% of its final value, in ns?
+@answer time | 26.9 | 0.2 | ns
+@verify log(10)/8.55e7*1e9
+@hint
+$1-e^{-k_-t} = 0.90$.
+@solution
+$t = \dfrac{\ln10}{8.55\times10^7} = 26.9$ ns.
+@plain
+Copying one letter takes a cell a millisecond or longer. So with or without tunnelling, balance is always reached long before. For the *number* of wrong letters, tunnelling does not matter at all.
+
+@problem stretch All together
+Take $p_\infty = 1.32\times10^{-5}$, caught 1.16%, and proofreading and repair as above ($10^{-5}$ together). How many errors of this kind come per copy of $6.4\times10^9$ pairs? Give the answer in units of $10^{-3}$.
+@answer errors | 9.8 | 0.1 | ×10⁻³
+@verify 6.4e9*1.32e-5*0.0116*1e-5*1000
+@hint
+$1.32\times10^{-5}\times0.0116 = 1.53\times10^{-7}$.
+@solution
+The product of all is $9.8\times10^{-3}$.
+@plain
+One in a hundred copies, against 0.64 from all causes. With these guessed numbers tunnelling and tautomers would be a side issue. With others it could be more. That is what "not known" means here.
+
+@sources P.-O. Löwdin, Rev. Mod. Phys. 35, 724 (1963). I. J. Kimsey et al., Nature 519, 315 (2015). L. Slocombe, M. Sacchi and J. Al-Khalili, Commun. Phys. 5, 109 (2022). T. A. Kunkel, J. Biol. Chem. 279, 16895 (2004), for proofreading and repair.

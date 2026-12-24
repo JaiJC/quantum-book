@@ -1,0 +1,156 @@
+# How fast can an enzyme be?
+
+Without help, one reaction in your cells would take 78 million years. An enzyme does it in milliseconds. In this workshop you derive the three laws that govern such speeds: how an enzyme gets busy, how a molecule climbs a hill, and how quickly two molecules can find each other at all.
+
+You need the Boltzmann factor (Chapter 156) and simple calculus.
+
+## Derivation 1: a busy enzyme
+
+### Write down the traffic
+
+An enzyme E catches a molecule S and forms the pair ES. The pair can fall apart again, or make the product:
+
+- catching: $k_1[\text E][\text S]$
+- falling apart: $k_{-1}[\text{ES}]$
+- product: $k_\text{cat}[\text{ES}]$
+
+### Let the pairs stay constant
+
+Very soon as many pairs form as disappear:
+
+$$k_1[\text E][\text S] = (k_{-1}+k_\text{cat})[\text{ES}]$$
+
+### Solve for the busy share
+
+Call $K_m = \dfrac{k_{-1}+k_\text{cat}}{k_1}$. Then $[\text E] = K_m\dfrac{[\text{ES}]}{[\text S]}$. All enzymes together are $[\text E]+[\text{ES}]$. So
+
+$$\frac{[\text{ES}]}{[\text E]_0} = \frac{[\text S]}{K_m+[\text S]}$$
+
+The speed is $k_\text{cat}$ times the number of busy ones. At $[\text S] = K_m$ exactly half are busy.
+
+@viz mm157 Amber: the speed for a given amount of S. Add a molecule that blocks the enzyme (faint: without it) and see that enough S wins again.
+
+> A bakery with ten counters. Two customers are served at once. Of two hundred, most wait, and the bakers cannot go faster.
+
+## Derivation 2: over the hill
+
+### Stand on the top
+
+Follow one atom along its path $x$. At the top of the energy hill it can move with any momentum $p$. The number of states in a small piece is $\dfrac{dx\,dp}h$, and each is occupied with the chance $e^{-E/k_BT}$.
+
+### Count who crosses
+
+In one second all that are within $\dfrac pm$ of the top cross it. So the rate is
+
+$$k = \int_0^\infty\frac pm\,e^{-(E^\ddagger+p^2/2m)/k_BT}\,\frac{dp}h$$
+
+### Do the integral
+
+$\displaystyle\int_0^\infty\frac pm\,e^{-p^2/2mk_BT}dp = k_BT$. The mass has dropped out!
+
+$$k = \frac{k_BT}h\,e^{-E^\ddagger/k_BT}$$
+
+(One divides by the states at the bottom. That turns the energy $E^\ddagger$ into the free energy $\Delta G^\ddagger$.) The factor in front is $6.2\times10^{12}$ per second at room temperature, for every reaction.
+
+### Notice what was left out
+
+The atom was a small ball that must go *over* the top. A light atom can also go *through*. That is the subject of Chapters 163 to 165.
+
+## Derivation 3: nobody is faster than chance meetings
+
+### Swallow everything that touches
+
+A ball of radius $R$ swallows each molecule that arrives. Far away the concentration is $c$, at the surface it is 0.
+
+### Balance the stream
+
+The same number $J$ must pass through every sphere around it: $J = 4\pi r^2D\,\dfrac{dc}{dr}$. This is solved by
+
+$$c(r) = c\left(1-\frac Rr\right),\qquad J = 4\pi DR\,c$$
+
+### Read it
+
+The stream grows with $R$ and not with the area $R^2$. For small molecules in water it means some $10^9$ to $10^{10}$ meetings per second and per mol/L. The active place covers only a part of the enzyme, so the real limit is lower, about $10^8$ to $10^9$.
+
+? Can an enzyme make a reaction go that is uphill? || No. It lowers the hill for both directions alike. Where the valleys lie does not change. To drive something uphill, a cell couples it to another reaction that goes downhill, such as splitting ATP.
+
+## Problems
+
+@problem warm Two servings
+The concentration is $[\text S] = 2K_m$. What share of the enzymes is busy?
+@answer share | 0.667 | 0.004 |
+@verify 2/3
+@hint
+$\dfrac{[\text S]}{K_m+[\text S]}$.
+@solution
+$\tfrac23$.
+@plain
+Double the amount again, and you reach only 80%. The last bit of speed is expensive.
+
+@problem warm Nearly full
+How many times $K_m$ do you need for 90% of the full speed?
+@answer $[\text S]/K_m =$ | 9 | 0.05 |
+@verify 0.9/0.1
+@hint
+Solve $\dfrac x{1+x} = 0.9$.
+@solution
+$x = 9$.
+@plain
+From 10% to 90% takes a factor of 81 in concentration. A single enzyme is a slow switch. Cells that need a sharp one let several places work together (Chapter 175).
+
+@problem core Seventeen powers of ten
+An enzyme makes a reaction $10^{17}$ times faster at 298 K ($RT = 2.479$ kJ/mol). By how much must it have lowered the hill, in kJ/mol?
+@answer $\Delta\Delta G^\ddagger =$ | 97.0 | 0.4 | kJ/mol
+@verify 2.479*17*log(10)
+@hint
+$RT\ln10^{17}$.
+@solution
+$2.479\times39.14 = 97.0$.
+@plain
+That is the worth of some five to ten good hydrogen bonds, all at the right place and the right moment. No miracle, but great precision.
+
+@problem core A very patient molecule
+Without the enzyme the half-life is 78 million years. What is the rate, in units of $10^{-16}$ per second? One year has $3.156\times10^7$ s.
+@answer rate | 2.82 | 0.02 | ×10⁻¹⁶ /s
+@verify log(2)/(78e6*3.156e7)*1e16
+@hint
+$k = \dfrac{\ln2}{t_{1/2}}$.
+@solution
+$\dfrac{0.6931}{2.462\times10^{15}} = 2.82\times10^{-16}$.
+@plain
+No one waited that long. It was measured in hot water, where it is faster, and then calculated back.
+
+@problem core The height of that hill
+What free energy $\Delta G^\ddagger$ belongs to this rate at 298 K, in kJ/mol? Use $\dfrac{k_BT}h = 6.21\times10^{12}$.
+@answer $\Delta G^\ddagger =$ | 161.8 | 0.6 | kJ/mol
+@verify 2.479*log(6.21e12/2.816e-16)
+@hint
+$RT\ln\dfrac{6.21\times10^{12}}{2.82\times10^{-16}}$.
+@solution
+$2.479\times65.26 = 161.8$.
+@plain
+With the enzyme about 65 are left. That is a hill which is crossed some tens of times per second.
+
+@problem core Ten degrees more
+A hill is 50 kJ/mol high ($R = 8.314$ J/(mol K)). By which factor does the rate grow from 298 K to 308 K, counting only $e^{-E/RT}$?
+@answer factor | 1.93 | 0.01 |
+@verify exp(50000/8.314*(1/298-1/308))
+@hint
+$\dfrac1{298}-\dfrac1{308} = 1.0895\times10^{-4}$ per kelvin.
+@solution
+$e^{0.655} = 1.93$.
+@plain
+The old rule "ten degrees double the speed" is nothing but this formula for a middling hill. If a rate hardly cares about warmth, there is something else going on.
+
+@problem stretch How fast can they meet?
+Take $D = 1.0\times10^{-9}$ m²/s and $R = 1.0$ nm. What is $4\pi DR$ in litres per mol and second, in units of $10^9$? ($N_A = 6.022\times10^{23}$ and 1 m³ = 1000 L.)
+@answer rate | 7.57 | 0.05 | ×10⁹
+@verify 4*PI*1e-9*1e-9*6.022e23*1000/1e9
+@hint
+$4\pi DR = 1.257\times10^{-17}$ m³/s for one enzyme.
+@solution
+Times $6.022\times10^{23}$ enzymes per mol and 1000 litres per m³: $7.57\times10^9$.
+@plain
+Some enzymes reach a tenth of this. They are as good as perfect: whatever comes in is turned over. Evolution cannot improve them, only the traffic around them.
+
+@sources L. Michaelis and M. L. Menten, Biochem. Z. 49, 333 (1913). H. Eyring, J. Chem. Phys. 3, 107 (1935). M. von Smoluchowski, Z. Phys. Chem. 92, 129 (1917). A. Radzicka and R. Wolfenden, Science 267, 90 (1995). A. Fersht, Structure and Mechanism in Protein Science (Freeman, 1999).

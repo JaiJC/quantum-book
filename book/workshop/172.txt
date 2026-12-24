@@ -1,0 +1,155 @@
+# Seeing by counting
+
+How dim may a light be before you see nothing? In 1942 three people found the answer without a photon counter. They used their own eyes and a law of chance. In this workshop you repeat their argument, and learn why your brain does not report every single photon to you.
+
+You need chance (Chapter 10).
+
+## Derivation 1: photons arrive like raindrops
+
+### Divide the flash
+
+Cut the flash into very many short pieces. Each brings a photon with a tiny chance. On average there are $a$ in total.
+
+### Ask for none
+
+$$P(0) = \left(1-\frac an\right)^n\to e^{-a}$$
+
+### Ask for more
+
+Choosing which $j$ of the pieces brought one gives
+
+$$P(j) = \frac{a^j}{j!}\,e^{-a}$$
+
+This is Poisson's law. The scatter is $\sqrt a$. A flash of "five photons" often has three or seven.
+
+> Rain on a paving stone. You can say how many drops fall in a minute on average, but never how many in the next one.
+
+## Derivation 2: the eye's threshold in the shape of a curve
+
+### Assume a rule
+
+You see the flash if at least $K$ photons were caught:
+
+$$P_\text{see} = 1-\sum_{j=0}^{K-1}\frac{a^j}{j!}\,e^{-a}$$
+
+### Look at the shape
+
+You do not know what share of the light is really caught. So you do not know $a$, only that $a = q\times$ brightness. On a logarithmic scale an unknown factor $q$ only *shifts* the curve. The *steepness* depends on $K$ alone.
+
+### Read off K
+
+Hecht, Shlaer and Pirenne compared shapes and found $K$ between 5 and 7. These photons fell on some 500 rods. So hardly any rod got two, and a single photon must be enough for one rod.
+
+@viz rain172 The bars show how many photons are caught in flashes of the same brightness. Amber: seen. Grey: missed. Even a bright flash is missed sometimes, by pure chance.
+
+## Derivation 3: why not report each photon?
+
+### Listen in the dark
+
+Now and then a rod fires without light, because heat broke a molecule of its pigment. That happens once in a few minutes per rod. For 500 rods and a tenth of a second there are some 0.3 false events.
+
+### Choose the bar
+
+- Bar at 1: you would "see" lights every second.
+- Bar at 6: hardly ever a false alarm, but weak lights are missed.
+
+There is no perfect bar. It is the same choice as with the 5σ of Chapter 88.
+
+## Derivation 4: testing one photon
+
+### Force a choice
+
+Two time windows, one photon in one of them. If you notice the photon with the chance $q$, you are right. Otherwise you guess:
+
+$$p = q+\tfrac12(1-q) = \tfrac12+\tfrac q2$$
+
+### Find the scatter
+
+In $N$ trials the share of right answers scatters by $\sqrt{\dfrac{0.25}N}$. So the distance from chance, in scatters, is
+
+$$z = (p-\tfrac12)\sqrt{4N}$$
+
+A tiny effect needs very many trials.
+
+? So can a human see one photon? || A single rod can catch one, and that is certain. That a *person* can notice it was reported in 2016 with a small effect. Other researchers have doubted the statistics, and we know of no independent repeat. So "perhaps, a little" is the honest answer.
+
+## Problems
+
+@problem warm Nothing at all
+A flash leads to 3.0 caught photons on average. How often is none caught?
+@answer chance | 0.0498 | 0.0005 |
+@verify exp(-3)
+@hint
+$e^{-a}$.
+@solution
+$e^{-3} = 0.0498$.
+@plain
+In one of twenty flashes the eye gets nothing. No training can help against that.
+
+@problem warm How little energy
+How much energy do 100 photons of 510 nm have, in units of $10^{-17}$ J?
+@answer energy | 3.90 | 0.03 | ×10⁻¹⁷ J
+@verify 100*h*c/510e-9*1e17
+@hint
+One photon: $\dfrac{hc}\lambda = 3.90\times10^{-19}$ J.
+@solution
+$100\times3.90\times10^{-19} = 3.90\times10^{-17}$ J.
+@plain
+Flashes of about this size at the front of the eye were just visible in 1942. A flea that jumps uses billions of times more.
+
+@problem core Two are enough
+Suppose $K = 2$ and $a = 2.0$. How often is the flash seen?
+@answer chance | 0.594 | 0.003 |
+@verify 1-3*exp(-2)
+@hint
+$1-P(0)-P(1)$.
+@solution
+$1-0.1353-0.2707 = 0.594$.
+@plain
+Even with a perfect eye it is not 0 or 1. The "soft" edge of seeing is not a weakness of the brain. It is the grain of the light.
+
+@problem core Six are enough
+Now $K = 6$ and $a = 6.0$. The chances for 0 to 5 add up to 0.4457. How often is it seen, in percent?
+@answer chance | 55.4 | 0.2 | %
+@verify 100*(1-exp(-6)*(1+6+18+36+54+64.8))
+@hint
+$1-0.4457$.
+@solution
+$55.4\%$.
+@plain
+Double the brightness and it is 98%. For $K = 1$ the step from half to nearly all takes a factor of about six in brightness. That is how the shape betrays $K$.
+
+@problem core False alarms
+500 rods, each with a false event every 160 s, and a window of 0.10 s. How many false events are there on average?
+@answer events | 0.3125 | 0.002 |
+@verify 500*0.1/160
+@hint
+$500\times\dfrac{0.10}{160}$.
+@solution
+$0.3125$.
+@plain
+With a bar at one, you would see a phantom three times per second. The world would sparkle in the dark.
+
+@problem core A better bar
+With these 0.3125 false events, how often would a bar at *two* be passed in one window, in percent?
+@answer chance | 3.97 | 0.04 | %
+@verify 100*(1-exp(-0.3125)*1.3125)
+@hint
+$1-e^{-0.3125}(1+0.3125)$.
+@solution
+$1-0.7316\times1.3125 = 0.0397$.
+@plain
+Still one phantom every two or three seconds. With a bar at six it is about one in a million windows.
+
+@problem stretch How many trials?
+People are right in 51.6% of all trials. How many trials do you need until this lies three scatters above chance?
+@answer trials | 8789 | 50 |
+@verify (3/0.016)**2/4
+@hint
+$z = 0.016\sqrt{4N} = 3$.
+@solution
+$N = \tfrac14\left(\dfrac3{0.016}\right)^2 = 8789$.
+@plain
+And $q = 2\times0.016 = 3.2\%$: one photon in thirty would be noticed. Such small effects are lost in small studies, or found where there are none.
+
+@sources S. Hecht, S. Shlaer and M. H. Pirenne, J. Gen. Physiol. 25, 819 (1942). D. A. Baylor, B. J. Nunn and J. L. Schnapf, J. Physiol. 357, 575 (1984), for the false events. F. Rieke and D. A. Baylor, Rev. Mod. Phys. 70, 1027 (1998). J. N. Tinsley et al., Nat. Commun. 7, 12172 (2016), and an objection in arXiv:1707.09341.

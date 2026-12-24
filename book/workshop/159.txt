@@ -1,0 +1,156 @@
+# A molecule told by its density
+
+A wavefunction for benzene needs 126 coordinates. The density of its electrons needs three. Can the small thing know everything that the big one knows? Yes, and the proof fits on half a page. In this workshop you do the proof, build a first formula for the energy, and find the flaw that all cheap formulas share.
+
+You need the variational principle (Chapter 46) and the counting of standing waves (Chapter 22).
+
+## Derivation 1: the density knows everything
+
+### Suppose the opposite
+
+Two different molecules, with the potentials $v$ and $v'$, have the *same* density $n$. Their ground states are $\psi$ and $\psi'$, and their energies $E$ and $E'$.
+
+### Use the wrong state
+
+In the first molecule, $\psi'$ is not the best state. So its energy there is too high. It differs from $E'$ only by the potential:
+
+$$E<E'+\int(v-v')\,n\,d^3r$$
+
+### Swap the roles
+
+$$E'<E+\int(v'-v)\,n\,d^3r$$
+
+### Add the two lines
+
+The integrals cancel, since $n$ is the same:
+
+$$E+E'<E+E'$$
+
+Impossible. So two different molecules never have the same density, and the density fixes everything. (This is for molecules with a single lowest state. The idea can be extended to the others.)
+
+> From a shadow you cannot usually tell what threw it. But here every object has a shadow of its own.
+
+## Derivation 2: a first formula
+
+### Fill the box
+
+Electrons in a box fill all standing waves up to a wave number $k_F$, two in each. Counting gives
+
+$$n = \frac{k_F^3}{3\pi^2}$$
+
+### Average the energy
+
+Each has $\tfrac12k^2$ (in atomic units), and the average over a ball is $\tfrac35$ of the largest. Per volume:
+
+$$t = \tfrac3{10}(3\pi^2)^{2/3}\,n^{5/3}$$
+
+### Use it everywhere
+
+Pretend that every small piece of a molecule is such a box. Then the motion energy is the integral of $n^{5/3}$. It is a rough guess, but it needs only the density. Modern formulas are its great-grandchildren.
+
+## Derivation 3: the flaw
+
+### Share one electron between two far places
+
+One electron, two equal nuclei that are far apart. Place the share $q$ at the left and $1-q$ at the right. Both nuclei are alike, so the true energy does not depend on $q$ at all.
+
+### Let the formula bend
+
+Cheap formulas do not give a straight line between 0 and 1 electron. They sag, with a curvature $C$. For a share $q$ the sag is $\tfrac12Cq(1-q)$.
+
+### Add both places
+
+$$E(q) = E_\text{true}-C\,q(1-q)$$
+
+The formula *invents* a gain of $\tfrac C4$ for the electron that is cut in half.
+
+@viz bend159 The dashed line: the truth. Amber: a formula with the curvature C. The electron falls into the middle although nothing pulls it there. Negative C is the opposite mistake.
+
+> A shop that gives a discount for half a loaf twice. Soon nobody buys a whole one.
+
+### Find the root of it
+
+A single electron does not repel itself. But the formula sees only a cloud, and one part of a cloud repels the other. If the correction for this is not perfect, spreading out looks attractive.
+
+? Why does everyone use it, if it is flawed? || Because it is cheap and usually good enough. For ordinary molecules the errors mostly cancel between "before" and "after". Trouble comes where charge is shared: broken bonds, transition states and groups of metal atoms.
+
+## Problems
+
+@problem warm How many coordinates?
+Carbon dioxide has 22 electrons. On how many coordinates does its wavefunction depend (without spin)?
+@answer coordinates | 66 | 0.2 |
+@verify 3*22
+@hint
+Three for each electron.
+@solution
+$3\times22 = 66$.
+@plain
+The density still needs three. So it does not grow with the molecule.
+
+@problem warm The invented gain
+A formula has the curvature $C = 4.0$ eV. How large is the gain that it invents for an electron cut in half between two far places, in eV?
+@answer gain | 1.0 | 0.01 | eV
+@verify 4*0.25
+@hint
+$Cq(1-q)$ with $q = \tfrac12$.
+@solution
+$4.0\times\tfrac14 = 1.0$ eV.
+@plain
+That is 23 kcal/mol, as much as many a reaction gives. No small slip.
+
+@problem core Copper's electrons
+Copper has $8.5\times10^{28}$ free electrons per cubic metre. What is $k_F$, in units of $10^{10}$ per metre?
+@answer $k_F =$ | 1.36 | 0.01 | ×10¹⁰ /m
+@verify (3*PI*PI*8.5e28)**(1/3)/1e10
+@hint
+$k_F = (3\pi^2n)^{1/3}$.
+@solution
+$(2.517\times10^{30})^{1/3} = 1.36\times10^{10}$.
+@plain
+Its wavelength is 0.46 nm, not quite twice the distance between neighbouring atoms. The formula of the uniform box works best for such metals.
+
+@problem core Squeeze it
+You double the density of the electrons. By which factor does the motion energy *per electron* grow in this formula?
+@answer factor | 1.587 | 0.005 |
+@verify 2**(2/3)
+@hint
+Per volume it goes like $n^{5/3}$, so per electron like $n^{2/3}$.
+@solution
+$2^{2/3} = 1.587$.
+@plain
+This push against squeezing holds up metals. It even holds up burnt-out stars.
+
+@problem core A cloud that repels itself
+For the hydrogen atom the cloud repels itself with $\tfrac5{16}$ hartree. How much is that in eV? (1 hartree = 27.211 eV.)
+@answer energy | 8.50 | 0.03 | eV
+@verify 5/16*27.2114
+@hint
+$0.3125\times27.211$.
+@solution
+$8.50$ eV.
+@plain
+In truth it is zero. So the correction term must take away exactly 8.50 eV. Being 5% wrong there costs 0.4 eV.
+
+@problem core A table for the wavefunction
+You store a wavefunction of 10 electrons with only 10 points per coordinate. How many numbers is that, as a power of ten?
+@answer power of ten | 30 | 0.1 |
+@verify 3*10
+@hint
+$10$ points for each of 30 coordinates.
+@solution
+$10^{30}$.
+@plain
+The density needs $10^3$. The price for this gain is that nobody knows the exact formula.
+
+@problem stretch Test the first formula on hydrogen
+The density of the hydrogen atom is $n = \dfrac{e^{-2r}}\pi$. The formula gives $\tfrac3{10}(3\pi^2)^{2/3}\times0.1007 = 0.289$ hartree. The truth is 0.5. But the formula assumed two electrons per wave. With only one spin it must be multiplied by $2^{2/3}$. What does it give now?
+@answer energy | 0.459 | 0.003 | hartree
+@verify 0.3*(3*PI*PI)**(2/3)*0.216*PI**(-2/3)*2**(2/3)
+@hint
+$0.2891\times1.5874$.
+@solution
+$0.459$, only 8% too low.
+@plain
+A formula made for endless metal boxes gets the smallest atom right to 8%. That is why people believed in this road, and it is also why they kept working on it.
+
+@sources P. Hohenberg and W. Kohn, Phys. Rev. 136, B864 (1964). W. Kohn and L. J. Sham, Phys. Rev. 140, A1133 (1965). J. P. Perdew et al., Phys. Rev. Lett. 49, 1691 (1982). A. J. Cohen, P. Mori-Sánchez and W. Yang, Science 321, 792 (2008).

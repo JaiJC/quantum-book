@@ -1,0 +1,147 @@
+# Passing the light along
+
+A leaf catches a photon with one pigment and uses it at another, many pigments away. Hardly anything is lost on the way. In this workshop you find out how two pigments share an excitation, why the hop between them falls with the sixth power of the distance, and why it works so well.
+
+You need 2 × 2 matrices and the golden rule (Chapter 45).
+
+## Derivation 1: sharing
+
+### Write the matrix
+
+Two pigments with the energies $\pm\tfrac\Delta2$ around their mean, and the link $J$:
+
+$$\begin{pmatrix}\Delta/2&J\\J&-\Delta/2\end{pmatrix}$$
+
+### Find the levels
+
+$$E_\pm = \pm\tfrac12\sqrt{\Delta^2+4J^2}$$
+
+### Find the shares
+
+Turn the axes by an angle $\theta$ with $\tan2\theta = \dfrac{2J}\Delta$. In the lower state the shares are $\cos^2\theta$ and $\sin^2\theta$.
+
+- $J\ll\Delta$: each keeps its own.
+- $J\gg\Delta$: half and half.
+
+### See how they shine
+
+The two dipoles add up like arrows. For equal parallel dipoles, the state "in step" absorbs with $1+\sin2\theta$ times the strength of one pigment, the other with $1-\sin2\theta$.
+
+@viz share166 The levels of two pigments. The bars show how the excitation is shared. The thickness of the amber lines shows how strongly each level absorbs light (parallel dipoles, J positive).
+
+> Two bells hang on one beam. Ring one, and the other sings too. You no longer hear two notes of two bells, but two notes of the pair.
+
+## Derivation 2: the sixth power
+
+### Look at the link
+
+Two dipoles at the distance $R$ feel each other like two small magnets:
+
+$$J\propto\frac{\mu_1\mu_2}{R^3}$$
+
+### Use the golden rule
+
+If the link is weak and the surroundings noisy, the excitation hops at the rate $\propto J^2$. So
+
+$$k\propto\frac1{R^6}$$
+
+### Compare with the lifetime
+
+Let $R_0$ be the distance at which hopping is as fast as fading ($1/\tau$). Then $k = \dfrac1\tau\left(\dfrac{R_0}R\right)^6$, and the share that hops is
+
+$$E = \frac k{k+1/\tau} = \frac1{1+(R/R_0)^6}$$
+
+## Derivation 3: why nearly all arrive
+
+### Let two exits compete
+
+The excitation is lost at the rate $\dfrac1{\tau_\text{loss}}$ and caught at the rate $\dfrac1{\tau_\text{catch}}$. The share that is caught:
+
+$$\eta = \frac1{1+\tau_\text{catch}/\tau_\text{loss}}$$
+
+### Put in the clocks
+
+An undisturbed excitation in an antenna lives for a few nanoseconds. It is caught after some ten to a few hundred picoseconds. So $\eta$ is well above 90%. Nothing else is needed: only hops that are much faster than fading.
+
+? Is the leaf then a perfect machine? || Only in this first step, and only in weak light. Of all the energy that falls on a field, plants store one or a few per cent. Most is lost later, or was never the right colour.
+
+## Problems
+
+@problem warm Two levels
+$J = 100$ cm⁻¹ and $\Delta = 200$ cm⁻¹. How far apart are the two levels, in cm⁻¹?
+@answer splitting | 283 | 1 | cm⁻¹
+@verify sqrt(200**2+4*100**2)
+@hint
+$\sqrt{\Delta^2+4J^2}$.
+@solution
+$\sqrt{80{,}000} = 283$.
+@plain
+Even two pigments of the same colour ($\Delta = 0$) would show two lines, 200 cm⁻¹ apart.
+
+@problem warm Half the distance
+What share hops at $R = \tfrac12R_0$?
+@answer $E =$ | 0.985 | 0.001 |
+@verify 1/(1+1/64)
+@hint
+$\left(\tfrac12\right)^6 = \tfrac1{64}$.
+@solution
+$\dfrac1{1+1/64} = 0.985$.
+@plain
+Between half and double the distance it falls from 98.5% to 1.5%. A better ruler for such small things is hard to find.
+
+@problem core How strong is the link?
+Two chlorophylls have $\mu^2 = 40$ debye² and lie side by side at 1.0 nm. One debye² per nm³ is 5.034 cm⁻¹. What is $J$ in cm⁻¹?
+@answer $J =$ | 201 | 1 | cm⁻¹
+@verify 40*5.034
+@hint
+Multiply. For side by side the factor is 1.
+@solution
+$40\times5.034 = 201$.
+@plain
+That is as much as heat gives at room temperature ($k_BT = 207$ cm⁻¹). Sharing and shaking are equally strong here. This is what makes such systems hard to calculate.
+
+@problem core Who has it?
+In the first problem $\dfrac{2J}\Delta = 1$. What is the smaller share, $\sin^2\theta$?
+@answer share | 0.146 | 0.001 |
+@verify sin(PI/8)**2
+@hint
+$2\theta = 45°$.
+@solution
+$\sin^2 22.5° = 0.146$.
+@plain
+A pair with such different members still shares 15 to 85. The word "hop" is no longer quite right for it.
+
+@problem core The ruler
+In a protein, 30% of the energy hops from one dye to the other. For the pair $R_0 = 5.4$ nm. How far apart are they, in nm?
+@answer $R =$ | 6.22 | 0.03 | nm
+@verify 5.4*(0.7/0.3)**(1/6)
+@hint
+$\left(\dfrac R{R_0}\right)^6 = \dfrac{0.7}{0.3}$.
+@solution
+$5.4\times2.333^{1/6} = 5.4\times1.152 = 6.22$.
+@plain
+If you had measured 32% instead, the answer would change by only 0.1 nm. The sixth power forgives errors of measuring.
+
+@problem core The harvest
+An excitation fades after 4.0 ns and is caught after 200 ps. What share is caught?
+@answer share | 0.952 | 0.002 |
+@verify 1/(1+0.2/4)
+@hint
+$\tau_\text{catch}/\tau_\text{loss} = 0.050$.
+@solution
+$1/1.05 = 0.952$.
+@plain
+To halve the loss, the leaf would have to double the speed. It is already so good that more speed gains almost nothing. Remember this for the next chapter.
+
+@problem stretch A brighter pair
+In the pair of the first problem, how many times more strongly does the state "in step" absorb than one pigment alone?
+@answer factor | 1.707 | 0.005 |
+@verify 1+sin(PI/4)
+@hint
+$1+\sin2\theta$.
+@solution
+$1+\sin45° = 1.707$.
+@plain
+The other state keeps 0.293. The sum is always 2: light cannot be won, only gathered in fewer lines. In a ring of 18 pigments nearly all of it goes into two of the many states.
+
+@sources T. Förster, Ann. Phys. 437, 55 (1948). H. van Amerongen, L. Valkunas and R. van Grondelle, Photosynthetic Excitons (World Scientific, 2000). R. E. Blankenship, Molecular Mechanisms of Photosynthesis, 2nd ed. (Wiley, 2014).
