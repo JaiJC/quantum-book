@@ -176,4 +176,4 @@ Divide by $h$: about 1050 MHz.
 @plain
 The measured splitting is 1058 MHz. A cutoff at $mc^2$ and one subtraction gave the right answer to about one percent. It showed that the infinities could be handled.
 
-@sources H. A. Bethe, Phys. Rev. 72, 339 (1947). W. E. Lamb and R. C. Retherford, Phys. Rev. 72, 241 (1947). M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 16.
+@sources H. A. Bethe, Phys. Rev. 72, 339 (1947). W. E. Lamb and R. C. Retherford, Phys. Rev. 72, 241 (1947). M. D. Schwartz, Quantum Field Theory and the Standard Model, Part III (Renormalization).

@@ -300,7 +300,7 @@
       read: function (v) { return this.N[v.n] + ": T₁·T₂ = " + this.F[v.n] + (this.T[v.n] < 0 ? " · attracts" : " · repels"); } },
     /* 79 */
     regge: { s: [["s", "string tension σ", 0.1, 0.3, 0.005, 0.13, 3, "GeV²"]],
-      P: [["ρ", 0.775, 1], ["a₂", 1.318, 2], ["ρ₃", 1.689, 3], ["a₄", 1.967, 4]],
+      P: [["ρ", 0.775, 1], ["a₂", 1.319, 2], ["ρ₃", 1.686, 3], ["a₄", 1.967, 4]],
       draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 5], [0, 5], { xl: "mass² (GeV²)", yl: "spin", xt: [0, 1, 2, 3, 4], yt: [1, 2, 3, 4] }), a = 1 / (2 * PI * v.s); k.plot(ax, function (x) { var y = 1 + a * (x - 0.6006); return y > 5 || y < 0 ? NaN : y; }, [0, 5], A, 2.5, 300); this.P.forEach(function (p) { k.circle(ax.X(p[1] * p[1]), ax.Y(p[2]), 6, RED); k.text(p[0], ax.X(p[1] * p[1]) + 12, ax.Y(p[2]) + 14, { size: 14, align: "left" }); }); },
       read: function (v) { return "each unit of spin adds " + f(2 * PI * v.s) + " GeV² · " + f(v.s / 0.197327) + " GeV per fm"; } },
     /* 80 */

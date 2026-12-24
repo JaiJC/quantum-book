@@ -93,7 +93,7 @@ Add the same step again.
 @solution
 $1530+(1530-1385) = 1675$ MeV.
 @plain
-It was found in 1964 at 1,672 MeV. A missing corner in a triangle turned out to be a real particle.
+It was found in 1964. The first photograph gave $1{,}686\pm12$ MeV, and today the value is 1,672 MeV. A missing corner in a triangle turned out to be a real particle.
 
 @problem warm How hard was the hit?
 An electron comes in with 10 GeV and leaves with 5.0 GeV at 20°. What is $Q^2$, in GeV²?
