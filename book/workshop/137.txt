@@ -1,0 +1,165 @@
+# Healing without looking
+
+A quantum state can be damaged in endlessly many ways, may not be copied and may not be looked at. And still it can be healed. In this workshop you find out how, step by step, and you will see that looking at the *damage* is allowed.
+
+You need the Pauli matrices and the workshop on Hamming's code (Chapter 136).
+
+## Derivation 1: three qubits against a flip
+
+### Spread the state
+
+Two CNOT gates turn $\alpha|0\rangle+\beta|1\rangle$ into
+
+$$\alpha|000\rangle+\beta|111\rangle$$
+
+This is no copy. Each single qubit now knows nothing about $\alpha$ and $\beta$.
+
+### Ask about pairs
+
+"Are the qubits 1 and 2 equal?" "Are 2 and 3 equal?" For $|000\rangle$ and for $|111\rangle$ the answers are the same: yes, yes. So asking tells nothing about $\alpha$ and $\beta$, and does no harm.
+
+### Find a flip
+
+- (no, yes): qubit 1 flipped.
+- (no, no): qubit 2 flipped.
+- (yes, no): qubit 3 flipped.
+
+Flip it back. Done.
+
+> Three friends keep a secret. You may ask whether two of them would tell the same story, but not the story.
+
+## Derivation 2: a small turn becomes yes or no
+
+### Turn a little
+
+Qubit 1 is turned by a small angle $\theta$ about x. That is
+
+$$\cos\tfrac\theta2\;\mathbb 1-i\sin\tfrac\theta2\;X$$
+
+So the state is a superposition of "no damage" and "flipped".
+
+### Ask the two questions
+
+The two parts give different answers. So the question forces a decision:
+
+- With $\cos^2\tfrac\theta2$: "all equal". The state is *exactly* as before. The small damage has disappeared.
+- With $\sin^2\tfrac\theta2$: "qubit 1 differs". Now it is a full flip, which you can undo.
+
+@viz heal Turn one qubit by any angle. The questions lead to one of two cases, and both can be healed perfectly.
+
+### Read it
+
+Endlessly many errors have become two. This is where measurement, usually the enemy, is your friend.
+
+## Derivation 3: the other kind of damage
+
+### Look at a phase flip
+
+$Z$ on any one qubit gives $\alpha|000\rangle-\beta|111\rangle$. All pairs are still equal. Nobody notices.
+
+### Look from the side
+
+In the states $|+\rangle$ and $|-\rangle$, $Z$ is a flip. So use the same code there: $\alpha|{+}{+}{+}\rangle+\beta|{-}{-}{-}\rangle$.
+
+### Put one inside the other
+
+Build each of these three out of three qubits: nine in all. Inside each block of three, pairs find the bit flips. Between the blocks, comparing signs finds the phase flips.
+
+### See that this is everything
+
+Any change of one qubit is a mixture of $\mathbb 1,X,Z$ and $XZ$. If both flips are healed, so is everything.
+
+## Derivation 4: when does it pay?
+
+### Count bad pairs
+
+The code heals one error on 9 qubits. It fails when two are hit. There are 36 pairs:
+
+$$p_L\lesssim36\,p^2$$
+
+### Compare
+
+It pays if $36p^2<p$, so if $p<\tfrac1{36}\approx2.8\%$. (The questions themselves were taken as perfect here. In reality the limit is much lower, see Chapter 140.)
+
+? If each single qubit knows nothing, where is the state? || In the connections between them. That is why losing or spoiling one qubit does not hurt it. And it is also why a spy who gets one qubit learns nothing.
+
+## Problems
+
+@problem warm Which qubit?
+"1 and 2 equal?" No. "2 and 3 equal?" No. Which qubit flipped?
+@answer qubit | 2 | 0.05 |
+@verify 2
+@hint
+Who takes part in both questions?
+@solution
+$2$.
+@plain
+Same thinking as with Hamming: the pattern of answers points at the culprit.
+
+@problem warm A turn of 20°
+One qubit is turned by 20°. How often do the questions find a flip, in percent?
+@answer chance | 3.02 | 0.02 | %
+@verify sin(PI/18)**2*100
+@hint
+$\sin^210^\circ$.
+@solution
+$0.1736^2 = 3.02\%$.
+@plain
+In the other 97% the damage is wiped out just by asking.
+
+@problem core Three against one
+Each qubit flips with 3%. What is the chance that the three-qubit code fails, in percent?
+@answer chance | 0.265 | 0.002 | %
+@verify (3*0.03**2-2*0.03**3)*100
+@hint
+$3p^2-2p^3$.
+@solution
+$0.0027-0.000054 = 0.00265$.
+@plain
+Eleven times better than one bare qubit. Against phase flips, however, it is three times worse.
+
+@problem core Shor's nine
+What is the chance that two or more of nine qubits are hit, for $p = 0.1\%$? In units of $10^{-5}$.
+@answer chance | 3.58 | 0.02 | ×10⁻⁵
+@verify (1-0.999**9-9*0.001*0.999**8)*1e5
+@hint
+About $36p^2$.
+@solution
+$36\times10^{-6} = 3.60\times10^{-5}$, and 3.58 with all terms.
+@plain
+Twenty-eight times better than a bare qubit. With $p = 1\%$ it is only three times better.
+
+@problem core A double hit
+$Y$ strikes the first of the nine qubits. How many of the eight questions fail? Questions: $Z_1Z_2$, $Z_2Z_3$ (and the same for the other blocks), and the two that compare the signs of the blocks 1, 2 and of the blocks 2, 3.
+@answer questions | 2 | 0.05 |
+@verify 2
+@hint
+$Y$ is a bit flip and a phase flip.
+@solution
+$Z_1Z_2$ notices the flip, and "1 against 2" the phase. The others do not notice.
+@plain
+The two kinds of questions work independently. So a double damage is no harder than two single ones.
+
+@problem core Different damage, same cure
+$Z$ on qubit 1, 2 or 3 of a block does exactly the same to the state. How many *different* answers do all single errors X, Y, Z on nine qubits give, with "no error" included?
+@answer answers | 22 | 0.1 |
+@verify 1+9+3+9
+@hint
+X: 9 different. Z: only one per block. Y: 9.
+@solution
+$1+9+3+9 = 22$, and not 28.
+@plain
+You do not know which of three qubits was hit, and you do not need to know. Such codes have no analogue in the classical world.
+
+@problem stretch A longer life
+Bits flip with 1% in 10 µs. The three-qubit code is checked every 10 µs, for 1,000 µs in all, and each round fails with $2.98\times10^{-4}$. What is the chance of a wrong bit at the end? Use $\tfrac12\left(1-(1-2p_L)^{100}\right)$.
+@answer chance | 0.0289 | 0.0003 |
+@verify 0.5*(1-(1-2*2.98e-4)**100)
+@hint
+An even number of failures cancels. That is where the formula comes from.
+@solution
+$(1-5.96\times10^{-4})^{100} = 0.9421$, so $0.0289$.
+@plain
+A bare bit would be wrong with 43% by then, which is as good as lost. Checking often is the key.
+
+@sources P. W. Shor, Phys. Rev. A 52, R2493 (1995). A. M. Steane, Phys. Rev. Lett. 77, 793 (1996). M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (CUP, 2010), ch. 10.

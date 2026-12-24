@@ -1,0 +1,145 @@
+# The art of keeping up
+
+If you want to know how good a quantum computer is, try hard to imitate it. There are three great tricks: throw away weak links, sort out the easy gates, and follow the question instead of the state. In this workshop you do all three by hand.
+
+You need the cut of Chapter 105 and the stabilizers of Chapter 108.
+
+## Derivation 1: throw away weak links
+
+### Cut the chain
+
+Across any cut a state is $\sum_j\lambda_j|L_j\rangle|R_j\rangle$ with $\sum\lambda_j^2 = 1$. Sort by size.
+
+### Keep the largest
+
+Keep only $\chi$ terms. The rest is
+
+$$\delta = \sum_{j>\chi}\lambda_j^2$$
+
+and the shortened state agrees with the true one in the share $1-\delta$.
+
+### See when it works
+
+If the $\lambda_j$ fall quickly, a few terms are enough. If all are equal, you need them all.
+
+@viz trim The strength of the links across a cut. Choose how fast they fall and how many you keep.
+
+### Compare with the real machine
+
+A noisy machine is itself wrong. If each step of yours loses less than each gate of the machine, *you* are the better quantum computer.
+
+## Derivation 2: sort out the easy gates
+
+### Start from an easy fact
+
+Circuits of Clifford gates are easy to follow (Chapter 108). Only T gates are hard. Each T uses up one state $|T\rangle = \tfrac1{\sqrt2}(|0\rangle+\omega|1\rangle)$ with $\omega = e^{i\pi/4}$.
+
+### Look at two of them
+
+$$|T\rangle|T\rangle = \tfrac12\left(|00\rangle+i|11\rangle\right)+\tfrac\omega2\left(|01\rangle+|10\rangle\right)$$
+
+Four terms, but only *two* easy states!
+
+### Count
+
+So $t$ T gates need at most $2^{t/2}$ easy runs, in place of $2^t$. With cleverer groupings the number in the exponent shrinks further.
+
+## Derivation 3: follow the question
+
+### Turn it around
+
+You want one number, $\langle Z_1\rangle$ at the end. Move the *question* backwards through the circuit. It starts as one Pauli word.
+
+### Watch it grow
+
+- A Clifford gate turns one word into one word.
+- A T gate turns $X$ into $\tfrac1{\sqrt2}(X\pm Y)$: two words.
+
+### Let noise help
+
+Noise weakens a word by about $(1-p)$ for each of its letters, in every layer. So long words die out. You may drop them.
+
+> To know the weather in Paris tomorrow you do not need the whole Earth's air. Only what can reach Paris, and of this only what has not blown away.
+
+? Does this mean that quantum computers are useless? || No. It shows where they must go: many good qubits, much entanglement, many T gates, little noise. All of it at the same time. The imitators keep the builders honest.
+
+## Problems
+
+@problem warm The simplest entangled chain
+How many terms across a cut does $\tfrac1{\sqrt2}\left(|00\ldots0\rangle+|11\ldots1\rangle\right)$ need?
+@answer terms | 2 | 0.02 |
+@verify 2
+@hint
+Left all 0 with right all 0, or all 1 with all 1.
+@solution
+$2$, for any length.
+@plain
+It is famous for its entanglement, and yet a pocket calculator can store it.
+
+@problem warm Fast decay
+The weights are $\lambda_j^2 = \tfrac12,\tfrac14,\tfrac18,\ldots$ You keep 10 terms. What do you lose, in units of $10^{-4}$?
+@answer loss | 9.77 | 0.05 | ×10⁻⁴
+@verify 2**(-10)*1e4
+@hint
+The rest adds up to $2^{-10}$.
+@solution
+$2^{-10} = 9.77\times10^{-4}$.
+@plain
+Ten more terms make it a thousand times better.
+
+@problem core Twice as many
+The work for one gate grows like $\chi^3$. By which factor does it grow if you double $\chi$ three times?
+@answer factor | 512 | 1 |
+@verify 8**3
+@hint
+Each doubling costs a factor 8.
+@solution
+$8^3 = 512$.
+@plain
+Three ebits more across the cut. This is the price of entanglement in computing time.
+
+@problem core Forty hard gates
+How many easy runs does a circuit with 40 T gates need at most, by grouping in pairs?
+@answer runs | 1048576 | 1 |
+@verify 2**20
+@hint
+$2^{t/2}$.
+@solution
+$2^{20} = 1{,}048{,}576$.
+@plain
+Without the pairs it would be a trillion. One look at an identity saved a factor of a million.
+
+@problem core A long word dies
+A word of 50 letters passes 10 layers with $p = 1\%$ per letter and layer. How much of it is left?
+@answer left | 0.00657 | 0.00005 |
+@verify 0.99**500
+@hint
+$0.99^{500}$.
+@solution
+$0.0066$.
+@plain
+Whatever that word had to say, the machine itself forgets it. So the imitator may forget it too.
+
+@problem core How deep?
+Each layer can at most double the number of links across a cut. After how many layers *at least* can a full computer memory with $\chi = 4096$ be exceeded?
+@answer layers | 13 | 0.05 |
+@verify Math.floor(log(4096)/log(2))+1
+@hint
+$2^{12} = 4096$.
+@solution
+After 12 layers it still fits. The 13th can break it.
+@plain
+So shallow circuits on a chain are never beyond a classical computer. Depth is needed, and depth needs good gates.
+
+@problem stretch Who is better?
+A circuit has 300 gates. Your truncation loses 0.1% per gate, the machine 0.5%. By which factor is your fidelity higher?
+@answer factor | 3.33 | 0.02 |
+@verify 0.999**300/0.995**300
+@hint
+$0.999^{300} = 0.7407$ and $0.995^{300} = 0.2223$.
+@solution
+$0.7407/0.2223 = 3.33$.
+@plain
+In such a case the laptop imitates the *perfect* quantum computer better than the quantum computer does.
+
+@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). Y. Zhou, E. M. Stoudenmire and X. Waintal, Phys. Rev. X 10, 041038 (2020). S. Bravyi and D. Gosset, Phys. Rev. Lett. 116, 250501 (2016). T. Begušić, J. Gray and G. K.-L. Chan, Sci. Adv. 10, eadk4321 (2024).

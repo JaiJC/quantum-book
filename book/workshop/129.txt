@@ -1,0 +1,158 @@
+# A crystal that remembers a computation
+
+Can you build a piece of matter whose coldest state contains the whole history of a computation? Yes. And then to find this coldest state is as hard as to do the computation. In this workshop you build it, and find its energies with nothing but standing waves.
+
+You need the standing waves of a chain and the idea of a penalty.
+
+## Derivation 1: a puzzle is a kind of matter
+
+### Punish what is wrong
+
+Take a clause such as "$a$ or $b$ or not $c$". Exactly one of the eight cases breaks it: $a = 0,\ b = 0,\ c = 1$. Add an energy of 1 for this case, and 0 for all others.
+
+### Add up
+
+The energy of a state is the number of broken clauses. There is a solution if, and only if, the lowest energy is 0.
+
+So cooling matter to its lowest energy can solve logic puzzles. Therefore it must be hard in the worst case, even for nature.
+
+> A hilly country with a million valleys. Water finds *a* valley at once. To find the *lowest* one can take for ever.
+
+## Derivation 2: put the time into the matter
+
+### Add a clock
+
+Besides the qubits that compute, there is a clock that can show $0,1,\ldots,T$. The *history state* contains all moments at once:
+
+$$|\text{history}\rangle = \frac1{\sqrt{T+1}}\sum_{t=0}^TU_t\cdots U_1|\psi\rangle\,|t\rangle$$
+
+### Punish wrong steps
+
+For each step, punish the case where the state at the time $t$ is not $U_t$ times the state at $t-1$. Then only histories of correct computations have the energy 0. And every penalty touches only the clock and the few qubits of one gate.
+
+## Derivation 3: find the other energies
+
+### Turn the computation away
+
+Look at everything from the point of view of someone who computes along. For this person all $U_t$ are 1, and only the clock is left. The energies do not change.
+
+### Recognise the chain
+
+For the clock the matrix is
+
+$$H_{t,t} = 1, \qquad H_{t,t\pm1} = -\tfrac12$$
+
+with $\tfrac12$ in the two corners. It is a chain of $T+1$ beads with free ends.
+
+### Put in standing waves
+
+Try $c_t = \cos\left(k(t+\tfrac12)\right)$. In the middle:
+
+$$c_t-\tfrac12(c_{t-1}+c_{t+1}) = (1-\cos k)\,c_t$$
+
+The free ends demand $k = \dfrac{\pi j}{T+1}$. So
+
+$$E_j = 1-\cos\frac{\pi j}{T+1}$$
+
+### Read off the gap
+
+$j = 0$ is the history state with energy 0. The next is, for large $T$,
+
+$$E_1\approx\frac{\pi^2}{2T^2}$$
+
+@viz clockwave The amplitude on each tick of the clock. The lowest wave is flat: all moments count the same.
+
+## Derivation 4: check a claim about the energy
+
+### Pick one term
+
+$H$ is a sum of $m$ penalties, each between 0 and 1. Somebody sends you a state and claims that its energy is low. Choose one penalty at random and measure it. You see "broken" with the chance
+
+$$\frac Em$$
+
+### Tell two values apart
+
+So a claim can be checked, if you get enough copies and the two values in question are not too close. This is why the problem belongs to the class QMA.
+
+? Does nature then solve such hard problems when a crystal grows? || No. For the hardest cases nature gets stuck too. Glass is an example: it never finds its lowest state. The matter around us is in those states that nature *can* reach.
+
+## Problems
+
+@problem warm The gap
+What is the gap for $T = 10$ steps?
+@answer gap | 0.0405 | 0.0003 |
+@verify 1-cos(PI/11)
+@hint
+$1-\cos\dfrac\pi{11}$.
+@solution
+$1-0.95949 = 0.0405$.
+@plain
+For three steps it was 0.293. Long histories are easily disturbed.
+
+@problem warm Random guesses
+A puzzle has 100 clauses with three parts each. What is the average energy of a random state?
+@answer energy | 12.5 | 0.1 |
+@verify 100/8
+@hint
+Each clause is broken in one of eight cases.
+@solution
+$100/8 = 12.5$.
+@plain
+Seven eighths are solved without any thinking. All the difficulty lies in the last eighth.
+
+@problem core Find the result
+You measure the clock of a history state with $T = 10$. What is the chance to find the last moment, when the result is ready?
+@answer chance | 0.0909 | 0.0005 |
+@verify 1/11
+@hint
+All $T+1$ moments are equally likely.
+@solution
+$\tfrac1{11} = 0.0909$.
+@plain
+Mostly you open the book in the middle of the calculation.
+
+@problem core Wait at the end
+Add 90 steps at the end in which nothing happens. What is the chance now to find the finished result?
+@answer chance | 0.901 | 0.002 |
+@verify 91/101
+@hint
+91 of 101 moments show the result.
+@solution
+$91/101 = 0.901$.
+@plain
+A cheap trick: make the last page of the book ninety pages long. The price is a gap that is about 84 times smaller.
+
+@problem core Three quarrelling spins
+Three spins with $H = \mathbf S_1\cdot\mathbf S_2+\mathbf S_2\cdot\mathbf S_3+\mathbf S_1\cdot\mathbf S_3$. One pair alone would reach $-0.75$. What is the lowest energy of all three? Use $H = \tfrac12\left[S(S+1)-\tfrac94\right]$ with $S = \tfrac12$.
+@answer energy | -0.75 | 0.005 |
+@verify 0.5*(0.75-2.25)
+@hint
+$S(S+1) = \tfrac34$.
+@solution
+$\tfrac12(0.75-2.25) = -0.75$, and not $-2.25$.
+@plain
+Each spin can be in a perfect pair with only one other. Such quarrels are what makes ground states hard to find.
+
+@problem core Check the claim
+$H$ has 100 terms. Somebody claims $E = 1$, but in truth it is 5. How often do you see "broken" on average in 200 checks, if the claim is false?
+@answer times | 10 | 0.1 |
+@verify 200*0.05
+@hint
+$\dfrac Em = 0.05$.
+@solution
+$200\times0.05 = 10$, against 2 if the claim were true.
+@plain
+Ten against two is easy to tell apart. If the energies were 1.01 and 1.00, you would need millions of copies.
+
+@problem stretch A long computation
+What is the gap for $T = 1000$ steps, in units of $10^{-6}$?
+@answer gap | 4.92 | 0.03 | ×10⁻⁶
+@verify (1-cos(PI/1001))*1e6
+@hint
+$\dfrac{\pi^2}{2(T+1)^2}$.
+@solution
+$\dfrac{9.870}{2\times1.002\times10^6} = 4.93\times10^{-6}$, or 4.92 with more digits.
+@plain
+Small, but only like a power of $T$. If it were exponentially small, the whole construction would prove nothing.
+
+@sources A. Kitaev, A. Shen and M. Vyalyi, Classical and Quantum Computation (AMS, 2002), ch. 14. J. Kempe, A. Kitaev and O. Regev, SIAM J. Comput. 35, 1070 (2006). R. P. Feynman, Found. Phys. 16, 507 (1986).

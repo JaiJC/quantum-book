@@ -1,0 +1,146 @@
+# The coldest plumbing on Earth
+
+Some of the coldest places in the universe are in laboratories. A thousand wires lead into them from a warm room, and each brings heat and noise. In this workshop you calculate how one keeps both out, and why a slow computer next door can bring everything to a halt.
+
+You need heat, decibels and Planck's photon number (Chapter 13).
+
+## Derivation 1: cooling by dilution
+
+### Let atoms move into another room
+
+Helium-3 atoms go from a crowded liquid into a thin one. There they have more disorder, and this needs heat, as with evaporation. They take it from the walls.
+
+### Find the law
+
+In both liquids the heat content grows like $T^2$. For the difference one finds (quoted)
+
+$$\dot Q = 84\,\dot n\,T^2\quad\text{(watts, with }\dot n\text{ in mol/s)}$$
+
+### Read it
+
+At half the temperature only a quarter of the cooling is left. So one has a lot at 100 mK and very little at 10 mK.
+
+## Derivation 2: keep the warm noise out
+
+### Count the photons
+
+Each wire brings heat radiation. At 5 GHz a warm end contains
+
+$$n = \frac1{e^{hf/k_BT}-1}\approx\frac{k_BT}{hf}$$
+
+photons. At 300 K that is 1,250. The qubit wants less than 0.001.
+
+### Weaken the signal
+
+Put in a weakener that lets only $\tfrac1A$ pass. But it also *radiates* at its own temperature:
+
+$$n_{\text{out}} = \frac{n_{\text{in}}}A+\left(1-\frac1A\right)n(T)$$
+
+### Conclude
+
+A weakener at room temperature is useless. It must sit in the cold. So one uses several, each on its own cold step.
+
+@viz attenuate Share the weakening among three cold steps. See how many warm photons reach the qubit.
+
+> To keep a cellar quiet, one thick door at the top does not help if people talk on the stairs. You need a door on every floor.
+
+## Derivation 3: a decoder that is too slow
+
+### Let the checks come in
+
+Each microsecond brings new results. Suppose the decoder needs $f$ times as long as it takes to collect them, and $f>1$.
+
+### Wait for one gate
+
+Before a hard gate, everything up to now must be decoded. Meanwhile new data pile up: $f$ times as much as before. The next gate must wait for *these*, and so on.
+
+### See the disaster
+
+After $k$ gates the waiting time has grown by
+
+$$f^k$$
+
+So a decoder that is slightly too slow does not slow the computer down a little. It stops it.
+
+? Why not use qubits that work at room temperature? || Some do: ions, atoms and photons. But they need lasers and a vacuum, which has its own plumbing. Nobody gets it for free.
+
+## Problems
+
+@problem warm Warm photons
+How many photons at 5 GHz does a wire at 300 K carry? $\dfrac{hf}{k_B} = 0.240$ K.
+@answer photons | 1250 | 3 |
+@verify 300/0.24
+@hint
+$\dfrac{k_BT}{hf}$.
+@solution
+$300/0.240 = 1{,}250$.
+@plain
+The qubit listens for a single one. It is like listening for a pin drop at a football match.
+
+@problem warm Cooling at 100 mK
+What is the cooling power at 0.1 K for $\dot n = 500$ µmol/s?
+@answer power | 420 | 2 | µW
+@verify 84*500e-6*0.01*1e6
+@hint
+$84\times5\times10^{-4}\times0.01$.
+@solution
+$4.2\times10^{-4}$ W $= 420$ µW.
+@plain
+A small light diode gives more heat than that.
+
+@problem core Colder
+And at 20 mK (without losses)?
+@answer power | 16.8 | 0.1 | µW
+@verify 84*500e-6*0.0004*1e6
+@hint
+Five times colder, 25 times less.
+@solution
+$420/25 = 16.8$ µW.
+@plain
+With this, a thousand wires may bring no more than 17 nanowatts each.
+
+@problem core One door is not enough
+A single weakener with $A = 10^6$ sits at 4 K. How many photons come out? ($n(4\text{ K})\approx16.2$.)
+@answer photons | 16.2 | 0.1 |
+@verify 1250/1e6+(1-1e-6)/(exp(0.24/4)-1)
+@hint
+The first part is nearly nothing. The second is not.
+@solution
+$0.00125+16.2 = 16.2$.
+@plain
+The noise of the room is gone. Now you hear the weakener itself.
+
+@problem core Three doors
+Now $A = 100$ at 4 K, at 0.1 K and at 0.02 K. The first gives $12.5+16.0 = 28.5$. After the second: $0.285+0.099 = 0.384$. How many photons are left after the third?
+@answer photons | 0.0038 | 0.0001 |
+@verify (()=>{const n=T=>1/(exp(0.24/T)-1);let x=1250;for(const T of [4,0.1,0.02])x=x/100+0.99*n(T);return x})()
+@hint
+At 0.02 K the own radiation is only $6\times10^{-6}$.
+@solution
+$0.384/100 = 0.0038$.
+@plain
+Good, and with a little more weakening in the cold it gets below one in a thousand.
+
+@problem core A flood of data
+A good qubit with $d = 27$ has 728 checks per round, and a round takes 1.1 µs. How many gigabits per second is that?
+@answer rate | 0.662 | 0.005 | Gbit/s
+@verify 728/1.1e-6/1e9
+@hint
+$728/1.1\times10^{-6}$.
+@solution
+$6.62\times10^8$ bits per second.
+@plain
+For a thousand good qubits: 660 gigabits per second, all to be understood at once. A quantum computer needs a big classical one beside it.
+
+@problem stretch Ten percent too slow
+A decoder needs 1.1 times as long as it should. By which factor has the waiting time grown after 100 hard gates?
+@answer factor | 13781 | 30 |
+@verify 1.1**100
+@hint
+$1.1^{100}$.
+@solution
+$e^{100\times0.09531} = 13{,}781$.
+@plain
+From 10 microseconds to a seventh of a second, and after 200 gates to half an hour. With $f<1$ nothing piles up at all.
+
+@sources F. Pobell, Matter and Methods at Low Temperatures, 3rd ed. (Springer, 2007). S. Krinner et al., EPJ Quantum Technol. 6, 2 (2019). B. M. Terhal, Rev. Mod. Phys. 87, 307 (2015), for the pile of data.

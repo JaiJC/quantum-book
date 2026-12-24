@@ -1,0 +1,161 @@
+# Trust, but check
+
+Someone rents you a quantum computer over the internet. It sends an answer that you cannot check. Did it work, or did it guess? In this workshop you learn three tricks: hide what you ask, set traps, and use a puzzle that only an honest quantum machine can answer.
+
+You need angles, random numbers and Bell's game (Chapter 107).
+
+## Derivation 1: hide the question
+
+### Mix in a secret
+
+You want the server to measure a qubit at the angle $\phi$. You prepared this qubit yourself with a secret random angle $\theta$ (one of eight). So you tell the server to measure at
+
+$$\delta = \phi+\theta+r\pi$$
+
+where $r$ is a secret coin flip.
+
+### See what the server sees
+
+For any $\phi$, each of the eight values of $\delta$ comes with the same chance. So $\delta$ says nothing about $\phi$.
+
+### See that it still works
+
+The angle $\theta$ in the qubit and in the order cancel. The coin only flips the result, and you know when to flip it back.
+
+> You ask a stranger to add two numbers for you, but first you add a secret number to one of them. Later you take it away again.
+
+## Derivation 2: set traps
+
+### Hide some easy questions
+
+Among the qubits put some that are separate from the computation. For these *you* know the result. The server cannot see which they are.
+
+### Count the risk of cheating
+
+Let a share $f$ of the qubits be traps. A server that spoils $k$ qubits is not caught with the chance
+
+$$(1-f)^k$$
+
+### Close the last hole
+
+A server may spoil just one qubit and hope. So write the computation in an error-correcting code: then a few spoiled qubits do no harm, and to do harm it must spoil many.
+
+@viz traps Choose the share of traps and how many qubits the server spoils.
+
+## Derivation 3: two servers and Bell's game
+
+### Play
+
+Two servers cannot talk to each other. Now and then, instead of computing, you play the game of Chapter 107 with them. Honest quantum servers win 85.4% of rounds, and classical ones at most 75%.
+
+### Why this says so much
+
+If two players win with nearly 85.4%, they *must* share something very close to a Bell pair and measure it at very nearly the right angles. There is no other way. So from the score alone you know what is inside the sealed boxes.
+
+### How many rounds?
+
+After $n$ rounds the share of wins scatters by $\sqrt{\dfrac{0.75\times0.25}n}$. The difference to see is 0.104. A thousand rounds are more than enough.
+
+## Derivation 4: one server and a riddle
+
+### Use a function with twins
+
+Take a function $f$ where each value has exactly two inputs $x_0$ and $x_1$. It is easy to compute, but nobody can find a pair of twins, unless one knows a secret key. Only you have it.
+
+### Let the server play
+
+It computes $f$ for all inputs at once, measures the value, and holds
+
+$$\frac{|x_0\rangle+|x_1\rangle}{\sqrt2}$$
+
+### Ask one of two questions
+
+- "Tell me an input." It measures and gives $x_0$ or $x_1$.
+- "Give me a clue about both." It uses Hadamards first and gives a word $d$ with $d\cdot(x_0\oplus x_1) = 0$, as in Chapter 111.
+
+### See why this catches a cheat
+
+A quantum server can answer *either* question, whichever comes. A classical server that could answer both would, by running it again from the middle, know an input *and* a clue about its twin. This is believed to be impossible without the key.
+
+? Could one not just give the server a number to factor and check the answer? || Yes, and that is a good test. But most quantum computations, such as the energy of a molecule, have no answer that is easy to check.
+
+## Problems
+
+@problem warm Nothing to see
+The server sees $\delta = 90^\circ$. How likely is it, for the server, that $\phi$ was 45° (if all eight angles were equally likely before)?
+@answer chance | 0.125 | 0.001 |
+@verify 1/8
+@hint
+$\delta$ tells nothing.
+@solution
+$\tfrac18$, just as before.
+@plain
+Seeing the order did not change the odds at all. That is what "perfectly hidden" means.
+
+@problem warm Twenty tests
+Each test catches a cheat with the chance $\tfrac12$. What is the chance to escape 20 tests, in units of $10^{-7}$?
+@answer chance | 9.54 | 0.05 | ×10⁻⁷
+@verify 2**(-20)*1e7
+@hint
+$2^{-20}$.
+@solution
+$9.54\times10^{-7}$.
+@plain
+Twenty small tests are worth more than one hard one.
+
+@problem core A third are traps
+A third of all qubits are traps. The server spoils 10 qubits. What is the chance that it is not caught, in percent?
+@answer chance | 1.73 | 0.02 | %
+@verify (2/3)**10*100
+@hint
+$\left(\tfrac23\right)^{10}$.
+@solution
+$0.0173$.
+@plain
+So use a code that can stand ten spoiled qubits. Then a cheat either does no harm or is caught.
+
+@problem core How clear is the score?
+After 1,000 rounds, by how many standard errors does the honest 85.4% lie above the classical 75%?
+@answer distance | 7.57 | 0.05 | σ
+@verify (cos(PI/8)**2-0.75)/sqrt(0.75*0.25/1000)
+@hint
+The scatter is $\sqrt{0.1875/1000} = 0.01369$.
+@solution
+$0.1036/0.01369 = 7.57$.
+@plain
+In particle physics five are enough for a discovery.
+
+@problem core The guessing server
+A classical server knows one input. It answers the first question always and guesses the second. It is right in $\tfrac34$ of all rounds. What is the chance to survive 50 rounds, in units of $10^{-7}$?
+@answer chance | 5.66 | 0.05 | ×10⁻⁷
+@verify 0.75**50*1e7
+@hint
+$0.75^{50}$.
+@solution
+$e^{-14.38} = 5.66\times10^{-7}$.
+@plain
+An honest quantum server passes every round, in principle. In practice you must allow a few mistakes.
+
+@problem core Honest but noisy
+An honest server makes an error on 1% of the traps. What is the chance that all of 100 traps are right?
+@answer chance | 0.366 | 0.002 |
+@verify 0.99**100
+@hint
+$0.99^{100}$.
+@solution
+$0.366$.
+@plain
+So "one mistake and you are out" would throw out honest machines too. A good test must tell bad luck from bad faith.
+
+@problem stretch Set the limit
+You allow at most 5 wrong traps of 100. An honest server has 1 wrong on average. What is the chance that it has more than 5, in units of $10^{-4}$? Use $1-e^{-1}\left(1+1+\tfrac12+\tfrac16+\tfrac1{24}+\tfrac1{120}\right)$.
+@answer chance | 5.94 | 0.05 | ×10⁻⁴
+@verify (1-exp(-1)*(1+1+1/2+1/6+1/24+1/120))*1e4
+@hint
+The bracket is 2.716667.
+@solution
+$0.367879\times2.716667 = 0.999406$. What is missing to 1 is $5.94\times10^{-4}$.
+@plain
+A cheat who spoils 20% of the qubits has 20 wrong traps on average and is always found. Between the two there is plenty of room.
+
+@sources A. Broadbent, J. Fitzsimons and E. Kashefi, Proc. 50th IEEE FOCS, 517 (2009). B. W. Reichardt, F. Unger and U. Vazirani, Nature 496, 456 (2013). U. Mahadev, SIAM J. Comput. 51, 1172 (2022). Z. Brakerski et al., J. ACM 68, 31 (2021).

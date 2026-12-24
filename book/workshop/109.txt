@@ -1,0 +1,162 @@
+# Calculate by drawing
+
+Long sums hide simple truths. If you draw a circuit as dots and wires, some of these truths can be seen at a glance. In this workshop you learn the few rules of the game, prove each one, and then straighten a bent wire. You will recognise what that is.
+
+You need states, matrices and the CNOT.
+
+## Derivation 1: one kind of dot
+
+### Define it
+
+An amber dot with the phase $\alpha$ and any number of wires allows only two cases: all wires are 0 (amplitude 1) or all are 1 (amplitude $e^{i\alpha}$).
+
+### Know some of them
+
+- One wire in, one out: $\text{diag}(1,e^{i\alpha})$. So T, S and Z are dots with 45°, 90° and 180°.
+- One wire in, two out, no phase: $|0\rangle\to|00\rangle$, $|1\rangle\to|11\rangle$.
+- No wire in, one out, no phase: $|0\rangle+|1\rangle$.
+
+### Join two dots
+
+Connect two amber dots by a wire. The wire is 0 or 1, and *all* wires of both dots must then agree. So again there are two cases, all 0 or all 1, and the phases multiply:
+
+$$e^{i\alpha}\,e^{i\beta} = e^{i(\alpha+\beta)}$$
+
+Two joined dots are one dot, and the phases add. It does not matter how many wires join them.
+
+@viz spiders Two dots with their phases. They fuse to one, and T gates become cheap ones.
+
+> Two groups of people who always vote together. As soon as one person belongs to both groups, there is only one group.
+
+## Derivation 2: the other colour
+
+### Turn everything
+
+A red dot is the same thing for $|+\rangle$ and $|-\rangle$. Put a Hadamard on every wire of an amber dot, and you get a red one.
+
+### Write a red dot with 0 and 1
+
+A red dot without phase and with three wires is
+
+$$|{+}{+}{+}\rangle+|{-}{-}{-}\rangle = \tfrac1{\sqrt2}\left(|000\rangle+|011\rangle+|101\rangle+|110\rangle\right)$$
+
+Only cases with an *even* number of ones are left. So amber means "all equal", and red means "even sum".
+
+### Build a CNOT
+
+Put an amber dot on the control and a red dot on the target, and join them. The joining wire copies the control bit $c$. Red demands that $c+t+t'$ is even, so $t' = t\oplus c$. That is the CNOT, up to the factor $\tfrac1{\sqrt2}$.
+
+## Derivation 3: two wires are no wire
+
+### Join amber and red twice
+
+Let an amber and a red dot be joined by two wires. Amber says that both wires carry the same bit $c$. Red adds them: $c+c$ is always even. So red notices nothing of $c$:
+
+$$\text{two wires} = \text{no wire}$$
+
+### Use it
+
+Two equal CNOTs in a row: the amber dots fuse, the red dots fuse, and between them are two wires. They fall away. So two CNOTs do nothing, and you have seen it without a matrix.
+
+## Derivation 4: straighten a wire
+
+### Draw a pair
+
+A Bell state $|00\rangle+|11\rangle$ is a wire that is bent like a U: both ends agree. Measuring in the Bell basis and finding this state is the same bend, upside down.
+
+### Put them together
+
+Push a state into the first bend, whose other end goes into the second:
+
+$$\left(\langle\Phi^+|\otimes1\right)\left(|\psi\rangle\otimes|\Phi^+\rangle\right) = \tfrac12|\psi\rangle$$
+
+The wire goes up, down and up again. Pull it straight, and $|\psi\rangle$ simply runs through.
+
+### Recognise it
+
+That is teleportation. The factor $\tfrac12$ is the amplitude for this result, so its chance is $\tfrac14$. The three other results put a dot with the phase $\pi$ on the wire, and Bob removes it.
+
+> A garden hose with a loop in it. The water does not care about the loop.
+
+? Is a drawing a proof? || Yes, if each rule for changing the drawing has been proved once. Then a chain of drawings is as strict as a chain of equations, and mistakes are easier to see.
+
+## Problems
+
+@problem warm Fuse them
+Three amber dots with the phases 45°, 45° and 90° are joined in a row. What is the phase of the resulting dot, in degrees?
+@answer phase | 180 | 0.5 | °
+@verify 45+45+90
+@hint
+Phases add.
+@solution
+$180^\circ$: this is a Z gate.
+@plain
+Two T gates and an S have become one of the cheapest gates there is.
+
+@problem warm How large is the matrix?
+How many entries does the matrix of a 10-qubit gate have?
+@answer entries | 1048576 | 1 |
+@verify 2**20
+@hint
+$2^{10}\times2^{10}$.
+@solution
+$2^{20} = 1{,}048{,}576$.
+@plain
+The drawing of the same gate may have only a dozen dots.
+
+@problem core Save T gates
+A circuit has T gates that meet as follows: four pairs that fuse, and three alone. How many T gates are left?
+@answer T gates | 3 | 0.05 |
+@verify 3
+@hint
+Two times 45° is 90°, and that is an S gate.
+@solution
+The four pairs become S gates. Three T gates stay.
+@plain
+11 expensive gates have become 3. In a protected quantum computer nearly the whole cost lies in the T gates.
+
+@problem core The chance of a straight wire
+In teleportation the wire is straight with the amplitude $\tfrac12$. What is the chance that it carries one of the three phases or flips?
+@answer chance | 0.75 | 0.005 |
+@verify 1-0.25
+@hint
+$1-\left(\tfrac12\right)^2$.
+@solution
+$0.75$.
+@plain
+In three of four cases Bob must repair. The drawing also shows him how: move the dot along the wire to his end.
+
+@problem core Even or odd
+A red dot without phase has five wires. How many of the 32 cases have an amplitude that is not zero?
+@answer cases | 16 | 0.1 |
+@verify 2**4
+@hint
+Four wires are free, and the fifth is fixed.
+@solution
+$2^4 = 16$.
+@plain
+An amber dot with five wires allows only 2. The two colours are opposites: one demands that all agree, the other only that the sum is even.
+
+@problem core How many wires?
+An amber and a red dot are joined by 7 wires. How many are left after you remove pairs?
+@answer wires | 1 | 0.02 |
+@verify 7%2
+@hint
+Two wires are no wire.
+@solution
+$7-6 = 1$.
+@plain
+Only odd or even counts. For the same reason seven equal CNOTs in a row are just one.
+
+@problem stretch A Toffoli from eighths of a turn
+A phase of $\tfrac\pi4$ is applied for each of $x$, $y$, $z$ and $x\oplus y\oplus z$, and $-\tfrac\pi4$ for each of $x\oplus y$, $y\oplus z$ and $x\oplus z$. What is the total phase for $x = y = z = 1$, in units of $\pi$?
+@answer phase | 1 | 0.01 | π
+@verify (1+1+1+1)/4
+@hint
+$x\oplus y = 0$ and so on, and $1\oplus1\oplus1 = 1$.
+@solution
+$4\times\tfrac\pi4 = \pi$. For all other inputs the total is 0. You can check: for one 1 it is $1-2+1 = 0$, for two it is $2-2+0 = 0$.
+@plain
+So the sign flips only if all three are 1. With two Hadamards this is the Toffoli gate of Chapter 94, made from seven T-type gates.
+
+@sources B. Coecke and R. Duncan, New J. Phys. 13, 043016 (2011). J. van de Wetering, arXiv:2012.13966. A. Kissinger and J. van de Wetering, Phys. Rev. A 102, 022406 (2020). M. A. Nielsen and I. L. Chuang, §4.3.

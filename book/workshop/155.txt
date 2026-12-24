@@ -1,0 +1,148 @@
+# Thinking about what comes next
+
+Nobody knows when quantum computers will be useful. But one can think about it well or badly. In this workshop you learn two tools of calm thinking: how to handle growth, and how to change your mind by exactly the right amount.
+
+You need powers, logarithms and simple chances.
+
+## Derivation 1: how far is far?
+
+### Count in doublings
+
+From a number $a$ to a number $b$ there are
+
+$$\log_2\frac ba$$
+
+doublings. This is a better measure of distance than $b-a$.
+
+### Turn it into time, carefully
+
+*If* a doubling takes $\tau$ years and this goes on, the way takes $\tau\log_2\tfrac ba$ years.
+
+### Doubt it
+
+The "if" carries everything. Take $\tau$ between one and three years, and your answer varies by a factor of three. An honest forecast is a range, not a date.
+
+@viz growth155 Not a forecast, but a calculator for "if … then". See how strongly the answer depends on the doubling time.
+
+> A walker who says "at this pace I am there by six" has told you about the pace, not about the river in between.
+
+## Derivation 2: how much should news change my mind?
+
+### Start with odds
+
+Odds are chance for divided by chance against. If you think that a claim is true with 10%, the odds are $\tfrac19$.
+
+### Weigh the evidence
+
+Ask: how likely is this news if the claim is true? And if it is false? The ratio is the *weight*:
+
+$$\text{weight} = \frac{P(\text{news if true})}{P(\text{news if false})}$$
+
+### Multiply
+
+$$\text{new odds} = \text{old odds}\times\text{weight}$$
+
+This is Bayes' rule.
+
+### See what follows
+
+- A press release comes in both cases. Its weight is near 1. It should hardly move you.
+- An independent repetition that would fail if the claim were false has a large weight.
+- Two independent tests multiply. The same test told twice does not.
+
+## Derivation 3: find the weakest link
+
+### Write down all that is needed
+
+For a useful computation one needs: enough qubits, *and* good gates, *and* fast decoding, *and* a program worth running. Each has its own chance.
+
+### Multiply
+
+If they are independent, the chances multiply. Four times 80% is only 41%. So a plan with many "very likely" steps can be unlikely as a whole.
+
+### Use it
+
+Ask always for the weakest link. Progress there is worth more than records elsewhere.
+
+? So should I believe in quantum computers or not? || You need not believe. Write down what you expect, with a chance and a date. Later compare. This is how one learns to judge, and few people do it.
+
+## Problems
+
+@problem warm Doublings
+How many doublings lie between 100 and 1,000,000 qubits?
+@answer doublings | 13.3 | 0.05 |
+@verify log(1e4)/log(2)
+@hint
+$\log_210^4$.
+@solution
+$4\times3.3219 = 13.3$.
+@plain
+In doublings, going from 100 to 10,000 is exactly half of the way.
+
+@problem warm If one doubling takes 18 months
+How many years would that be?
+@answer time | 19.9 | 0.1 | years
+@verify 1.5*log(1e4)/log(2)
+@hint
+$1.5\times13.3$.
+@solution
+$19.9$ years.
+@plain
+With one year per doubling it is 13, with three years 40. This is all one can honestly say from this kind of argument.
+
+@problem core Four good steps
+Four independent steps each succeed with 80%. What is the chance that all do?
+@answer chance | 0.410 | 0.002 |
+@verify 0.8**4
+@hint
+$0.8^4$.
+@solution
+$0.410$.
+@plain
+Each step is "very likely", and the whole is less likely than not.
+
+@problem core Change your mind
+You give a claim 10%. A test is passed by true claims in 90% and by false ones in 20% of cases. It is passed. What is the chance now?
+@answer chance | 0.333 | 0.003 |
+@verify 0.09/(0.09+0.18)
+@hint
+Weight $4.5$, old odds $\tfrac19$.
+@solution
+New odds $\tfrac{4.5}9 = \tfrac12$, so the chance is $\tfrac13$.
+@plain
+More than three times as likely as before, and still probably false. Both are true at once.
+
+@problem core A second test
+A second, independent test of the same kind is passed too. What is the chance now?
+@answer chance | 0.692 | 0.003 |
+@verify (1/9*4.5**2)/(1+1/9*4.5**2)
+@hint
+Odds $\tfrac12\times4.5$.
+@solution
+Odds $2.25$, so $\dfrac{2.25}{3.25} = 0.692$.
+@plain
+Now it is likely. This is why independent repetition is the heart of science.
+
+@problem core Better gates
+Gate errors must fall from 0.3% to 0.1%. If they halve every two years, how long does it take?
+@answer time | 3.17 | 0.02 | years
+@verify 2*log(3)/log(2)
+@hint
+$\log_23 = 1.585$.
+@solution
+$2\times1.585 = 3.17$ years.
+@plain
+It sounds short. But the error of a *whole* chip counts, not that of its best pair.
+
+@problem stretch A calm bet
+You think that a machine will do something useful within ten years with 50%. The chance per year is the same each year. How large is it, in percent?
+@answer chance | 6.70 | 0.03 | %
+@verify (1-0.5**0.1)*100
+@hint
+$(1-q)^{10} = 0.5$.
+@solution
+$q = 1-0.5^{0.1} = 0.0670$.
+@plain
+So even an optimist should expect "nothing this year" fourteen times out of fifteen. A quiet year is no reason to give up, and one good headline no reason to rush.
+
+@sources J. Preskill, Quantum 2, 79 (2018). D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (CUP, 2003), ch. 3, for Bayes' rule. P. E. Tetlock and D. Gardner, Superforecasting (Crown, 2015).

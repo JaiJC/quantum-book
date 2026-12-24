@@ -1,0 +1,157 @@
+# Copy nature in small steps
+
+To follow a curve you can take many short straight steps. Quantum computers follow nature in the same way: a little of this force, a little of that, and again. In this workshop you find out how large the mistake is, halve it for free, and choose the number of steps.
+
+You need the exponential series and commutators (Chapter 29).
+
+## Derivation 1: the mistake of one step
+
+### Expand both sides
+
+Let $A$ and $B$ be two parts of the Hamiltonian, and $\tau$ a short time ($\hbar = 1$). Up to second order:
+
+$$e^{-i(A+B)\tau} = 1-i(A+B)\tau-\tfrac12(A+B)^2\tau^2$$
+
+$$e^{-iA\tau}e^{-iB\tau} = 1-i(A+B)\tau-\tfrac12(A^2+2AB+B^2)\tau^2$$
+
+### Subtract
+
+$(A+B)^2 = A^2+AB+BA+B^2$. So what is left is
+
+$$\text{mistake} = \tfrac12[A,B]\,\tau^2$$
+
+(up to a sign). If the two parts commute, there is none.
+
+### Add up all steps
+
+With $r$ steps of $\tau = t/r$:
+
+$$r\times\tfrac12\|[A,B]\|\frac{t^2}{r^2} = \frac{t^2}{2r}\,\|[A,B]\|$$
+
+> Walk north-east by going one block north, one block east, and so on. The smaller the blocks, the closer you stay to the straight line.
+
+@viz zigzag The true path on the sphere (white) and the path in steps (amber), for a turn made of X and Z.
+
+## Derivation 2: a symmetric step
+
+### Put half in front, half at the end
+
+$$e^{-iA\tau/2}\,e^{-iB\tau}\,e^{-iA\tau/2}$$
+
+### Run it backwards
+
+Replace $\tau$ by $-\tau$, and you get exactly the inverse. The true evolution has the same property. The mistake of second order does not, because $\tau^2$ keeps its sign. So it must be zero.
+
+### Count again
+
+What is left is of order $\tau^3$ in each step, and $\dfrac{t^3}{r^2}$ in total. The halves of neighbouring steps melt together, so it costs hardly anything.
+
+## Derivation 3: how many steps?
+
+### Fix the mistake
+
+For the simple step, $\varepsilon = \dfrac{c\,t^2}{2r}$ with $c = \|[A,B]\|$. So
+
+$$r = \frac{c\,t^2}{2\varepsilon}$$
+
+For the symmetric one, $r\sim\dfrac{t^{3/2}}{\sqrt\varepsilon}$. For even cleverer steps the power of $t$ goes down towards 1.
+
+### Know the limit
+
+No method can follow a general system for the time $t$ with less than about $t$ steps. Nature cannot be put on fast-forward.
+
+## Derivation 4: a completely different way
+
+### Use the series itself
+
+$$e^{-iHt} = 1-iHt-\tfrac12H^2t^2+\dots$$
+
+If $H$ is a sum of simple gates, so is each term. A helper register can add them up, with some chance of failure that must be amplified away.
+
+### See how fast it gets good
+
+Stop after the $K$-th power. What you leave out is about $\dfrac{t^{K+1}}{(K+1)!}$. The factorial beats everything. So a few more terms give many more digits.
+
+? Which way is best? || For moderate accuracy and early machines, small steps: they are simple and need no helpers. For many digits, the series and its modern relatives win.
+
+## Problems
+
+@problem warm Four times more steps
+A symmetric method has a mistake of 0.020 with 10 steps. What is it with 40?
+@answer mistake | 0.00125 | 0.00002 |
+@verify 0.02/16
+@alt 0.005~That would be the simple method. The symmetric one falls like 1/r².
+@hint
+It falls like $1/r^2$.
+@solution
+$0.020/16 = 0.00125$.
+@plain
+The simple method would only reach 0.005.
+
+@problem warm Choose the steps
+$H = X+Z$ and $t = 1$. The size of $[X,Z]$ is 2. How many simple steps does the formula ask for, for a mistake of 0.001?
+@answer steps | 1000 | 5 |
+@verify 2/(2*0.001)
+@hint
+$r = \dfrac{ct^2}{2\varepsilon}$.
+@solution
+$\dfrac2{0.002} = 1{,}000$.
+@plain
+In reality about 700 are enough. Bounds like this are safe but not sharp.
+
+@problem core How many forces?
+A chain of 50 spins has the forces $XX$, $YY$ and $ZZ$ between neighbours. How many terms are in $H$?
+@answer terms | 147 | 0.5 |
+@verify 3*49
+@hint
+49 pairs.
+@solution
+$3\times49 = 147$.
+@plain
+But all pairs that do not touch can be done at the same time. So one step takes only a few layers of gates, for any length of chain.
+
+@problem core Longer times
+You want to follow the system twice as long with the same mistake. By which factor does the number of symmetric steps grow, $2^{3/2}$?
+@answer factor | 2.83 | 0.02 |
+@verify 2**1.5
+@hint
+$r\sim t^{3/2}$.
+@solution
+$2.83$. For simple steps it would be 4.
+@plain
+The ideal is 2: twice the time, twice the work.
+
+@problem core Enough terms
+For $t = 1$, after which power $K$ is $\dfrac1{(K+1)!}$ below $10^{-6}$ for the first time?
+@answer $K =$ | 9 | 0.1 |
+@verify (()=>{let k=0,f=1;while(1/f>=1e-6){k++;f*=k}return k-1})()
+@hint
+$9! = 362{,}880$ and $10! = 3{,}628{,}800$.
+@solution
+$\tfrac1{10!} = 2.8\times10^{-7}$, so $K = 9$.
+@plain
+Three more terms, and you have ten digits. Small steps would need a hundred times more work for each two digits.
+
+@problem core Throw dice
+Another method picks the terms at random, with about $\dfrac{2\lambda^2t^2}\varepsilon$ gates, where $\lambda$ is the sum of all strengths. How many for $\lambda = 10$, $t = 1$, $\varepsilon = 0.01$?
+@answer gates | 20000 | 50 |
+@verify 2*100/0.01
+@hint
+$2\times100/0.01$.
+@solution
+$20{,}000$.
+@plain
+The *number* of terms does not appear. For a molecule with a million tiny terms that is a gift.
+
+@problem stretch The true mistake
+For $H = X+Z$ and one simple step with $\tau = 0.10$, the first-order formula gives $\tfrac12\|[X,Z]\|\tau^2$. What is it?
+@answer mistake | 0.010 | 0.0001 |
+@verify 0.5*2*0.01
+@hint
+$\tfrac12\times2\times0.01$.
+@solution
+$0.010$. The exact value is 0.00998.
+@plain
+For one short step the formula is almost perfect. Over many steps the small mistakes point in different directions and partly cancel. So the total is smaller than the bound.
+
+@sources S. Lloyd, Science 273, 1073 (1996). A. M. Childs et al., Phys. Rev. X 11, 011020 (2021). E. Campbell, Phys. Rev. Lett. 123, 070503 (2019). D. W. Berry et al., Phys. Rev. Lett. 114, 090502 (2015).

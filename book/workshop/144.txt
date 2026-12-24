@@ -1,0 +1,148 @@
+# An atom made of wire
+
+A loop of metal on a chip can behave like one single atom, with sharp energy levels. The secret is a tiny gap in the metal that makes the levels *uneven*. In this workshop you calculate these levels, and see how one can ask the qubit for its state without touching its energy.
+
+You need the oscillator (Chapter 35) and small corrections (Chapter 45).
+
+## Derivation 1: an oscillator without use
+
+### Translate a circuit
+
+In a circuit of coil and capacitor, energy swings between charge and current. Let $n$ be the number of electron pairs moved, and $\varphi$ the phase across the coil. They are partners like momentum and place:
+
+$$H = 4E_Cn^2+\tfrac12E_J\varphi^2$$
+
+### Read off the steps
+
+This is an oscillator with even steps
+
+$$\hbar\omega = \sqrt{8E_JE_C}$$
+
+### See the problem
+
+If all steps are equal, a pulse that lifts 0 to 1 also lifts 1 to 2, and so on. You cannot stay among two levels.
+
+## Derivation 2: bend the bowl
+
+### Replace the coil by a gap
+
+For two superconductors with a thin gap the energy is $-E_J\cos\varphi$. For small $\varphi$
+
+$$-E_J\cos\varphi\approx-E_J+\tfrac12E_J\varphi^2-\tfrac1{24}E_J\varphi^4$$
+
+### Find the correction
+
+For level $m$ of an oscillator, $\langle\varphi^4\rangle = 3(2m^2+2m+1)\langle\varphi^2\rangle_0^2$, and here $\langle\varphi^2\rangle_0^2 = \dfrac{2E_C}{E_J}$. So the level moves by
+
+$$-\frac{E_C}4\left(2m^2+2m+1\right)$$
+
+That is $-\tfrac14,\,-\tfrac54,\,-\tfrac{13}4$ times $E_C$ for $m = 0,1,2$.
+
+### Take the steps
+
+$$\begin{aligned}E_{01}&=\sqrt{8E_JE_C}-E_C\\E_{12}&=\sqrt{8E_JE_C}-2E_C\end{aligned}$$
+
+The second step is smaller by $E_C$. Now a well-tuned pulse moves only 0 and 1.
+
+@viz transmon The bowl is bent, so the steps shrink on the way up. Change the ratio of the two energies.
+
+> On a swing, small and large swings take the same time. Only for very large swings does it get slower. That small difference is all we need.
+
+## Derivation 3: ask without touching
+
+### Couple a resonator
+
+One quantum can sit in the qubit or in a resonator, with energies that differ by $\Delta$. A link $g$ connects the two cases:
+
+$$\begin{pmatrix}\tfrac\Delta2&g\\g&-\tfrac\Delta2\end{pmatrix}$$
+
+### Find the shift
+
+The energies are $\pm\sqrt{\tfrac{\Delta^2}4+g^2}\approx\pm\left(\tfrac\Delta2+\dfrac{g^2}\Delta\right)$.
+
+### Read it
+
+So the resonator's tone moves by about $\dfrac{g^2}\Delta$, up or down, depending on the qubit. Listen to the tone and you know the state. The energy of the qubit is not taken away.
+
+? Why does the chip have to be so cold? || At 5 GHz a quantum is as large as the heat at 0.24 kelvin. In a refrigerator at 4 kelvin the qubit would be shaken up and down all the time.
+
+## Problems
+
+@problem warm Tune the note
+$E_J/h = 15$ GHz and $E_C/h = 0.2$ GHz. What is the frequency of the step from 0 to 1?
+@answer $f_{01} =$ | 4.70 | 0.01 | GHz
+@verify sqrt(8*15*0.2)-0.2
+@hint
+$\sqrt{8\times15\times0.2} = \sqrt{24}$.
+@solution
+$4.899-0.2 = 4.70$ GHz.
+@plain
+A tone from the band of mobile phones and Wi-Fi. That is why engineers could start with ready-made electronics.
+
+@problem warm The next step
+And from 1 to 2?
+@answer $f_{12} =$ | 4.50 | 0.01 | GHz
+@verify sqrt(24)-0.4
+@hint
+Smaller by $E_C$.
+@solution
+$4.899-0.4 = 4.50$ GHz.
+@plain
+Only 4% lower. The two notes are like neighbouring keys on a piano, so one must strike carefully.
+
+@problem core How big is the metal?
+$E_C = \dfrac{e^2}{2C}$ and $E_C/h = 0.25$ GHz. What is $C$ in femtofarads? ($e = 1.602\times10^{-19}$ C, $h = 6.626\times10^{-34}$ J s.)
+@answer $C =$ | 77.5 | 0.3 | fF
+@verify 1.602e-19**2/(2*6.626e-34*0.25e9)*1e15
+@hint
+$C = \dfrac{e^2}{2h\times0.25\text{ GHz}}$.
+@solution
+$\dfrac{2.566\times10^{-38}}{3.313\times10^{-25}} = 7.75\times10^{-14}$ F.
+@plain
+This needs two metal pads of some tenths of a millimetre. You can see such an "atom" with the naked eye.
+
+@problem core Too warm
+How many qubits in a hundred are excited by heat at 50 mK, for 5 GHz? $\dfrac{hf}{k_B} = 0.240$ K.
+@answer share | 0.823 | 0.01 | %
+@verify exp(-0.24/0.05)*100
+@hint
+$e^{-0.240/0.050}$.
+@solution
+$e^{-4.80} = 0.00823$.
+@plain
+At 20 mK it is six in a million. In real chips it is often more, since stray radiation heats the qubits.
+
+@problem core The tone moves
+$g/2\pi = 100$ MHz and $\Delta/2\pi = 1$ GHz. How large is the shift $\sqrt{\tfrac{\Delta^2}4+g^2}-\tfrac\Delta2$, in MHz?
+@answer shift | 9.90 | 0.03 | MHz
+@verify sqrt(500**2+100**2)-500
+@hint
+The simple formula $\dfrac{g^2}\Delta$ gives 10.
+@solution
+$\sqrt{260000} = 509.90$, and $509.90-500 = 9.90$ MHz.
+@plain
+So the qubit's state changes a tone of some 6 GHz by about one part in a thousand. Good ears can hear that.
+
+@problem core How fast may you strike?
+A pulse of the length $t$ contains frequencies within about $\dfrac1t$. It must not reach the next step, 0.2 GHz away. What is the shortest pulse?
+@answer $t =$ | 5 | 0.05 | ns
+@verify 1/0.2
+@hint
+$\dfrac1{0.2\text{ GHz}}$.
+@solution
+$5$ ns. In practice 10 to 30 ns are used, with specially shaped pulses.
+@plain
+A stronger bend would allow faster gates. But then the qubit would feel stray charges. See the next problem.
+
+@problem stretch Why the ratio 50?
+Stray charges move the levels by an amount that falls like $e^{-\sqrt{8E_J/E_C}}$. By which factor does this get smaller when $E_J/E_C$ goes from 20 to 50?
+@answer factor | 1558 | 10 |
+@verify exp(sqrt(400)-sqrt(160))
+@hint
+$\sqrt{400} = 20$ and $\sqrt{160} = 12.65$.
+@solution
+$e^{20-12.65} = e^{7.35} = 1{,}558$. (A slowly changing factor in front is left out.)
+@plain
+And the bend of the steps, compared with the step itself, gets smaller by only $\sqrt{2.5}\approx1.6$. A very good bargain. This idea made the whole field possible.
+
+@sources J. Koch et al., Phys. Rev. A 76, 042319 (2007). P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). A. Blais et al., Rev. Mod. Phys. 93, 025005 (2021).

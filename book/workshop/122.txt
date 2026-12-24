@@ -1,0 +1,158 @@
+# Turning knobs
+
+A small quantum computer cannot run long programs. But it can prepare a state with a few knobs, measure its energy and let an ordinary computer turn the knobs. In this workshop you do this for the hydrogen molecule with a single knob, and find its energy exactly.
+
+You need the variational principle (Chapter 46).
+
+## Derivation 1: you cannot go too low
+
+### Split into energies
+
+Any state is $\sum_nc_n|E_n\rangle$. Its average energy is
+
+$$\langle H\rangle = \sum_n|c_n|^2E_n\ge E_0$$
+
+since each $E_n$ is at least $E_0$.
+
+### See how forgiving it is
+
+If the state is wrong by a small amount, $|c_0|^2 = 1-\delta$, the energy is too high by about $\delta$ times the gap. A state that is 1% wrong gives an energy that is only a little wrong.
+
+## Derivation 2: hydrogen with one knob
+
+### Take the Hamiltonian
+
+For two protons at their usual distance the problem shrinks to two qubits (Chapter 122). In the states $|01\rangle$ and $|10\rangle$ it is a 2 × 2 matrix, in hartree:
+
+$$\begin{pmatrix}-1.8369&0.1809\\0.1809&-0.2453\end{pmatrix}$$
+
+### Turn the knob
+
+Take $\cos\theta\,|01\rangle+\sin\theta\,|10\rangle$. The energy is
+
+$$E(\theta) = -1.0411-0.7958\cos2\theta+0.1809\sin2\theta$$
+
+### Find the lowest point
+
+A sum of a sine and a cosine is one wave of the size $\sqrt{0.7958^2+0.1809^2} = 0.8161$. So
+
+$$E_{\min} = -1.0411-0.8161 = -1.8572$$
+
+That is the exact ground state of this matrix. One knob was enough.
+
+## Derivation 3: feel the slope without small steps
+
+### Use the shape
+
+Every such knob gives a wave $E = a+b\cos(2\theta-c)$. Its slope is $-2b\sin(2\theta-c)$. Now look 45° to both sides:
+
+$$E(\theta+45^\circ)-E(\theta-45^\circ) = -2b\sin(2\theta-c)$$
+
+### See the gift
+
+That *is* the slope, exactly. You do not need tiny steps, which would drown in the noise.
+
+@viz knob The energy of the molecule for each position of the knob. The two white dots give the exact slope at the amber one.
+
+> In fog you feel the slope of a hill by two long steps to the left and right. On a perfect wave this is not only good, but exact.
+
+## Derivation 4: colour a ring
+
+### Set the task
+
+Colour the points of a ring with two colours so that as many neighbours as possible differ. The quantum recipe has two knobs $\gamma$ and $\beta$. For one edge it gives (quoted)
+
+$$\langle\text{cut}\rangle = \tfrac12+\tfrac14\sin4\beta\,\sin2\gamma$$
+
+### Turn to the best place
+
+Both sines can be 1. So
+
+$$\langle\text{cut}\rangle = \tfrac34$$
+
+### Think about it
+
+With one round each edge "sees" only its neighbours. So the result is the same for a ring of six and for a ring of a million. To find the perfect colouring, the news must run around the whole ring, and that takes many rounds.
+
+? Is this better than an ordinary computer? || So far there is no proof that it is, for any useful problem. For the ring a child can do better: red, blue, red, blue.
+
+## Problems
+
+@problem warm Knob at zero
+What is the energy for $\theta = 0$, in hartree?
+@answer $E =$ | -1.837 | 0.002 | hartree
+@verify -1.0411-0.7958
+@hint
+$\cos0 = 1$ and $\sin0 = 0$.
+@solution
+$-1.0411-0.7958 = -1.8369$.
+@plain
+That is the simplest picture of the molecule: both electrons in the same orbital. It is already close.
+
+@problem warm How much does the knob win?
+By how much is $-1.8572$ lower than $-1.8369$, in eV? One hartree is 27.211 eV.
+@answer gain | 0.552 | 0.003 | eV
+@verify (1.8572-1.8369)*27.2114
+@hint
+$0.0203$ hartree.
+@solution
+$0.0203\times27.211 = 0.552$ eV.
+@plain
+This is the "correlation" of the two electrons: they avoid each other a little. It is small, but chemistry is made of such small differences.
+
+@problem core The slope at the start
+What is the slope $dE/d\theta$ at $\theta = 0$, in hartree per radian?
+@answer slope | 0.362 | 0.002 |
+@verify 2*0.1809
+@hint
+Compare $E(45^\circ)$ and $E(-45^\circ)$.
+@solution
+$E(45^\circ) = -0.8602$ and $E(-45^\circ) = -1.2220$. The difference is $0.3618$.
+@plain
+Positive, so turn the knob back a little, to about $-6^\circ$.
+
+@problem core Where is the lowest point?
+For which $\theta$ is the energy lowest? $\tan2\theta = -\dfrac{0.1809}{0.7958}$. Give it in degrees.
+@answer $\theta =$ | -6.40 | 0.05 | °
+@verify -atan(0.1809/0.7958)/2*180/PI
+@hint
+$\arctan0.2273 = 12.81^\circ$.
+@solution
+$\theta = -6.40^\circ$, which is the same state as $173.6^\circ$.
+@plain
+A tiny turn of the knob, and it holds all the chemistry that the simple picture misses.
+
+@problem core One percent wrong
+A state contains 99% of the ground state and 1% of the upper one, which lies $2\times0.8161$ hartree higher. By how much is the energy too high, in millihartree?
+@answer error | 16.3 | 0.1 | mHa
+@verify 0.01*2*0.8161*1000
+@hint
+$\delta$ times the gap.
+@solution
+$0.01\times1.6322 = 0.0163$.
+@plain
+Chemists want 1.6 millihartree. So 99% is not good enough here. It must be 99.9%.
+
+@problem core More rounds
+For a long ring, $p$ rounds reach the share $\dfrac{2p+1}{2p+2}$. What is it for $p = 4$?
+@answer share | 0.90 | 0.003 |
+@verify 9/10
+@hint
+$9/10$.
+@solution
+$0.90$. And $p = 1$ gives $\tfrac34$, as before.
+@plain
+Each round lets the news travel one place further.
+
+@problem stretch Not all knobs are equal
+The energy of a molecule has 100 terms. Each is measured separately with a scatter of 0.05 hartree per shot. How many shots in total for an error of 1.6 mHa, if every term gets the same number? In thousands.
+@answer shots | 9766 | 20 | thousand
+@verify 100*100*0.0025/0.0016**2/1000
+@hint
+With $m$ shots per term the error is $0.05\sqrt{\dfrac{100}m}$.
+@solution
+$m = \dfrac{100\times0.0025}{(0.0016)^2} = 97{,}656$ per term, and 100 terms: 9.77 million.
+@plain
+And that is for one single position of the knobs. Measuring, not computing, is what makes this method slow.
+
+@sources A. Peruzzo et al., Nat. Commun. 5, 4213 (2014). E. Farhi, J. Goldstone and S. Gutmann, arXiv:1411.4028. K. Mitarai et al., Phys. Rev. A 98, 032309 (2018), for the slope rule. G. B. Mbeng, R. Fazio and G. Santoro, arXiv:1906.08948, for the ring.

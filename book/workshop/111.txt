@@ -1,0 +1,150 @@
+# The hidden shift
+
+A function gives the same answer for two different inputs, and the distance between the two is always the same secret word. Classically you must stumble over such a pair by luck. A quantum computer gets a clue about the secret from every single run. In this workshop you collect clues and solve for the word by hand.
+
+You need bit strings, $\oplus$ (add without carrying) and Chapter 110.
+
+## Derivation 1: how long until you stumble?
+
+### Count the pairs
+
+After $k$ questions you have $\tfrac12k(k-1)$ pairs of inputs. Each pair differs by the secret $s$ with a chance of about $\dfrac1{2^n}$.
+
+### Estimate
+
+You expect one hit when $\tfrac12k^2\approx2^n$. The chance for at least one is about
+
+$$1-e^{-k^2/2^{n+1}}$$
+
+So you need about $2^{n/2}$ questions.
+
+> The birthday puzzle. Among 23 people two probably share a birthday, although a year has 365 days. Pairs grow much faster than people.
+
+## Derivation 2: what one quantum run tells you
+
+### Ask and measure the answer
+
+Ask with all inputs at once and measure the answer. Only the inputs with this answer are left:
+
+$$\frac{|x_0\rangle+|x_0\oplus s\rangle}{\sqrt2}$$
+
+$x_0$ is random. Measuring now would give one random input, and nothing about $s$.
+
+### Use Hadamards first
+
+A Hadamard on every qubit gives the word $y$ the amplitude
+
+$$(-1)^{x_0\cdot y}\left[1+(-1)^{s\cdot y}\right]$$
+
+apart from a common factor.
+
+### Read it
+
+If $s\cdot y$ is odd, the bracket is zero. So you only ever see words with
+
+$$s\cdot y = 0 \pmod2$$
+
+and $x_0$ has moved into a sign that does not matter.
+
+## Derivation 3: solve for the secret
+
+### Collect clues
+
+Say $n = 3$, and you found $y = 110$ and $y = 011$. Then
+
+$$s_1+s_2 = 0, \qquad s_2+s_3 = 0 \pmod2$$
+
+### Solve
+
+All three bits are equal. $000$ is forbidden, so $s = 111$.
+
+### Count the runs
+
+You need $n-1$ clues that are really new. If you already have $j$, a new run is useless with the chance $2^{j-(n-1)}$. That is small except near the end. On average you lose fewer than two runs in total.
+
+@viz simon Classical luck against quantum clues. Raise the number of bits and compare how many questions you need.
+
+> Each clue is a sieve that lets half of all words through. After $n-1$ sieves only one is left.
+
+? Could you not make many copies of $|x_0\rangle+|x_0\oplus s\rangle$ and measure them to find both? || No. Each run gives another random $x_0$, and you cannot copy the state. The way out is to ask a question whose answer does not depend on $x_0$.
+
+## Problems
+
+@problem warm A lucky find
+A function has 20-bit inputs. After 1,200 random questions, what is the chance to have found a matching pair?
+@answer chance | 0.497 | 0.004 |
+@verify 1-exp(-(1200**2)/2**21)
+@hint
+$k^2/2^{n+1} = 1.44\times10^6/2.097\times10^6$.
+@solution
+$1-e^{-0.6866} = 0.497$.
+@plain
+A quantum computer would be done after about 21 runs.
+
+@problem warm Which words can appear?
+For $n = 8$, how many different words $y$ can come out?
+@answer words | 128 | 0.5 |
+@verify 2**7
+@hint
+Half of all words.
+@solution
+$2^8/2 = 128$.
+@plain
+All are equally likely. Each one that comes rules out half of the secrets.
+
+@problem core Solve it
+For $n = 4$ you found $y = 0101$, $1100$ and $0011$. What is $s$, written as a decimal number?
+@answer $s =$ | 15 | 0.1 |
+@verify 0b1111
+@hint
+$s_2 = s_4$, $s_1 = s_2$, $s_3 = s_4$.
+@solution
+All four bits are equal, and not all zero: $1111 = 15$.
+@plain
+Three runs, three lines of school algebra. The quantum part is over quickly. The rest is a job for pencil and paper.
+
+@problem core No clue wasted
+For $n = 4$, what is the chance that the first three runs already give three new clues?
+@answer chance | 0.328 | 0.002 |
+@verify (1-1/8)*(1-1/4)*(1-1/2)
+@hint
+$\left(1-\tfrac18\right)\left(1-\tfrac14\right)\left(1-\tfrac12\right)$.
+@solution
+$\tfrac78\times\tfrac34\times\tfrac12 = 0.328$.
+@plain
+For large $n$ this chance settles at 0.289. So you need a few runs more, but never many.
+
+@problem core Test your answer
+Somebody claims a wrong secret. A single run contradicts it with the chance $\tfrac12$. How likely does it survive 10 more runs, in units of $10^{-3}$?
+@answer chance | 0.977 | 0.005 | ×10⁻³
+@verify 2**(-10)*1e3
+@hint
+$2^{-10}$.
+@solution
+$1/1024 = 0.977\times10^{-3}$.
+@plain
+There is an even quicker way: ask the box for $f(0)$ and $f(s)$, and see if they are equal.
+
+@problem core Large inputs
+For $n = 80$, a classical computer asks $2^{40}$ questions at $10^9$ per second. How many minutes is that?
+@answer time | 18.3 | 0.1 | minutes
+@verify 2**40/1e9/60
+@hint
+$1.0995\times10^{12}$ questions.
+@solution
+$1099.5$ s = 18.3 minutes. A quantum computer needs about 80 runs.
+@plain
+For $n = 160$ it would be 38 million years against 160 runs.
+
+@problem stretch How many runs on average?
+For $n = 4$, what is the average number of runs until you have three new clues?
+@answer runs | 4.48 | 0.02 |
+@verify 8/7+4/3+2
+@hint
+If a run succeeds with the chance $p$, you wait $1/p$ runs on average.
+@solution
+$\tfrac87+\tfrac43+2 = 4.48$.
+@plain
+The last clue is the hardest to get, as with the last picture of a sticker album. But here the wait is only two runs.
+
+@sources D. R. Simon, SIAM J. Comput. 26, 1474 (1997). A. M. Childs and W. van Dam, Rev. Mod. Phys. 82, 1 (2010). R. de Wolf, Quantum Computing: Lecture Notes.

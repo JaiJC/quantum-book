@@ -1,0 +1,148 @@
+# How big, how long?
+
+"When will a quantum computer do something useful?" Nobody can give a date. But you can calculate how big and how fast it must be. In this workshop you do the whole estimate with four short formulas, and you find out why a square root is often not enough.
+
+You need the workshops on the surface code (Chapter 139) and on helpers (Chapter 140).
+
+## Derivation 1: from program to machine
+
+### Start with two numbers
+
+A program needs $Q$ good qubits and $N$ hard gates (Toffolis, say).
+
+### Find the time
+
+Each hard gate must wait for a measurement and its decoding. If this takes $\tau = 10$ µs and the gates come one after the other:
+
+$$t = N\,\tau$$
+
+### Find how good the qubits must be
+
+With one round of checks per microsecond there are $\dfrac t{1\,\mu\text{s}}$ rounds. All $Q$ qubits must survive all of them, with a total chance of failure below 1%:
+
+$$p_L\le\frac{0.01}{Q\times\text{rounds}}$$
+
+### Find the size of the net
+
+$$p_L = 0.1\left(\frac p{1\%}\right)^{(d+1)/2}$$
+
+gives $d$. Each good qubit then needs about $2(d+1)^2$ physical ones.
+
+@viz estimate Choose the program and the hardware. This simple model leaves out the space for the helpers.
+
+> Planning a bridge: first the traffic, then the load, then the thickness of the steel.
+
+## Derivation 2: what matters most?
+
+### Try a program ten times longer
+
+$p_L$ must be ten times smaller. For $p = 0.1\%$ this means $d\to d+2$. The machine grows by about 15%.
+
+### Try hardware twice as good
+
+$\log_{10}\dfrac{1\%}p$ goes from 1 to 1.3. So $d$ falls by a factor 1.3, and the machine by about 1.7.
+
+### Read it
+
+The size depends weakly on the program and strongly on the quality of the hardware. The *time* depends directly on the program.
+
+## Derivation 3: when is a square root enough?
+
+### Compare two searches
+
+Classical: $x^2$ steps, each takes $t_c$. Quantum: $x$ steps, each takes $t_q$. Both are equally fast for
+
+$$x = \frac{t_q}{t_c}$$
+
+### Find the time at which they meet
+
+$$t^* = x\,t_q = \frac{t_q^2}{t_c}$$
+
+### Put in numbers
+
+One quantum step with some thousand hard gates takes about 10 ms. A classical step takes 1 ns. So $t^* = \dfrac{10^{-4}}{10^{-9}} = 10^5$ s, about a day. But a classical centre has ten thousand processors. Then it is *thirty years*.
+
+So a square root alone rarely pays. A fourth power, or an exponential, does.
+
+? Are such estimates reliable? || The formulas are. The numbers that you put in are not: they changed by a factor of a thousand within thirteen years, because people found better programs and better codes. Treat each estimate as today's upper limit.
+
+## Problems
+
+@problem warm How long?
+A program has $10^9$ hard gates at 10 µs each. How many hours does it run?
+@answer time | 2.78 | 0.02 | hours
+@verify 1e4/3600
+@hint
+$10^4$ s.
+@solution
+$10^4/3600 = 2.78$ h.
+@plain
+A classical chip does a billion steps in a third of a second. So the quantum program must be *very* much shorter.
+
+@problem warm How good?
+$p = 0.1\%$ and $d = 21$. What is $\log_{10}p_L$?
+@answer $\log_{10}p_L =$ | -12 | 0.05 |
+@verify -1-11
+@hint
+$0.1\times(0.1)^{11}$.
+@solution
+$-1-11 = -12$.
+@plain
+Each step of 2 in $d$ gives one more zero.
+
+@problem core How big?
+A program needs 1,000 good qubits with $d = 21$. How many physical ones, with $2(d+1)^2$ each, in thousands?
+@answer qubits | 968 | 2 | thousand
+@verify 2*22**2
+@hint
+$2\times484$.
+@solution
+$968$ per good qubit, so 968,000.
+@plain
+"A million qubits" is not a random number in the newspapers. This is where it comes from.
+
+@problem core Better hardware
+Now $p = 0.05\%$. What $d$ (odd) is needed for $p_L\le10^{-12}$?
+@answer $d =$ | 17 | 0.1 |
+@verify 2*Math.ceil(11/(log(20)/log(10)))-1
+@hint
+$\left(\tfrac1{20}\right)^{(d+1)/2}\le10^{-11}$.
+@solution
+$\dfrac{d+1}2\ge\dfrac{11}{1.301} = 8.45$, so 9 and $d = 17$.
+@plain
+$2\times18^2 = 648$ per good qubit in place of 968. A third saved.
+
+@problem core Break a cipher?
+Grover's search for a 128-bit key needs about $2^{64}$ steps, one after the other. How many million years at 1 ms per step?
+@answer time | 584 | 3 | million years
+@verify 2**64*1e-3/3.156e7/1e6
+@hint
+$1.845\times10^{16}$ s.
+@solution
+Divide by $3.156\times10^7$ s per year: $5.84\times10^8$ years.
+@plain
+So such ciphers are in no danger from the square root. Those that Shor's exponential hits are.
+
+@problem core Fourfold power
+A quantum method needs $x$ steps where a classical one needs $x^4$. With $t_q = 10$ ms and $t_c = 0.1$ ps (ten thousand processors), for which $x$ do they meet?
+@answer $x =$ | 4642 | 10 |
+@verify (1e-2/1e-13)**(1/3)
+@hint
+$x\,t_q = x^4\,t_c$, so $x^3 = t_q/t_c$.
+@solution
+$\left(10^{11}\right)^{1/3} = 4{,}642$, which takes 46 seconds.
+@plain
+Seconds, not decades. The shape of the speedup matters more than the speed of the machine.
+
+@problem stretch The square root again
+And with only $x$ against $x^2$, how many years does it take until they meet?
+@answer time | 31.7 | 0.2 | years
+@verify (1e-2)**2/1e-13/3.156e7
+@hint
+$t^* = t_q^2/t_c$.
+@solution
+$10^{-4}/10^{-13} = 10^9$ s $= 31.7$ years.
+@plain
+A quantum computer that is ten times faster per step would need only four months, since $t_q$ enters squared. Speed of the gates is not a detail.
+
+@sources M. E. Beverland et al., arXiv:2211.07629 (2022). C. Gidney, arXiv:2505.15917 (2025). R. Babbush et al., PRX Quantum 2, 010103 (2021), for square roots that are not enough.

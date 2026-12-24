@@ -1,0 +1,142 @@
+# Bucket brigade for entanglement
+
+A photon that runs through a thousand kilometres of glass arrives once in three thousand years. Break the way into pieces, and it works. But why, if the total way is the same? In this workshop you find the answer, and it lies in one small thing: memory.
+
+You need decibels, waiting times and teleportation.
+
+## Derivation 1: why distance hurts so much
+
+### Multiply the losses
+
+Each kilometre lets the same share pass. So the chance to get through a length $L$ is
+
+$$\eta = 10^{-0.02L}$$
+
+Each 50 km cost a factor of ten.
+
+### Just add stations?
+
+If a photon must pass all pieces *in one go*, the chances multiply again:
+
+$$\eta_{\text{total}} = \eta_1\times\eta_2\times\cdots$$
+
+Nothing is gained at all.
+
+## Derivation 2: memory changes everything
+
+### Store what has worked
+
+Make entanglement over each piece separately. If a piece succeeds, *keep it* and wait for the others. A failure costs only one piece, not the whole chain.
+
+### Find the waiting time
+
+One piece with the chance $P$ needs $\tfrac1P$ tries on average. For *two* pieces to be ready you wait for the slower one. For small $P$:
+
+$$\frac32\times\frac1P$$
+
+### See why three halves
+
+The first of the two comes after $\tfrac1{2P}$. Then you wait for the other: $\tfrac1P$. Together $\tfrac3{2P}$.
+
+### Double the distance
+
+Join neighbours by teleportation. Each doubling costs a factor $\tfrac32$ only. Direct sending squares the loss. That is the difference between a power and an exponential.
+
+@viz repeater The rate for a photon sent directly (red) and for a chain of stations (amber).
+
+> A chain of people with buckets. If somebody spills a bucket, only this one must go back, not the water of the whole chain.
+
+## Derivation 3: errors add up
+
+### Join imperfect pairs
+
+A pair that is perfect with the weight $w$ and noise otherwise (Chapter 106): joining two gives $w\times w$. For $n$ pieces
+
+$$w_{\text{total}} = w^n$$
+
+### Clean up
+
+So after a few joints one must distil better pairs out of several bad ones. This costs a factor again, but still not an exponential one.
+
+? Do such repeaters exist? || Their parts have been shown in laboratories, over some tens of kilometres. A chain that beats direct sending over a long way with good memories is still to be built.
+
+## Problems
+
+@problem warm One piece
+What share of photons passes 100 km?
+@answer share | 0.01 | 0.0002 |
+@verify 0.01
+@hint
+$10^{-2}$.
+@solution
+$1\%$.
+@plain
+Every further 100 km takes away 99% again.
+
+@problem warm News takes time
+How long does light take for 1,000 km of fibre, at 200,000 km/s?
+@answer time | 5 | 0.03 | ms
+@verify 1000/200000*1000
+@hint
+Way divided by speed.
+@solution
+$5$ ms.
+@plain
+Both ends must hear that it worked. So the memories must live much longer than this.
+
+@problem core One link
+A link of 50 km succeeds with $P = \tfrac12\times10^{-1}$, and each try takes 250 µs. How long does it take on average?
+@answer time | 5 | 0.03 | ms
+@verify 0.25/0.05
+@hint
+$\tfrac1P = 20$ tries.
+@solution
+$20\times0.25 = 5$ ms.
+@plain
+Two hundred links per second. A modest number, but it does not collapse with the total distance.
+
+@problem core Wait for both
+How many tries on average until *both* of two links with $P = 0.05$ are ready? Exactly it is $\dfrac2P-\dfrac1{1-(1-P)^2}$.
+@answer tries | 29.7 | 0.1 |
+@verify 2/0.05-1/(1-0.95**2)
+@hint
+$1-0.95^2 = 0.0975$.
+@solution
+$40-10.26 = 29.7$, close to $\tfrac32\times20 = 30$.
+@plain
+Without a memory both would have to succeed in the *same* try. That takes 400 tries.
+
+@problem core Eight joints
+Each link has $w = 0.98$. What is the fidelity $\tfrac14(1+3w^8)$ after joining 8 links?
+@answer fidelity | 0.888 | 0.002 |
+@verify (1+3*0.98**8)/4
+@hint
+$0.98^8 = 0.8508$.
+@solution
+$\tfrac14(1+2.552) = 0.888$.
+@plain
+Links of 98.5% fidelity give a chain of 89%. For a secret key this is just about good enough.
+
+@problem core Through the sky
+A satellite's beam spreads. At 1,200 km it is a spot of 10 m radius on the ground, and the telescope has a radius of 0.5 m. What share of photons does it catch, in percent (spot evenly bright)?
+@answer share | 0.25 | 0.003 | %
+@verify (0.5/10)**2*100
+@hint
+Ratio of the areas.
+@solution
+$\left(\dfrac{0.5}{10}\right)^2 = 0.0025$.
+@plain
+Through 1,200 km of glass it would be $10^{-24}$. In empty space loss grows only like the square of the distance.
+
+@problem stretch A thousand kilometres
+16 links of 62.5 km: $P = \tfrac12\times10^{-1.25}$, and one try takes $t = 312.5$ µs. There are four doublings. What is the rate per second, $\dfrac P{t}\left(\dfrac23\right)^4$?
+@answer rate | 17.8 | 0.2 | per second
+@verify 0.5*10**(-1.25)/312.5e-6*(2/3)**4
+@hint
+$P = 0.0281$ and $\left(\tfrac23\right)^4 = 0.1975$.
+@solution
+$90.0\times0.1975 = 17.8$.
+@plain
+Against one photon in three thousand years. All of this comes from being able to *wait*. (Perfect memories and joints were assumed.)
+
+@sources H.-J. Briegel, W. Dür, J. I. Cirac and P. Zoller, Phys. Rev. Lett. 81, 5932 (1998). N. Sangouard et al., Rev. Mod. Phys. 83, 33 (2011). K. Azuma et al., Rev. Mod. Phys. 95, 045006 (2023).

@@ -1,0 +1,158 @@
+# A lock made of small mistakes
+
+Solving linear equations is school work. Add a tiny random mistake to each equation, and suddenly no computer in the world can do it, as far as anyone knows. The new locks of the internet are built on this. In this workshop you lock and unlock a bit by hand.
+
+You need remainders ("mod") and a bit of patience.
+
+## Derivation 1: lock a bit
+
+### Choose a secret
+
+All numbers are remainders modulo 97. The secret is $\mathbf s = (3,5)$.
+
+### Publish noisy equations
+
+Take random $\mathbf a$, and give $b = \mathbf a\cdot\mathbf s+$ a small mistake:
+
+- $\mathbf a_1 = (10,20)$: $30+100 = 130\to33$. With the mistake $+1$: $b_1 = 34$.
+- $\mathbf a_2 = (7,50)$: $21+250 = 271\to77$. With the mistake $-2$: $b_2 = 75$.
+
+### Lock
+
+Somebody wants to send you a bit. They add some of your equations: $\mathbf a = (17,70)$ and $b = 109\to12$. For the bit 1 they add $\tfrac{97}2\approx48$, so $b = 60$.
+
+### Unlock
+
+You calculate $b-\mathbf a\cdot\mathbf s = 60-401\to47$. That is close to 48 and not to 0. So the bit is 1.
+
+> Somebody whispers in a noisy room. If you know roughly what to expect, you understand it. Everybody else hears only noise.
+
+## Derivation 2: why mistakes are so nasty
+
+### Try school mathematics
+
+To solve equations you multiply them and subtract them from each other. A mistake $e$ is multiplied too, by numbers as large as 96.
+
+### Watch it grow
+
+After one such step a mistake of 1 can be anything modulo 97. The information is gone. So the method that is perfect without mistakes is worthless with them.
+
+### Try everything
+
+There are $97^n$ secrets. For $n = 3$ a computer needs a moment. In real locks $n$ is 512 or more, and the modulus is 3329.
+
+## Derivation 3: a picture with points
+
+### Draw a grid
+
+All sums of two arrows with whole numbers form a grid of points. The same grid can be described by a good pair of arrows, short and nearly at right angles, or by a bad pair, long and nearly parallel.
+
+### Set the riddle
+
+You get a place near a grid point. Which point is nearest?
+
+- With the good pair: write the place in terms of the two arrows, round to whole numbers, done.
+- With the bad pair $(1,0)$ and $(k,1)$: a small error $\delta$ in height becomes an error of $k\delta$ sideways. Rounding fails.
+
+@viz lattice The white cross is the place. The ring is the point found by rounding with the two arrows. Make the pair of arrows worse.
+
+### See the lock
+
+The bad pair is public. The good pair is the key. In two dimensions everybody can repair a bad pair. In 500 dimensions nobody knows how.
+
+## Derivation 4: sign with a hash
+
+### Prepare
+
+A one-way function $H$ is easy to compute and impossible to turn back. Choose 256 pairs of random words, and publish the $H$ of all 512.
+
+### Sign
+
+Turn the message into 256 bits. For each bit, show the first or the second word of its pair.
+
+### See why it is safe, once
+
+Everybody can check the words with $H$. To sign another message you need at least one word that was never shown. But if you use the same pairs twice, you give away too much.
+
+? Will quantum computers break these too? || Nobody knows a way. That is not a proof. Therefore there are several locks with different ideas, in case one of them fails.
+
+## Problems
+
+@problem warm All secrets
+How many secrets are there for $n = 3$?
+@answer secrets | 912673 | 10 |
+@verify 97**3
+@hint
+$97^3$.
+@solution
+$912{,}673$.
+@plain
+A blink for a computer. With each further number it takes 97 times longer.
+
+@problem warm Unlock
+After unlocking you get the number 90 (mod 97). Which bit was sent?
+@answer bit | 0 | 0.01 |
+@verify Math.round(2*90/97)%2
+@hint
+Is 90 nearer to 0 (which is the same as 97) or to 48?
+@solution
+$90 = -7$. That is close to 0.
+@plain
+On the clock with 97 hours, 90 is only seven hours before midnight.
+
+@problem core Room for mistakes
+A sum of $m$ equations has a mistake of about $\sigma\sqrt m$. It should stay five times below the limit $\tfrac{97}4$. How large may $m$ be for $\sigma = 1.5$?
+@answer $m$ | 10 | 0.1 |
+@verify Math.floor((97/20/1.5)**2)
+@hint
+$1.5\sqrt m\le4.85$.
+@solution
+$m\le10.45$, so 10.
+@plain
+Too many mistakes, and you cannot unlock it yourself. Too few, and others can. Building locks means finding the middle.
+
+@problem core Tilted arrows
+With the bad pair $(1,0)$ and $(8,1)$, the place lies 0.2 above its grid point. By how much is the sideways number wrong?
+@answer error | 1.6 | 0.02 |
+@verify 8*0.2
+@hint
+$k\delta$.
+@solution
+$8\times0.2 = 1.6$, so rounding lands one or two points away.
+@plain
+With the good pair the error would be 0.2 and rounding would be right.
+
+@problem core The price of a signature
+Each word has 32 bytes. How many bytes does a signature of 256 words take?
+@answer size | 8192 | 5 | bytes
+@verify 256*32
+@hint
+One word per bit.
+@solution
+$256\times32 = 8{,}192$.
+@plain
+The signatures of today need 64 bytes. Safety against the future costs space.
+
+@problem core Too late?
+Data must stay secret for 15 years. Changing all systems takes 7 years. Suppose a code-breaking machine exists in 12 years. For how many years are the last data sent with the old lock open to all?
+@answer years | 10 | 0.1 | years
+@verify 15+7-12
+@hint
+The last data go out after 7 years and must hold until year 22.
+@solution
+$7+15-12 = 10$.
+@plain
+So the danger does not begin when the machine is built. It begins today.
+
+@problem stretch Used twice
+In a small version with 16 bits you signed *two* random messages with the same words. What is the chance that a forger can sign a third random message?
+@answer chance | 0.0100 | 0.0002 |
+@verify 0.75**16
+@hint
+For each bit, the forger lacks the needed word only if both messages had the other value: $\tfrac14$.
+@solution
+$\left(\tfrac34\right)^{16} = 0.0100$.
+@plain
+After one signature it would be $2^{-16}$, about one in 65,000. "One-time" means one time.
+
+@sources O. Regev, J. ACM 56, 34 (2009). C. Peikert, Found. Trends Theor. Comput. Sci. 10, 283 (2016). L. Lamport, SRI Tech. Rep. CSL-98 (1979). NIST FIPS 203 (2024). L. Babai, Combinatorica 6, 1 (1986), for rounding in a grid.

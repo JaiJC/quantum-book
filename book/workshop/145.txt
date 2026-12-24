@@ -1,0 +1,146 @@
+# Holding an atom with a shaking field
+
+You cannot rest a ball on a saddle. But if the saddle turns fast enough, the ball stays. In this way one can hold a single atom for months. In this workshop you find out why shaking holds, how far apart two trapped atoms stand, and how they shake hands without being touched by heat.
+
+You need Newton's law and circles in the plane of place and momentum.
+
+## Derivation 1: a resting field cannot hold
+
+### Add up the bends
+
+In empty space the electric potential obeys
+
+$$\frac{\partial^2V}{\partial x^2}+\frac{\partial^2V}{\partial y^2}+\frac{\partial^2V}{\partial z^2} = 0$$
+
+A trap needs all three bends positive. Then the sum could not be zero. So at least one direction always leads out.
+
+## Derivation 2: shaking pushes back
+
+### Shake the force
+
+Let the force be $F(x)\cos\Omega t$, with a very fast $\Omega$. The ion trembles around its place $X$:
+
+$$\xi = -\frac{F(X)}{m\Omega^2}\cos\Omega t$$
+
+It is always on the side *against* the force.
+
+### Average the force
+
+At $X+\xi$ the force is $\left(F+F'\xi\right)\cos\Omega t$. The first part averages to zero. The second does not, since $\langle\cos^2\rangle = \tfrac12$:
+
+$$\langle\text{force}\rangle = -\frac{FF'}{2m\Omega^2} = -\frac d{dX}\left(\frac{F^2}{4m\Omega^2}\right)$$
+
+### Read it
+
+The ion is pushed to where the shaking is *weakest*. In the middle of the trap the field is zero. So it is held there from all sides.
+
+> On a dance floor people drift to the edge where nobody bumps into them.
+
+## Derivation 3: two ions keep their distance
+
+### Balance the forces
+
+Each ion is pulled to the middle with $m\omega^2\tfrac s2$ and pushed away by the other with $\dfrac{e^2}{4\pi\varepsilon_0s^2}$. So
+
+$$s^3 = \frac{2e^2}{4\pi\varepsilon_0m\omega^2}$$
+
+This gives some micrometres. So one can see single ions with a good lens, and hit each with its own laser.
+
+## Derivation 4: a handshake through motion
+
+### Push depending on the spin
+
+Lasers push the common motion of the ions along a circle: one way if both spins point along x, the other way if both point against x, and not at all if they differ.
+
+### Close the circle
+
+After one turn the motion is back where it was. Nothing about the spins is left in the motion. But a phase has been gathered, as large as the *area* of the circle.
+
+### See the strength
+
+The area does not depend on where the circle *starts*. So it does not matter if the ions are perfectly still. A little heat does no harm.
+
+@viz msloop Follow the motion in the plane of place and momentum. Move the start: the area stays the same.
+
+? If ions are so good, why are they not used by all? || They are slow. A gate takes some ten or hundred microseconds, a thousand times longer than on a chip. And long chains are hard to control, so the ions must be driven around.
+
+## Problems
+
+@problem warm The way out
+A resting field holds an ion in x and in y with the bend $+1$ each. What is the bend in z?
+@answer bend | -2 | 0.02 |
+@verify -2
+@hint
+The sum is zero.
+@solution
+$-1-1 = -2$.
+@plain
+It escapes twice as strongly as it is held. Therefore the field must be shaken.
+
+@problem warm Time for one circle
+The lasers are off by $\delta/2\pi = 10$ kHz. How long does it take to close the circle once?
+@answer time | 100 | 0.5 | µs
+@verify 1e6/1e4
+@hint
+One turn at 10,000 turns per second.
+@solution
+$100$ µs.
+@plain
+A larger $\delta$ is faster but makes a smaller circle, so it needs stronger lasers.
+
+@problem core How fast does it swing?
+For small $q$ the ion swings with $\omega = \dfrac{q\,\Omega}{2\sqrt2}$. What is $\omega/2\pi$ for $q = 0.3$ and $\Omega/2\pi = 30$ MHz?
+@answer frequency | 3.18 | 0.02 | MHz
+@verify 0.3*30/(2*sqrt(2))
+@hint
+$\dfrac9{2.828}$.
+@solution
+$3.18$ MHz.
+@plain
+About ten times slower than the shaking. That is what makes the averaging right.
+
+@problem core Two calcium ions
+What is their distance at $\omega/2\pi = 1$ MHz? $\dfrac{e^2}{4\pi\varepsilon_0} = 2.307\times10^{-28}$ J m and $m = 6.636\times10^{-26}$ kg.
+@answer $s =$ | 5.61 | 0.03 | µm
+@verify (2*2.307e-28/(6.636e-26*(2*PI*1e6)**2))**(1/3)*1e6
+@hint
+$m\omega^2 = 2.620\times10^{-12}$ kg/s².
+@solution
+$s^3 = 1.761\times10^{-16}$ m³, so $s = 5.61$ µm.
+@plain
+Ten times the wavelength of light. You could count them by eye through a microscope.
+
+@problem core How many modes?
+Thirty ions in a chain can swing together in how many different ways?
+@answer ways | 90 | 0.2 |
+@verify 3*30
+@hint
+Three directions for each ion.
+@solution
+$3\times30 = 90$.
+@plain
+They crowd together in frequency, and lasers can hardly hit just one. So machines use many short chains.
+
+@problem core How long can you go on?
+Each gate succeeds with 99.92%. After how many gates is the chance of no error down to one half?
+@answer gates | 866 | 2 |
+@verify log(0.5)/log(0.9992)
+@hint
+$0.9992^n = 0.5$.
+@solution
+$n = \dfrac{0.6931}{0.00080032} = 866$.
+@plain
+Among the best numbers of any machine, and still far from the billions that real programs need. No way around error correction.
+
+@problem stretch A bump in the road
+The mean pushing energy is $\dfrac{F^2}{4m\Omega^2}$. The shaking frequency is raised by half and the voltage stays the same. By which factor do the swings $\omega$ change?
+@answer factor | 0.667 | 0.003 |
+@verify 1/1.5
+@hint
+$F\propto x$, so the energy is $\propto\dfrac{x^2}{\Omega^2}$ and equals $\tfrac12m\omega^2x^2$.
+@solution
+$\omega\propto\dfrac1\Omega$, so $\tfrac1{1.5} = 0.667$.
+@plain
+Shaking faster holds *less*, since the ion has less time to tremble. But too slow throws it out. The working region lies in between.
+
+@sources W. Paul, Rev. Mod. Phys. 62, 531 (1990). K. Mølmer and A. Sørensen, Phys. Rev. Lett. 82, 1835 (1999). C. D. Bruzewicz et al., Appl. Phys. Rev. 6, 021314 (2019).

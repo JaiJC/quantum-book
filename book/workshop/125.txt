@@ -1,0 +1,161 @@
+# Slowly does it
+
+Carry a full bowl of soup across the room. If you go slowly, nothing spills. Quantum annealing carries a system from an easy problem to a hard one, slowly enough that it stays in its lowest state. In this workshop you find out how slow that is.
+
+You need a 2 × 2 matrix and its energies.
+
+## Derivation 1: levels that avoid each other
+
+### Write down two levels
+
+Two levels would cross at $t = 0$. A small link $\Delta$ connects them:
+
+$$H = \frac12\begin{pmatrix}vt&\Delta\\\Delta&-vt\end{pmatrix}$$
+
+### Find the energies
+
+$$E = \pm\tfrac12\sqrt{v^2t^2+\Delta^2}$$
+
+They come close, but the gap is never less than $\Delta$. They *avoid* each other.
+
+### See what changes
+
+Long before, the lowest state is one of the two pure states. Long after, it is the other one. So if you follow the lower line, the system changes its character completely.
+
+@viz crossing Change the link and the speed. The number tells you how often the system jumps to the upper line.
+
+## Derivation 2: how slow is slow enough?
+
+### Compare two times
+
+- The system passes the narrow place in the time $\dfrac\Delta v$.
+- It needs about $\dfrac1\Delta$ to react ($\hbar = 1$).
+
+It follows if the first is much longer:
+
+$$\frac\Delta v\gg\frac1\Delta \;\Rightarrow\; v\ll\Delta^2$$
+
+### Know the exact answer
+
+Landau and Zener solved it (quoted):
+
+$$P_{\text{jump}} = e^{-\pi\Delta^2/2v}$$
+
+As expected, only $\Delta^2/v$ matters. Half the gap means four times the time.
+
+> A train changes tracks at a switch. At walking speed it follows the curve. At full speed it goes straight on.
+
+## Derivation 3: write a puzzle as an energy
+
+### Use small magnets
+
+Each choice is a $z_i = \pm1$. If two neighbours should differ, add $z_iz_j$ to the energy. Differing gives $-1$, and agreeing gives $+1$.
+
+### Try a triangle
+
+Three points, and all pairs should differ. With two values this is impossible: at least one pair agrees. The best energy is
+
+$$-1-1+1 = -1$$
+
+and there are 6 ways to reach it. Such a system is called *frustrated*. Hard puzzles are full of this.
+
+## Derivation 4: the trouble with small gaps
+
+### Look at search
+
+If the final energy is lower for one marked state and equal for all others, the smallest gap is $\dfrac1{\sqrt N}$. With a constant speed the time is
+
+$$T\sim\frac1{g^2} = N$$
+
+That is no better than trying everything.
+
+### Slow down only where it is narrow
+
+Go fast where the gap is large. The narrow part has the width $\tfrac1{\sqrt N}$, and there you need the speed $g^2$. So
+
+$$T\sim\frac{\text{width}}{g^2} = \frac{1/\sqrt N}{1/N} = \sqrt N$$
+
+Now it is as good as Grover's search. But you must know where the narrow place is.
+
+? Does a quantum annealer always find the best answer? || No. In hard problems the gap can be exponentially small. Then you would have to go exponentially slowly. In practice one goes fast, often, and takes the best result, as with classical methods.
+
+## Problems
+
+@problem warm Half the link
+What is the chance of a jump for $\Delta = 0.5$ and $v = 1$?
+@answer $P =$ | 0.675 | 0.003 |
+@verify exp(-PI/8)
+@hint
+$e^{-\pi\times0.25/2}$.
+@solution
+$e^{-0.3927} = 0.675$.
+@plain
+With $\Delta = 1$ it is 0.208. The gap is what decides.
+
+@problem warm The gap further out
+For $\Delta = 1$, how large is the gap when $vt = 2$?
+@answer gap | 2.236 | 0.005 |
+@verify sqrt(5)
+@hint
+$\sqrt{v^2t^2+\Delta^2}$.
+@solution
+$\sqrt{4+1} = 2.236$.
+@plain
+Already more than twice the smallest value. The danger lies only near the narrow place.
+
+@problem core Choose the speed
+You want a jump in only 1% of cases, with $\Delta = 1$. What is the highest speed $v$?
+@answer $v =$ | 0.341 | 0.002 |
+@verify PI/(2*log(100))
+@hint
+$\dfrac{\pi\Delta^2}{2v} = \ln100$.
+@solution
+$v = \dfrac{3.1416}{2\times4.605} = 0.341$.
+@plain
+For one in a million you must go only three times slower than this. Patience is rewarded exponentially.
+
+@problem core Three narrow places
+A path has three narrow places, each with a jump chance of 10%. What is the chance to stay in the lowest state all the way?
+@answer chance | 0.729 | 0.003 |
+@verify 0.9**3
+@hint
+$0.9^3$.
+@solution
+$0.729$. (Jumping up and later down again is left out here.)
+@plain
+Long paths through difficult land have many such places.
+
+@problem core Best colourings
+How many of the 8 colourings of the triangle reach the best energy?
+@answer colourings | 6 | 0.05 |
+@verify 8-2
+@hint
+Only "all equal" is worse.
+@solution
+$8-2 = 6$.
+@plain
+Frustrated systems have many equally good answers. Real ones, such as ice and some magnets, stay disordered even near absolute zero.
+
+@problem core Try often
+One fast run finds the best answer in 1% of cases. How many runs give it at least once with 99%?
+@answer runs | 459 | 1 |
+@verify Math.ceil(log(0.01)/log(0.99))
+@hint
+$0.99^n = 0.01$.
+@solution
+$n = 4.605/0.01005 = 458.2$, so 459.
+@plain
+If a run takes 20 µs, this is a hundredth of a second. Often many fast runs beat one slow one.
+
+@problem stretch When the gap shrinks
+In a hard problem the gap halves with every 4 more variables. By which factor does the time $1/g^2$ grow from 20 to 100 variables, as a power of ten?
+@answer power of ten | 12.0 | 0.1 |
+@verify 2*20*log(2)/log(10)
+@hint
+80 more variables make 20 halvings.
+@solution
+$g$ falls by $2^{20}$, so the time grows by $2^{40} = 1.1\times10^{12}$.
+@plain
+Quantum mechanics does not make hard problems easy by itself. It only changes how hard they are.
+
+@sources C. Zener, Proc. R. Soc. A 137, 696 (1932). E. Farhi et al., Science 292, 472 (2001). J. Roland and N. J. Cerf, Phys. Rev. A 65, 042308 (2002). T. Albash and D. A. Lidar, Rev. Mod. Phys. 90, 015002 (2018).

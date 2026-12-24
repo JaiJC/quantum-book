@@ -1,0 +1,156 @@
+# Three questions that find any mistake
+
+You send seven bits. One of them flips on the way, or none. With only three yes-or-no questions you can find out which. In this workshop you invent this code, and see that not one bit is wasted in it.
+
+You need binary numbers and simple chances.
+
+## Derivation 1: vote
+
+### Send everything three times
+
+The majority is wrong only if two or three copies flip:
+
+$$p_L = 3p^2(1-p)+p^3 = 3p^2-2p^3$$
+
+### Ask when it helps
+
+$p_L<p$ needs $3p-2p^2<1$, that is $(1-p)(1-2p)>0$, so $p<\tfrac12$.
+
+### See the price
+
+You send three bits for one. More copies make it safer, but the share of real information falls to nothing. There must be a better way.
+
+## Derivation 2: ask cleverly
+
+### Number the places in binary
+
+The places are 1 to 7, in binary 001 to 111. Ask three questions about parity:
+
+- Is the number of 1s even among places 4, 5, 6, 7? (first digit is 1)
+- And among 2, 3, 6, 7? (second digit)
+- And among 1, 3, 5, 7? (third digit)
+
+### Prepare the word
+
+Choose the bits so that all three answers are "yes, even". That uses up 3 of 7 bits. So 4 bits are free for the message.
+
+### Flip one bit
+
+If the place 5 flips, the first and the third question fail, and the second does not. The failures read 101, and this is binary for 5!
+
+@viz hamming Flip one of the seven bits. The three circles are the three questions. Red ones fail.
+
+### Repair
+
+Flip that place back. You never had to know what the message says. You only asked about sums.
+
+> Three witnesses each saw only a part of the room. Together they know exactly where the vase fell.
+
+## Derivation 3: nothing is wasted
+
+### Count the cases
+
+"No error", or an error at one of 7 places: 8 cases. Three questions have $2^3 = 8$ answers. Each answer is used once. Such a code is called perfect.
+
+### Go on
+
+With $r$ questions you can watch $2^r-1$ places. So the longer the word, the smaller the share for checks:
+
+$$\frac{\text{message}}{\text{all}} = \frac{2^r-1-r}{2^r-1}$$
+
+## Derivation 4: distance
+
+### Measure how far words are apart
+
+Two code words differ in at least $d$ places. In the code above $d = 3$.
+
+### See what it buys
+
+An error moves a word by one step. As long as it is still closer to the old word than to any other, you can repair it. So you can repair
+
+$$t = \left\lfloor\frac{d-1}2\right\rfloor$$
+
+errors, and *notice* $d-1$.
+
+? Why not simply ask for the message again? || On the phone you do. But a space probe is hours away, a scratched disc cannot send again, and a quantum state has no copy that one could send again.
+
+## Problems
+
+@problem warm Which place?
+The questions about (4,5,6,7) and (2,3,6,7) fail, the one about (1,3,5,7) does not. Which place flipped?
+@answer place | 6 | 0.05 |
+@verify 4+2
+@hint
+Read 110 as a binary number.
+@solution
+$4+2+0 = 6$.
+@plain
+The three answers *are* the address of the mistake.
+
+@problem warm A longer word
+With 4 questions you can watch 15 places. How many message bits does the word carry?
+@answer bits | 11 | 0.05 |
+@verify 15-4
+@hint
+All minus the checks.
+@solution
+$15-4 = 11$.
+@plain
+Now 73% of the word is message, against 57% before and 33% with three copies.
+
+@problem core Five copies
+What is the chance that the majority of five copies is wrong, for $p = 1\%$? In units of $10^{-6}$.
+@answer $p_L =$ | 9.85 | 0.05 | ×10⁻⁶
+@verify (10*0.01**3*0.99**2+5*0.01**4*0.99+0.01**5)*1e6
+@hint
+Three, four or five of them flip: $10p^3(1-p)^2+5p^4(1-p)+p^5$.
+@solution
+$9.80+0.05+0.0001 = 9.85$.
+@plain
+Two more copies make it thirty times safer again. Each pair of copies brings one more power of $p$.
+
+@problem core When does Hamming fail?
+A word of 7 bits fails if two or more flip. What is the chance for $p = 1\%$, in units of $10^{-3}$?
+@answer chance | 2.03 | 0.02 | ×10⁻³
+@verify (1-0.99**7-7*0.01*0.99**6)*1000
+@hint
+$1-0.99^7-7\times0.01\times0.99^6$.
+@solution
+$1-0.932065-0.065904 = 0.00203$.
+@plain
+Without the code, four bits would arrive with an error in 3.9% of cases. Nearly twenty times better, for three more bits.
+
+@problem core Bad line
+$p = 10\%$. How many copies (an odd number) do you need so that the vote fails in less than one case in a thousand? For 5, 7 and 9 copies the chances are 0.0086, 0.0027 and 0.00089.
+@answer copies | 9 | 0.05 |
+@verify 9
+@hint
+Take the first that is below 0.001.
+@solution
+$9$.
+@plain
+Shannon says that on this line about two bits per secret bit are enough for *any* safety, if the words are long and clever. Voting is far from that.
+
+@problem core How many mistakes?
+Two words of a code always differ in at least 7 places. How many errors can be repaired?
+@answer errors | 3 | 0.05 |
+@verify 3
+@hint
+$\left\lfloor\dfrac{7-1}2\right\rfloor$.
+@solution
+$3$. And up to 6 can be noticed.
+@plain
+Noticing is easier than repairing. Keep that in mind for quantum codes.
+
+@problem stretch A blind spot
+A word has 8 bits, and one of them is a parity bit. An even number of flips is not noticed. What is the chance for $p = 1\%$, in units of $10^{-3}$?
+@answer chance | 2.64 | 0.02 | ×10⁻³
+@verify (28*0.01**2*0.99**6+70*0.01**4*0.99**4+28*0.01**6*0.99**2+0.01**8)*1000
+@hint
+Mostly two flips: $28p^2(1-p)^6$.
+@solution
+$28\times10^{-4}\times0.9415 = 2.64\times10^{-3}$. Four or more flips add almost nothing.
+@plain
+Of the 7.7% of words with an error, one in thirty slips through. Good enough to ring an alarm, not good enough to trust.
+
+@sources R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (CUP, 2003), ch. 1.

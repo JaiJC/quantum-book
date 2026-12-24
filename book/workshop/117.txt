@@ -1,0 +1,164 @@
+# A walk that interferes
+
+Toss a coin and step left or right. After a hundred steps you are about ten steps from home. A quantum walker tosses a quantum coin and goes both ways. In this workshop you follow it by hand until the first surprise, find out how fast it runs, and see how it gets through a maze that no classical walker can solve.
+
+You need the Hadamard gate and waves (Chapter 5).
+
+## Derivation 1: the ordinary walk
+
+### Add the steps
+
+Each step is $+1$ or $-1$. The average of the square of the sum is
+
+$$\langle x^2\rangle = \sum_i\langle s_i^2\rangle+\sum_{i\neq j}\langle s_is_j\rangle = t$$
+
+since the mixed terms are plus as often as minus. So the spread is $\sqrt t$.
+
+## Derivation 2: three quantum steps
+
+### Set the rule
+
+The coin is 0 or 1. Each step: Hadamard on the coin, then 0 moves left and 1 moves right. Start with the coin 0 at place 0.
+
+### One step
+
+$$\tfrac1{\sqrt2}\left(|0,-1\rangle+|1,+1\rangle\right)$$
+
+### Two steps
+
+$$\tfrac12\left(|0,-2\rangle+|1,0\rangle+|0,0\rangle-|1,2\rangle\right)$$
+
+The chances are $\tfrac14,\tfrac12,\tfrac14$, as in the ordinary walk.
+
+### Three steps
+
+At the place $-1$ two paths meet and *add*. At $+1$ two paths meet and *cancel*. The chances at $-3,-1,1,3$ are
+
+$$\tfrac18,\ \tfrac58,\ \tfrac18,\ \tfrac18$$
+
+The ordinary walk has $\tfrac18,\tfrac38,\tfrac38,\tfrac18$.
+
+> Two crowds of walkers. In the first everybody goes alone. In the second, people who arrive at the same corner by different roads can cancel each other.
+
+## Derivation 3: how fast does it run?
+
+### Use waves
+
+Far from the start, look for waves $e^{i(kx-\omega t)}$. The coin and the step together give the condition
+
+$$\sin\omega = \frac{\sin k}{\sqrt2}$$
+
+### Find the speed
+
+The speed of a wave packet is $d\omega/dk$. Differentiate both sides:
+
+$$\frac{d\omega}{dk} = \frac{\cos k}{\sqrt{2-\sin^2k}} = \frac{\cos k}{\sqrt{1+\cos^2k}}$$
+
+It is largest at $k = 0$:
+
+$$v_{\max} = \frac1{\sqrt2}$$
+
+So the front runs at 71% of the greatest possible speed. The place grows like $t$, not like $\sqrt t$.
+
+## Derivation 4: a maze without a memory
+
+### Draw it
+
+Two trees, each branching into two at every step, are joined at their leaves. You start at one root and look for the other. Halfway there are $2^d$ places.
+
+### Walk classically
+
+In the first tree, two of three roads lead inward. In the second, two of three lead *back* to the middle. So you get lost in the middle, and it takes a time that doubles with every layer.
+
+### Walk quantum
+
+Start at the root. All places of one layer are then reached with the same amplitude. So only the equal mix of each layer matters. Between neighbouring layers with $m$ and $2m$ places the strength is
+
+$$\frac{2m}{\sqrt{m\times2m}} = \sqrt2$$
+
+everywhere. The maze has become a straight line of $2d+2$ beads, all linked equally (apart from the middle). A wave just runs through.
+
+@viz columns Let the time run. The quantum wave crosses the maze, while the classical walker (white) stays in the middle.
+
+? Does the quantum walker know the way through the maze? || No. It comes out at the other end, but it cannot tell you which path it took. It took all of them, and that is exactly why it was fast.
+
+## Problems
+
+@problem warm Far from home
+What is the spread of the ordinary walk after 1,000 steps?
+@answer spread | 31.6 | 0.2 |
+@verify sqrt(1000)
+@hint
+$\sqrt t$.
+@solution
+$\sqrt{1000} = 31.6$.
+@plain
+For twice the distance you need four times the time.
+
+@problem warm And the quantum one?
+The spread of the Hadamard walk is $\sqrt{1-\tfrac1{\sqrt2}}\;t$. What is it after 1,000 steps?
+@answer spread | 541 | 2 |
+@verify sqrt(1-1/sqrt(2))*1000
+@hint
+$\sqrt{0.29289} = 0.5412$.
+@solution
+$541$.
+@plain
+Seventeen times further. After a million steps it would be 541 times further.
+
+@problem core The first difference
+What is the average place after three quantum steps?
+@answer place | -0.5 | 0.005 |
+@verify (-3*1/8-1*5/8+1*1/8+3*1/8)
+@hint
+$-3\times\tfrac18-1\times\tfrac58+1\times\tfrac18+3\times\tfrac18$.
+@solution
+$-\tfrac12$.
+@plain
+The coin is fair, and yet the walker drifts to the left, because of how it began. With the start $|0\rangle+i|1\rangle$ it goes both ways evenly.
+
+@problem core Size of the maze
+Two trees with 20 layers of branches each are joined leaf to leaf. How many places does the maze have, in millions: $2\left(2^{21}-1\right)$?
+@answer places | 4.19 | 0.01 | million
+@verify 2*(2**21-1)/1e6
+@hint
+$2^{21} = 2{,}097{,}152$.
+@solution
+$4{,}194{,}302$.
+@plain
+For the quantum walk it is a line of 42 beads.
+
+@problem core How many looks?
+Are two of a million numbers equal? A quantum walk needs about $N^{2/3}$ looks. How many are that?
+@answer looks | 10000 | 50 |
+@verify 1e6**(2/3)
+@hint
+$(10^6)^{2/3}$.
+@solution
+$10^4$, apart from a constant factor.
+@plain
+A classical computer has to look at all of them. A plain quantum search would need as many too.
+
+@problem core Where does ⅔ come from?
+The walk loads $r$ numbers first, and then needs about $N/\sqrt r$ more looks. For $N = 1000$, which $r$ makes $r+\dfrac N{\sqrt r}$ smallest?
+@answer $r =$ | 63.0 | 0.3 |
+@verify (1000/2)**(2/3)
+@hint
+Set the derivative $1-\dfrac N{2r^{3/2}}$ to zero.
+@solution
+$r = 500^{2/3} = 63.0$.
+@plain
+A balance again: load too little and you search long, load too much and you wasted the loading. At the best place both parts are of the size $N^{2/3}$.
+
+@problem stretch A slower wave
+What is the speed of a wave packet with $k = 60^\circ$?
+@answer speed | 0.447 | 0.003 |
+@verify 0.5/sqrt(1.25)
+@hint
+$\cos60^\circ = 0.5$.
+@solution
+$\dfrac{0.5}{\sqrt{1.25}} = 0.447$.
+@plain
+Slow packets stay near the middle, and the fastest ones pile up at the front. That is why the walk has two sharp peaks at its ends.
+
+@sources Y. Aharonov, L. Davidovich and N. Zagury, Phys. Rev. A 48, 1687 (1993). A. Ambainis et al., Proc. 33rd ACM STOC, 37 (2001). A. M. Childs et al., Proc. 35th ACM STOC, 59 (2003). A. Ambainis, SIAM J. Comput. 37, 210 (2007).

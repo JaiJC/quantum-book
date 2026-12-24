@@ -1,0 +1,152 @@
+# The perfect couple
+
+Two people always give the same answer, whichever question you ask, as long as you ask both the same one. You might think they agreed on all answers beforehand. For the Bell state that is not possible. In this workshop you build it, work out all its answers, and see what is left when one partner disappears.
+
+You need Chapters 97 and 98.
+
+## Derivation 1: two gates are enough
+
+### Follow the circuit
+
+$$|00\rangle\;\xrightarrow{H}\;\frac{|00\rangle+|10\rangle}{\sqrt2}\;\xrightarrow{\text{CNOT}}\;\frac{|00\rangle+|11\rangle}{\sqrt2}$$
+
+### Check that it is entangled
+
+With the test of Chapter 98, $ps-qr = \tfrac12\neq0$.
+
+## Derivation 2: the answers at any angle
+
+### Turn both by the same angle
+
+Let $|a\rangle = \cos\tfrac a2|0\rangle+\sin\tfrac a2|1\rangle$ and $|a^\perp\rangle$ the opposite point. Put this into $|aa\rangle+|a^\perp a^\perp\rangle$. The mixed terms cancel, and you get $|00\rangle+|11\rangle$ back. So the state looks the same for every such axis, and both always agree.
+
+### Use different angles
+
+Alice finds "+" along $a$. Then Bob's qubit is in the state $|a\rangle$. He measures along $b$:
+
+$$P(\text{same}) = \cos^2\frac{a-b}2$$
+
+### Turn it into a correlation
+
+$$E = P(\text{same})-P(\text{different}) = \cos(a-b)$$
+
+> Two coins thrown on two continents. Each one falls at random. But the lists match, and *how well* they match depends on the angle between two dials that nobody compared.
+
+## Derivation 3: less than perfect couples
+
+### Let the balance be unequal
+
+$$\cos\alpha\,|00\rangle+\sin\alpha\,|11\rangle$$
+
+Along z both always agree. Along x the correlation is only
+
+$$E_{xx} = 2\cos\alpha\sin\alpha = \sin2\alpha$$
+
+### Find the best Bell test
+
+Choose Alice's axes as z and x, and Bob's at $\pm\beta$ from z. The sum is $S = 2\cos\beta+2\sin2\alpha\sin\beta$. The best $\beta$ gives
+
+$$S = 2\sqrt{1+\sin^22\alpha}$$
+
+This is above 2 for *every* entangled pair of this kind.
+
+@viz pairs Change the balance. Agreement along z stays perfect, but agreement along x and the Bell value shrink.
+
+## Derivation 4: when one of three leaves
+
+### GHZ
+
+In $\dfrac{|000\rangle+|111\rangle}{\sqrt2}$ the third qubit knows whether the others are 00 or 11. If it is lost, somebody could look. What is left is a plain mixture of 00 and 11: two coins that were glued together. No entanglement.
+
+### W
+
+In $\dfrac{|001\rangle+|010\rangle+|100\rangle}{\sqrt3}$ the third qubit is 0 with the chance $\tfrac23$. Then the others are in
+
+$$\frac{|01\rangle+|10\rangle}{\sqrt2}$$
+
+which is perfectly entangled. With the chance $\tfrac13$ they are in 00. Mixed together, some entanglement remains.
+
+> GHZ is an arch: take out one stone and it falls. W is a rope: cut one strand and it still holds.
+
+? Can one qubit be in a Bell state with two others at the same time? || No. If A and B are in a pure Bell state, then nothing else is linked to either of them. This is called the monogamy of entanglement, and quantum cryptography relies on it.
+
+## Problems
+
+@problem warm Almost the same question
+Alice and Bob measure a Bell pair along axes that differ by 60°. How often do they get the same answer?
+@answer chance | 0.75 | 0.005 |
+@verify cos(PI/6)**2
+@hint
+$\cos^230^\circ$.
+@solution
+$0.75$.
+@plain
+If the answers had been fixed beforehand, three such angles would lead to a contradiction. That is the shortest way to Bell's theorem.
+
+@problem warm At right angles
+What is the correlation $E$ if Alice measures along z and Bob along x?
+@answer $E =$ | 0 | 0.01 |
+@verify cos(PI/2)
+@hint
+$\cos90^\circ$.
+@solution
+0: they agree just as often as they disagree.
+@plain
+Each answer is then worthless for guessing the other. The pair is perfect only if both ask the same question.
+
+@problem core Unequal partners
+What is the best Bell value for the pair with $\alpha = 22.5^\circ$?
+@answer $S =$ | 2.449 | 0.005 |
+@verify 2*sqrt(1+sin(PI/4)**2)
+@hint
+$\sin^245^\circ = \tfrac12$.
+@solution
+$2\sqrt{1.5} = 2.449$.
+@plain
+Still clearly above the classical limit of 2. The largest value, 2.828, needs a perfectly balanced pair.
+
+@problem core How much entanglement?
+For a pure pair, the entanglement is the entropy of one half. What is it for $\sqrt{0.9}\,|00\rangle+\sqrt{0.1}\,|11\rangle$, in bits?
+@answer entanglement | 0.469 | 0.002 | bits
+@verify -(0.9*log(0.9)+0.1*log(0.1))/log(2)
+@hint
+The entropy of 0.9 and 0.1.
+@solution
+$0.137+0.332 = 0.469$.
+@plain
+From a thousand such pairs you can make about 469 perfect ones by local work and phone calls (Chapter 106).
+
+@problem core A noisy pair
+A real source gives the Bell state with the chance $p$, and pure noise otherwise. Then $S = 2\sqrt2\,p$. Which $p$ is the lowest that still beats the classical limit?
+@answer $p =$ | 0.707 | 0.003 |
+@verify 1/sqrt(2)
+@hint
+$2\sqrt2\,p = 2$.
+@solution
+$p = 1/\sqrt2 = 0.707$.
+@plain
+Almost 30% noise is allowed. The pair stays entangled down to $p = \tfrac13$, but between these two values this Bell test no longer shows it.
+
+@problem core Is it good enough?
+For such a noisy pair the fidelity, the chance of passing a test for the Bell state, is $F = \dfrac{1+3p}4$. What is it at $p = 0.7071$?
+@answer $F =$ | 0.780 | 0.003 |
+@verify (1+3/sqrt(2))/4
+@hint
+$3\times0.7071 = 2.121$.
+@solution
+$3.121/4 = 0.780$.
+@plain
+Experimenters quote this number. A pair with a fidelity above 78% violates Bell's limit if its noise is of this simple kind.
+
+@problem stretch Make a perfect pair from a poor one
+Alice has one half of $\sqrt{0.9}\,|00\rangle+\sqrt{0.1}\,|11\rangle$. She can filter her qubit so that the large part shrinks to the size of the small one. If the filter lets it through, the pair is perfect. What is the chance of success?
+@answer chance | 0.20 | 0.002 |
+@verify 2*0.1
+@hint
+After the filter both parts have the weight 0.1.
+@solution
+$0.1+0.1 = 0.20$.
+@plain
+You cannot create entanglement by local work, not even on average: $0.20\times1$ is less than 0.469. But you can gather what is there, with some luck.
+
+@sources M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 12. R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). W. Dür, G. Vidal and J. I. Cirac, Phys. Rev. A 62, 062314 (2000). N. Gisin, Phys. Lett. A 154, 201 (1991).

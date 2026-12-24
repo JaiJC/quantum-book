@@ -1,0 +1,162 @@
+# Solving equations, with small print
+
+Two equations with two unknowns: you can do that in a minute. A million with a million is daily work for computers. A quantum computer can be far faster, *if* four conditions hold. In this workshop you solve a tiny system in the quantum way, step by step, and then read the small print.
+
+You need eigenvalues of a 2 × 2 matrix and phase estimation (Chapter 113).
+
+## Derivation 1: solve by eigenvectors
+
+### Take an example
+
+$$A = \begin{pmatrix}1.5&0.5\\0.5&1.5\end{pmatrix}, \qquad \mathbf b = \begin{pmatrix}1\\0\end{pmatrix}$$
+
+### Find the easy directions
+
+$(1,1)$ is stretched by 2, and $(1,-1)$ by 1. In these directions $A$ just multiplies.
+
+### Split, divide, put together
+
+$$\mathbf b = \tfrac12(1,1)+\tfrac12(1,-1)$$
+
+Divide each part by its own number:
+
+$$\mathbf x = \tfrac14(1,1)+\tfrac12(1,-1) = (0.75,\,-0.25)$$
+
+Check: $1.5\times0.75-0.5\times0.25 = 1$. Good.
+
+> To undo a stretch, it is enough to know in which directions it stretched, and how much.
+
+## Derivation 2: the same with a quantum computer
+
+### Load and split
+
+Load $|b\rangle = \sum_j\beta_j|u_j\rangle$. Phase estimation writes the number next to each part:
+
+$$\sum_j\beta_j\,|u_j\rangle|\lambda_j\rangle$$
+
+### Divide
+
+Dividing is not a quantum operation. But you can turn a helper qubit so that its "1" has the amplitude $\dfrac C{\lambda_j}$, where $C$ is at most the smallest $\lambda$.
+
+### Clean up and look
+
+Erase the numbers $\lambda_j$ by running the clock backwards. Then measure the helper. If it shows 1, you have
+
+$$\sum_j\frac{\beta_j}{\lambda_j}|u_j\rangle\;\propto\;|x\rangle$$
+
+### Find the chance
+
+$$P(1) = C^2\sum_j\frac{|\beta_j|^2}{\lambda_j^2}$$
+
+@viz solve The matrix stretches one direction and squeezes another. See how the solution and its chance depend on b.
+
+## Derivation 3: what makes it slow
+
+### Take the worst case
+
+$\mathbf b$ lies along the largest $\lambda$. With $C = \lambda_{\min}$,
+
+$$P(1) = \left(\frac{\lambda_{\min}}{\lambda_{\max}}\right)^2 = \frac1{\kappa^2}$$
+
+$\kappa$ is called the condition number. With amplification you need about $\kappa$ rounds in place of $\kappa^2$.
+
+### See that κ often grows
+
+For a chain of $n$ masses, or a heat equation on $n$ points, $\kappa$ grows like $n^2$. Then the gain melts away.
+
+## Derivation 4: what goes in and what comes out
+
+### Loading
+
+A general list of $N$ numbers needs about $N$ steps to load. That alone kills an exponential gain. It works only if $\mathbf b$ follows a short rule.
+
+### Reading
+
+The answer is a state. A measurement gives one place $i$ with the chance $|x_i|^2$. To know all $N$ numbers you need at least about $N$ runs.
+
+What you can get quickly is one number about the whole, such as an average.
+
+> A library that answers every question in a second. But you must first carry in the books one by one, and you may only ask about the average colour of the covers.
+
+? So is it good for nothing? || It is good where matrix and data come from a short formula and the question is about the whole: a flow, a scattering strength, an average stress. Whether there are valuable cases that meet all conditions is an open question.
+
+## Problems
+
+@problem warm Read one place
+For the example, what is the chance to find place 1 (the first) when you measure $|x\rangle$?
+@answer chance | 0.90 | 0.005 |
+@verify 0.75**2/(0.75**2+0.25**2)
+@hint
+Square the entries and divide by their sum.
+@solution
+$\dfrac{0.5625}{0.5625+0.0625} = 0.90$.
+@plain
+You learn sizes, but the minus sign of the second number stays hidden. For that you need a further measurement.
+
+@problem warm Will the helper say yes?
+In the example $|\beta_j|^2 = \tfrac12$ for both, $\lambda = 2$ and 1, and $C = 1$. What is $P(1)$?
+@answer $P(1) =$ | 0.625 | 0.003 |
+@verify 0.5*(1/4+1)
+@hint
+$\tfrac12\times\tfrac14+\tfrac12\times1$.
+@solution
+$0.125+0.5 = 0.625$.
+@plain
+A well-behaved matrix, and a good chance.
+
+@problem core A nasty matrix
+$\kappa = 100$, and $\mathbf b$ lies in the worst direction. About how many rounds of amplification do you need, $\dfrac\pi{4\sqrt p}$?
+@answer rounds | 78.5 | 0.5 |
+@verify PI/4*100
+@hint
+$p = 10^{-4}$.
+@solution
+$0.7854\times100 = 78.5$.
+@plain
+And each round contains the full clock with its many steps. The total cost of this first version grows like $\kappa^2$.
+
+@problem core The classical rival
+A good classical method for such matrices needs about $\sqrt\kappa$ rounds, each touching all $N$ unknowns. How many rounds are that for $\kappa = 10^4$?
+@answer rounds | 100 | 1 |
+@verify sqrt(1e4)
+@hint
+$\sqrt{10^4}$.
+@solution
+$100$.
+@plain
+In $\kappa$ the classical method is better. Only in $N$ can the quantum one win.
+
+@problem core A chain of points
+For a line of $n$ points with springs between neighbours, $\kappa = \cot^2\dfrac\pi{2(n+1)}$. What is it for $n = 100$?
+@answer $\kappa =$ | 4134 | 10 |
+@verify 1/tan(PI/202)**2
+@hint
+For small angles this is $\left(\dfrac{2(n+1)}\pi\right)^2$.
+@solution
+$\left(\dfrac{202}{3.1416}\right)^2 = 4134$.
+@plain
+Ten times more points, and it is a hundred times larger. The finer the grid, the nastier the equations.
+
+@problem core Tame it
+A trick called preconditioning brings $\kappa$ from 4134 down to 10. By which factor does a cost that grows like $\kappa^2$ fall, in thousands?
+@answer factor | 171 | 1 | thousand
+@verify (4134/10)**2/1000
+@hint
+$413.4^2$.
+@solution
+$170{,}900$.
+@plain
+Good mathematics before the start is often worth more than a faster machine. That is true for both kinds of computer.
+
+@problem stretch Load the data
+A billion numbers must be loaded, one per microsecond. The quantum part afterwards takes 1 second. What share of the time is loading, in percent?
+@answer share | 99.9 | 0.05 | %
+@verify 1000/1001*100
+@hint
+$10^9\times10^{-6} = 1000$ s.
+@solution
+$\dfrac{1000}{1001} = 99.9\%$.
+@plain
+The brilliant part takes a second, and the porter needs a quarter of an hour. And as the state is destroyed by measuring, you must load again for each run.
+
+@sources A. W. Harrow, A. Hassidim and S. Lloyd, Phys. Rev. Lett. 103, 150502 (2009). S. Aaronson, Nat. Phys. 11, 291 (2015). A. M. Childs, R. Kothari and R. D. Somma, SIAM J. Comput. 46, 1920 (2017). Y. Saad, Iterative Methods for Sparse Linear Systems (2003).

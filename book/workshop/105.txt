@@ -1,0 +1,162 @@
+# How far apart are two states?
+
+Two photographs can be very similar or quite different. For quantum states, "similar" has an exact meaning: how often will you mix them up? In this workshop you find two rulers for this, and a number that says how much a state still hides.
+
+You need density matrices, the Bloch ball and the entropy of Chapter 95.
+
+## Derivation 1: the entropy of a qubit
+
+### Find the eigenvalues
+
+A qubit with an arrow of length $r$ has the density matrix $\tfrac12(1+\mathbf r\cdot\boldsymbol\sigma)$. Since $(\hat r\cdot\boldsymbol\sigma)^2 = 1$, the eigenvalues are
+
+$$\lambda_\pm = \tfrac12(1\pm r)$$
+
+### Use Shannon's formula on them
+
+$$S = -\lambda_+\log_2\lambda_+-\lambda_-\log_2\lambda_-$$
+
+On the surface, $r = 1$ and $S = 0$. In the centre, $S = 1$ bit.
+
+> A sharp photo has no doubt in it. A blurred one has. The entropy counts how many yes-or-no questions the blur leaves open.
+
+## Derivation 2: how many qubits do you really need?
+
+### Look at a source
+
+A machine sends $|0\rangle$ or $|+\rangle$, half and half, a thousand times. Each is pure. But if you do not know which came, the average has the arrow $\tfrac12(1,0,1)$ with length $0.7071$.
+
+### Find what is typical
+
+Its eigenvalues are 0.854 and 0.146. In the basis of this arrow the message looks like a thousand throws of a loaded coin. Shannon's counting (Chapter 95) tells you that almost all of the state lies in a space of
+
+$$2^{1000\,S} = 2^{601}$$
+
+dimensions. So 601 qubits are enough.
+
+### Compare
+
+Written down as a list, the message has 1,000 bits. As qubits it is smaller, because the two states overlap.
+
+## Derivation 3: the first ruler
+
+### Take the difference
+
+$$\rho-\sigma = \tfrac12(\mathbf r-\mathbf s)\cdot\boldsymbol\sigma$$
+
+Its eigenvalues are $\pm\tfrac12|\mathbf r-\mathbf s|$. The trace distance is
+
+$$D = \tfrac12|\mathbf r-\mathbf s|$$
+
+So it is half the ordinary distance in the ball.
+
+### Give it a meaning
+
+The best measurement is along the line that joins the two points. Then the two chances for "+" differ by $D$, and you guess right with
+
+$$P = \tfrac12(1+D)$$
+
+## Derivation 4: the second ruler, and many copies
+
+### For pure states
+
+Two points on the sphere at an angle $\Theta$ have the distance $2\sin\tfrac\Theta2$. So $D = \sin\tfrac\Theta2$. And $F = |\langle a|b\rangle|^2 = \cos^2\tfrac\Theta2$. Therefore
+
+$$D = \sqrt{1-F}$$
+
+### Take n copies
+
+Overlaps multiply. So $F$ becomes $F^n$, and
+
+$$P = \tfrac12\left(1+\sqrt{1-F^n}\right)$$
+
+### Read it
+
+However similar two pure states are, with enough copies you can tell them apart. $F$ is the better ruler for many copies, $D$ for a single one.
+
+@viz copies Choose how similar the two states are and take more and more copies.
+
+> Two nearly equal dice. One throw tells you nothing, and a thousand throws tell you everything.
+
+? Can noise make two states *easier* to tell apart? || No. Whatever noise does, you could have done it yourself after receiving the state. So it can never help you. All good rulers must respect this rule.
+
+## Problems
+
+@problem warm A shorter arrow
+What is the entropy of a qubit whose arrow has the length 0.80, in bits?
+@answer $S =$ | 0.469 | 0.002 | bits
+@verify -(0.9*log(0.9)+0.1*log(0.1))/log(2)
+@hint
+The eigenvalues are 0.90 and 0.10.
+@solution
+$0.137+0.332 = 0.469$.
+@plain
+The arrow lost only a fifth of its length, and the state already hides almost half a bit.
+
+@problem warm How different?
+Two states have the arrows $(0,0,0.6)$ and $(0.5,0,0.2)$. What is their trace distance?
+@answer $D =$ | 0.320 | 0.002 |
+@verify 0.5*sqrt(0.25+0.16)
+@hint
+Half the distance between the two points.
+@solution
+$\tfrac12\sqrt{0.25+0.16} = 0.320$.
+@plain
+So the best single guess is right in 66% of cases.
+
+@problem core Shrink a quantum message
+A machine sends $|0\rangle$ or $|+\rangle$ with equal chance. How many qubits per signal are needed?
+@answer $S =$ | 0.601 | 0.002 |
+@verify -((0.5+0.25*sqrt(2))*log(0.5+0.25*sqrt(2))+(0.5-0.25*sqrt(2))*log(0.5-0.25*sqrt(2)))/log(2)
+@hint
+The eigenvalues are $\tfrac12(1\pm0.7071)$.
+@solution
+$0.8536\times0.2284 = 0.195$ and $0.1464\times2.772 = 0.406$. Together 0.601.
+@plain
+This is also the most that Bob could learn per signal, by Holevo's bound.
+
+@problem core Almost the same
+Two pure states have $F = 0.99$. How many copies do you need to guess right in 95% of cases?
+@answer copies | 166 | 1 |
+@verify Math.ceil(log(0.19)/log(0.99))
+@hint
+$\sqrt{1-F^n} = 0.90$, so $F^n = 0.19$.
+@solution
+$n = \ln0.19/\ln0.99 = 165.2$, so 166.
+@plain
+One copy gives you only 55%. So "99% fidelity" can be very good or quite bad, depending on how often you use the thing.
+
+@problem core A good gate, looked at closely
+A state has the fidelity 0.999 with the pure state you wanted. By how much can the chance of any result differ at most, $\sqrt{1-F}$?
+@answer difference | 0.0316 | 0.0003 |
+@verify sqrt(0.001)
+@hint
+$\sqrt{0.001}$.
+@solution
+$0.0316$.
+@plain
+Three nines of fidelity still allow an error of 3% in a chance. Whether it is that bad depends on the kind of error.
+
+@problem core Overlap of mixed states
+For qubits $F = \text{Tr}(\rho\sigma)+2\sqrt{\det\rho\,\det\sigma}$, with $\text{Tr}(\rho\sigma) = \tfrac12(1+\mathbf r\cdot\mathbf s)$ and $\det\rho = \tfrac14(1-r^2)$. What is it for the arrows $(0,0,0.6)$ and $(0.5,0,0.2)$?
+@answer $F =$ | 0.897 | 0.002 |
+@verify 0.5*(1+0.12)+0.5*sqrt((1-0.36)*(1-0.29))
+@hint
+$\mathbf r\cdot\mathbf s = 0.12$, $r^2 = 0.36$, $s^2 = 0.29$.
+@solution
+$$\begin{aligned}0.560+\tfrac12\sqrt{0.64\times0.71}&=0.560+0.337\\&=0.897\end{aligned}$$
+@plain
+The first part is the overlap. The second says that blurred states are harder to tell apart.
+
+@problem stretch Less than nothing
+For a pair, $S(AB)-S(B)$ says how much is unknown about $A$ if you hold $B$. A noisy Bell pair with $p = 0.90$ has $S(AB) = 0.503$ and $S(B) = 1$. What is it, in bits?
+@answer difference | -0.497 | 0.003 | bits
+@verify -(0.925*log(0.925)+0.075*log(0.025))/log(2)-1
+@hint
+$0.503-1$.
+@solution
+$-0.497$.
+@plain
+In daily life you can never know more about the whole than about each part. Here you can. A negative value is a sure sign of entanglement, and it says how many perfect pairs you can gain from each noisy one.
+
+@sources B. Schumacher, Phys. Rev. A 51, 2738 (1995). C. A. Fuchs and J. van de Graaf, IEEE Trans. Inf. Theory 45, 1216 (1999). M. M. Wilde, Quantum Information Theory. J. Watrous, The Theory of Quantum Information.

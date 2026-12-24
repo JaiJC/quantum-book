@@ -1,0 +1,159 @@
+# Catching a spy with physics
+
+Two people want a secret key. A spy reads every light particle on the way. In this workshop you show that the spy cannot help leaving traces, and you calculate how much secret is left when a few traces are found.
+
+You need polarised light (Chapter 21) and the entropy $h(p)$ (Chapter 94).
+
+## Derivation 1: reading leaves a trace
+
+### Suppose the spy is careful
+
+A spy, Eve, uses a device that leaves both $|0\rangle$ and $|1\rangle$ alone and stores something about them:
+
+$$|0\rangle|e\rangle\to|0\rangle|e_0\rangle, \qquad |1\rangle|e\rangle\to|1\rangle|e_1\rangle$$
+
+### Send a diagonal photon
+
+By linearity
+
+$$|+\rangle|e\rangle\to\frac{|0\rangle|e_0\rangle+|1\rangle|e_1\rangle}{\sqrt2}$$
+
+### Demand no trace here either
+
+$|+\rangle$ comes out unharmed only if this is $|+\rangle$ times something. That needs $|e_0\rangle = |e_1\rangle$. But then the device has learned nothing.
+
+So: *no trace means no knowledge*. No clever device can avoid it.
+
+> Fresh snow. You may walk over it slowly or fast, but not without footprints.
+
+## Derivation 2: how big is the trace?
+
+### Let Eve measure everything
+
+She chooses one of the two directions at random.
+
+- Half the time she is right. Nothing is spoiled.
+- Half the time she is wrong. Then Bob gets a random bit, wrong in half of these cases.
+
+$$Q = \tfrac12\times\tfrac12 = \tfrac14$$
+
+If she reads only a share $f$ of the photons, $Q = \dfrac f4$.
+
+## Derivation 3: how much is still secret?
+
+### Correct the mistakes
+
+Alice and Bob find that a share $Q$ of their bits differs. To repair this they must talk in public. That costs $h(Q)$ bits per bit (Chapter 95).
+
+### Remove what Eve may know
+
+The same errors could be her footprints in the *other* direction. In the worst case she knows $h(Q)$ bits per bit. By mixing the bits together, they squeeze out this share as well.
+
+### Count what is left
+
+$$r = 1-2h(Q)$$
+
+This becomes 0 at $Q = 11\%$.
+
+@viz keyrate Let Eve read more and more photons. The amber line is the share of the key that stays secret.
+
+### Read it
+
+Eve's full attack gives 25%, far beyond the limit. Then Alice and Bob throw everything away and start again. No secret is lost, since no message was sent yet.
+
+## Derivation 4: a hole in the light source
+
+### Look at weak flashes
+
+Real sources send weak laser flashes with $\mu$ photons on average. Chapter 66 gives the chance of $n$ photons, $e^{-\mu}\mu^n/n!$. Sometimes there are two.
+
+### See the danger
+
+Eve can keep one of two and let the other one pass. No trace!
+
+### Close the hole
+
+Alice mixes in flashes of other strengths ("decoys"). Eve cannot tell them apart. If she lets doubles pass more easily than singles, the statistics of the decoys show it.
+
+? Is such a key absolutely safe? || The physics is. But real devices can behave differently from the ones in the proof, and that has been used for attacks. And Alice and Bob must know at the start that they talk to each other and not to Eve.
+
+## Problems
+
+@problem warm What is left after sorting
+Alice sends 10,000 photons and all arrive. How many bits remain after comparing directions, on average?
+@answer bits | 5000 | 5 |
+@verify 10000/2
+@hint
+Bob chooses the right direction half the time.
+@solution
+$5{,}000$.
+@plain
+Half is thrown away, but it costs only light.
+
+@problem warm A modest spy
+Eve reads 40% of the photons. What error rate do Alice and Bob see?
+@answer $Q =$ | 0.10 | 0.002 |
+@verify 0.4/4
+@hint
+$\dfrac f4$.
+@solution
+$0.10$.
+@plain
+Just below the limit of 11%. A tiny bit of secret key is still left.
+
+@problem core Test some bits
+Eve reads everything. Alice and Bob compare 20 bits. What is the chance that all 20 agree by luck, in percent?
+@answer chance | 0.317 | 0.003 | %
+@verify 0.75**20*100
+@hint
+Each agrees with the chance $\tfrac34$.
+@solution
+$0.75^{20} = 0.00317$.
+@plain
+With 100 bits it would be one in three trillion. A spy can be lucky, but not for long.
+
+@problem core Count the secret
+$Q = 5\%$, with $h(0.05) = 0.2864$. How many secret bits do they get from 10,000 sorted bits?
+@answer bits | 4272 | 8 |
+@verify 10000*(1-2*(-0.05*log(0.05)-0.95*log(0.95))/log(2))
+@hint
+$1-2h(Q)$.
+@solution
+$1-0.5728 = 0.4272$, so $4{,}272$ bits.
+@plain
+Five percent errors cost more than half of the key. Clean devices are worth a lot.
+
+@problem core Double flashes
+A laser sends $\mu = 0.1$ photons per flash. What share of all flashes that are not empty has two or more, in percent?
+@answer share | 4.92 | 0.05 | %
+@verify (1-exp(-0.1)*1.1)/(1-exp(-0.1))*100
+@hint
+$P(0) = e^{-0.1} = 0.90484$ and $P(1) = 0.090484$.
+@solution
+Two or more: $1-P(0)-P(1) = 0.00468$. Not empty: $0.09516$. The ratio is $4.92\%$.
+@plain
+Weaker flashes are safer, but slower. Decoys allow stronger flashes without the danger.
+
+@problem core Speed over a distance
+$10^9$ flashes per second with $\mu = 0.1$ go through 100 km of fibre (1% passes). The detector sees 20% of what arrives. How many sorted bits per second are left, in thousands?
+@answer rate | 100 | 1 | thousand
+@verify 1e9*0.1*0.01*0.2/2/1000
+@hint
+Multiply everything, and take half at the end.
+@solution
+$10^9\times0.1\times0.01\times0.2\times\tfrac12 = 10^5$.
+@plain
+Enough for telephone calls. At 500 km only one in $10^{10}$ passes, and it would be one bit in 17 minutes.
+
+@problem stretch Trust no device
+With Bell's test the rate is $1-h(Q)-h\left(\dfrac{1+\sqrt{(S/2)^2-1}}2\right)$. What is it for $Q = 2\%$ and $S = 2.6$? Use $h(0.02) = 0.1414$ and $h(0.9153) = 0.4184$.
+@answer rate | 0.440 | 0.003 |
+@verify (()=>{const h=p=>-(p*log(p)+(1-p)*log(1-p))/log(2);return 1-h(0.02)-h((1+sqrt(1.3**2-1))/2)})()
+@hint
+$(1.3)^2-1 = 0.69$ and $\sqrt{0.69} = 0.8307$.
+@solution
+$1-0.1414-0.4184 = 0.440$.
+@plain
+For this rate you need to know *nothing* about the devices. They may even have been built by the spy.
+
+@sources C. H. Bennett and G. Brassard, Proc. IEEE Int. Conf. Computers, Systems and Signal Processing, 175 (1984). P. W. Shor and J. Preskill, Phys. Rev. Lett. 85, 441 (2000). H.-K. Lo, X. Ma and K. Chen, Phys. Rev. Lett. 94, 230504 (2005). S. Pironio et al., New J. Phys. 11, 045021 (2009).

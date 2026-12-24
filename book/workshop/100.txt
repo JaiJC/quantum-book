@@ -1,0 +1,150 @@
+# Every colour from three paints
+
+A printer has a few inks and makes every colour. A quantum computer has a few gates and makes every operation. In this workshop you see why that works, why it costs so little for one qubit, and why it is hopeless for most tasks on many.
+
+You need the strange turn of Chapter 97 and logarithms.
+
+## Derivation 1: one angle that fills the circle
+
+### Repeat a turn
+
+T followed by $HTH$ turns the ball by $\gamma = 62.8^\circ$, an irrational part of a full turn. Repeat it: $\gamma, 2\gamma, 3\gamma,\ldots$ No two of these are equal.
+
+### Put them into drawers
+
+Divide the circle into $N$ equal parts. Take $N+1$ of the angles. Two of them must fall into the same part. Let them be $j\gamma$ and $k\gamma$. Then the turn by $(k-j)\gamma$ is smaller than $\dfrac{2\pi}N$, and it is not zero.
+
+### Walk in small steps
+
+Repeat this small turn, and you come close to every angle. The error is at most one step.
+
+@viz fillcircle Add turns one by one. The gaps close, although every single turn is the same.
+
+### Reach the other axes
+
+The same can be done about a second axis. Two axes are enough for every turn of a ball.
+
+> A clock hand that jumps by 62.8° each time. After a while it has pointed almost everywhere.
+
+## Derivation 2: a trick that squares the error
+
+### Use the commutator
+
+Take two small turns $A$ and $B$ by an angle of about $\sqrt\varepsilon$. Then $ABA^{-1}B^{-1}$ is a turn by only about $\varepsilon$ (Chapter 73).
+
+### Use bad copies
+
+Suppose your copies of $A$ and $B$ are wrong by $\varepsilon$. In $ABA^{-1}B^{-1}$ most of the error cancels. What is left is about
+
+$$\sqrt\varepsilon\times\varepsilon = \varepsilon^{3/2}$$
+
+which is smaller than $\varepsilon$.
+
+### Repeat it
+
+One round needs 5 pieces in place of 1 (one rough copy and four for the commutator), and it turns $\varepsilon$ into about $\varepsilon^{3/2}$. After $k$ rounds the length is $5^k$ and $\log\tfrac1\varepsilon$ has grown by $1.5^k$. So
+
+$$\text{length}\sim\left(\log\frac1\varepsilon\right)^{\frac{\ln5}{\ln1.5}}, \qquad \frac{\ln5}{\ln1.5} = 3.97$$
+
+> You measure a board with a bad ruler, and then you measure the *mistake* with the same bad ruler. The mistake of the mistake is tiny.
+
+## Derivation 3: why most operations are out of reach
+
+### Count the short circuits
+
+With $g$ choices for each gate there are at most $g^L$ circuits of length $L$.
+
+### Count the targets
+
+An operation on $n$ qubits has about $4^n$ real numbers. To tell apart operations that differ by $\varepsilon$ you need about $\left(\tfrac1\varepsilon\right)^{4^n}$ of them.
+
+### Compare
+
+$$g^L\ge\left(\frac1\varepsilon\right)^{4^n} \;\Rightarrow\; L\ge4^n\,\frac{\log(1/\varepsilon)}{\log g}$$
+
+The accuracy costs little: it stands in a logarithm. The number of qubits costs everything.
+
+> With 26 letters you can write any book. But there are far more possible books than short ones. Most have no summary.
+
+? Then what use is a quantum computer? || The operations that people want are not typical ones. They have structure. Factoring needs a number of gates that grows only like a power of the number of digits.
+
+## Problems
+
+@problem warm Sharper by a thousand
+The best method for one z-turn needs about $3\log_2\tfrac1\varepsilon$ T gates. How many are that for $\varepsilon = 10^{-6}$?
+@answer gates | 59.8 | 0.3 |
+@verify 3*log(1e6)/log(2)
+@hint
+$\log_210^6 = 19.93$.
+@solution
+$3\times19.93 = 59.8$.
+@plain
+A thousand times more accuracy than $10^{-3}$ only doubles the work. That is what makes digital quantum computing possible.
+
+@problem warm Errors add up
+A circuit has 1,000 gates, each wrong by at most $10^{-5}$. By how much can the whole circuit be wrong at most?
+@answer error | 0.01 | 0.0001 |
+@verify 1000*1e-5
+@hint
+In the worst case errors simply add. They never multiply up.
+@solution
+$1000\times10^{-5} = 0.01$.
+@plain
+Because quantum gates are turns, they do not make old mistakes grow. So you can plan the accuracy of each gate in advance.
+
+@problem core Where does 3.97 come from?
+A better version of the trick still needs 5 pieces, but turns $\varepsilon$ into $\varepsilon^2$. What would the exponent $\ln5/\ln2$ be?
+@answer exponent | 2.32 | 0.01 |
+@verify log(5)/log(2)
+@hint
+Replace 1.5 by 2.
+@solution
+$1.609/0.693 = 2.32$.
+@plain
+People have looked hard for such versions. In 2023 the exponent was lowered to about 1.44 by other tricks. It can never go below 1.
+
+@problem core Fill the drawers
+How many turns do you have to list to be sure of a step smaller than 0.010 rad?
+@answer turns | 629 | 2 |
+@verify Math.ceil(2*PI/0.01)
+@hint
+$N = \dfrac{2\pi}{0.010}$.
+@solution
+$628.3$, so 629 drawers (and one more turn than drawers).
+@plain
+With this simple walk the length grows like a power of $1/\varepsilon$. With the commutator trick it grows only like a power of $\log\tfrac1\varepsilon$. For very fine work the difference is enormous.
+
+@problem core Take a big one apart
+Every operation on $d$ states can be written as at most $\tfrac12d(d-1)$ steps that each mix only two states. How many are that for 3 qubits?
+@answer steps | 28 | 0.1 |
+@verify 8*7/2
+@hint
+$d = 8$.
+@solution
+$\tfrac12\times8\times7 = 28$.
+@plain
+It is like solving equations by removing one unknown at a time. For 20 qubits it would be half a trillion steps.
+
+@problem core How wrong is a gate?
+Two z-turns differ by the angle $\delta = 0.020$ rad. The distance between them, for the worst state, is $2\sin\tfrac\delta4$. What is it?
+@answer distance | 0.0100 | 0.0001 |
+@verify 2*sin(0.005)
+@hint
+For small angles this is $\tfrac\delta2$.
+@solution
+$2\sin0.0050 = 0.0100$.
+@plain
+The half again comes from the half angle of a qubit.
+
+@problem stretch A hopeless number
+You want to reach a typical operation on 10 qubits with an accuracy of 0.10. For each gate there are 100 choices. How many gates do you need at least?
+@answer gates | 524288 | 600 |
+@verify 4**10*log(10)/log(100)
+@hint
+$4^{10} = 1{,}048{,}576$ and $\dfrac{\ln10}{\ln100} = \tfrac12$.
+@solution
+$1{,}048{,}576\times\tfrac12 = 524{,}288$.
+@plain
+Half a million gates for only ten qubits, and four times more for each qubit you add. Almost everything is out of reach. The art lies in finding the rare things that are not.
+
+@sources C. M. Dawson and M. A. Nielsen, Quantum Inf. Comput. 6, 81 (2006). G. Kuperberg, arXiv:2306.13158. N. J. Ross and P. Selinger, Quantum Inf. Comput. 16, 901 (2016). M. A. Nielsen and I. L. Chuang, §4.5.

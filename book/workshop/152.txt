@@ -1,0 +1,142 @@
+# Running it for real
+
+You write your first quantum program, it runs, and the answer looks fine. But the qubits are in the wrong order, there were too few shots, and the noise has eaten a fifth of the signal. In this workshop you learn to notice all three with a pencil.
+
+You need binary numbers, averages and the exponential.
+
+## Derivation 1: which qubit is first?
+
+### Read a number from left to right
+
+In this book, Cirq and PennyLane, qubit 0 comes first. For $n$ qubits the place in the list is
+
+$$\text{index} = \sum_jb_j\,2^{\,n-1-j}$$
+
+### Read it the other way
+
+In Qiskit qubit 0 comes *last*:
+
+$$\text{index} = \sum_jb_j\,2^{\,j}$$
+
+### See the trap
+
+For $|00\rangle$ and $|11\rangle$ both agree. So a Bell pair, everybody's first test, never shows the mistake. Test with a state that is *not* a mirror image of itself: put X on qubit 0 only.
+
+> 03/04 is in March or in April, depending on the country. On 04/04 nobody notices.
+
+## Derivation 2: how many shots?
+
+### Use coin flips
+
+If the true chance is $p$, then after $N$ shots you know it to about
+
+$$\sqrt{\frac{p(1-p)}N}$$
+
+### Read it
+
+Ten times more precision costs a hundred times more shots. A difference that is smaller than two or three of these errors is no difference.
+
+## Derivation 3: make it worse to make it better
+
+### Assume a simple decay
+
+Noise weakens a signal like $E(\lambda) = E_0\,e^{-c\lambda}$, with $\lambda = 1$ for the machine as it is.
+
+### Add noise on purpose
+
+Replace each gate $G$ by $G\,G^{-1}\,G$. In theory nothing changes. In practice the noise is three times larger: $\lambda = 3$.
+
+### Go back to zero
+
+Draw a line through both points and read it at $\lambda = 0$:
+
+$$E_0\approx\frac{3E(1)-E(3)}2$$
+
+@viz zne The white points are measured with more and more noise. The line and the curve go back to zero noise.
+
+### Know the price
+
+The errors of both points add up: the result is $\tfrac{\sqrt{9+1}}2 = 1.58$ times more uncertain. And if the true curve is not straight, a small error stays.
+
+? Can one remove all noise in this way? || For small circuits, nearly. For large ones the signal is so weak that no number of shots brings it back. That is why real error correction is needed in the end.
+
+## Problems
+
+@problem warm In this book
+Three qubits, X on qubit 0 only. What is the index if qubit 0 comes first?
+@answer index | 4 | 0.02 |
+@verify 4
+@hint
+Read 100 in binary.
+@solution
+$4$.
+@plain
+So the vector has its 1 at place 4, counting from 0.
+
+@problem warm In the other order
+And in Qiskit?
+@answer index | 1 | 0.02 |
+@verify 1
+@hint
+Read 001.
+@solution
+$1$.
+@plain
+Same state, same physics, another line in the list.
+
+@problem core Enough shots?
+How many shots give a chance near $\tfrac12$ with an error of 0.01?
+@answer shots | 2500 | 5 |
+@verify 0.25/0.0001
+@hint
+$\sqrt{\dfrac{0.25}N} = 0.01$.
+@solution
+$N = 2{,}500$.
+@plain
+The usual 1,024 shots give 1.6%. Good to see a trend, not to prove a point.
+
+@problem core Back to zero
+The signal is $e^{-0.2\lambda}$, so $E(1) = 0.8187$ and $E(3) = 0.5488$. What does the straight line give for zero noise?
+@answer $E_0$ | 0.954 | 0.001 |
+@verify (3*exp(-0.2)-exp(-0.6))/2
+@hint
+$\dfrac{3E(1)-E(3)}2$.
+@solution
+$\dfrac{2.4562-0.5488}2 = 0.954$. The truth is 1.
+@plain
+The error fell from 18% to 5%, with nothing but a second run.
+
+@problem core Use a curve
+With a third point $E(2) = 0.6703$ a parabola gives $3E(1)-3E(2)+E(3)$. How large is that?
+@answer $E_0$ | 0.994 | 0.001 |
+@verify 3*exp(-0.2)-3*exp(-0.4)+exp(-0.6)
+@hint
+$2.4562-2.0110+0.5488$.
+@solution
+$0.994$.
+@plain
+Better again. But the scatter now grows by $\sqrt{9+9+1} = 4.4$. You pay for bending with uncertainty.
+
+@problem core Mind the order
+Four qubits. Qiskit prints the string 0010. Which qubit is 1?
+@answer qubit | 1 | 0.02 |
+@verify 1
+@hint
+The last character is qubit 0.
+@solution
+From the right: 0, then 1. So qubit 1.
+@plain
+In Cirq the same string would mean qubit 2. When you compare programs, compare this first.
+
+@problem stretch The price of perfection
+Another method removes noise exactly, but needs $e^{4n\varepsilon}$ times more shots, for $n$ gates with the error $\varepsilon$. What is the power of ten for $n = 5{,}000$ and $\varepsilon = 0.1\%$?
+@answer power of ten | 8.69 | 0.03 |
+@verify 20/log(10)
+@hint
+$4\times5000\times0.001 = 20$.
+@solution
+$20/2.3026 = 8.69$, so $4.9\times10^8$.
+@plain
+For 500 gates it is only a factor of 7. So this trick has a sharp limit at a few errors per run. Beyond it the cost explodes.
+
+@sources K. Temme, S. Bravyi and J. M. Gambetta, Phys. Rev. Lett. 119, 180509 (2017). Z. Cai et al., Rev. Mod. Phys. 95, 045005 (2023). Qiskit, Cirq and PennyLane documentation.

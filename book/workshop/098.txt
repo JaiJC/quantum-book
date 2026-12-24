@@ -1,0 +1,154 @@
+# Many qubits, one state
+
+Two dice have 36 results, and you can describe each die on its own. Two qubits can be in a state where that is no longer possible. In this workshop you multiply states, measure half of one, and find a curious trick: a gate that acts backwards.
+
+You need vectors, and the gates H, X and Z.
+
+## Derivation 1: multiply two qubits
+
+### Multiply out
+
+$$\begin{aligned}&(a|0\rangle+b|1\rangle)(c|0\rangle+d|1\rangle)\\&= ac|00\rangle+ad|01\rangle+bc|10\rangle+bd|11\rangle\end{aligned}$$
+
+Four amplitudes, made from two times two.
+
+### Go backwards
+
+You get four amplitudes $(p,q,r,s)$. Were they made in this way? For a product,
+
+$$ps = (ac)(bd) = (ad)(bc) = qr$$
+
+So if $ps\neq qr$, the state is *not* a product. It is entangled.
+
+### Count
+
+A product of $n$ qubits needs $2n$ real numbers. A general state needs $2\times2^n-2$. Almost all states are entangled.
+
+> Two shopping lists can be written on one sheet. But not every sheet of paper is made of two lists.
+
+## Derivation 2: measure one half
+
+### Sort by the first qubit
+
+Every state can be written as
+
+$$|0\rangle\left(p|0\rangle+q|1\rangle\right)+|1\rangle\left(r|0\rangle+s|1\rangle\right)$$
+
+### Read off the chances
+
+The first qubit gives 0 with $|p|^2+|q|^2$. Afterwards the second is in the state $p|0\rangle+q|1\rangle$, scaled up to length 1.
+
+### See when nothing happens
+
+If the state is a product, both brackets are the same up to a number. Then the result of the first says nothing about the second.
+
+@viz partial Choose how likely the first qubit is 1 and what the second one does in each case. If the two arrows agree, the qubits are independent.
+
+## Derivation 3: the gate that acts backwards
+
+### Prepare the target
+
+The CNOT flips the target if the control is 1. Put the target in $|-\rangle = \dfrac{|0\rangle-|1\rangle}{\sqrt2}$. Flipping it gives
+
+$$X|-\rangle = -|-\rangle$$
+
+The target does not change. A sign appears.
+
+### See who gets the sign
+
+$$\left(\alpha|0\rangle+\beta|1\rangle\right)|-\rangle\to\left(\alpha|0\rangle-\beta|1\rangle\right)|-\rangle$$
+
+The *control* has changed. This is called phase kickback.
+
+### Do it in general
+
+If a gate $U$ has a state with $U|u\rangle = e^{i\varphi}|u\rangle$, then the controlled $U$ puts the phase $\varphi$ on the control.
+
+> You push a wall and roll away on your skates. The wall was the target. You are the one who moved.
+
+### Turn a CNOT around
+
+Put H on both qubits before and after. Then the control and the target change places. In the world of $|+\rangle$ and $|-\rangle$ the "target" controls.
+
+? Is kickback a special trick? || It is the engine of nearly all quantum algorithms. Deutsch–Jozsa, phase estimation and Shor's algorithm all write their answers into the phases of the control qubits.
+
+## Problems
+
+@problem warm Fill the memory
+Each amplitude takes 16 bytes. How many terabytes ($10^{12}$ bytes) do you need for 45 qubits?
+@answer memory | 563 | 3 | TB
+@verify 2**45*16/1e12
+@hint
+$2^{45} = 3.518\times10^{13}$.
+@solution
+$3.518\times10^{13}\times16 = 5.63\times10^{14}$ bytes.
+@plain
+That is a large supercomputer's memory. Five more qubits, and no computer in the world can hold the list.
+
+@problem warm Numbers in a state
+How many real numbers describe a general state of 10 qubits, after norm and common phase are removed?
+@answer numbers | 2046 | 0.5 |
+@verify 2*1024-2
+@hint
+$2\times2^{10}-2$.
+@solution
+$2048-2 = 2046$. For a product state, 20 are enough.
+@plain
+The other two thousand describe how the qubits belong together.
+
+@problem core Look at one of two
+A state has the amplitudes $\tfrac15(1,2,2,4)$ for 00, 01, 10, 11. What is the chance that the first qubit is 1?
+@answer chance | 0.80 | 0.005 |
+@verify (4+16)/25
+@hint
+Add the squares for 10 and 11.
+@solution
+$\dfrac{4+16}{25} = 0.80$. And $1\times4 = 2\times2$, so this is a product state.
+@plain
+You can check it: both brackets are $(1,2)$ up to a factor.
+
+@problem core How entangled?
+For real amplitudes $(p,q,r,s)$ the number $C = 2|ps-qr|$ runs from 0 (product) to 1 (as entangled as possible). What is it for $\tfrac12(1,1,1,-1)$?
+@answer $C =$ | 1 | 0.01 |
+@verify 2*abs(-0.25-0.25)
+@hint
+$ps = -\tfrac14$ and $qr = \tfrac14$.
+@solution
+$2\times\left|-\tfrac14-\tfrac14\right| = 1$.
+@plain
+All four results are equally likely, and it looks quite dull. The whole secret sits in one minus sign.
+
+@problem core Read a phase
+A control qubit gets the phase 60° by kickback: $\dfrac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}$. After a Hadamard, what is $P(0)$?
+@answer $P(0) =$ | 0.75 | 0.005 |
+@verify cos(PI/6)**2
+@hint
+$\cos^2\tfrac\varphi2$.
+@solution
+$\cos^230^\circ = 0.75$.
+@plain
+The gate acted on the target, and you read the result on the control. Repeat it to measure the phase more finely.
+
+@problem core One of two is lost
+The state $0.8\,|00\rangle+0.6\,|11\rangle$ is measured on the first qubit, and nobody tells you the result. What is the chance that the second qubit is 1?
+@answer chance | 0.36 | 0.003 |
+@verify 0.36
+@hint
+Only $|11\rangle$ has a 1 there.
+@solution
+$0.6^2 = 0.36$, exactly as without the first measurement.
+@plain
+Whatever is done to the first qubit, you notice nothing at the second. So entanglement sends no messages.
+
+@problem stretch Can it work at all?
+A circuit has 50 qubits and 20 layers. In every layer each qubit has a chance of 0.1% to go wrong. What is the chance that nothing goes wrong?
+@answer chance | 0.368 | 0.003 |
+@verify 0.999**1000
+@hint
+$0.999^{1000}$.
+@solution
+About $e^{-1} = 0.368$.
+@plain
+An error of one in a thousand sounds small. With a thousand places to fail it is not. Error correction (Chapters 136 to 141) exists for this reason.
+
+@sources M. A. Nielsen and I. L. Chuang, ch. 2 and 4. R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998), for phase kickback.

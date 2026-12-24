@@ -1,0 +1,144 @@
+# Giant atoms that forbid each other
+
+Blow up an atom to a thousand times its size, and it feels its neighbours from far away. If one atom is blown up, the neighbour cannot be. In this workshop you find out why this force grows so fantastically fast, and how a ban turns into a quantum gate.
+
+You need the hydrogen atom (Chapter 38) and small corrections (Chapter 45).
+
+## Derivation 1: eleven powers
+
+### Collect the scales
+
+An electron in the shell $n$ is about $n^2$ Bohr radii away. So its dipole is $\propto n^2$. The energies are $\propto-\dfrac1{n^2}$, so neighbouring levels differ by $\propto\dfrac1{n^3}$.
+
+### Let two atoms feel each other
+
+Two dipoles have the energy
+
+$$W\propto\frac{n^2\times n^2}{r^3} = \frac{n^4}{r^3}$$
+
+But an atom at rest has no fixed dipole. So only the second step counts:
+
+$$V = \frac{W^2}{\text{energy gap}}\propto\frac{n^8}{r^6}\times n^3 = \frac{n^{11}}{r^6}$$
+
+### Read it
+
+From $n = 5$ to $n = 70$ this grows by more than a trillion.
+
+## Derivation 2: the ban
+
+### Shine light on two atoms
+
+The light would lift each atom with the rate $\Omega$. But if both are up, the energy is higher by $V$. If $\hbar\Omega\ll V$, the light does not fit for the second.
+
+### Find the radius
+
+$V = \hbar\Omega$ at
+
+$$R_b = \left(\frac{C_6}{\hbar\Omega}\right)^{1/6}$$
+
+The sixth root makes this distance nearly the same for all settings: some micrometres.
+
+## Derivation 3: together they are faster
+
+### Look at what can happen
+
+From "both down" the light can lift the first or the second. The state that is reached is
+
+$$|W\rangle = \frac{|r g\rangle+|g r\rangle}{\sqrt2}$$
+
+### Add the amplitudes
+
+$$\langle W|H|gg\rangle = \frac{\hbar\Omega}2\times\frac{1+1}{\sqrt2} = \sqrt2\,\frac{\hbar\Omega}2$$
+
+So the pair swings $\sqrt2$ times faster than one atom. That is a clear sign of shared excitation, and it was seen in the laboratory.
+
+@viz blockade Two atoms under steady light. Amber: exactly one is up. Red: both are up. Bring them closer.
+
+> Two people want to go through one narrow door. Only one can. But it is never decided which one, and that is entanglement.
+
+### Make a gate
+
+A light pulse that lifts and lowers again gives a phase. If the neighbour is in the state that reacts to light too, the phase is a different one. With the right pulse the difference is $-1$: a CZ gate.
+
+? What happens if an atom gets lost? || It leaves an empty trap, and a camera or a special check sees it. You then know *where* the error is, and this is far easier to repair.
+
+## Problems
+
+@problem warm How big?
+How large is $n^2a_0$ for $n = 70$, in nanometres? ($a_0 = 0.0529$ nm.)
+@answer radius | 259 | 1 | nm
+@verify 4900*0.0529177
+@hint
+$70^2 = 4900$.
+@solution
+$4900\times0.0529 = 259$ nm.
+@plain
+As big as a virus or a small bacterium, and yet it is one atom.
+
+@problem warm Bigger still
+By which factor does the force grow from $n = 50$ to $n = 70$?
+@answer factor | 40.5 | 0.3 |
+@verify 1.4**11
+@hint
+$1.4^{11}$.
+@solution
+$40.5$.
+@plain
+But the ban radius grows only by $40.5^{1/6} = 1.85$. A steep law, tamed by its root.
+
+@problem core Force at work
+How strong is the interaction at 6 µm, in MHz? $C_6/h = 862{,}690$ MHz µm⁶.
+@answer $V/h =$ | 18.5 | 0.1 | MHz
+@verify 862690/6**6
+@hint
+$6^6 = 46{,}656$.
+@solution
+$862690/46656 = 18.5$ MHz.
+@plain
+Nine times more than the light with 2 MHz can bridge. So the ban holds well.
+
+@problem core A pulse for two
+Light with $\Omega/2\pi = 2$ MHz lifts two banned atoms into $|W\rangle$. How long is the pulse, in nanoseconds?
+@answer time | 177 | 1 | ns
+@verify 1000/(2*2*sqrt(2))
+@hint
+Half a swing with the rate $\sqrt2\times2$ MHz.
+@solution
+$\dfrac1{2\times2.828\text{ MHz}} = 177$ ns.
+@plain
+One atom alone would need 250 ns. The two are in a hurry together.
+
+@problem core Fill the traps
+Each trap catches an atom in half of all cases. How many traps do you need to expect 100 atoms?
+@answer traps | 200 | 0.5 |
+@verify 100/0.5
+@hint
+$100/0.5$.
+@solution
+$200$. Then a moving light beam sorts them into place.
+@plain
+Without sorting, the chance that 20 given traps are all full is one in a million. Sorting is what made this technology possible.
+
+@problem core Neighbours of neighbours
+Atoms stand in a square net at 5 µm, and $R_b = 8.7$ µm. How many atoms does one excited atom ban?
+@answer atoms | 8 | 0.05 |
+@verify (()=>{let c=0;for(let i=-3;i<4;i++)for(let j=-3;j<4;j++)if((i||j)&&5*Math.hypot(i,j)<8.7)c++;return c})()
+@hint
+Distances are 5, 7.07, 10, …
+@solution
+Four at 5 µm and four at 7.07 µm: $8$.
+@plain
+In a real processor one brings only those pairs together that should talk, and keeps the others apart.
+
+@problem stretch The gift of knowing where
+The seven-qubit code fails if two unknown errors happen (21 pairs). If atoms are *lost* and you see where, it fails only for 7 of the 35 triples (quoted). By which factor is loss less dangerous, for $p = 1\%$? Compare $21p^2$ and $7p^3$.
+@answer factor | 300 | 1 |
+@verify 21e-4/7e-6
+@hint
+$2.1\times10^{-3}$ and $7\times10^{-6}$.
+@solution
+$300$.
+@plain
+The same number of errors, three hundred times less harm, only because you know the address.
+
+@sources D. Jaksch et al., Phys. Rev. Lett. 85, 2208 (2000). M. Saffman, T. G. Walker and K. Mølmer, Rev. Mod. Phys. 82, 2313 (2010). A. Gaëtan et al., Nat. Phys. 5, 115 (2009), for the factor √2.

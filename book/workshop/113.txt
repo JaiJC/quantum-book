@@ -1,0 +1,150 @@
+# Clocks that read a phase
+
+A clock with only an hour hand shows the time roughly. Add a minute hand and a second hand, each turning faster than the last, and you can read it exactly. Phase estimation is a quantum clock with many hands. In this workshop you build it and find out how exact it is.
+
+You need kickback (Chapter 98) and the Fourier transform (Chapter 112).
+
+## Derivation 1: many hands
+
+### State the task
+
+$U|u\rangle = e^{2\pi i\varphi}|u\rangle$, and $\varphi$ lies between 0 and 1.
+
+### Set the hands
+
+Use $U$ controlled by the first counting qubit, $U$ twice by the second, four times by the third, and so on. By kickback each gets
+
+$$\frac{|0\rangle+e^{2\pi i\,2^j\varphi}|1\rangle}{\sqrt2}$$
+
+### Read them, from the fastest one down
+
+Write $\varphi = 0.b_1b_2b_3$ in bits. Then $4\varphi = b_1b_2.b_3$. Whole turns do not count, so the third hand shows $0.b_3$: either 0 or half a turn. One Hadamard reads $b_3$.
+
+The second shows $0.b_2b_3$. You know $b_3$, so turn it back by a quarter if needed, and read $b_2$. And so on. This is the inverse Fourier transform, done step by step.
+
+@viz hands The fast hands tell you the fine digits, the slow ones the coarse digits.
+
+## Derivation 2: if the phase does not fit
+
+### Add up the overlap
+
+If $\varphi$ is not a fraction with $t$ bits, the amplitude for the answer $m$ is a sum of $T = 2^t$ turning arrows:
+
+$$\frac1T\sum_{x=0}^{T-1}e^{2\pi ix(\varphi-m/T)}$$
+
+With $\delta = T\varphi-m$ this gives
+
+$$P(m) = \left(\frac{\sin\pi\delta}{T\sin(\pi\delta/T)}\right)^2$$
+
+### Take the worst case
+
+The nearest $m$ has $|\delta|\le\tfrac12$. For large $T$ the lower part is $\pi\delta$. At $\delta = \tfrac12$:
+
+$$P = \left(\frac{1}{\pi/2}\right)^2 = \frac4{\pi^2} = 0.405$$
+
+> A rifle that always hits one of the two rings next to the true point. With more counting qubits the rings get smaller.
+
+## Derivation 3: why it beats patience
+
+### Try with one qubit only
+
+Repeat a simple measurement $M$ times. The error falls like $\dfrac1{\sqrt M}$, as always with statistics.
+
+### Use the clock
+
+$T-1$ uses of $U$ give an error of about $\dfrac1T$. So the error falls like 1 over the number of uses. For a thousand times more accuracy you need a thousand times more uses, and not a million times.
+
+## Derivation 4: if you do not have the right state
+
+### Put in a mixture
+
+Suppose the input is $\sum_kc_k|u_k\rangle$. Each part writes its own phase:
+
+$$\sum_kc_k\,|\text{phase }k\rangle|u_k\rangle$$
+
+### Measure
+
+You read phase $k$ with the chance $|c_k|^2$, and afterwards the target *is* in the state $|u_k\rangle$. So a poor guess is fine, as long as it contains enough of what you want.
+
+? Why is this so good for chemistry? || For $U = e^{-iHt/\hbar}$ the phases are energies. A rough guess for a molecule contains a good part of the true ground state. The machine then picks this part out and tells you its energy.
+
+## Problems
+
+@problem warm Read the bits
+$\varphi = 0.625$, and you have three counting qubits. Which number do you read?
+@answer $m =$ | 5 | 0.05 |
+@verify 0.625*8
+@hint
+$2^3\varphi$.
+@solution
+$8\times0.625 = 5$, or 101 in bits. It is exact.
+@plain
+$0.625 = \tfrac12+\tfrac18$: the first and the third hand are set.
+
+@problem warm How many uses?
+How often is $U$ used with 10 counting qubits?
+@answer uses | 1023 | 0.5 |
+@verify 2**10-1
+@hint
+$1+2+4+\dots+512$.
+@solution
+$2^{10}-1 = 1023$.
+@plain
+Each further digit doubles the work. Only if you know a shortcut for $U^{2^j}$, as in Shor's algorithm, is it cheap.
+
+@problem core Between two marks
+$\varphi = 0.20$ and three counting qubits. What is the chance to read $m = 2$?
+@answer $P(2) =$ | 0.577 | 0.004 |
+@verify (sin(PI*0.4)/(8*sin(PI*0.05)))**2
+@hint
+$\delta = 1.6-2 = -0.4$.
+@solution
+$\left(\dfrac{0.9511}{8\times0.15643}\right)^2 = 0.578$, or 0.577 with more digits.
+@plain
+Even a badly placed phase gives the nearest mark in more than half of all runs.
+
+@problem core Sharpen the energy
+A step of $t = 1.0$ fs is used, so an energy gives the phase $Et/h$. How fine is the energy scale with 10 bits, in meV? $h = 4.136$ eV fs.
+@answer step | 4.04 | 0.03 | meV
+@verify 4.135667696/1024*1e3
+@hint
+$\dfrac h{t\,2^{10}}$.
+@solution
+$4.136/1024 = 4.04$ meV.
+@plain
+That is a tenth of what chemists call accurate. The whole run follows the molecule for about a picosecond.
+
+@problem core Buy safety
+For a failure risk $\varepsilon$ you add about $\log_2\left(2+\dfrac1{2\varepsilon}\right)$ counting qubits. How many for 1%, rounded up?
+@answer qubits | 6 | 0.1 |
+@verify Math.ceil(log(52)/log(2))
+@hint
+$\log_252$.
+@solution
+$5.70$, so 6.
+@plain
+Safety is cheap in qubits, but each one doubles the running time.
+
+@problem core A good guess
+The input has an overlap $|c_0| = 0.80$ with the ground state. What is the chance that five runs all miss it, in units of $10^{-3}$?
+@answer chance | 6.05 | 0.05 | ×10⁻³
+@verify 0.36**5*1e3
+@hint
+One run misses with the chance $1-0.64$.
+@solution
+$0.36^5 = 6.05\times10^{-3}$.
+@plain
+Take the lowest energy that you saw. After a few runs it is almost surely the true one.
+
+@problem stretch A clock with one hand
+With a single control qubit, $P(0) = \tfrac12(1+\cos2\pi\varphi)$. After 10,000 runs you found $P(0) = 0.905$. What is $\varphi$ (between 0 and 0.5)?
+@answer $\varphi =$ | 0.100 | 0.001 |
+@verify acos(2*0.905-1)/(2*PI)
+@hint
+$\cos2\pi\varphi = 0.810$.
+@solution
+$2\pi\varphi = 0.6266$, so $\varphi = 0.0997\approx0.100$.
+@plain
+Ten thousand runs, and the third digit is still uncertain. The clock with many hands would do as well with about a thousand uses in one run.
+
+@sources R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998). A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995). M. A. Nielsen and I. L. Chuang, §5.2.

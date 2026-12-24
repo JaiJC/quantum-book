@@ -1,0 +1,154 @@
+# How much is there to say?
+
+"The sun rose today" tells you nothing. "It snowed in the Sahara" tells you a lot. In this workshop you turn this feeling into a number, and then find out how far a file can shrink and how fast a noisy line can carry it.
+
+You need logarithms to base 2 and the binomial numbers of Chapter 10.
+
+## Derivation 1: surprise must be a logarithm
+
+### Say what you want
+
+The surprise $s(p)$ of an event should depend only on its chance $p$. For two independent events, the surprises should add:
+
+$$s(pq) = s(p)+s(q)$$
+
+### Find the function
+
+Only a logarithm turns products into sums (if it is to be smooth). Choose base 2, so that a fair coin has surprise 1:
+
+$$s(p) = -\log_2p$$
+
+### Take the average
+
+$$H = -\sum_xp(x)\log_2p(x)$$
+
+> Twenty questions. Each good yes-or-no question halves what is left. The entropy is the number of good questions that you need on average.
+
+## Derivation 2: how far can you compress?
+
+### Look at a long message
+
+Flip a coin with chance $p$ for heads, $n$ times. You will get about $np$ heads. How likely is one *given* sequence with $np$ heads?
+
+$$p^{np}(1-p)^{n(1-p)} = 2^{-nH}$$
+
+Take the logarithm to see it.
+
+### Count such sequences
+
+Together they have almost all of the chance, which is about 1. So there are about
+
+$$2^{nH}$$
+
+of them. (More exactly: up to factors that do not matter in the exponent.)
+
+### Number them
+
+To name one out of $2^{nH}$ you need $nH$ bits. Unusual sequences need more, but they almost never come.
+
+> A travel agent needs no folder for every place on Earth. Folders for the places where people go are enough.
+
+## Derivation 3: how much gets through the noise?
+
+### Count the damage
+
+A line flips each bit with the chance $p$. After $n$ bits, the pattern of flips is one of about $2^{nH(p)}$ typical ones. So each message that you send can arrive in $2^{nH(p)}$ forms.
+
+### Fit them in
+
+There are $2^n$ possible strings at the far end. If the messages are not to be mixed up, their clouds must not overlap. So at most
+
+$$\frac{2^n}{2^{nH(p)}} = 2^{n(1-H(p))}$$
+
+messages fit. That is $1-H(p)$ bits for each bit sent.
+
+### See the wonder
+
+Shannon showed that if you choose the messages *at random*, the clouds almost never overlap, right up to this limit. This second half is quoted.
+
+@viz capacity The curve is what a line can carry. At 50% flips nothing gets through. At 100% everything does.
+
+> Shout across a windy field. If you use only words that sound very different, you will be understood in spite of the wind. The price is that you have fewer words.
+
+? Why is a line that flips *every* bit perfect? || Because you know what it does. You simply flip everything back. Only uncertainty hurts, not change.
+
+## Problems
+
+@problem warm An unfair coin
+What is the entropy of a coin that shows heads in 25% of all throws, in bits?
+@answer $H =$ | 0.811 | 0.003 | bits
+@verify -(0.25*log(0.25)+0.75*log(0.75))/log(2)
+@hint
+$0.25\times2+0.75\times0.4150$.
+@solution
+$0.500+0.311 = 0.811$.
+@plain
+A little bias costs little. The coin is still almost as surprising as a fair one.
+
+@problem warm Four letters
+Four letters come with the chances $\tfrac12,\tfrac14,\tfrac18,\tfrac18$. What is the entropy, in bits?
+@answer $H =$ | 1.75 | 0.005 | bits
+@verify 0.5*1+0.25*2+0.25*3
+@hint
+The surprises are 1, 2, 3 and 3 bits.
+@solution
+$0.5+0.5+0.375+0.375 = 1.75$.
+@plain
+The code 0, 10, 110, 111 uses just these lengths. So it reaches the limit exactly. That is Huffman's idea.
+
+@problem core Shrink a dull file
+A file holds a million flips of a coin that shows heads in 99% of cases. To how many bits can it be compressed, in thousands?
+@answer size | 80.8 | 0.3 | thousand
+@verify -(0.99*log(0.99)+0.01*log(0.01))/log(2)*1000
+@hint
+$H = 0.99\times0.0145+0.01\times6.644$.
+@solution
+$H = 0.0808$, so 80,800 bits.
+@plain
+Twelve times smaller, and nothing is lost. It is enough to write down where the rare tails are.
+
+@problem core A noisy line
+A line flips 5% of all bits. What is its capacity?
+@answer $C =$ | 0.714 | 0.002 |
+@verify 1+(0.05*log(0.05)+0.95*log(0.95))/log(2)
+@hint
+$H(0.05) = 0.2864$.
+@solution
+$1-0.2864 = 0.714$.
+@plain
+You would guess that 5% of errors cost 5% of the speed. They cost 29%, because you do not know *where* the errors are.
+
+@problem core Say it three times
+You send each bit three times over a line with 10% errors, and the majority counts. What is the chance of an error?
+@answer error | 0.028 | 0.0003 |
+@verify 3*0.01*0.9+0.001
+@hint
+$3p^2(1-p)+p^3$.
+@solution
+$0.027+0.001 = 0.028$.
+@plain
+You send at one third of the speed and still have errors. The capacity of this line is 0.53. Shannon says that you could go faster *and* have almost no errors.
+
+@problem core Weigh the coins
+One of 12 coins is false, and it may be too heavy or too light. Each weighing has three results. What is the smallest average number of weighings that information allows, $\log_324$?
+@answer weighings | 2.89 | 0.02 |
+@verify log(24)/log(3)
+@hint
+There are $12\times2 = 24$ cases, and each weighing gives at most $\log_23$ bits.
+@solution
+$\ln24/\ln3 = 2.89$. So you need at least three weighings in the worst case.
+@plain
+And three really are enough. The old puzzle is solved by asking each time the question with the most uncertain answer.
+
+@problem stretch A better code
+The Hamming code turns 4 bits into 7 and can repair any single error. What is the chance that a block still goes wrong on a line with 1% errors, in units of $10^{-3}$?
+@answer chance | 2.03 | 0.02 | ×10⁻³
+@verify (1-0.99**7-7*0.01*0.99**6)*1e3
+@hint
+Take away the chances of no error and of exactly one.
+@solution
+$1-0.93207-0.06590 = 0.00203$.
+@plain
+Without the code, 4 bits would go wrong in 3.9% of cases. This code sends at more than half speed and is about twenty times safer. A quantum version of it will come in Chapter 137.
+
+@sources C. E. Shannon, Bell Syst. Tech. J. 27, 379 and 623 (1948). D. A. Huffman, Proc. IRE 40, 1098 (1952). R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). T. M. Cover and J. A. Thomas, Elements of Information Theory.

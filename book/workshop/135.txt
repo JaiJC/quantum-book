@@ -1,0 +1,156 @@
+# Small errors that march in step
+
+Two clocks are both wrong by one second a day. One is sometimes fast and sometimes slow. The other is always slow. After a year the first is off by some 19 seconds, the second by six minutes. In this workshop you see that quantum gates have the same two kinds of errors, and how to tell them apart.
+
+You need Bloch arrows and channels (Chapter 104).
+
+## Derivation 1: two lifetimes
+
+### Let the energy leak
+
+An excited qubit survives the time $t$ with the chance $e^{-t/T_1}$. Its *amplitude* is the root: $e^{-t/2T_1}$.
+
+### Look at a superposition
+
+The size of the coherence is amplitude of 0 times amplitude of 1. So the leak alone makes it shrink like $e^{-t/2T_1}$.
+
+### Add the wobble
+
+The frequency also wobbles, and that spreads the phase: another factor $e^{-t/T_\varphi}$. Together
+
+$$\frac1{T_2} = \frac1{2T_1}+\frac1{T_\varphi}$$
+
+So $T_2$ can be at most $2T_1$.
+
+### Undo the slow part
+
+If the frequency is wrong but *constant* during one run, turn the qubit over half-way. Then the second half unwinds the first. This is the echo.
+
+> Runners start together and spread out. At a whistle all turn around. If everybody keeps the same speed, they arrive at the start together.
+
+## Derivation 2: in step or at random
+
+### Always the same way
+
+Each gate turns by $\varepsilon$ too far. After $N$ gates the arrow is off by $N\varepsilon$:
+
+$$\text{error} = \sin^2\frac{N\varepsilon}2\approx\frac{N^2\varepsilon^2}4$$
+
+### To either side
+
+If the sign is random each time, the average of $\cos(\text{angle})$ is $(\cos\varepsilon)^N$. So
+
+$$\text{error} = \tfrac12\left(1-\cos^N\varepsilon\right)\approx\frac{N\varepsilon^2}4$$
+
+### Compare
+
+Per gate both have the same error $\tfrac{\varepsilon^2}4$. After $N$ gates they differ by the factor $N$.
+
+@viz addup The same error per gate, once in step (red) and once at random (amber).
+
+### Use it
+
+So people randomise on purpose: they put random turns before each gate, and take them back after it. This turns marching errors into stumbling ones.
+
+## Derivation 3: measure the average gate
+
+### Mix all directions
+
+Do many random gates, and at the end one gate that undoes them all. An error in between is seen from ever new directions. On average it shrinks the Bloch arrow in *all* directions alike, by a factor $p$ per gate.
+
+### Fit
+
+After $m$ gates
+
+$$P(m) = A\,p^m+B$$
+
+Bad preparation and bad reading change only $A$ and $B$. The slope of the decay gives $p$ alone.
+
+### Turn it into an error
+
+A shrinking to $p$ is a chance $1-p$ of losing everything. For one qubit a lost state is still right half the time:
+
+$$r = \frac{1-p}2$$
+
+? So is one number enough to judge a chip? || No. This number is the average. It does not tell if the errors march in step, or if neighbours disturb each other. For an algorithm that may be what matters.
+
+## Problems
+
+@problem warm Two sources of trouble
+$T_1 = 100$ µs and $T_\varphi = 200$ µs. What is $T_2$?
+@answer $T_2 =$ | 100 | 0.5 | µs
+@verify 1/(1/200+1/200)
+@hint
+$\dfrac1{200}+\dfrac1{200}$.
+@solution
+$100$ µs.
+@plain
+Leak and wobble do equal damage here. Repairing only one of them gains at most a factor of two.
+
+@problem warm Wait a while
+What share of excited qubits survives 50 µs with $T_1 = 100$ µs?
+@answer share | 0.607 | 0.003 |
+@verify exp(-0.5)
+@hint
+$e^{-0.5}$.
+@solution
+$0.607$.
+@plain
+In this time a fast chip can do about a thousand gates.
+
+@problem core What does 99.99% mean?
+A gate always turns too far, and its error is $\tfrac{\varepsilon^2}4 = 10^{-4}$. What is $\varepsilon$ in degrees?
+@answer $\varepsilon =$ | 1.146 | 0.005 | °
+@verify 0.02*180/PI
+@hint
+$\varepsilon = 2\times10^{-2}$ rad.
+@solution
+$0.02\times57.30 = 1.146^\circ$.
+@plain
+More than one degree off, and it still looks like a superb gate.
+
+@problem core Fifty gates
+How large is the error after 50 such gates, if they all err to the same side?
+@answer error | 0.230 | 0.002 |
+@verify sin(0.5)**2
+@hint
+$\sin^2(50\times0.01)$.
+@solution
+$\sin^2(0.5) = 0.230$.
+@plain
+At random it would be 0.005. So "99.99%" can mean 77% or 99.5% after fifty gates.
+
+@problem core Read the decay
+In a test with two qubits you find $p = 0.998$. There $r = \tfrac34(1-p)$. How large is $r$, in units of $10^{-3}$?
+@answer $r =$ | 1.5 | 0.02 | ×10⁻³
+@verify 0.75*0.002*1000
+@hint
+A lost state of two qubits is still right in $\tfrac14$ of cases.
+@solution
+$0.75\times0.002 = 0.0015$.
+@plain
+So this is a "99.85%" gate, in the language of data sheets.
+
+@problem core Wrong frequency
+The frequency of a qubit is wrong by 10 kHz. After how many microseconds is the phase off by 90°?
+@answer time | 25 | 0.1 | µs
+@verify 0.25/1e4*1e6
+@hint
+A quarter turn at 10,000 turns per second.
+@solution
+$0.25/10^4 = 25$ µs.
+@plain
+Ten kilohertz in five gigahertz: that is two millionths. An echo removes it, if it stays constant.
+
+@problem stretch The best possible gate
+A gate takes 40 ns, and $T_1 = T_2 = 100$ µs. Averaged over all states the waiting alone costs $\dfrac t6\left(\dfrac1{T_1}+\dfrac2{T_2}\right)$. How large is that, in units of $10^{-4}$?
+@answer error | 2.0 | 0.02 | ×10⁻⁴
+@verify 40e-9/6*(3/100e-6)*1e4
+@hint
+One third of the weight is on the poles, which lose $\tfrac t{2T_1}$ on average. Two thirds are on the equator, which loses $\tfrac t{2T_2}$.
+@solution
+$\dfrac{40\text{ ns}}{2\times100\ \mu\text{s}} = 2.0\times10^{-4}$.
+@plain
+Better control cannot beat this. Only a faster gate or a longer life can.
+
+@sources E. Magesan, J. M. Gambetta and J. Emerson, Phys. Rev. Lett. 106, 180504 (2011). J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016), for randomising errors. P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019).

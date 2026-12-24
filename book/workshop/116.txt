@@ -1,0 +1,147 @@
+# Averages with fewer samples
+
+How many voters must you ask to know an election to one tenth of a percent? About a million. That is the law of chance. A quantum computer can get around it, by measuring an angle instead of counting heads. In this workshop you see how, and what it costs.
+
+You need Grover's turn (Chapter 115) and the scatter of a count.
+
+## Derivation 1: why counting is slow
+
+### Find the scatter
+
+Each sample says "yes" with the chance $a$. After $M$ samples the number of yes scatters by $\sqrt{Ma(1-a)}$. So the share scatters by
+
+$$\varepsilon = \sqrt{\frac{a(1-a)}M}$$
+
+### Turn it around
+
+$$M = \frac{a(1-a)}{\varepsilon^2}$$
+
+Ten times more exact means a hundred times more samples.
+
+## Derivation 2: turn the share into an angle
+
+### Prepare all samples at once
+
+$$\cos\theta\,|\text{no}\rangle+\sin\theta\,|\text{yes}\rangle, \qquad a = \sin^2\theta$$
+
+### Use Grover's mirrors
+
+One round turns this by $2\theta$. This angle is a phase of the round, so phase estimation can read it. After $M$ rounds the error is about $\delta\theta\approx\dfrac\pi M$ at most.
+
+### Go back to the share
+
+$$\delta a = 2\sin\theta\cos\theta\;\delta\theta\approx2\sqrt{a(1-a)}\,\frac\pi M$$
+
+Now the error falls like $\tfrac1M$, not like $\tfrac1{\sqrt M}$.
+
+> You want to know the angle of a slightly bent road. Measuring one metre again and again helps little. Walk a kilometre, and you will see where you come out.
+
+## Derivation 3: do it without a long clock
+
+### Use several lengths
+
+Do $k = 0,1,2,4,8,\ldots$ rounds and count "yes" each time a few times. After $k$ rounds the chance is $\sin^2((2k+1)\theta)$.
+
+### See what each one tells you
+
+- Small $k$: a rough value, but no confusion.
+- Large $k$: a very fine value, but many angles fit it equally well.
+
+Together they leave only one narrow peak. That is how a vernier scale works.
+
+@viz vernier Add longer and longer runs. The curve shows which values of the share still fit all counts.
+
+## Derivation 4: when is it worth it?
+
+### Compare times
+
+A classical sample takes the time $t_c$, a quantum round $t_q$. With $\tfrac1{\varepsilon^2}$ samples against $\tfrac\pi\varepsilon$ rounds the times are equal at
+
+$$\varepsilon = \frac{t_c}{\pi\,t_q}$$
+
+### Read it
+
+If a quantum round is a million times slower, you must want an accuracy of $3\times10^{-7}$ before it pays. Hardly any price or forecast needs that.
+
+? Then is it useless? || It is one of few speedups that are proved and that apply to almost everything. But it is a small one. Whether it will ever pay depends on how fast protected quantum gates become.
+
+## Problems
+
+@problem warm Ask the voters
+The race is close, $a = 0.50$. How many people must you ask for an error of 0.001, in thousands?
+@answer people | 250 | 1 | thousand
+@verify 0.25/1e-6/1000
+@hint
+$\dfrac{0.25}{\varepsilon^2}$.
+@solution
+$0.25/10^{-6} = 250{,}000$.
+@plain
+For twice this safety you need a million. Pollsters ask 1,000 and live with errors of 1.6% and more.
+
+@problem warm From share to angle
+What is $\theta$ for $a = 0.20$, in degrees?
+@answer $\theta =$ | 26.6 | 0.1 | °
+@verify asin(sqrt(0.2))*180/PI
+@hint
+$\sin\theta = \sqrt{0.20}$.
+@solution
+$\sin\theta = 0.4472$, so $\theta = 26.57^\circ$.
+@plain
+The share is hidden in an angle. Angles can be made large by repeating them.
+
+@problem core One round
+What is the chance of "yes" after one round, for $a = 0.20$?
+@answer chance | 0.968 | 0.002 |
+@verify sin(3*asin(sqrt(0.2)))**2
+@hint
+$\sin^23\theta$.
+@solution
+$\sin^279.7^\circ = 0.968$.
+@plain
+From 20% to 97% in one step. Small changes of $a$ now show up three times as strongly in the angle.
+
+@problem core Count the uses
+You want $\varepsilon = 10^{-4}$. How many quantum uses are that by the rule $\pi/\varepsilon$, in thousands?
+@answer uses | 31.4 | 0.2 | thousand
+@verify PI/1e-4/1000
+@hint
+$3.1416\times10^4$.
+@solution
+$31{,}416$, against $10^8$ classical samples.
+@plain
+Three thousand times fewer. Now each use may be three thousand times slower, but not more.
+
+@problem core Where it pays
+A quantum round takes 1 ms, a classical sample 1 ns. At which $\varepsilon$ are both equally fast, in units of $10^{-7}$?
+@answer $\varepsilon =$ | 3.18 | 0.02 | ×10⁻⁷
+@verify 1/(PI*1e6)*1e7
+@hint
+$\dfrac1{\pi\times10^6}$.
+@solution
+$3.18\times10^{-7}$.
+@plain
+For anything less exact, stay with the old computer.
+
+@problem core And how long does that take?
+At this point a classical computer needs $\tfrac1{\varepsilon^2}$ samples of 1 ns. How many hours are that?
+@answer time | 2.74 | 0.03 | hours
+@verify (PI*1e6)**2*1e-9/3600
+@hint
+$(3.14\times10^6)^2 = 9.87\times10^{12}$.
+@solution
+$9{,}870$ s $= 2.74$ hours.
+@plain
+One processor, that is. With a thousand of them it is ten seconds, and the quantum computer has lost again.
+
+@problem stretch How fine is the vernier?
+You use $k = 0,1,2,4,\ldots,64$ rounds. The finest pattern belongs to $(2\times64+1)\theta$. How wide is one full period of $\sin^2(129\,\theta)$ in $\theta$, in degrees?
+@answer width | 1.40 | 0.01 | °
+@verify 180/129
+@hint
+$\sin^2$ repeats after 180°.
+@solution
+$180^\circ/129 = 1.40^\circ$.
+@plain
+So the shorter runs must first find the angle to about a degree. Then the longest one can refine it.
+
+@sources G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002). A. Montanaro, Proc. R. Soc. A 471, 20150301 (2015). Y. Suzuki et al., Quantum Inf. Process. 19, 75 (2020).

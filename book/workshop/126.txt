@@ -1,0 +1,150 @@
+# Why nature is hard to calculate
+
+Nature moves all its electrons at once without any effort. Our computers choke on fifty of them. In this workshop you find the wall, see through which holes classical methods slip, and study a small piece of matter that behaves in a very strange way.
+
+You need the $2^n$ of Chapter 98 and the energy bands of a chain.
+
+## Derivation 1: the hole in the wall
+
+### Cut a chain in two
+
+$n$ qubits stand in a row. Cut it in the middle. If the two halves share only a little entanglement, few terms are needed to write the state:
+
+$$|\psi\rangle = \sum_{j=1}^\chi c_j\,|\text{left}_j\rangle|\text{right}_j\rangle$$
+
+### Count the numbers
+
+Doing this at every cut, you store about
+
+$$2n\chi^2$$
+
+numbers in place of $2^n$. The entropy across a cut can be at most $\log_2\chi$.
+
+### See the limit
+
+If the entanglement stays small, $\chi$ stays small. Quiet states of chains are like this. But after a shock the entanglement grows steadily with time, and then $\chi$ grows *exponentially*.
+
+> You can summarise two people who talk now and then. Not two who finish each other's sentences.
+
+## Derivation 2: two electrons that repel and stay together
+
+### Set the stage
+
+Electrons hop along a chain with the strength 1. If two (spin up and spin down) sit on the same place, it costs $U$.
+
+### Find the energies when apart
+
+One electron has an energy between $-2$ and $+2$. So two that are far apart have a total between $-4$ and $+4$.
+
+### Put them together
+
+Two on the same place have the energy $U$, plus a bit. For $U = 8$ this lies above $+4$. If they separated, they would have to lose energy. There is nobody to take it. So they stay together, *because* they repel!
+
+### Get the exact curve
+
+For a pair with the total wave number $K$ (quoted):
+
+$$E = \sqrt{U^2+16\cos^2\tfrac K2}$$
+
+while two separate ones lie between $\pm4\cos\tfrac K2$.
+
+@viz doublon The grey band: two separate electrons. The amber line: the pair. Turn up the repulsion and it moves away from the band.
+
+> Two people who cannot stand each other, handcuffed together, with no one to give the key to.
+
+## Derivation 3: the sign problem
+
+### Use dice
+
+Many methods add up millions of random paths. For electrons some paths count *minus*.
+
+### See the damage
+
+If plus and minus nearly cancel, the average sign is a small number $s$. The scatter is still 1. So you need about $\dfrac1{s^2}$ samples to see it. And $s$ falls like $e^{-cn}$ with the size.
+
+### Read it
+
+It is like weighing a captain by weighing the ship with and without the captain on board.
+
+? Does a quantum computer have no sign problem? || It has none. Signs are ordinary amplitudes for it, and they cancel in the machine itself. But it can still be hard to prepare the lowest state, and you must measure many times.
+
+## Problems
+
+@problem warm A compact state
+How much memory do $n = 100$ qubits need with $\chi = 1000$, at 16 bytes per number? Use $2n\chi^2$, in GB.
+@answer memory | 3.2 | 0.02 | GB
+@verify 2*100*1e6*16/1e9
+@hint
+$2\times10^8$ numbers.
+@solution
+$2\times10^8\times16 = 3.2\times10^9$ bytes.
+@plain
+A laptop does it. Without the trick it would take $2^{100}$ numbers.
+
+@problem warm How entangled may it be?
+How many ebits across a cut can $\chi = 1024$ hold at most?
+@answer entropy | 10 | 0.05 |
+@verify log(1024)/log(2)
+@hint
+$\log_2\chi$.
+@solution
+$10$.
+@plain
+Each further ebit doubles $\chi$ and makes the work about eight times longer.
+
+@problem core The pair
+What is the energy of the pair for $U = 8$ and $K = 0$?
+@answer $E =$ | 8.94 | 0.02 |
+@verify sqrt(64+16)
+@hint
+$\sqrt{U^2+16}$.
+@solution
+$\sqrt{80} = 8.94$.
+@plain
+That is 4.94 above the highest energy of two separate electrons. No way down.
+
+@problem core How fast does the pair move?
+For large $U$ the pair moves with the strength $\dfrac2U$. How large is that for $U = 8$, compared with 1 for a single electron?
+@answer strength | 0.25 | 0.003 |
+@verify 2/8
+@hint
+For large $U$ the energy is $E\approx U+\dfrac{8\cos^2(K/2)}U$, and $8\cos^2\tfrac K2 = 4+4\cos K$. A chain with the hopping $J$ has $2J\cos K$.
+@solution
+$2J = \dfrac4U$, so $J = \dfrac2U = 0.25$.
+@plain
+The pair must break up for a moment to move on. That is forbidden by energy, so it takes long.
+
+@problem core Drowned in signs
+The average sign is $s = e^{-n/10}$. How many samples do you need for $n = 100$, in units of $10^8$?
+@answer samples | 4.85 | 0.05 | ×10⁸
+@verify exp(20)/1e8
+@hint
+$1/s^2 = e^{n/5}$.
+@solution
+$e^{20} = 4.85\times10^8$.
+@plain
+For $n = 200$ it would be $10^{17}$. The wall is back, only with another face.
+
+@problem core How many qubits?
+A sheet of 10 × 10 places holds electrons with spin up and down. How many qubits do you need to store it, one for each place and spin?
+@answer qubits | 200 | 0.5 |
+@verify 200
+@hint
+Each place can be empty or full for each spin.
+@solution
+$2\times100 = 200$.
+@plain
+Two hundred good qubits hold what no classical memory can. The catch is the word "good": there must be millions of gates without an error.
+
+@problem stretch How far does the light reach?
+After a shock the entropy across a cut grows by 0.5 ebits per unit of time. After which time does a computer give up that can handle $\chi = 65{,}536$?
+@answer time | 32 | 0.1 |
+@verify log(65536)/log(2)/0.5
+@hint
+$\log_265536 = 16$.
+@solution
+$16/0.5 = 32$.
+@plain
+A computer that is a thousand times larger gets only a little further: the limit for $\chi$ grows about tenfold, which buys six or seven more units of time. This is where quantum simulators already compete.
+
+@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). K. Winkler et al., Nature 441, 853 (2006). M. Troyer and U.-J. Wiese, Phys. Rev. Lett. 94, 170201 (2005). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014).

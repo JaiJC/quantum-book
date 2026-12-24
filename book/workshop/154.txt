@@ -1,0 +1,148 @@
+# Weakness as a talent
+
+A qubit is disturbed by everything. That is bad for computing and wonderful for measuring. The best clocks and the finest magnetic sensors are qubits that are *allowed* to be disturbed. In this workshop you find out how exact they can be, and why entanglement helps less than one hopes.
+
+You need Bloch arrows, fringes and errors of averages.
+
+## Derivation 1: a clock is a waiting arrow
+
+### Run it
+
+Tip the arrow to the equator, wait for a time $T$, and tip it again. If the frequency is off by $\delta$, the arrow has turned by $\varphi = \delta T$:
+
+$$P = \tfrac12\left(1+\cos\varphi\right)$$
+
+### Stand on the slope
+
+At $\varphi = 90^\circ$ the slope is steepest: $\left|\dfrac{dP}{d\varphi}\right| = \tfrac12$.
+
+### Find the error
+
+With $N$ atoms, $P$ scatters by $\dfrac1{2\sqrt N}$. Divide by the slope:
+
+$$\Delta\varphi = \frac1{\sqrt N}, \qquad \Delta\delta = \frac1{T\sqrt N}$$
+
+So: wait long, and use many atoms.
+
+## Derivation 2: all as one
+
+### Entangle them
+
+In $\tfrac1{\sqrt2}\left(|00\ldots0\rangle+|11\ldots1\rangle\right)$ each atom adds its phase:
+
+$$P = \tfrac12(1+\cos N\varphi)$$
+
+The fringes are $N$ times finer.
+
+### Find the error
+
+The slope is $\tfrac N2$, and one such group gives one yes or no, with the scatter $\tfrac12$. So
+
+$$\Delta\varphi = \frac1N$$
+
+### Hope and disappointment
+
+If each atom loses its phase with the rate $\gamma$, the group loses it with $N\gamma$. So you may wait only $\tfrac1N$ of the time. Done properly, the two effects cancel *exactly*. For this kind of noise nothing is won.
+
+@viz fringes Entangle more atoms: finer fringes. Now add noise and see what is left of them.
+
+> A hundred people in one human pyramid see further. But one who sneezes brings all down.
+
+### Where it does help
+
+When you may not wait longer or use more, as in a gravitational wave detector: there the light cannot be made stronger without shaking the mirrors. So one squeezes the noise of the vacuum instead.
+
+## Derivation 3: a compass in a diamond
+
+### Split a line
+
+In a certain flaw in diamond the spin states $+1$ and $-1$ move apart in a magnetic field:
+
+$$\Delta f = 2\times28\,\tfrac{\text{GHz}}{\text{T}}\times B$$
+
+### Read it with light
+
+The flaw glows less when a microwave hits one of the lines. So you measure a *frequency*, the thing we can measure best, and get a magnetic field at the size of an atom.
+
+? Why are frequencies measured so well? || One counts waves, and counting makes no errors. All other good measurements, of lengths, voltages and fields, are turned into frequencies.
+
+## Problems
+
+@problem warm Ten thousand atoms
+How exactly do 10,000 independent atoms show a phase, in rad?
+@answer $\Delta\varphi =$ | 0.01 | 0.0001 |
+@verify 1/100
+@hint
+$\dfrac1{\sqrt N}$.
+@solution
+$0.01$.
+@plain
+Perfectly entangled it would be 0.0001. That is the promise.
+
+@problem warm The Earth's field
+How far apart are the two lines at 50 µT, in MHz?
+@answer splitting | 2.8 | 0.02 | MHz
+@verify 2*28e3*50e-6
+@hint
+$56$ GHz per tesla.
+@solution
+$56{,}000\times5\times10^{-5} = 2.8$ MHz.
+@plain
+An ordinary radio could tell them apart. So a diamond makes a compass without moving parts.
+
+@problem core An atomic clock
+Caesium atoms ($9.19$ GHz) wait 0.5 s, and there are $10^6$ of them. What is the relative error of one run, $\dfrac1{2\pi T\sqrt N\,f}$, in units of $10^{-14}$?
+@answer error | 3.46 | 0.03 | ×10⁻¹⁴
+@verify 1/(2*PI*0.5*1000*9.19e9)*1e14
+@hint
+$\dfrac1{2\pi\times0.5\times1000} = 3.18\times10^{-4}$ Hz.
+@solution
+Divide by $9.19\times10^9$ Hz: $3.46\times10^{-14}$.
+@plain
+In one second of work. A quartz watch is a hundred million times worse.
+
+@problem core A day of patience
+Repeat this once per second for a day (86,400 times). What is the error now, in units of $10^{-16}$?
+@answer error | 1.18 | 0.02 | ×10⁻¹⁶
+@verify 1/(2*PI*0.5*1000*9.19e9)/sqrt(86400)*1e16
+@hint
+Divide by $\sqrt{86400} = 294$.
+@solution
+$3.46\times10^{-14}/294 = 1.18\times10^{-16}$.
+@plain
+Off by one second in 270 million years. At this level other small errors take over.
+
+@problem core Squeeze the noise
+The noise *power* is lowered by 6 dB. By which factor is the error smaller?
+@answer factor | 2.00 | 0.01 |
+@verify 10**(6/20)
+@hint
+Power goes with the square: $10^{6/20}$.
+@solution
+$1.995$.
+@plain
+It is worth four times more light. Where more light is impossible, that is a great gift: a detector that reaches twice as far hears eight times as many events.
+
+@problem core A clock as a ruler for height
+A clock that is higher by $h$ runs faster by $\dfrac{gh}{c^2}$. How much is that for 1 cm, in units of $10^{-18}$?
+@answer shift | 1.09 | 0.01 | ×10⁻¹⁸
+@verify 9.81*0.01/(2.998e8)**2*1e18
+@hint
+$\dfrac{0.0981}{8.99\times10^{16}}$.
+@solution
+$1.09\times10^{-18}$.
+@plain
+The best optical clocks reach this. Lift one by a hand's breadth, and it notices.
+
+@problem stretch No gain at all
+With noise $\gamma$, the error for a total time $\tau$ is smallest at $T = \tfrac1{2\gamma}$ for single atoms: $\Delta^2 = \dfrac{2\gamma e}{N\tau}$. For a group of $N$: $\Delta^2 = \dfrac{e^{2N\gamma T}}{N^2\,T\,\tau}$ with $T = \tfrac1{2N\gamma}$. What is the ratio of the two errors for $N = 10$?
+@answer ratio | 1.00 | 0.005 |
+@verify (()=>{const g=0.3,N=10,a=2*g*Math.E/N,T=1/(2*N*g),b=exp(2*N*g*T)/(N*N*T);return sqrt(b/a)})()
+@hint
+Put $T$ in: $\dfrac{e\times2N\gamma}{N^2\tau}$.
+@solution
+$\dfrac{2\gamma e}{N\tau}$, the same. The ratio is 1 for every $N$.
+@plain
+Such results are worth as much as inventions: they tell you where *not* to look. For other kinds of noise entanglement does help.
+
+@sources N. F. Ramsey, Rev. Mod. Phys. 62, 541 (1990). S. F. Huelga et al., Phys. Rev. Lett. 79, 3865 (1997). C. L. Degen, F. Reinhard and P. Cappellaro, Rev. Mod. Phys. 89, 035002 (2017). T. Bothwell et al., Nature 602, 420 (2022), for clocks and height.

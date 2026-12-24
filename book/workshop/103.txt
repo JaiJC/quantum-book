@@ -1,0 +1,155 @@
+# Send a state by telephone
+
+You cannot measure an unknown state, and you cannot copy it. But you can make it vanish here and appear there, with a shared pair and two bits over the phone. In this workshop you do the algebra yourself. It is one line of sorting.
+
+You need the four Bell states (Chapter 99).
+
+## Derivation 1: two bits in one qubit
+
+### Change one half only
+
+Alice and Bob share $|\Phi^+\rangle = \dfrac{|00\rangle+|11\rangle}{\sqrt2}$. Alice acts on her qubit:
+
+- nothing: $|\Phi^+\rangle$
+- X: $\dfrac{|10\rangle+|01\rangle}{\sqrt2} = |\Psi^+\rangle$
+- Z: $\dfrac{|00\rangle-|11\rangle}{\sqrt2} = |\Phi^-\rangle$
+- both: $|\Psi^-\rangle$, up to a sign.
+
+### See why it works
+
+These four are all perpendicular to each other. So when Bob has both qubits, he can tell them apart with certainty. Four cases are two bits, and only one qubit was sent *now*.
+
+> The envelope was delivered yesterday. Today you send only the key.
+
+## Derivation 2: teleportation is a sorting job
+
+### Write down everything
+
+Alice has $\alpha|0\rangle+\beta|1\rangle$ and one half of a pair:
+
+$$\tfrac1{\sqrt2}\left(\alpha|000\rangle+\alpha|011\rangle+\beta|100\rangle+\beta|111\rangle\right)$$
+
+The first two qubits are Alice's, and the third is Bob's.
+
+### Use other names for the first two
+
+$|00\rangle = \dfrac{|\Phi^+\rangle+|\Phi^-\rangle}{\sqrt2}$ and $|11\rangle = \dfrac{|\Phi^+\rangle-|\Phi^-\rangle}{\sqrt2}$, and in the same way for $|01\rangle$ and $|10\rangle$ with $\Psi^\pm$.
+
+### Sort
+
+$$\begin{aligned}\tfrac12\big[&|\Phi^+\rangle(\alpha|0\rangle+\beta|1\rangle)\\+&|\Phi^-\rangle(\alpha|0\rangle-\beta|1\rangle)\\+&|\Psi^+\rangle(\alpha|1\rangle+\beta|0\rangle)\\+&|\Psi^-\rangle(\alpha|1\rangle-\beta|0\rangle)\big]\end{aligned}$$
+
+### Read it
+
+Nothing has been done yet. These are only new names. But now you see it: whichever Bell state Alice finds, Bob holds her state, apart from a flip, a sign, or both. Two bits tell him how to repair it.
+
+## Derivation 3: before the phone call
+
+### Take the average
+
+Each case has the chance $\tfrac14$. Without the bits, Bob has the arrow $(x,y,z)$, or $(-x,-y,z)$, or $(x,-y,-z)$, or $(-x,y,-z)$. The average is
+
+$$(0,0,0)$$
+
+for every state. So he has pure noise. The state arrives only with the call, and calls are not faster than light.
+
+## Derivation 4: with a bad pair
+
+### Mix in noise
+
+Let the pair be perfect with the chance $p$, and pure noise otherwise. In the first case the result is perfect. In the second Bob has a random qubit, which passes a test for the right state half of the time:
+
+$$F = p+\tfrac12(1-p) = \tfrac12(1+p)$$
+
+### Compare with no pair at all
+
+Measuring and phoning the result gives $\tfrac23$ at best (Chapter 102). The pair beats this if
+
+$$\tfrac12(1+p)>\tfrac23 \;\Rightarrow\; p>\tfrac13$$
+
+That is exactly where such a noisy pair begins to be entangled (Chapter 106).
+
+@viz teleport Turn up the quality of the pair. Below one third it is worth no more than a phone call.
+
+? Is it matter that is teleported? || No. Bob has a qubit from the start. What moves is the *state*. But all electrons are exactly alike, so a different electron in the same state is the same thing in every way that can be tested.
+
+## Problems
+
+@problem warm Lucky Bob
+How often does Bob have to do nothing at all?
+@answer chance | 0.25 | 0.003 |
+@verify 1/4
+@hint
+Only $|\Phi^+\rangle$ needs no repair.
+@solution
+One of four equal cases.
+@plain
+But he does not know when. So even in the lucky case he must wait for the call.
+
+@problem warm How long must he wait?
+A satellite is 1,400 km away. How long do the two bits take at least, in milliseconds?
+@answer time | 4.67 | 0.03 | ms
+@verify 1.4e6/299792458*1e3
+@hint
+Divide by the speed of light.
+@solution
+$1.4\times10^6/3.0\times10^8 = 4.67$ ms.
+@plain
+Teleportation is not faster than a phone call, because it needs one.
+
+@problem core Judge the experiment
+The satellite experiment reached an average fidelity of 0.80. Which quality $p$ would a noisy pair need for that?
+@answer $p =$ | 0.60 | 0.005 |
+@verify 2*0.8-1
+@hint
+$F = \tfrac12(1+p)$.
+@solution
+$p = 2\times0.80-1 = 0.60$.
+@plain
+Well above one third. So real entanglement did the work, although the pair was far from perfect.
+
+@problem core Forget the sign
+Bob forgets to apply Z for a state with $\theta = 60^\circ$. How well does his qubit match, $\cos^2\theta$?
+@answer $F =$ | 0.25 | 0.003 |
+@verify cos(PI/3)**2
+@hint
+$\langle\psi|Z|\psi\rangle = \cos\theta$.
+@solution
+$0.5^2 = 0.25$.
+@plain
+Worse than a random qubit, which would reach 0.5. A wrong repair is worse than none.
+
+@problem core Link the links
+Swapping entanglement through a station multiplies the qualities $p$. Four links have $p = 0.90$ each. What is $p$ from end to end?
+@answer $p =$ | 0.656 | 0.003 |
+@verify 0.9**4
+@hint
+$0.90^4$.
+@solution
+$0.6561$.
+@plain
+Ten such links are already nearly at the limit of one third. Long quantum networks therefore have to repair their pairs on the way.
+
+@problem core Without the pair
+Alice sends her qubit's state by measuring along z and phoning the result. How well does this work for a state on the equator?
+@answer $F =$ | 0.50 | 0.005 |
+@verify 0.5
+@hint
+Bob makes $|0\rangle$ or $|1\rangle$. Each passes the test for an equator state half of the time.
+@solution
+$\tfrac12$. At the poles it is 1, and on average over the sphere $\tfrac23$.
+@plain
+The phone alone can carry one direction of the arrow, but not the other two.
+
+@problem stretch Dense coding with a bad pair
+With a noisy pair, one qubit can carry $2-S$ bits, where $S$ is the entropy of the pair. For $p = 0.90$ its eigenvalues are 0.925 and three times 0.025. How many bits are that?
+@answer bits | 1.50 | 0.01 |
+@verify 2+(0.925*log(0.925)+3*0.025*log(0.025))/log(2)
+@hint
+$S = 0.925\times0.1125+0.075\times5.322$.
+@solution
+$S = 0.104+0.399 = 0.503$, so 1.50 bits.
+@plain
+Half a bit is lost to 10% of noise. But 1.5 is still more than one qubit alone could ever carry.
+
+@sources C. H. Bennett and S. J. Wiesner, Phys. Rev. Lett. 69, 2881 (1992). C. H. Bennett et al., Phys. Rev. Lett. 70, 1895 (1993). J.-G. Ren et al., Nature 549, 70 (2017). S. Massar and S. Popescu, Phys. Rev. Lett. 74, 1259 (1995). R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009).

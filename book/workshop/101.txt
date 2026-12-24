@@ -1,0 +1,172 @@
+# Asking gently, asking cleverly
+
+There is more than one way to ask a question. You can demand an answer at any price. You can allow "I don't know". Or you can ask so softly that the other hardly notices. In this workshop you build all three for a qubit, and see what each one costs.
+
+You need the Born rule and the overlap of two states (Chapter 96).
+
+## Derivation 1: a measurement with a helper
+
+### Bring in a helper
+
+Let the qubit meet a helper that starts in a fixed state. A joint operation takes $|\psi\rangle$ to
+
+$$\sum_iK_i|\psi\rangle\,|i\rangle$$
+
+Here $|i\rangle$ are the states of the helper, and each $K_i$ is some matrix.
+
+### Look only at the helper
+
+The chance of result $i$ is the squared length of its part:
+
+$$P(i) = \langle\psi|K_i^\dagger K_i|\psi\rangle = \langle\psi|E_i|\psi\rangle, \qquad E_i = K_i^\dagger K_i$$
+
+### Find the only rules
+
+A chance is never negative, so no $E_i$ has a negative eigenvalue. And all chances add to 1 for every state, so
+
+$$\sum_iE_i = 1$$
+
+That is all. There may be more results than the qubit has dimensions.
+
+> You ask a friend about a shy person. What the friend can tell you depends on how the two of them met.
+
+## Derivation 2: never wrong
+
+### State the rule
+
+You get $|a\rangle$ or $|b\rangle$ with overlap $c = |\langle a|b\rangle|$. If you say "$a$", it must be impossible for the state to be $|b\rangle$. So the element for "$a$" must give zero on $|b\rangle$:
+
+$$E_a = F\,|b^\perp\rangle\langle b^\perp|, \qquad E_b = F\,|a^\perp\rangle\langle a^\perp|$$
+
+### Make F as large as possible
+
+The rest, $1-E_a-E_b$, means "I don't know". It must not be negative. The two projectors together have the eigenvalues $1\pm c$. So
+
+$$F = \frac1{1+c}$$
+
+### Find the chance of an answer
+
+$|\langle b^\perp|a\rangle|^2 = 1-c^2$. Therefore
+
+$$P(\text{answer}) = \frac{1-c^2}{1+c} = 1-c$$
+
+## Derivation 3: ask softly
+
+### Build a weak question
+
+Take two results with
+
+$$K_\pm = \begin{pmatrix}\sqrt{\frac{1\pm g}2}&0\\0&\sqrt{\frac{1\mp g}2}\end{pmatrix}$$
+
+For $g = 1$ this is the usual measurement. For $g = 0$ the result is a coin flip that has nothing to do with the qubit.
+
+### See what you learn
+
+$P(+)-P(-) = g\,\langle Z\rangle$. So the average of the results tells you $\langle Z\rangle$, only made smaller by $g$.
+
+### See what you damage
+
+If nobody notes the result, the link between $|0\rangle$ and $|1\rangle$ is multiplied by
+
+$$2\sqrt{\tfrac{1+g}2}\sqrt{\tfrac{1-g}2} = \sqrt{1-g^2}$$
+
+For small $g$ you learn an amount of size $g$, but the damage is only $\tfrac12g^2$.
+
+@viz gentle Turn up the strength of the question. The more you learn, the flatter the circle of possible states becomes.
+
+> A soft knock is hard to hear, but it wakes nobody. Knock softly a thousand times, and you will know as much as from one loud bang, and have done as much damage.
+
+## Derivation 4: a reading outside the scale
+
+### Choose the beginning and the end
+
+Prepare $|\psi\rangle$ at the angle $a$ from the pole. Ask softly for $Z$. Then measure, and keep only the cases that end in $|\phi\rangle$ at the angle $b$. The average reading, divided by $g$, is close to
+
+$$Z_w = \frac{\langle\phi|Z|\psi\rangle}{\langle\phi|\psi\rangle} = \frac{\cos\frac{a+b}2}{\cos\frac{a-b}2}$$
+
+### Make it large
+
+If $a-b$ is close to 180°, the denominator is small. Then the reading is far above 1, although $Z$ has only the values $\pm1$. The price is that you throw away nearly all runs.
+
+? Can a weak reading of 100 mean that the spin is 100? || Hardly. It is an average over a very special selection of runs, and in each run the pointer is much too blurred to show anything. What it "means" is still argued about. That it comes out so is not in doubt.
+
+## Problems
+
+@problem warm A detector that is not perfect
+A detector clicks for $|1\rangle$ in 90% of cases, and wrongly for $|0\rangle$ in 5%. What is the chance of a click for the state $|+\rangle$?
+@answer chance | 0.475 | 0.003 |
+@verify (0.9+0.05)/2
+@hint
+$E = 0.05\,|0\rangle\langle0|+0.90\,|1\rangle\langle1|$.
+@solution
+$\tfrac12(0.05+0.90) = 0.475$.
+@plain
+$E$ is no projector, yet it is a proper question. Every real detector is of this kind.
+
+@problem warm Silence
+Two states have the overlap 0.60. How often does the never-wrong measurement stay silent?
+@answer silent | 0.60 | 0.005 |
+@verify 1-(1-0.6)
+@hint
+It answers with the chance $1-c$.
+@solution
+$c = 0.60$.
+@plain
+It is silent exactly as often as the overlap says. That is a very direct meaning of an overlap.
+
+@problem core Three states at once
+Three states lie 120° apart on a circle of the sphere. The elements $E_i = \tfrac23|i\rangle\langle i|$ add up to 1. How often is this measurement right?
+@answer chance | 0.667 | 0.004 |
+@verify 2/3
+@hint
+$P = \tfrac23|\langle i|i\rangle|^2$.
+@solution
+$\tfrac23$, whichever state was sent.
+@plain
+Three possible answers from something that has only two dimensions. And $\tfrac23$ is the limit $d/N$ from Chapter 96, so nobody can do better.
+
+@problem core A soft question
+A measurement has the strength $g = 0.10$. By which factor is the link between $|0\rangle$ and $|1\rangle$ made smaller?
+@answer factor | 0.995 | 0.0005 |
+@verify sqrt(1-0.01)
+@hint
+$\sqrt{1-g^2}$.
+@solution
+$\sqrt{0.99} = 0.995$.
+@plain
+You asked with a tenth of the strength and did only half a percent of the damage.
+
+@problem core Many soft questions
+How many fresh copies do you need to find $\langle Z\rangle$ to within 0.05 with $g = 0.10$? Each reading is $\pm1$ with a scatter of about 1.
+@answer copies | 40000 | 200 |
+@verify 1/(0.1*0.05)**2
+@hint
+The error of $\langle Z\rangle$ is $\dfrac1{g\sqrt N}$.
+@solution
+$N = \dfrac1{(0.10\times0.05)^2} = 40{,}000$.
+@plain
+With strong questions, 400 would be enough. What you save in damage you pay in patience.
+
+@problem core Off the scale
+The spin starts at $a = 80^\circ$ and you keep only the cases that end at $b = -80^\circ$. What is the weak value of $Z$?
+@answer $Z_w =$ | 5.76 | 0.03 |
+@verify cos(0)/cos(80*PI/180)
+@hint
+$\cos0^\circ/\cos80^\circ$.
+@solution
+$1/0.17365 = 5.76$. It happens in only $\cos^280^\circ = 3\%$ of the runs.
+@plain
+A scale that ends at 1 shows nearly 6. Experimenters use this to magnify tiny shifts of light beams.
+
+@problem stretch Constant dripping
+A qubit is asked softly 100 times in a row with $g = 0.10$. By which factor has the link shrunk?
+@answer factor | 0.605 | 0.003 |
+@verify 0.99**50
+@hint
+$(1-g^2)^{100/2}$.
+@solution
+$0.99^{50} = 0.605$.
+@plain
+A hundred soft questions are together almost as harsh as one hard one. The environment works in the same way: it never measures sharply, but it never stops.
+
+@sources I. D. Ivanovic, Phys. Lett. A 123, 257 (1987); D. Dieks, Phys. Lett. A 126, 303 (1988); A. Peres, Phys. Lett. A 128, 19 (1988). Y. Aharonov, D. Z. Albert and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). M. A. Nielsen and I. L. Chuang, §2.2.

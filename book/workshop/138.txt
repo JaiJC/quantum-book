@@ -1,0 +1,154 @@
+# Reading a code like a recipe
+
+A quantum code on five qubits needs 32 complex numbers for each of its states. Or four short words: XZZXI, IXZZX, XIXZZ, ZXIXZ. In this workshop you read everything out of these words: how much the code stores, what it can heal, and why no smaller one exists.
+
+You need stabilizers (Chapter 108).
+
+## Derivation 1: how much fits in?
+
+### Halve and halve again
+
+All states of $n$ qubits: $2^n$ dimensions. Demand that a word such as XZZXI gives $+1$. Half of the space has $+1$ and half has $-1$. So half remains.
+
+### Count
+
+Each independent word halves again. With $n-k$ words there remain
+
+$$2^n\times2^{-(n-k)} = 2^k$$
+
+dimensions: room for $k$ qubits. Five qubits and four words: one qubit.
+
+### Check that they fit together
+
+Two words can be demanded together only if they commute. In each place, two different letters (not I) give a minus sign. The number of such places must be even. For XZZXI and IXZZX: places 2 and 4. Even. Good.
+
+## Derivation 2: find the damage
+
+### Let an error strike
+
+An error flips the sign of exactly those words with which it anticommutes.
+
+### Make a table
+
+Take X on qubit 1. In place 1 the words have X, I, X, Z. Only the last one is different from X (and not I). So the answers are $(+,+,+,-)$.
+
+### Count all
+
+Five places, three kinds of error, and "no error": $1+15 = 16$. Four words have $2^4 = 16$ patterns. Each is used exactly once. The code is perfect, like Hamming's.
+
+@viz fivecode Choose a place and a kind of error. The red words notice it.
+
+## Derivation 3: why not four?
+
+### Suppose a code on four qubits heals any error on one
+
+If you know *where* the damage is, healing is easier. A code that finds and heals one unknown error can heal two known ones, or even two *lost* qubits.
+
+### Split the four
+
+Give two qubits to Anna and two to Ben. Anna has lost Ben's two. She can still restore the whole state. And so can Ben!
+
+### See the contradiction
+
+Now there are two copies. No-cloning forbids it. So $n = 4$ is impossible. In general
+
+$$n>2(d-1)$$
+
+> If half of a treasure map were enough to find the treasure, two people could find it at two places at once.
+
+## Derivation 4: why some gates are hard
+
+### Act on each qubit alone
+
+The safest gates act on each qubit of a block separately. Then one fault stays one fault.
+
+### Try a tiny turn
+
+Suppose such gates could turn the *stored* qubit by any angle, so also by a tiny one. A tiny turn is made of tiny turns on single qubits. To first order this is a sum of errors on *one* qubit each.
+
+### Remember what the code does
+
+The code notices errors on one qubit. So these gates cannot do anything to the stored state without being noticed. Hence only finitely many such gates exist, never enough for all programs. This is the idea behind the theorem of Eastin and Knill.
+
+? Is the five-qubit code then the best one to build? || It is the smallest, but its questions involve four qubits in a ring, and its gates are awkward. In practice codes with simple, local questions win, even though they are much larger.
+
+## Problems
+
+@problem warm How many words?
+A code stores 12 qubits in 144. How many independent words define it?
+@answer words | 132 | 0.1 |
+@verify 144-12
+@hint
+$n-k$.
+@solution
+$144-12 = 132$.
+@plain
+Each word is a question that the machine must ask again and again, about a million times per second.
+
+@problem warm How much can it heal?
+A code has the distance 7. How many errors at unknown places can it heal?
+@answer errors | 3 | 0.05 |
+@verify 3
+@hint
+$\left\lfloor\dfrac{d-1}2\right\rfloor$.
+@solution
+$3$. At known places it is $d-1 = 6$.
+@plain
+Knowing *where* doubles the power of a code. That is why hardware that reports its own losses is so valuable.
+
+@problem core Who notices?
+$Y$ strikes the third qubit of the five-qubit code. In place 3 the words have Z, Z, X, I. How many of the four notice?
+@answer words | 3 | 0.05 |
+@verify 3
+@hint
+Different and not I.
+@solution
+Z, Z and X are all different from Y. So 3.
+@plain
+Together with their positions, these three red lights name the culprit uniquely.
+
+@problem core Only noticing
+The code [[4,2,2]] has the words XXXX and ZZZZ. It notices each single error. What is the chance that two or more of its four qubits are hit, for $p = 1\%$? In units of $10^{-4}$.
+@answer chance | 5.92 | 0.03 | ×10⁻⁴
+@verify (1-0.99**4-4*0.01*0.99**3)*1e4
+@hint
+$1-0.99^4-4\times0.01\times0.99^3$.
+@solution
+$0.960596+0.038812 = 0.999408$. What is missing to 1 is $5.92\times10^{-4}$.
+@plain
+If you may repeat the run whenever the alarm rings, this tiny code already helps. Many first experiments use it.
+
+@problem core Two errors
+To heal *two* unknown errors, all patterns must fit: $1+3n+\tfrac92n(n-1)\le2^{n-1}$. What is the smallest $n$?
+@answer $n =$ | 10 | 0.05 |
+@verify (()=>{let n=1;while(1+3*n+4.5*n*(n-1)>2**(n-1))n++;return n})()
+@hint
+For $n = 9$: $1+27+324 = 352$, but $2^8 = 256$.
+@solution
+For $n = 10$: $1+30+405 = 436\le512$.
+@plain
+This is only a lower limit. In truth no such code with 10 qubits exists, and 11 are needed. Counting shows what is impossible, not what is possible.
+
+@problem core The limit from no-cloning
+For $k$ stored qubits the rule is $n-k\ge2(d-1)$. What does it demand at least for $k = 1$ and $d = 5$?
+@answer $n\ge$ | 9 | 0.05 |
+@verify 1+8
+@hint
+$n\ge1+2\times4$.
+@solution
+$9$.
+@plain
+Two different arguments, two different limits: 9 and 10. The truth, 11, satisfies both.
+
+@problem stretch A perfect family
+For $k$ stored qubits and one error, a perfect code needs $1+3n = 2^{n-k}$. The first is $n = 5$. The next is with $2^{n-k} = 64$. How many qubits does it store?
+@answer $k =$ | 15 | 0.05 |
+@verify 21-6
+@hint
+$3n = 63$.
+@solution
+$n = 21$ and $n-k = 6$, so $k = 15$.
+@plain
+Fifteen qubits in twenty-one: a high rate. But only one error in 21 may happen at a time, so it is for very good hardware only.
+
+@sources D. Gottesman, PhD thesis, Caltech (1997), arXiv:quant-ph/9705052. R. Laflamme et al., Phys. Rev. Lett. 77, 198 (1996). B. Eastin and E. Knill, Phys. Rev. Lett. 102, 110502 (2009). M. Grassl, Bounds on the minimum distance of linear codes and quantum codes, codetables.de.

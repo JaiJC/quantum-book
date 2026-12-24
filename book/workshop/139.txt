@@ -1,0 +1,150 @@
+# The chain that must not close
+
+On a square net of qubits, errors look like threads. You see only their ends. As long as the threads are short, you can mend them. If one runs across the whole net, the information is gone. In this workshop you calculate how unlikely that is, and find the magic limit below which bigger means better.
+
+You need simple counting and powers.
+
+## Derivation 1: you see only the ends
+
+### Put a qubit on each line of a net
+
+At each crossing ask: is the number of flips on my four lines even or odd?
+
+### Flip one line
+
+The crossings at its two ends become odd. They light up.
+
+### Flip a chain
+
+Each crossing in the middle touches two flipped lines: even, dark. Only the two ends light up.
+
+### Mend it
+
+Connect the lights by *any* short path and flip it. Chain and path together form a closed loop, which does nothing. Only if the loop runs around the whole net has the stored information changed.
+
+> You find two loose ends of a road on a map, with a white patch between. Any sensible connection will do, unless the true road went the other way around the world.
+
+## Derivation 2: how many errors are fatal?
+
+### Look at one row
+
+A straight chain across the net has $d$ lines. The mender always chooses the shorter way. So it goes wrong if *more than half* of a row is flipped:
+
+$$\frac{d+1}2\text{ errors at least (odd }d)$$
+
+### Turn it into a chance
+
+$$p_L\approx A\left(\frac p{p_{\text{th}}}\right)^{(d+1)/2}$$
+
+### Read it
+
+Each step $d\to d+2$ multiplies by $\dfrac p{p_{\text{th}}}$. So the error falls by the factor
+
+$$\Lambda = \frac{p_{\text{th}}}p$$
+
+At $p = p_{\text{th}}$ nothing is gained. Above it, larger is *worse*.
+
+@viz lambda Choose the quality of the hardware. The dots show the error of the stored qubit for nets of growing size.
+
+## Derivation 3: where does the limit come from?
+
+### Count the ways across
+
+From each crossing a thread can go on in at most 3 directions. So there are at most about $3^L$ threads of the length $L$ from one starting point.
+
+### Demand that half of it is broken
+
+A given half is broken with the chance $p^{L/2}$, and there are at most $2^L$ ways to choose which half.
+
+### Multiply
+
+$$3^L\times2^L\times p^{L/2} = (36\,p)^{L/2}$$
+
+This goes to zero for long threads if
+
+$$p<\frac1{36}\approx2.8\%$$
+
+So a limit *must* exist. The true value for this simple noise is about 10%, since we counted far too many ways. With errors in the questions too it is near 1%.
+
+? Why is this code so popular if others need fewer qubits? || Each qubit needs only its four neighbours on a flat chip, and the limit of 1% is generous. Other codes ask for wires across the chip.
+
+## Problems
+
+@problem warm Size of a net
+A net of distance 7 needs $2d^2-1$ qubits (half of them for the questions). How many?
+@answer qubits | 97 | 0.1 |
+@verify 2*49-1
+@hint
+$2\times49-1$.
+@solution
+$97$.
+@plain
+And together they are *one* good qubit. The famous experiment of 2024 had this size, plus four more qubits for cleaning up.
+
+@problem warm Three steps up
+With $\Lambda = 2.14$, by which factor does the error fall from $d = 7$ to $d = 13$?
+@answer factor | 9.80 | 0.05 |
+@verify 2.14**3
+@hint
+Three steps of two.
+@solution
+$2.14^3 = 9.80$.
+@plain
+The net grows from 97 to 337 qubits. For $\Lambda = 10$ the same step would give a factor of a thousand.
+
+@problem core How large must it be?
+At $d = 7$ the error is 0.143% per round. What $d$ gives less than $10^{-6}$ with $\Lambda = 2.14$?
+@answer $d =$ | 27 | 0.1 |
+@verify 7+2*Math.ceil(log(1430)/log(2.14))
+@hint
+You need a factor 1,430.
+@solution
+$\dfrac{\ln1430}{\ln2.14} = 9.55$, so 10 steps: $d = 7+20 = 27$.
+@plain
+That is 1,457 qubits for one. Better hardware makes this number shrink fast.
+
+@problem core The fatal three
+In a net with 5 rows of 5 lines each, three errors in one row are fatal. In how many ways can this happen (straight rows only)?
+@answer ways | 50 | 0.2 |
+@verify 5*10
+@hint
+Choose 3 of 5 in each row.
+@solution
+$5\times10 = 50$.
+@plain
+So $p_L\approx50\,p^3$ from straight chains alone. For $p = 0.1\%$ that is $5\times10^{-8}$. Bent chains add more.
+
+@problem core How many lights?
+A net on a ring surface has $10\times10$ crossings, and each line flips with $p = 5\%$. How many lights do you see on average? A crossing lights up with $\tfrac12\left(1-(1-2p)^4\right)$.
+@answer lights | 17.2 | 0.1 |
+@verify 100*0.5*(1-0.9**4)
+@hint
+$0.9^4 = 0.6561$.
+@solution
+$100\times0.17195 = 17.2$.
+@plain
+From some ten broken lines. The mender must sort them into some nine pairs, and in a real chip a new picture comes every millionth of a second.
+
+@problem core Better hardware
+The limit is 1%. At which error rate is $\Lambda = 10$, in percent?
+@answer $p =$ | 0.10 | 0.001 | %
+@verify 1/10
+@hint
+$\Lambda = p_{\text{th}}/p$.
+@solution
+$0.1\%$.
+@plain
+"Three nines" is the usual goal of the hardware builders. Now you know why.
+
+@problem stretch One error in a trillion
+With $p_L = 0.1\left(\dfrac p{1\%}\right)^{(d+1)/2}$ and $p = 0.1\%$, how many qubits ($2d^2-1$) give $p_L = 10^{-12}$?
+@answer qubits | 881 | 1 |
+@verify 2*21**2-1
+@hint
+$\dfrac{d+1}2 = 11$.
+@solution
+$d = 21$, so $2\times441-1 = 881$.
+@plain
+About a thousand to one. This rule of thumb is behind most statements like "we need a million qubits".
+
+@sources A. Yu. Kitaev, Ann. Phys. 303, 2 (2003). E. Dennis, A. Kitaev, A. Landahl and J. Preskill, J. Math. Phys. 43, 4452 (2002). A. G. Fowler et al., Phys. Rev. A 86, 032324 (2012). Google Quantum AI and collaborators, Nature 638, 920 (2025).

@@ -1,0 +1,154 @@
+# Games that cannot be won
+
+Two friends play against a referee. They may plan everything beforehand, but during the game they cannot talk. In some games they must lose now and then, whatever they planned, unless they share entangled qubits. In this workshop you find the best score for both worlds.
+
+You need the Pauli matrices and the Bell state (Chapter 99).
+
+## Derivation 1: a square that cannot be filled
+
+### Try it
+
+Fill a 3 × 3 square with $+1$ and $-1$. Every row must multiply to $+1$. The first two columns too, but the last column to $-1$.
+
+### Multiply all nine
+
+By rows, the product of all nine is $+1$. By columns it is $-1$. But it is the same nine numbers. So it cannot be done.
+
+### Now use matrices
+
+$$\begin{pmatrix}X\otimes1&1\otimes X&X\otimes X\\1\otimes Z&Z\otimes1&Z\otimes Z\\X\otimes Z&Z\otimes X&Y\otimes Y\end{pmatrix}$$
+
+In each row and each column the three commute, so they can be measured together. Use $XZ = -iY$ and $ZX = iY$:
+
+$$(X\otimes Z)(Z\otimes X) = XZ\otimes ZX = Y\otimes Y$$
+
+$$(X\otimes X)(Z\otimes Z) = XZ\otimes XZ = -Y\otimes Y$$
+
+So the last row multiplies to $+1$ and the last column to $-1$. The matrices do what no numbers can do.
+
+> The answers were not lying in a drawer waiting to be read. If they had been, you could write them into the square.
+
+## Derivation 2: the simplest game
+
+### Learn the rules
+
+The referee sends Alice a bit $x$ and Bob a bit $y$. They answer $a$ and $b$. They win if $a\oplus b = xy$. So they must agree, except when both get a 1.
+
+### Without entanglement
+
+Always answer 0: they win in 3 of 4 cases. To win all four they would need $a_0 = b_0$, $a_0 = b_1$, $a_1 = b_0$ and $a_1\neq b_1$. The first three make all equal, and the last forbids it. So 75% is the limit.
+
+### With a Bell pair
+
+Alice measures at the angles 0° and 90°, Bob at $\beta$ and $-\beta$. They agree with the chance $\cos^2\tfrac{\Delta}2$ for the angle $\Delta$ between them. For $\beta = 45^\circ$ all three "agree" cases have $\Delta = 45^\circ$, and the last one has $135^\circ$. So they win every case with
+
+$$\cos^222.5^\circ = 85.4\%$$
+
+@viz chshgame Turn Bob's two directions. The best place is halfway between Alice's.
+
+## Derivation 3: why not more?
+
+### Write down the score
+
+Let $A_0,A_1,B_0,B_1$ be the four measurements, each with the square 1. The score is
+
+$$S = A_0B_0+A_0B_1+A_1B_0-A_1B_1$$
+
+### Square it
+
+Alice's matrices commute with Bob's. Multiply out all sixteen terms, and most cancel:
+
+$$S^2 = 4-[A_0,A_1]\,[B_0,B_1]$$
+
+### Find the largest value
+
+A commutator $[A_0,A_1]$ can be at most 2 in size. So
+
+$$S^2\le4+4 = 8, \qquad S\le2\sqrt2$$
+
+If all four could be known at once, the commutators would vanish and $S\le2$. The extra comes only from the order of things.
+
+> The score is as large as the disagreement about the order in which you ask.
+
+? Could there be a world with an even better score? || On paper, yes. There are rules that always win this game and still send no signals. Nobody knows for sure why nature stops at $2\sqrt2$.
+
+## Problems
+
+@problem warm Play the square
+In the square game the best classical plan wins 8 of 9 times. What is the chance to win 20 rounds in a row?
+@answer chance | 0.0948 | 0.001 |
+@verify (8/9)**20
+@hint
+$\left(\tfrac89\right)^{20}$.
+@solution
+$0.0948$.
+@plain
+Not even one in ten. With entangled qubits, all twenty would be won, and all twenty thousand too.
+
+@problem warm From score to value
+A team wins the simple game in 80% of rounds. The value is $S = 8\left(P-\tfrac12\right)$. What is it?
+@answer $S =$ | 2.40 | 0.01 |
+@verify 8*0.3
+@hint
+$8\times0.30$.
+@solution
+$2.40$, above the classical 2.
+@plain
+75% belongs to $S = 2$, and 85.4% to $2\sqrt2$. The game and the Bell test are the same thing.
+
+@problem core Be convinced
+How many rounds of the square game must be won without a loss until a classical team would do so with less than one in a million?
+@answer rounds | 118 | 1 |
+@verify Math.ceil(log(1e6)/log(9/8))
+@hint
+$\left(\tfrac89\right)^n<10^{-6}$.
+@solution
+$13.816/0.11778 = 117.3$, so 118.
+@plain
+A few minutes of play, and you know that you are not facing a classical trick.
+
+@problem core Badly aimed
+Bob uses $\beta = 30^\circ$ in place of 45°. The value is $S = 2\cos\beta+2\sin\beta$. What is it?
+@answer $S =$ | 2.73 | 0.01 |
+@verify 2*cos(PI/6)+1
+@hint
+$1.732+1.000$.
+@solution
+$2.73$.
+@plain
+Fifteen degrees off, and you lose only 3%. Near the top the hill is flat.
+
+@problem core Three players
+In a game for three, the best classical plan wins in 75% of rounds, and a GHZ state always wins. What is the chance that a classical team wins ten times in a row?
+@answer chance | 0.0563 | 0.0005 |
+@verify 0.75**10
+@hint
+$0.75^{10}$.
+@solution
+$0.0563$.
+@plain
+Here a single lost round shows that the team is not perfect quantum, and long wins show that it is not classical.
+
+@problem core Five questions to one system
+Five yes-or-no questions stand in a ring. Neighbours can be asked together and are never both "yes". Fixed answers allow at most 2 yes. In a three-level quantum system each question can have the chance $\tfrac1{\sqrt5}$. What is the sum?
+@answer sum | 2.236 | 0.005 |
+@verify 5/sqrt(5)
+@hint
+$5/\sqrt5 = \sqrt5$.
+@solution
+$2.236>2$.
+@plain
+There are no two players here and no distance. A single system is enough to show that answers do not exist in advance.
+
+@problem stretch A limit from the square
+Check the size of $S$ for the best angles: $[A_0,A_1]$ and $[B_0,B_1]$ are $2iY$ and $-2iY$ (up to order), and $Y\otimes Y$ has the value $-1$ on the Bell state. So $S^2 = 4-(2i)(-2i)\times(-1)$. What is $S$?
+@answer $S =$ | 2.828 | 0.005 |
+@verify sqrt(8)
+@hint
+$(2i)(-2i) = 4$.
+@solution
+$S^2 = 4-4\times(-1) = 8$, so $S = 2.828$.
+@plain
+The Bell state gets the full size of both commutators. Therefore it is the best state for this game.
+
+@sources N. D. Mermin, Phys. Rev. Lett. 65, 3373 (1990). A. Peres, Phys. Lett. A 151, 107 (1990). B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). A. A. Klyachko et al., Phys. Rev. Lett. 101, 020403 (2008). R. Cleve, P. Høyer, B. Toner and J. Watrous, Proc. 19th IEEE Conf. Comput. Complexity, 236 (2004).
