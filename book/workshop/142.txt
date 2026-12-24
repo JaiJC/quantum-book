@@ -1,0 +1,149 @@
+# Translating for the machine
+
+A program says "do this with qubits 3 and 87". On the chip they may lie far apart, and the gate may not exist. Somebody has to translate. In this workshop you do it by hand: you move qubits, take a three-qubit gate apart, and count what cannot be avoided.
+
+You need CNOT, T and exclusive or, $a\oplus b$.
+
+## Derivation 1: swap two qubits
+
+### Use three CNOTs
+
+Start with $(a,b)$.
+
+- CNOT from 1 to 2: $(a,\;a\oplus b)$
+- CNOT from 2 to 1: $(a\oplus a\oplus b,\;a\oplus b) = (b,\;a\oplus b)$
+- CNOT from 1 to 2: $(b,\;b\oplus a\oplus b) = (b,a)$
+
+Swapped, without any extra space.
+
+### Move along a line
+
+Two qubits at the distance $D$ need $D-1$ swaps before they are neighbours. That is $3(D-1)$ CNOTs.
+
+### Compare layouts
+
+For random pairs the mean distance is
+
+- on a line of $n$ qubits: $\dfrac{n+1}3$
+- on a square of $\sqrt n\times\sqrt n$: $\dfrac23\sqrt n$
+
+@viz layouts The mean distance of two random qubits, on a line and on a square.
+
+> In a long narrow village you walk far to see friends. In a round town with a square you do not.
+
+## Derivation 2: take a Toffoli apart
+
+### Say what it does
+
+Up to two Hadamards, it multiplies by $-1$ if $a = b = c = 1$. So the phase is $(-1)^{abc}$.
+
+### Turn products into sums
+
+For bits, $2ab = a+b-(a\oplus b)$. (Try all four cases.) Do it twice:
+
+$$\begin{aligned}4abc = {}&a+b+c+(a\oplus b\oplus c)\\&-(a\oplus b)-(b\oplus c)-(a\oplus c)\end{aligned}$$
+
+### Translate
+
+T gives the phase $\omega = e^{i\pi/4}$ if its bit is 1, and $\omega^4 = -1$. So $(-1)^{abc} = \omega^{4abc}$, and each of the seven terms is *one* T or T† on a bit that CNOTs can make.
+
+So a Toffoli costs 7 T gates, and the rest is cheap.
+
+## Derivation 3: how many T for a given turn?
+
+### Count what you can reach
+
+Words with at most $t$ T gates give about $2^t$ different turns (each T doubles the number).
+
+### Count what you need
+
+All turns of a qubit form a space with three directions. To have one within $\varepsilon$ of every place you need about $\dfrac1{\varepsilon^3}$ of them.
+
+### Compare
+
+$$2^t\gtrsim\frac1{\varepsilon^3} \;\Rightarrow\; t\approx3\log_2\frac1\varepsilon$$
+
+No translator can do better in general. And for turns about z, methods are known that reach this.
+
+? Why not build a machine where every qubit is connected with every other? || Some have that: ions and atoms can be moved. They save the swaps, but the moving takes time. There is always a price for distance.
+
+## Problems
+
+@problem warm Two far qubits
+Two qubits on a line are 6 places apart. How many extra CNOTs do you need to bring them together?
+@answer CNOTs | 15 | 0.1 |
+@verify 3*5
+@hint
+5 swaps.
+@solution
+$3\times5 = 15$.
+@plain
+For *one* useful gate. Good translators plan ahead, so that one move serves many gates.
+
+@problem warm A hundred qubits
+What is the mean distance of two random qubits in a square of 10 × 10?
+@answer distance | 6.67 | 0.03 |
+@verify 20/3
+@hint
+$\tfrac23\sqrt n$.
+@solution
+$6.67$. On a line it would be 33.7.
+@plain
+And a program with all-to-all contacts would have 1. The map of the chip decides about the cost.
+
+@problem core What the detour costs
+Each CNOT has an error of 0.5%. What is the chance that 15 extra ones are all good?
+@answer chance | 0.928 | 0.002 |
+@verify 0.995**15
+@hint
+$0.995^{15}$.
+@solution
+$0.928$.
+@plain
+Seven percent lost only for walking. On noisy machines this is often the largest cost of all.
+
+@problem core A smaller gate
+The gate "controlled S" gives the phase $i^{ab} = \omega^{2ab}$. How many T gates does it need?
+@answer T gates | 3 | 0.05 |
+@verify 3
+@hint
+$2ab = a+b-(a\oplus b)$.
+@solution
+Three terms, three T gates (one of them T†).
+@plain
+And controlled Z, $\omega^{4ab}$, has only terms with a factor 2, which are S gates. So it needs no T at all.
+
+@problem core A fine turn
+How many T gates does a turn with $\varepsilon = 10^{-6}$ need?
+@answer T gates | 60 | 0.5 |
+@verify 3*log(1e6)/log(2)
+@hint
+$\log_210^6 = 19.93$.
+@solution
+$3\times19.93 = 59.8$, so about 60.
+@plain
+Ten times finer costs only ten more. Precision is cheap, turns are expensive.
+
+@problem core Check the formula
+$a = b = 1$ and $c = 0$. What does the sum of the seven terms for $4abc$ give?
+@answer value | 0 | 0.01 |
+@verify 1+1+0+0-0-1-1
+@hint
+$1\oplus1 = 0$ and $1\oplus0 = 1$.
+@solution
+$1+1+0+0-0-1-1 = 0$, as it should be, since $4abc = 0$.
+@plain
+For $a = b = c = 1$ you get $3+1-0 = 4$. Only then does the sign flip.
+
+@problem stretch A whole program
+A program has $10^4$ fine turns. All errors together may be 1%. How many T gates does it need, in thousands?
+@answer T gates | 598 | 3 | thousand
+@verify 1e4*3*log(1e6)/log(2)/1000
+@hint
+Each turn may have $\varepsilon = 0.01/10^4 = 10^{-6}$.
+@solution
+$10^4\times59.8 = 5.98\times10^5$.
+@plain
+At 10 µs each this takes 6 seconds. The same program as a list on paper would fill a library.
+
+@sources M. Amy, D. Maslov, M. Mosca and M. Roetteler, IEEE Trans. CAD 32, 818 (2013). N. J. Ross and P. Selinger, Quantum Inf. Comput. 16, 901 (2016). G. Li, Y. Ding and Y. Xie, Proc. ASPLOS 2019, 1001.

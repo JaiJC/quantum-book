@@ -289,4 +289,51 @@ S3 = sum(np.kron(np.kron(a_,b_),c_)/4 for P in (X,Y,Z) for a_,b_,c_ in ((P,P,one
 Tc = lambda d_,x_: np.where(np.abs(x_)<=1, np.cos(d_*np.arccos(np.clip(x_,-1,1))), np.cosh(d_*np.arccosh(np.maximum(1,np.abs(x_))))*np.sign(x_)**d_)
 ww_ = np.arange(37); po_ = 1-Tc(8,(36-ww_)/35)/Tc(8,np.array(36/35)); ok("130 curve for at least one", abs(po_[0]) < 1e-9 and near(np.abs(po_[1:]-1).max(), 1/math.cosh(8*math.acosh(36/35)), 1e-9)); ok("130 degree 7 is not enough", 1/math.cosh(7*math.acosh(36/35)) > 1/3)
 ok("131 hidden angle", all(sorted((ph_+t_+4*r_)%8 for t_ in range(8) for r_ in (0,1)) == sorted(list(range(8))*2) for ph_ in range(8)))
+# 132, 133
+hb = lambda q_: -(q_*math.log2(q_)+(1-q_)*math.log2(1-q_)); lo_,hi_ = .01,.4
+for _ in range(60): mid = (lo_+hi_)/2; lo_,hi_ = (mid,hi_) if 1-2*hb(mid) > 0 else (lo_,mid)
+ok("132 limit of 11%", near(lo_, .11, 5e-4)); ket = {("z",0):[1,0],("z",1):[0,1],("x",0):[1/math.sqrt(2)]*2,("x",1):[1/math.sqrt(2),-1/math.sqrt(2)]}
+qe = sum(.25*.5*sum(np.dot(ket[b_,a_],ket[e_,o_])**2*np.dot(ket[e_,o_],ket[b_,1-a_])**2 for o_ in (0,1)) for b_ in "zx" for a_ in (0,1) for e_ in "zx"); ok("132 trace of the spy", near(qe,.25))
+s_l = np.array([3,5]); ok("133 lock and unlock", (np.array([10,20])@s_l+1)%97 == 34 and (np.array([7,50])@s_l-2)%97 == 75 and (34+75+48)%97 == 60 and (60-np.array([17,70])@s_l)%97 == 47)
+# 134
+def pas(ms): # simple forgery: chance for one copy, chance for both
+    one1 = two = 0
+    for t_ in ket.values():
+        for m_ in ms: q1_ = np.dot(t_,m_)**2; one1 += q1_*q1_/4; two += q1_*q1_*q1_/4
+    return one1,two
+c8,s8 = math.cos(math.pi/8),math.sin(math.pi/8); ok("134 forgeries", near(pas([[1,0],[0,1]]),(.75,.625)) and near(pas([[c8,s8],[-s8,c8]])[1],.625)); ok("134 locked bit looks the same", near(sum(np.outer(ket["z",i],ket["z",i]) for i in (0,1)), sum(np.outer(ket["x",i],ket["x",i]) for i in (0,1))))
+# 135
+gm = 1-math.exp(-.3); lam = .2; r_ = dm(np.array([1.,0,0])); r_ = sum(K@r_@K.conj().T for K in ([[1,0],[0,math.sqrt(1-gm)]],[[0,math.sqrt(gm)],[0,0]]) for K in [np.array(K)]); ok("135 leak halves the coherence rate", near(2*abs(r_[0,1]), math.exp(-.15)))
+sg_ = rng.choice([-1,1],(200000,30))*.1; ok("135 random signs", near((np.sin(sg_.sum(1)/2)**2).mean(), .5*(1-math.cos(.1)**30), 1.5e-3))
+def avgloss(t_,T1_,T2_):
+    e1_,e2_ = math.exp(-t_/T1_),math.exp(-t_/T2_); L_ = 0
+    for b_ in ([0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]): o_ = np.array([b_[0]*e2_,b_[1]*e2_,1-(1-b_[2])*e1_]); L_ += (1-np.dot(b_,o_))/2/6
+    return L_
+ok("135 waiting costs", near(avgloss(.04,100,100), .04/6*(3/100), 1e-7))
+# 136, 137, 138
+Hm = np.array([[(p_>>s_)&1 for p_ in range(1,8)] for s_ in (2,1,0)]); ok("136 the answers name the place", all((Hm@np.eye(7,dtype=int)[p_-1]) @ [4,2,1] == p_ for p_ in range(1,8))); wd = [w_ for w_ in range(128) if not ((Hm@[(w_>>(6-j))&1 for j in range(7)])%2).any()]; ok("136 distance 3, 16 words", len(wd) == 16 and min(bin(a_).count("1") for a_ in wd if a_) == 3)
+def pw(s_):
+    M = np.eye(1)
+    for c_ in s_: M = np.kron(M,{"I":one,"X":X,"Y":Y,"Z":Z}[c_])
+    return M
+def single(n_): return ["I"*n_]+["I"*i+c_+"I"*(n_-i-1) for i in range(n_) for c_ in "XYZ"]
+anti = lambda a_,b_: sum(x_!="I" and y_!="I" and x_!=y_ for x_,y_ in zip(a_,b_))%2
+S9 = ["ZZIIIIIII","IZZIIIIII","IIIZZIIII","IIIIZZIII","IIIIIIZZI","IIIIIIIZZ","XXXXXXIII","IIIXXXXXX"]; ok("137 22 answers", len({tuple(anti(e_,g_) for g_ in S9) for e_ in single(9)}) == 22 and sum(anti("YIIIIIIII",g_) for g_ in S9) == 2)
+S5 = ["XZZXI","IXZZX","XIXZZ","ZXIXZ"]; ok("138 perfect five", not any(anti(a_,b_) for a_ in S5 for b_ in S5) and len({tuple(anti(e_,g_) for g_ in S5) for e_ in single(5)}) == 16 and [anti("XIIII",g_) for g_ in S5] == [0,0,0,1] and sum(anti("IIYII",g_) for g_ in S5) == 3)
+P5 = np.eye(32)
+for g_ in S5: P5 = P5@(np.eye(32)+pw(g_))/2
+ok("138 room for one qubit, and every error heals", near(np.trace(P5).real,2) and all(near(P5@pw(a_).conj().T@pw(b_)@P5, np.trace(P5@pw(a_).conj().T@pw(b_)@P5)/2*P5) for a_ in single(5) for b_ in single(5)))
+# 139, 140
+trip = {tuple(sorted((a_,b_,a_^b_))) for a_ in range(1,16) for b_ in range(1,16) if a_ != b_}; ok("140 35 triples", len(trip) == 35)
+L_ = 60; vis = 0
+for _ in range(2000): e_ = rng.random(200) < .05; hz,ve = e_[:100].reshape(10,10),e_[100:].reshape(10,10); vis += ((hz.astype(int)+np.roll(hz,1,1)+ve+np.roll(ve,1,0))%2).sum()
+ok("139 lights", near(vis/2000, 17.2, .3))
+pk = [1e-3]
+for _ in range(3): pk.append(100*pk[-1]**2)
+ok("140 three levels", near(pk[3]*1e10, 1))
+# 141
+xg = np.linspace(-14,14,8001); co = lambda a_: np.exp(-(xg-a_*math.sqrt(2))**2/2)/math.pi**.25; ok("141 overlap of blobs", near(((co(1.2)*co(-1.2)).sum()*(xg[1]-xg[0]))**2, math.exp(-4*1.44)))
+# 142
+Cab = np.eye(4)[[0,1,3,2]]; Cba = np.eye(4)[[0,3,2,1]]; ok("142 swap", near(Cab@Cba@Cab, np.eye(4)[[0,2,1,3]])); ok("142 seven terms", all(4*a_*b_*c_ == a_+b_+c_+(a_^b_^c_)-(a_^b_)-(b_^c_)-(a_^c_) for a_ in (0,1) for b_ in (0,1) for c_ in (0,1)))
+gp = [(i,j) for i in range(10) for j in range(10)]; ok("142 mean distances", near(np.mean([abs(a_[0]-b_[0])+abs(a_[1]-b_[1]) for a_ in gp for b_ in gp if a_ != b_]), 20/3) and near(np.mean([abs(i-j) for i in range(100) for j in range(100) if i != j]), 101/3))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

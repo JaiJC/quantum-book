@@ -1,0 +1,151 @@
+# Money that cannot be copied
+
+A banknote is only paper with a hard pattern. Who has a better printer can copy it. A quantum banknote is different: nature itself forbids the copy. In this workshop you play the forger, then you make perfect dice out of bad ones, and finally you learn what even quantum mechanics cannot do.
+
+You need no-cloning (Chapter 102) and Bell pairs.
+
+## Derivation 1: a forger at work
+
+### Look at the note
+
+It carries $n$ qubits. Each is one of $|0\rangle,|1\rangle,|+\rangle,|-\rangle$, chosen at random. Only the bank knows which.
+
+### Try the simple way
+
+Measure each qubit with "0 or 1?" and write the result on two new notes.
+
+- Was it 0 or 1 (half of the cases)? Then both copies are right.
+- Was it + or −? Then your copy is 0 or 1, and passes as + or − with the chance $\tfrac12$.
+
+### Count for one note
+
+$$\tfrac12\times1+\tfrac12\times\tfrac12 = \tfrac34$$
+
+For all $n$ places: $\left(\tfrac34\right)^n$.
+
+### Count for two notes
+
+If you want *both* notes to pass, the diagonal case gives only $\tfrac14$. Then you get $\tfrac12+\tfrac18 = \tfrac58$. The best possible trick reaches $\tfrac34$ (quoted). It does not help much.
+
+@viz forge Choose the length of the note and make one forgery after another. Red places are found out by the bank.
+
+## Derivation 2: perfect dice from bad ones
+
+### Take a bad coin
+
+It shows heads with the chance $p$, and nobody knows $p$. Flip it twice:
+
+- heads, tails: chance $p(1-p)$. Write down 1.
+- tails, heads: chance $(1-p)p$. Write down 0.
+- both equal: throw them away.
+
+### See the beauty
+
+Both chances are exactly equal, for *every* $p$. So the bits are perfect. You use a share $2p(1-p)$ of the pairs.
+
+### Ask how much is possible
+
+If the best guess for a string is right with the chance $2^{-k}$, it contains $k$ good random bits. This is the number that experiments certify.
+
+> From muddy water you can get clean water. It becomes less, but it is really clean.
+
+## Derivation 3: a promise that cannot be kept
+
+### Set the task
+
+Alice shall write down a bit and lock it. Bob must not be able to read it. Alice must not be able to change it later.
+
+### Try with qubits
+
+For the bit 0 she sends a random one of $|0\rangle,|1\rangle$. For the bit 1 a random one of $|+\rangle,|-\rangle$. For Bob both look the same: a completely mixed qubit. Good.
+
+### See the trick
+
+Alice sends half of a Bell pair instead, and waits. If she later wants 0, she measures her half with "0 or 1?", and knows Bob's qubit. If she wants 1, she uses "+ or −?". Both always work.
+
+### See that it is general
+
+If Bob's two states are the same, Alice holds the rest, and can turn one case into the other on her side alone (Chapter 105). If they differ, Bob can tell something. So one of the two can always cheat.
+
+? Why does the key of Chapter 132 work and this does not? || There Alice and Bob are friends against a third person. Here they do not trust each other, and nature gives the one who waits too much freedom.
+
+## Problems
+
+@problem warm A short note
+A note has 10 qubits. What is the chance that one simple forgery passes?
+@answer chance | 0.0563 | 0.0005 |
+@verify 0.75**10
+@hint
+$\left(\tfrac34\right)^{10}$.
+@solution
+$0.0563$.
+@plain
+One in 18. Too good for the forger, so longer notes are needed.
+
+@problem warm A bad coin
+The coin shows heads in 70% of flips. What share of the pairs can you use?
+@answer share | 0.42 | 0.003 |
+@verify 2*0.7*0.3
+@hint
+$2p(1-p)$.
+@solution
+$0.42$.
+@plain
+From 1,000 flips you get about 210 perfect bits.
+
+@problem core One in a billion
+How many qubits must a note have so that the simple forgery passes less than once in $10^9$ cases?
+@answer qubits | 73 | 0.1 |
+@verify Math.ceil(log(1e9)/log(4/3))
+@hint
+$\left(\tfrac43\right)^n>10^9$.
+@solution
+$n>\dfrac{20.72}{0.2877} = 72.04$, so 73.
+@plain
+Seventy qubits that live for years in your pocket: that is the difficulty. In a good laboratory a single one has been kept for about an hour.
+
+@problem core Measure in between
+A forger measures at an angle half-way between the two kinds, so that each guess is right with $c = \cos^222.5^\circ = 0.854$. Both copies pass with $c^3+(1-c)^3$. How large is that?
+@answer chance | 0.625 | 0.002 |
+@verify cos(PI/8)**6+sin(PI/8)**6
+@hint
+$c(1-c) = \tfrac18$ and $c^3+(1-c)^3 = 1-3c(1-c)$.
+@solution
+$1-\tfrac38 = 0.625$, exactly the same as with the simple way.
+@plain
+A different idea, the same result. To do better you need entangled copies, and there the limit is $\tfrac34$.
+
+@problem core How random is it really?
+Each bit of a source can be guessed with the chance 0.7. How many good random bits are in 1,000 of them, by $k = -\log_2(\text{best guess})$?
+@answer bits | 514.6 | 1 |
+@verify -1000*log(0.7)/log(2)
+@hint
+$-\log_20.7 = 0.5146$.
+@solution
+$1{,}000\times0.5146 = 514.6$.
+@plain
+The trick with the pairs gave only 210. Better methods come close to 515.
+
+@problem core An honest cheat
+Alice has no Bell pairs. She sends 20 qubits in $|0\rangle$ or $|1\rangle$ and later claims that they were + and −. What is the chance that Bob believes her, in units of $10^{-7}$?
+@answer chance | 9.54 | 0.05 | ×10⁻⁷
+@verify 2**(-20)*1e7
+@hint
+Each passes with $\tfrac12$.
+@solution
+$2^{-20} = 9.54\times10^{-7}$.
+@plain
+So against people without a quantum memory the lock is good. Real protocols use this: "as long as nobody can store many qubits for long".
+
+@problem stretch A tolerant bank
+Old notes have errors, so the bank accepts up to 15% of wrong places. A forged note has 25% on average. For $n = 1000$ qubits, by how many standard errors does a forgery miss the limit?
+@answer distance | 7.30 | 0.05 | σ
+@verify 100/sqrt(1000*0.25*0.75)
+@hint
+The scatter is $\sqrt{1000\times0.25\times0.75} = 13.69$ places.
+@solution
+$\dfrac{250-150}{13.69} = 7.30$.
+@plain
+With 100 qubits it would be only 2.3, and one forgery in a hundred would pass. Length makes tolerance possible.
+
+@sources S. Wiesner, SIGACT News 15, 78 (1983). A. Molina, T. Vidick and J. Watrous, TQC 2012, LNCS 7582, 45 (2013). H.-K. Lo and H. F. Chau, Phys. Rev. Lett. 78, 3410 (1997). J. von Neumann, Nat. Bur. Stand. Appl. Math. Ser. 12, 36 (1951), for the coin trick.

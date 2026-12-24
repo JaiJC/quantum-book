@@ -1,0 +1,150 @@
+# Fewer qubits, or better ones
+
+The surface code pays about a thousand qubits for one good one. There are two ways out. Let the questions reach further, or build a qubit that hardly ever makes one of the two kinds of errors. In this workshop you calculate both.
+
+You need coherent states (Chapter 36) and bell curves.
+
+## Derivation 1: what more wires buy
+
+### Compare two ways to store
+
+To store $k$ qubits with distance $d$ in surface codes you need
+
+$$k\,(2d^2-1)$$
+
+With $k$ fixed and $d$ growing this gets expensive.
+
+### Know the wall
+
+On a flat chip with short wires one can prove (Bravyi, Poulin and Terhal, quoted) that
+
+$$k\,d^2\lesssim\text{const}\times n$$
+
+So no cleverness helps, as long as the wires are short. Codes with a few *long* wires break this rule. The code [[144,12,12]] has $kd^2 = 1728$, twelve times $n$.
+
+### Check that such codes can exist
+
+X questions and Z questions must not disturb each other. Each pair must share an *even* number of qubits. That is the hard part in building them.
+
+## Derivation 2: a cat that never flips
+
+### Store in two blobs
+
+Take a vibrating microwave field with the amplitude $+\alpha$ for 0 and $-\alpha$ for 1. The mean number of photons is $\bar n = \alpha^2$. The overlap of the two is
+
+$$|\langle\alpha|{-\alpha}\rangle|^2 = e^{-4\bar n}$$
+
+They are far apart. To flip a bit, the field must cross the gap, and that is exponentially rare. In good devices the rate falls like $e^{-2\bar n}$.
+
+### See the price
+
+If one photon is lost, the sign between the two blobs changes: a phase flip. The more photons, the more often one is lost. So this rate grows like $\bar n$.
+
+### Compare
+
+Going from 4 to 8 photons doubles the phase flips, but makes the bit flips $e^8 = 2981$ times rarer. A good trade. Then a simple repetition code (Chapter 136) against phase flips is enough.
+
+> A coin lying on its side has two kinds of trouble. Build a table that never lets it turn over, and you only have to watch for one.
+
+## Derivation 3: a comb against small shifts
+
+### Draw two combs
+
+In the position $x$ of an oscillator, let 0 be a comb with teeth at $0,\pm2\sqrt\pi,\pm4\sqrt\pi,\ldots$ Let 1 be the same comb shifted by $\sqrt\pi$.
+
+### Ask a harmless question
+
+"How far is $x$ from the *nearest* multiple of $\sqrt\pi$?" This tells you the shift, but not if it is a 0 or a 1.
+
+### Shift back
+
+If the shift was less than $\dfrac{\sqrt\pi}2 = 0.886$, you repair it perfectly. If it was more, you go to the wrong tooth, and that is a bit flip.
+
+@viz gkp Real teeth have a width. Make them wider and see how often one ends up on the wrong side.
+
+### Why it works for the momentum too
+
+A shift in $x$ by $\sqrt\pi$ and one in $p$ by $\sqrt\pi$ do not commute. But the two questions belong to shifts by $2\sqrt\pi$ each. Those do commute: the phase is $e^{i4\pi} = 1$. So both questions can be asked together.
+
+? Which of these will win? || Nobody knows. Long wires are hard to build. Cats and combs need very good oscillators. All of them have been shown to work in small experiments.
+
+## Problems
+
+@problem warm Two blobs
+What is the overlap $e^{-4\bar n}$ for $\bar n = 2$, in units of $10^{-4}$?
+@answer overlap | 3.35 | 0.02 | ×10⁻⁴
+@verify exp(-8)*1e4
+@hint
+$e^{-8}$.
+@solution
+$3.35\times10^{-4}$.
+@plain
+Two photons on average, and the two states can hardly be confused any more.
+
+@problem warm How much is stored?
+The gross code uses 288 qubits (144 of them for questions) for 12 good ones. How many per good qubit?
+@answer qubits | 24 | 0.1 |
+@verify 288/12
+@hint
+$288/12$.
+@solution
+$24$, against $2\times144-1 = 287$ for the surface code of the same distance.
+@plain
+Twelve times fewer. The price is that six wires leave each qubit, and some are long.
+
+@problem core Find the shift
+You measure $x = 2.10$ on a comb. How far is that from the nearest multiple of $\sqrt\pi = 1.7725$?
+@answer shift | 0.328 | 0.002 |
+@verify 2.10-sqrt(PI)
+@hint
+$2.10-1.7725$.
+@solution
+$0.3275$. Shift back by this amount.
+@plain
+You land on the tooth number 1. You are not told if this was right. But a shift by 0.33 is far more likely than one by $-1.44$.
+
+@problem core Sharp teeth
+"10 dB of squeezing" means teeth with $\sigma^2 = \tfrac12\times10^{-1}$. How many $\sigma$ is the limit 0.8862 away?
+@answer distance | 3.96 | 0.02 | σ
+@verify sqrt(PI)/2/sqrt(0.05)
+@hint
+$\sigma = 0.2236$.
+@solution
+$0.8862/0.2236 = 3.96$.
+@plain
+Beyond four $\sigma$ lie only 6 in 100,000. So such a comb is already a very good qubit, if nothing else goes wrong.
+
+@problem core The best number of photons
+The two rates are $\kappa\bar n$ and $\Gamma e^{-2\bar n}$ with $\Gamma = 10^4\kappa$. For which $\bar n$ is the sum smallest?
+@answer $\bar n =$ | 4.95 | 0.02 |
+@verify 0.5*log(2e4)
+@hint
+The slope is zero when $2\Gamma e^{-2\bar n} = \kappa$.
+@solution
+$\bar n = \tfrac12\ln(2\times10^4) = 4.95$.
+@plain
+With an outer code against phase flips one goes to more photons, about 8 to 15, since phase flips can be healed.
+
+@problem core Eight of fifteen
+A repetition code of 15 cats heals up to 7 phase flips. Each cat has 1% per round. What is the leading term $\binom{15}8p^8$, in units of $10^{-13}$?
+@answer chance | 6.44 | 0.03 | ×10⁻¹³
+@verify 6435*1e-16*1e13
+@hint
+$\binom{15}8 = 6435$.
+@solution
+$6435\times10^{-16} = 6.44\times10^{-13}$.
+@plain
+Fifteen cats instead of a thousand ordinary qubits. Of course this assumes perfect questions and no bit flips at all.
+
+@problem stretch A net of combs
+Combs with an error of 0.1% are used in a surface code with a limit of 1% and $p_L = 0.1\left(\tfrac p{1\%}\right)^{(d+1)/2}$. Ordinary qubits have 0.5%. How many times more qubits ($\approx2d^2$) do the ordinary ones need for $p_L = 10^{-10}$? (For combs $d = 17$.)
+@answer factor | 12.0 | 0.1 |
+@verify (59/17)**2
+@hint
+Ordinary: $\dfrac{d+1}2 = \dfrac9{0.30103} = 29.9$, so 30 and $d = 59$.
+@solution
+$\left(\dfrac{59}{17}\right)^2 = 12.0$.
+@plain
+Five times better parts make the machine twelve times smaller. This is the whole argument for better qubits in one line.
+
+@sources S. Bravyi, D. Poulin and B. Terhal, Phys. Rev. Lett. 104, 050503 (2010). S. Bravyi et al., Nature 627, 778 (2024). D. Gottesman, A. Kitaev and J. Preskill, Phys. Rev. A 64, 012310 (2001). M. Mirrahimi et al., New J. Phys. 16, 045014 (2014).

@@ -1,0 +1,154 @@
+# Building with bad bricks
+
+Can you build a reliable machine out of unreliable parts, if even the parts that do the repairs are unreliable? The answer is yes, if they are just good enough. In this workshop you prove it with one small formula, and then learn how to clean dirty quantum states.
+
+You need powers, binary words and teleportation (Chapter 103).
+
+## Derivation 1: a code of codes
+
+### Protect each part once
+
+Build every operation so carefully that *one* fault anywhere can always be healed. It fails only with two faults. With $c$ dangerous pairs of places:
+
+$$p_1 = c\,p^2$$
+
+### Protect the protected
+
+Now use these better parts as bricks for the same construction:
+
+$$p_2 = c\,p_1^2, \qquad p_3 = c\,p_2^2, \ldots$$
+
+### Solve it
+
+Multiply by $c$: $(cp_1) = (cp)^2$, $(cp_2) = (cp)^4$, and so on. So
+
+$$c\,p_k = (cp)^{2^k}$$
+
+### Read it
+
+If $cp<1$, that is $p<\dfrac1c$, the error falls faster and faster. If $cp>1$, it grows. The limit is $p_{\text{th}} = \dfrac1c$.
+
+### Look at the cost
+
+Each level needs, say, 7 times more qubits: $7^k$. But the error falls like $2^{2^k}$. Three or four levels are enough for nearly everything.
+
+@viz levels Choose the error of the bricks. The bars show how many zeros stand behind the decimal point on each level.
+
+> A choir of poor singers is better than each of them, if they are at least a little better than chance. A choir of choirs is better still.
+
+## Derivation 2: the hard gate by teleportation
+
+### Prepare a helper
+
+You cannot do T safely on encoded data. But you can prepare the state $T|+\rangle$ separately, test it, and throw it away if it is bad.
+
+### Use it up
+
+A CNOT from the data to the helper and a measurement of the helper move T onto the data. If the result is 1, you must add an S, which is easy. The helper is used up.
+
+So the cost of a program is the number of such helpers.
+
+## Derivation 3: clean dirty helpers
+
+### Take 15
+
+Number them by the binary words 0001 to 1111. A certain code makes four parity checks on them, one for each binary digit, just like Hamming's.
+
+### Which errors are not noticed?
+
+One bad helper: its number is not zero, so some check fails. Two bad ones: their numbers differ, so some check fails. Three bad ones: not noticed if their numbers add up to zero, digit by digit.
+
+### Count these triples
+
+Choose the first (15 ways) and the second (14 ways). The third is then fixed. The order does not matter, so divide by 6:
+
+$$\frac{15\times14}6 = 35$$
+
+### Conclude
+
+$$p_{\text{out}} = 35\,p^3$$
+
+Fifteen dirty ones in, one clean one out.
+
+? What is the real price of all this? || Today's best estimates need hundreds of physical qubits for each good one, and a good part of the machine only prepares helpers. The theorem says that it can be done, not that it is cheap.
+
+## Problems
+
+@problem warm Three levels
+$p = 10^{-3}$ and $c = 100$. What is $\log_{10}p_3$?
+@answer $\log_{10}p_3 =$ | -10 | 0.05 |
+@verify -2-8
+@hint
+$cp = 0.1$ and $2^3 = 8$.
+@solution
+$cp_3 = 10^{-8}$, so $p_3 = 10^{-10}$.
+@plain
+One more level gives $10^{-18}$: a billion billion gates between two errors.
+
+@problem warm The price
+How many physical qubits does one good qubit need after three levels of a seven-qubit code?
+@answer qubits | 343 | 1 |
+@verify 7**3
+@hint
+$7^3$.
+@solution
+$343$.
+@plain
+(Without the helpers for the checks.) The next level would need 2,401.
+
+@problem core Where is the limit?
+A protected gate has 50 places where something can go wrong. Any two faults may be fatal. What is the limit $\dfrac1c$ with $c = \binom{50}2$, in units of $10^{-4}$?
+@answer limit | 8.16 | 0.05 | ×10⁻⁴
+@verify 1/1225*1e4
+@hint
+$\binom{50}2 = 1225$.
+@solution
+$1/1225 = 8.16\times10^{-4}$.
+@plain
+Simpler gadgets have fewer places and a higher limit. That is why the surface code with its simple questions reaches 1%.
+
+@problem core Clean twice
+Helpers have $p = 10^{-3}$. What is the error after two rounds, in units of $10^{-21}$?
+@answer error | 1.50 | 0.01 | ×10⁻²¹
+@verify 35*(35e-9)**3*1e21
+@hint
+First round: $3.5\times10^{-8}$.
+@solution
+$(3.5\times10^{-8})^3 = 4.29\times10^{-23}$, and 35 times this is $1.50\times10^{-21}$.
+@plain
+The price is $15^2 = 225$ dirty helpers for one clean one.
+
+@problem core How often do you throw away?
+$p = 1\%$. What is the chance that at least one of 15 helpers is bad?
+@answer chance | 0.140 | 0.001 |
+@verify 1-0.99**15
+@hint
+$1-0.99^{15}$.
+@solution
+$1-0.8601 = 0.140$.
+@plain
+Nearly every such batch is noticed and thrown away. Waste is part of the method.
+
+@problem core Corrections
+A program uses 2,000 T gates by teleportation. How often on average must an S be added?
+@answer times | 1000 | 3 |
+@verify 2000/2
+@hint
+The result is 0 or 1 with equal chances.
+@solution
+$1{,}000$.
+@plain
+Each time the machine has to wait for the result before it can go on. That is why fast electronics matters so much.
+
+@problem stretch Just below the limit
+$p = 0.5\%$ and the limit is 1%. How many levels do you need for an error below $10^{-20}$?
+@answer levels | 6 | 0.05 |
+@verify Math.ceil(log(18*log(10)/log(2))/log(2))
+@hint
+$0.01\times2^{-2^k}<10^{-20}$.
+@solution
+$2^k>\dfrac{18}{0.30103} = 59.8$, so $2^k = 64$ and $k = 6$.
+@plain
+With $p = 0.1\%$ it would be 5 levels, since $2^k>18$. Each saved level makes the machine seven times smaller. So being *far* below the limit is worth more than one thinks.
+
+@sources D. Aharonov and M. Ben-Or, Proc. 29th ACM STOC, 176 (1997). E. Knill, R. Laflamme and W. H. Zurek, Science 279, 342 (1998). S. Bravyi and A. Kitaev, Phys. Rev. A 71, 022316 (2005).
