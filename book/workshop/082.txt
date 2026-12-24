@@ -1,0 +1,160 @@
+# Checking the books of the universe
+
+An accountant does not ask whether you are nice. They ask whether the sums add up. The Standard Model has such a check. If it fails, the theory is nonsense. You will carry it out and find that it forces the hydrogen atom to be exactly neutral. Then you will count how many numbers the theory cannot explain.
+
+You need the list of fields in Chapter 82 and the Higgs mechanism of Chapter 77.
+
+## Derivation 1: masses need the Higgs
+
+### Try to write a mass
+
+A mass term is $m\,(\bar\psi_L\psi_R+\bar\psi_R\psi_L)$. It ties the left hand to the right hand.
+
+### Look at the charges
+
+For the electron the left hand has $Y = -\tfrac12$ and is part of a pair. The right hand has $Y = -1$ and stands alone. The product is not neutral, so the symmetry forbids it.
+
+### Bring in the Higgs
+
+$\bar L\,H\,e_R$ has $Y = +\tfrac12+\tfrac12-1 = 0$. That is allowed. With $H = v/\sqrt2$ in empty space it becomes a mass $m = yv/\sqrt2$.
+
+> The two hands of the electron belong to different clubs. The Higgs field is a member of both and introduces them to each other.
+
+## Derivation 2: the books must balance
+
+### Leave the charges open
+
+Let the quark pair have $Y = a$ and the lepton pair $Y = \ell$. The Higgs has $\tfrac12$. The mass terms then fix the others:
+
+$$u_R: a+\tfrac12, \quad d_R: a-\tfrac12, \quad e_R: \ell-\tfrac12$$
+
+### First check: with two weak bosons
+
+Triangle diagrams with two $W$ and one $B$ add the $Y$ of all left-handed pairs. Quarks come in $N$ colours:
+
+$$Na+\ell = 0$$
+
+### Second check: with gravity
+
+The sum of $Y$ over all left-handed fields, minus the sum over all right-handed ones, must vanish:
+
+$$2Na-N(a+\tfrac12)-N(a-\tfrac12)+2\ell-(\ell-\tfrac12) = \ell+\tfrac12 = 0$$
+
+### Solve
+
+$$\ell = -\tfrac12, \qquad a = \frac{1}{2N} = \frac16$$
+
+for three colours. The remaining checks then hold by themselves.
+
+### Look at an atom
+
+The electron has $Q = -\tfrac12+\ell = -1$. The proton, $uud$, has $Q = 3a+\tfrac12 = +1$. So hydrogen is *exactly* neutral.
+
+@viz anomsum The line is what is left over in the books. It must be zero. Change the number of colours and see which quark charges are allowed.
+
+> Quarks owe a debt, leptons hold a credit, and the two cancel to the last penny. Neither family could exist without the other.
+
+? Does this prove that charge must come in these steps? || Within one generation of the Standard Model, yes. If a right-handed neutrino with its own hypercharge is added, one more solution opens up. Many physicists see the exact fit as a hint of a larger unified group.
+
+## Derivation 3: count the unexplained numbers
+
+### Count the Yukawa numbers
+
+There are three complex $3\times3$ matrices, for up-type quarks, down-type quarks and charged leptons. That is $3\times18 = 54$ real numbers.
+
+### Remove the names
+
+You may redefine the three copies of each of the five fields among themselves. That is five $U(3)$ groups with 9 numbers each, 45 in total. But four of these changes do nothing: one common phase for all quarks and one for each lepton family. So 41 numbers can be removed:
+
+$$54-41 = 13$$
+
+They are nine masses, three angles and one phase.
+
+### Add the rest
+
+Three couplings, two numbers for the Higgs, and $\theta_\text{QCD}$:
+
+$$13+3+2+1 = 19$$
+
+> Nineteen dials that somebody must set by hand. With massive neutrinos there are at least seven more.
+
+## Problems
+
+@problem warm Count the matter
+If each generation also has a right-handed neutrino, how many two-component fermion fields are there in three generations?
+@answer fields | 48 | 0.1 |
+@verify 3*(6+3+3+2+1+1)
+@hint
+$15+1$ per generation.
+@solution
+$3\times16 = 48$.
+@plain
+In the unified group SO(10) these 16 fit into one single family. That is one reason why people like it.
+
+@problem warm The electron's small number
+What is $y_e = \sqrt2\,m_e/v$, in units of $10^{-6}$? Use $m_e = 0.5110$ MeV and $v = 246.22$ GeV.
+@answer $y_e =$ | 2.94 | 0.02 | ×10⁻⁶
+@verify sqrt(2)*0.51099895/246220*1e6
+@hint
+Write both in MeV.
+@solution
+$\dfrac{1.4142\times0.5110}{246{,}220} = 2.94\times10^{-6}$.
+@plain
+This is one of the nineteen dials. If it were much larger, atoms would be smaller and chemistry would be different. Nobody knows what sets it.
+
+@problem core A world with five colours
+What would the charge of the up quark be if there were five colours, with the electron still at $-1$?
+@answer charge | 0.6 | 0.005 |
+@verify 1/10+0.5
+@hint
+$a = \dfrac1{2N}$ and $Q_u = a+\tfrac12$.
+@solution
+$0.1+0.5 = 0.6$, and the down quark would have $-0.4$.
+@plain
+A baryon would then need five quarks. Three with 0.6 and two with −0.4 make exactly 1. Hydrogen would still be neutral.
+
+@problem core Do one sum by hand
+Compute the quark part of $\sum Y^3$, left minus right: $6\left(\tfrac16\right)^3-3\left(\tfrac23\right)^3-3\left(-\tfrac13\right)^3$.
+@answer sum | -0.75 | 0.005 |
+@verify 6/216-3*8/27+3/27
+@hint
+$\tfrac{1}{36}-\tfrac89+\tfrac19$.
+@solution
+$0.0278-0.8889+0.1111 = -0.75$. The leptons give $2\left(-\tfrac12\right)^3-(-1)^3 = +0.75$.
+@plain
+Two sets of odd fractions that seem unrelated cancel exactly. Nobody would call that luck.
+
+@problem core Two generations
+How many dials would the Standard Model have with only two generations? There are then 4 quark masses, 2 lepton masses and one mixing angle.
+@answer parameters | 13 | 0.1 |
+@verify 4+2+1+3+2+1
+@hint
+Add the 3 couplings, 2 Higgs numbers and $\theta_\text{QCD}$.
+@solution
+$4+2+1+3+2+1 = 13$.
+@plain
+The third generation costs six more dials. One of them is the phase that lets matter and antimatter differ (Chapter 83).
+
+@problem core The hat's own number
+The Higgs mass is $m_h = \sqrt{2\lambda}\,v$. What is $\lambda$ for $m_h = 125.2$ and $v = 246.22$ GeV?
+@answer $\lambda =$ | 0.129 | 0.001 |
+@verify 125.2**2/(2*246.22**2)
+@hint
+$\lambda = \dfrac{m_h^2}{2v^2}$.
+@solution
+$\dfrac{15{,}675}{2\times60{,}624} = 0.129$.
+@plain
+Nobody has yet measured this number directly. For that you must see one Higgs boson turn into two, which the LHC is trying to do.
+
+@problem stretch What if the books were slightly off?
+Suppose each hydrogen atom had a tiny charge $qe$. For which $q$ would the electric push between two atoms just cancel their gravity? Use $\dfrac{e^2}{4\pi\epsilon_0} = 2.307\times10^{-28}$ J m, $G = 6.674\times10^{-11}$ and $m_H = 1.6735\times10^{-27}$ kg. Give $q$ in units of $10^{-18}$.
+@answer $q =$ | 0.900 | 0.008 | ×10⁻¹⁸
+@verify sqrt(6.6743e-11*1.67353e-27**2/(e*e/(4*PI*8.8541878e-12)))*1e18
+@hint
+$q^2\times2.307\times10^{-28} = Gm_H^2$. Both forces fall as $1/r^2$, so the distance drops out.
+@solution
+$Gm_H^2 = 1.869\times10^{-64}$ J m, so $q^2 = 8.10\times10^{-37}$ and $q = 9.0\times10^{-19}$.
+@plain
+An error in the eighteenth decimal place would be enough to blow stars apart. Laboratory tests show that atoms are neutral at least to about one part in $10^{21}$. The anomaly sums explain why it is exact.
+
+@sources C. P. Burgess and G. D. Moore, The Standard Model: A Primer. M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 29 and 30. Limit on the charge of atoms: Particle Data Group.

@@ -177,4 +177,30 @@ gw, gb, vv, W1, W2, W3, B0 = symbols("gw gb vv W1 W2 W3 B0", real=True); act = (
 ok("77 W, Z and photon", simplify(expand((act.H*act)[0] - vv**2/8*(gw**2*(W1**2+W2**2)+(gw*W3-gb*B0)**2))) == 0)
 # 78
 eps3 = np.array([[[ (i-j)*(j-l_)*(l_-i)/2 for l_ in range(3)] for j in range(3)] for i in range(3)]); Us = ex(sum(q_*T_ for q_, T_ in zip(rng.normal(size=8), Tg))); ok("78 colour singlet", np.allclose(np.einsum('abc,ia,jb,kc->ijk', eps3, Us, Us, Us), eps3) and near((eps3**2).sum(), 6))
+# 79
+from fractions import Fraction as Fr
+ok("79 b0 from spins", 3*(4-Fr(1,3)) == 11 and Fr(11,3)*3 == 11 and Fr(4,3)*Fr(1,2) == 1-Fr(1,3))
+al79 = lambda Q_: 1/(1/.118+23/3/(2*math.pi)*math.log(Q_/91.19)); ok("79 beta function and Lambda", near(1000*(al79(1000.1)-al79(999.9))/.2, -23/3/(2*math.pi)*al79(1000)**2, 1e-5) and near(1000*math.exp(-6*math.pi/(23*al79(1000))), 91.19*math.exp(-6*math.pi/(23*.118)), 1e-9))
+uu = np.linspace(0, math.pi/2, 20001); tz = lambda y_: float(((y_[1:]+y_[:-1])/2).sum()*(uu[1]-uu[0])); ok("79 spinning string", near(2*tz(np.ones_like(uu)), math.pi, 1e-6) and near(2*tz(np.sin(uu)**2), math.pi/2, 1e-6))
+# 80
+Sp = [np.array(m_)/2 for m_ in ([[0,1],[1,0]], [[0,-1j],[1j,0]], [[1,0],[0,-1]])]; on = lambda m_, i_: np.kron(np.kron(*( [m_ if j==i_ else np.eye(2) for j in range(2)])), m_ if i_==2 else np.eye(2))
+S1 = [[on(m_, i_) for m_ in Sp] for i_ in range(3)]; dot = lambda i_, j_: sum(S1[i_][q_]@S1[j_][q_] for q_ in range(3)); Jz = sum(S1[i_][2] for i_ in range(3))
+up_, dn_ = np.array([1,0.]), np.array([0,1.]); t1 = np.kron(up_,up_); t0 = (np.kron(up_,dn_)+np.kron(dn_,up_))/math.sqrt(2); pr = math.sqrt(2/3)*np.kron(t1,dn_)-math.sqrt(1/3)*np.kron(t0,up_)
+J2 = sum(sum(S1[i_][q_] for i_ in range(3))@sum(S1[i_][q_] for i_ in range(3)) for q_ in range(3)); ok("80 proton state has spin 1/2", np.allclose(J2@pr, .75*pr) and np.allclose(Jz@pr, .5*pr))
+avs = [2*(pr@S1[i_][2]@pr).real for i_ in range(3)]; ok("80 moments 4/3 and -1/3", near(avs[0]+avs[1], 4/3) and near(avs[2], -1/3)); ok("80 pair sums", near((pr@(dot(0,1)+dot(0,2)+dot(1,2))@pr).real, -.75) and near((pr@dot(0,1)@pr).real, .25) and near((pr@(dot(0,2)+dot(1,2))@pr).real, -1))
+# 81
+gz = lambda T_, Q_, S_: T_-Q_*S_; th = .5; g_, gp_ = .65, .65*math.tan(th); ok("81 photon and Z couplings", all(near(g_*T_*math.sin(th)+gp_*(Q_-T_)*math.cos(th), g_*math.sin(th)*Q_) and near(g_*T_*math.cos(th)-gp_*(Q_-T_)*math.sin(th), g_/math.cos(th)*gz(T_,Q_,math.sin(th)**2)) for T_, Q_ in ((.5,0),(-.5,-1),(0,-1),(.5,2/3),(0,-1/3))))
+# pi -> l nu from the trace: |M|^2 ~ m^2 (mpi^2-m^2), phase space ~ (1-m^2/mpi^2)
+Pp, m_l = 139.57, 105.66; pl = (Pp**2-m_l**2)/(2*Pp); El = Pp-pl; ok("81 pion decay factor", near(2*(Pp*El)*(Pp*pl)-Pp**2*(El*pl+pl*pl), m_l**2*(Pp**2-m_l**2)/2, 1e-3))
+# 82
+def anom(N, a, l): return (N*a+l, 2*N*a-N*(a+Fr(1,2))-N*(a-Fr(1,2))+2*l-(l-Fr(1,2)), 2*a-(a+Fr(1,2))-(a-Fr(1,2)), 2*N*a**3-N*(a+Fr(1,2))**3-N*(a-Fr(1,2))**3+2*l**3-(l-Fr(1,2))**3)
+ok("82 anomalies", all(anom(N, Fr(1,2*N), Fr(-1,2)) == (0,0,0,0) for N in (1,3,5,7)) and anom(3, Fr(1,5), Fr(-1,2))[3] != 0); ok("82 parameters", 3*18-(45-4) == 13)
+# 83, 84
+Vc = lambda t12, t13, t23, d_: (lambda c1,s1_,c3,s3_,c2,s2_: np.array([[c1*c3, s1_*c3, s3_*np.exp(-1j*d_)],[-s1_*c2-c1*s2_*s3_*np.exp(1j*d_), c1*c2-s1_*s2_*s3_*np.exp(1j*d_), s2_*c3],[s1_*s2_-c1*c2*s3_*np.exp(1j*d_), -c1*s2_-s1_*c2*s3_*np.exp(1j*d_), c2*c3]]))(math.cos(t12),math.sin(t12),math.cos(t13),math.sin(t13),math.cos(t23),math.sin(t23))
+V3 = Vc(math.asin(.22501), math.asin(.003732), math.asin(.04183), 1.147); sd = [V3[i,0]*V3[i,2].conj() for i in range(3)]; Jj = (V3[0,1]*V3[1,2]*V3[0,2].conj()*V3[1,1].conj()).imag; rb = -sd[0]/sd[1]
+ok("83 unitarity triangle", abs(sum(sd)) < 1e-15 and near(abs((sd[0]*sd[1].conj()).imag), abs(Jj), 1e-12) and near(rb.real, .159, .003) and near(rb.imag, .352, .004) and near(abs(Jj)*1e5, 3.12, .03)); ok("83 largest J", near(1/(6*math.sqrt(3)), .0962, 1e-4))
+Hk = np.array([[0,5.29/2],[5.29/2,0]])*1-0j; Gk = np.array([[1,1],[1,1]])/2/.0895+np.array([[1,-1],[-1,1]])/2/51.16; He = -Hk-.5j*Gk
+def prop(t_): w2, V2 = np.linalg.eig(He); return V2@np.diag(np.exp(-1j*w2*t_))@np.linalg.inv(V2)
+ok("84 kaon oscillation", near(abs(prop(.2)[1,0])**2, .25*(math.exp(-.2/.0895)+math.exp(-.2/51.16)-2*math.exp(-.1*(1/.0895+1/51.16))*math.cos(5.29*.2)), 1e-9))
+ok("84 two paths", near(abs(1+.3*np.exp(1j*(.5-.9)))**2-abs(1+.3*np.exp(1j*(.5+.9)))**2, 1.2*math.sin(.5)*math.sin(.9)))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

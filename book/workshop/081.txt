@@ -1,0 +1,176 @@
+# The left-handed force
+
+Your mirror image writes with the other hand. Until 1956 physicists were sure that a mirror world would obey the same laws. It does not. In this workshop you see how left-handedness shows itself, why a pion refuses to turn into an electron, and how two numbers fix all charges of the Z.
+
+You need Chapter 77 for the masses of W and Z.
+
+## Derivation 1: electrons that avoid one direction
+
+### Line up the nuclei
+
+A cobalt-60 nucleus has spin 5 and turns into nickel with spin 4. One unit of spin must be carried off by the electron and the antineutrino, half a unit each, both along the nuclear spin.
+
+### Use the handedness
+
+The antineutrino is right-handed: its spin points along its motion. So it goes *with* the nuclear spin. The electron is left-handed: its spin points against its motion. So it goes the *opposite* way.
+
+### Allow for the electron's speed
+
+"Left-handed" for the force and "spin against motion" are the same thing only at the speed of light. For a slower electron the preference is weaker, by the factor $v/c$. For fully aligned nuclei
+
+$$\text{rate}\propto1-\frac vc\cos\theta$$
+
+> In a mirror, the spin of a wheel lying flat keeps its sense if the mirror lies flat too, but up and down are swapped. So in the mirror world the electrons go *with* the spin. No such cobalt exists.
+
+## Derivation 2: the pion that hates electrons
+
+### Look at the decay
+
+A pion has no spin and turns into a lepton and an antineutrino, back to back. The antineutrino is right-handed. To keep the total spin zero, the lepton must also be right-handed.
+
+### See the conflict
+
+The weak force makes only left-handed leptons. A massless lepton could not be made at all. With a mass, the wrong handedness has an amplitude proportional to $m$. So the rate contains $m^2$.
+
+### Add the room
+
+The number of ways to share the energy, and the rest of the matrix element, give $(m_\pi^2-m^2)^2$ in total. So
+
+$$\frac{\Gamma(\pi\to e\nu)}{\Gamma(\pi\to\mu\nu)} = \frac{m_e^2}{m_\mu^2}\left(\frac{m_\pi^2-m_e^2}{m_\pi^2-m_\mu^2}\right)^2$$
+
+> There is much more energy for the electron channel. But it is a door for left-handers only, and the pion can offer only a right-hander. Heavy muons can bend a little, electrons hardly at all.
+
+## Derivation 3: the charges of the Z
+
+### Start from two fields
+
+Left-handed particles couple to $W^3$ with $gT_3$ and all particles couple to $B$ with $g'Y$, where $Q = T_3+Y$.
+
+### Put in the mixtures
+
+$W^3 = Z\cos\theta_W+A\sin\theta_W$ and $B = A\cos\theta_W-Z\sin\theta_W$. The photon gets
+
+$$g\sin\theta_W\,T_3+g'\cos\theta_W\,Y$$
+
+This must be $eQ = e(T_3+Y)$ for every particle. So
+
+$$e = g\sin\theta_W = g'\cos\theta_W$$
+
+### Read off the Z
+
+What stands in front of $Z$ is $g\cos\theta_W\,T_3-g'\sin\theta_W\,(Q-T_3)$. Use the line above:
+
+$$\frac{g}{\cos\theta_W}\left(T_3-Q\sin^2\theta_W\right)$$
+
+One angle fixes the coupling of the Z to every particle there is.
+
+@viz zcoup Turn the mixing angle. The bars show how strongly the Z pulls on each particle. The measured value is 0.231.
+
+> The photon asks: what is your charge? The Z asks two questions at once, which hand you are and what your charge is, and mixes the answers in a fixed proportion.
+
+? Why does the right-handed neutrino not appear in the picture? || Its charge is zero and its $T_3$ is zero. So neither the photon nor the Z nor the W would notice it. If it exists, it is nearly impossible to find.
+
+## Derivation 4: why the weak force is weak
+
+### Exchange a W
+
+At low energy the W propagator is $1/M_W^2$. Two couplings $\dfrac{g}{2\sqrt2}$ with it must reproduce Fermi's old constant:
+
+$$\frac{G_F}{\sqrt2} = \frac{g^2}{8M_W^2}$$
+
+### Put in the mass
+
+$M_W = \tfrac12gv$ gives $G_F = \dfrac{1}{\sqrt2\,v^2}$. The $g$ has gone.
+
+### Solve for the W
+
+With $g = e/\sin\theta_W$ and $e^2 = 4\pi\alpha$,
+
+$$M_W = \frac{1}{\sin\theta_W}\sqrt{\frac{\pi\alpha}{\sqrt2\,G_F}}$$
+
+The weak force is not weak because its charge is small. Its carrier is heavy.
+
+## Problems
+
+@problem warm With or against?
+Electrons leave aligned cobalt with $v/c = 0.60$. What is the rate along the spin, divided by the rate against it?
+@answer ratio | 0.25 | 0.003 |
+@verify 0.4/1.6
+@hint
+$\cos\theta = 1$ and $\cos\theta = -1$.
+@solution
+$\dfrac{1-0.6}{1+0.6} = 0.25$.
+@plain
+Four times as many go one way as the other. In the real experiment the nuclei were not fully aligned, so the effect was smaller but clear.
+
+@problem warm The weak charge
+At the energy of the Z, $\alpha = 1/128$ and $\sin^2\theta_W = 0.231$. What is $g = e/\sin\theta_W$, with $e = \sqrt{4\pi\alpha}$?
+@answer $g =$ | 0.652 | 0.003 |
+@verify sqrt(4*PI/128/0.231)
+@hint
+$e = 0.3133$.
+@solution
+$0.3133/0.4806 = 0.652$.
+@plain
+The weak charge is twice as large as the electric one. So the word "weak" is misleading.
+
+@problem core Predict the W
+Use $\alpha = 1/128$, $\sin^2\theta_W = 0.231$ and $G_F = 1.1664\times10^{-5}\ \text{GeV}^{-2}$. What is $M_W$, in GeV?
+@answer $M_W =$ | 80.3 | 0.3 | GeV
+@verify sqrt(PI/128/(sqrt(2)*1.1663788e-5)/0.231)
+@hint
+The square root is 38.57 GeV.
+@solution
+$38.57/0.4806 = 80.3$ GeV.
+@plain
+CERN rebuilt an accelerator because of this formula. The W was where it should be: today's value is 80.37 GeV.
+
+@problem core How rare is the electron?
+Compute the pion ratio with $m_e = 0.5110$, $m_\mu = 105.66$ and $m_\pi = 139.57$ MeV, in units of $10^{-4}$.
+@answer ratio | 1.28 | 0.01 | ×10⁻⁴
+@verify (0.51099895/105.6583755)**2*((139.57039**2-0.51099895**2)/(139.57039**2-105.6583755**2))**2*1e4
+@hint
+$(m_e/m_\mu)^2 = 2.339\times10^{-5}$. The bracket is 2.342.
+@solution
+$$\begin{aligned}2.339\times10^{-5}\times2.342^2&=1.283\times10^{-4}\end{aligned}$$
+@plain
+The measured value is $1.23\times10^{-4}$, and photon corrections explain the difference. Only one pion in eight thousand gives an electron, just because of handedness.
+
+@problem core Neutrinos against electrons
+The Z turns into a pair with a rate proportional to $c_L^2+c_R^2$, where $c = T_3-Q\sin^2\theta_W$ for each hand. How many times more often does it go to one kind of neutrino than to electrons? Take $\sin^2\theta_W = 0.231$.
+@answer ratio | 1.99 | 0.02 |
+@verify 0.25/((-0.5+0.231)**2+0.231**2)
+@hint
+Neutrino: $c_L = \tfrac12$. Electron: $c_L = -0.269$ and $c_R = 0.231$.
+@solution
+$\dfrac{0.25}{0.0724+0.0534} = 1.99$.
+@plain
+Because this is known, the invisible part of the Z's decays tells how many kinds of light neutrino exist. The answer is three.
+
+@problem core The reach of the weak force
+How far does the W reach, $\hbar c/M_W$, in units of $10^{-3}$ fm? Take $M_W = 80.37$ GeV.
+@answer range | 2.46 | 0.02 | ×10⁻³ fm
+@verify 197.3269804/80370*1e3
+@hint
+$\hbar c = 197.3$ MeV fm.
+@solution
+$197.3/80{,}370 = 2.46\times10^{-3}$ fm.
+@plain
+That is a few hundred times smaller than a proton. Two particles must practically sit on top of each other to feel the weak force.
+
+@problem stretch Where the Z goes
+Add up all decays of the Z: three neutrinos, three charged leptons, two up-type quarks ($Q = \tfrac23$) and three down-type quarks ($Q = -\tfrac13$), each quark in three colours. What fraction goes to quarks? Take $\sin^2\theta_W = 0.231$.
+@answer fraction | 0.691 | 0.003 |
+@verify 3*(2*((0.5-0.154)**2+0.154**2)+3*((0.5-0.077)**2+0.077**2))/(3*(2*((0.5-0.154)**2+0.154**2)+3*((0.5-0.077)**2+0.077**2))+0.75+3*((0.269)**2+0.231**2))
+@hint
+The sums $c_L^2+c_R^2$ are 0.2500 (ν), 0.1257 (e), 0.1434 (up) and 0.1849 (down).
+@solution
+Quarks:
+
+$$\begin{aligned}3\times(2\times0.1434+3\times0.1849)&=2.524\end{aligned}$$
+
+Leptons: $0.750+0.377 = 1.127$. So $\dfrac{2.524}{3.651} = 0.691$.
+@plain
+The measured value is 0.699, a little more because of gluons. One angle and some school arithmetic describe millions of Z decays.
+
+@sources C. S. Wu et al., Phys. Rev. 105, 1413 (1957). S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967). Particle Data Group, reviews of the electroweak model and of the Z boson.

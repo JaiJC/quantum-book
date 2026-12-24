@@ -1,0 +1,187 @@
+# The tilted quarks
+
+Two people draw a map of the same town, but one of them holds the paper slightly turned. All streets are the same, yet "north" is not. Quarks have two such maps: one for mass, one for the weak force. The small tilt between them lets strange particles decay, hides whole classes of decays, and tells matter from antimatter.
+
+You need to multiply matrices and to know the Yukawa terms of Chapter 82.
+
+## Derivation 1: where the tilt comes from
+
+### Find the quarks with a definite mass
+
+The Yukawa numbers form one matrix for up-type quarks and another for down-type quarks. To make both diagonal you turn the left-handed fields:
+
+$$u_L\to U\,u_L, \qquad d_L\to D\,d_L$$
+
+### Look at the W
+
+The W joins an up-type quark to a down-type quark of the same generation. After the turns this becomes
+
+$$\bar u_L\,d_L\to\bar u_L\,U^\dagger D\,d_L = \bar u_L\,V\,d_L$$
+
+If both had turned alike, $V$ would be 1. They do not.
+
+### Look at the Z
+
+The Z joins $d$ with $d$. There the turns meet their own inverse: $D^\dagger D = 1$. So the Z never changes one kind of quark into another.
+
+### Write it for two generations
+
+$$d' = d\cos\theta_C+s\sin\theta_C, \qquad s' = -d\sin\theta_C+s\cos\theta_C$$
+
+@viz cabibbo The W sees the tilted pair, the mass sees the straight one. The readout compares how often an up quark comes from d and from s.
+
+> The W does not turn an up quark into a down quark. It turns it into a mixture that is mostly down and a little bit strange.
+
+## Derivation 2: count the angles and the phases
+
+### Count a unitary matrix
+
+An $n\times n$ unitary matrix has $n^2$ real numbers.
+
+### Remove what cannot be seen
+
+Each of the $2n$ quark fields has a free phase. A phase common to all of them cancels in $V$. So $2n-1$ numbers can be removed:
+
+$$n^2-(2n-1) = (n-1)^2$$
+
+### Separate the angles
+
+A real matrix of this kind is a rotation, with $\tfrac12n(n-1)$ angles. The rest are true phases:
+
+$$(n-1)^2-\tfrac12n(n-1) = \tfrac12(n-1)(n-2)$$
+
+For $n = 2$ there are none and for $n = 3$ there is one.
+
+> With two generations every complex number can be hidden by renaming. With three, one of them sticks out, however you turn it.
+
+? Why does a phase make matter differ from antimatter? || For antiquarks every $V$ is replaced by $V^*$. If $V$ is real, that changes nothing. If one phase cannot be removed, the two worlds have different numbers in them.
+
+## Derivation 3: the charm quark cancels
+
+### Draw a forbidden decay
+
+A strange quark can turn into a down quark by a detour: it emits a W, becomes an up-type quark, and takes the W back. Each up-type quark gives a path:
+
+$$\sum_{i}V_{id}^*\,V_{is}\,f(m_i)$$
+
+### Use two generations
+
+The products are $\cos\theta_C\sin\theta_C$ for $u$ and $-\cos\theta_C\sin\theta_C$ for $c$. So
+
+$$\cos\theta_C\sin\theta_C\,\left[f(m_u)-f(m_c)\right]$$
+
+If the masses were equal, the two paths would cancel completely.
+
+### Read it
+
+What is left grows with $m_c^2-m_u^2$. The slower and rarer such changes are, the lighter charm must be.
+
+> Two noises, one the exact opposite of the other, make silence. That is how noise-cancelling headphones work. The small hiss you still hear tells you how unequal they are.
+
+## Derivation 4: a triangle made of decays
+
+### Multiply two columns
+
+Unitarity says that the $d$ column and the $b$ column are at right angles:
+
+$$V_{ud}V_{ub}^*+V_{cd}V_{cb}^*+V_{td}V_{tb}^* = 0$$
+
+Three arrows that add to zero form a closed triangle.
+
+### Scale one side to 1
+
+Divide by the middle term. The corners are now at $(0,0)$, $(1,0)$ and $(\bar\rho,\bar\eta)$. The angle at $(1,0)$ is
+
+$$\beta = \arctan\frac{\bar\eta}{1-\bar\rho}$$
+
+### Find its meaning
+
+If all $V$ were real, the triangle would be flat. Its height is the difference between matter and antimatter.
+
+## Problems
+
+@problem warm Strange is slow
+With $\sin\theta_C = 0.225$, how many times more slowly does $s\to u$ go than $d\to u$, if everything else were the same? Compute $\cos^2\theta_C/\sin^2\theta_C$.
+@answer factor | 18.8 | 0.2 |
+@verify (1-0.225**2)/0.225**2
+@hint
+$\sin^2\theta_C = 0.0506$.
+@solution
+$0.9494/0.0506 = 18.8$.
+@plain
+This factor of about twenty was the puzzle that led Cabibbo to the angle.
+
+@problem warm Four generations
+How many mixing angles would four generations need?
+@answer angles | 6 | 0.05 |
+@verify 4*3/2
+@hint
+$\tfrac12n(n-1)$.
+@solution
+$\tfrac12\times4\times3 = 6$, and three phases besides.
+@plain
+It is the number of planes in which you can turn something in four dimensions.
+
+@problem core Does the row add up?
+The measured sizes in the first row are 0.97367, 0.22431 and 0.00382. What is the sum of their squares?
+@answer sum | 0.9984 | 0.0002 |
+@verify 0.97367**2+0.22431**2+0.00382**2
+@hint
+Work with five decimal places.
+@solution
+$$\begin{aligned}0.94803+0.05032+0.00001&=0.99836\end{aligned}$$
+@plain
+It should be 1. The gap is a little larger than two standard errors. It may be an underestimated uncertainty or a first sign of something new, and people are checking.
+
+@problem core Where does a charm quark go?
+$|V_{cs}| = 0.9735$ and $|V_{cd}| = 0.2249$. How many times more often does a W pair charm with strange than with down?
+@answer factor | 18.7 | 0.2 |
+@verify (0.9735/0.2249)**2
+@hint
+Square the ratio.
+@solution
+$4.329^2 = 18.7$.
+@plain
+That is why particles with charm usually decay into particles with strangeness. Physicists use this to recognize them.
+
+@problem core An angle of the triangle
+Take $\bar\rho = 0.159$ and $\bar\eta = 0.352$. What is $\sin2\beta$?
+@answer $\sin2\beta =$ | 0.713 | 0.004 |
+@verify sin(2*atan(0.352/0.841))
+@hint
+$\beta = \arctan0.4185 = 22.7^\circ$.
+@solution
+$\sin45.4^\circ = 0.713$.
+@plain
+B mesons show this number directly, as a wobble between matter and antimatter. They give about 0.71. Two roads, one answer.
+
+@problem core One number for all CP violation
+In good approximation $J = A^2\lambda^6\,\bar\eta$. What is it for $A = 0.826$, $\lambda = 0.225$ and $\bar\eta = 0.352$, in units of $10^{-5}$?
+@answer $J =$ | 3.12 | 0.03 | ×10⁻⁵
+@verify 0.826**2*0.225**6*0.352*1e5
+@hint
+$\lambda^6 = 1.297\times10^{-4}$.
+@solution
+$$\begin{aligned}0.6823\times1.297\times10^{-4}\times0.352&=3.12\times10^{-5}\end{aligned}$$
+@plain
+The largest value that three generations could have is about 0.1. Nature uses a tiny part of what is possible.
+
+@problem stretch Weigh charm before it is found
+The two neutral kaons differ in mass by $\Delta m = 3.48\times10^{-15}$ GeV. The loop with charm gives, roughly,
+
+$$\Delta m\approx\frac{G_F^2}{6\pi^2}f_K^2\,m_K\,m_c^2\cos^2\theta_C\sin^2\theta_C$$
+
+With $G_F = 1.166\times10^{-5}\ \text{GeV}^{-2}$, $f_K = 0.156$ GeV, $m_K = 0.498$ GeV and $\sin\theta_C = 0.225$, what is $m_c$, in GeV?
+@answer $m_c =$ | 1.61 | 0.02 | GeV
+@verify sqrt(3.48e-15*6*PI**2/(1.1663788e-5**2*0.156**2*0.498*0.225**2*(1-0.225**2)))
+@hint
+Everything except $m_c^2$ multiplies to $1.34\times10^{-15}$ per GeV.
+@solution
+
+$$m_c^2 = \frac{3.48\times10^{-15}}{1.34\times10^{-15}} = 2.60$$
+
+So $m_c\approx1.6$ GeV.
+@plain
+The formula leaves out strong-force effects, so it is only an estimate. Gaillard and Lee made one of this kind in 1974 and said about 1.5 GeV. Months later charm was found, with a mass in that range.
+
+@sources S. L. Glashow, J. Iliopoulos and L. Maiani, Phys. Rev. D 2, 1285 (1970). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). Particle Data Group, review of the CKM matrix.

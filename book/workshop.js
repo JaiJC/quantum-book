@@ -298,6 +298,34 @@
       T: [0, -4 / 3, -2 / 3, 1 / 6, 1 / 3], N: ["", "quark–antiquark, singlet", "two quarks, family of 3", "quark–antiquark, octet", "two quarks, family of 6"], F: ["", "−4/3", "−2/3", "+1/6", "+1/3"],
       draw: function (k, v) { var me = this, ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 0.4], [-1.5, 0.7], { zeroY: true, xl: "distance (fm)", yl: "energy (GeV)", xt: [0, 0.2, 0.4], yt: [-1, 0] }); [1, 2, 3, 4].forEach(function (i) { k.plot(ax, function (r) { return clip(-1.5, 0.7)(v.a * me.T[i] * 0.197327 / r); }, [0.01, 0.4], i === v.n ? A : DIM, i === v.n ? 3 : 1.3, 400); }); },
       read: function (v) { return this.N[v.n] + ": T₁·T₂ = " + this.F[v.n] + (this.T[v.n] < 0 ? " · attracts" : " · repels"); } },
+    /* 79 */
+    regge: { s: [["s", "string tension σ", 0.1, 0.3, 0.005, 0.13, 3, "GeV²"]],
+      P: [["ρ", 0.775, 1], ["a₂", 1.318, 2], ["ρ₃", 1.689, 3], ["a₄", 1.967, 4]],
+      draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 5], [0, 5], { xl: "mass² (GeV²)", yl: "spin", xt: [0, 1, 2, 3, 4], yt: [1, 2, 3, 4] }), a = 1 / (2 * PI * v.s); k.plot(ax, function (x) { var y = 1 + a * (x - 0.6006); return y > 5 || y < 0 ? NaN : y; }, [0, 5], A, 2.5, 300); this.P.forEach(function (p) { k.circle(ax.X(p[1] * p[1]), ax.Y(p[2]), 6, RED); k.text(p[0], ax.X(p[1] * p[1]) + 12, ax.Y(p[2]) + 14, { size: 14, align: "left" }); }); },
+      read: function (v) { return "each unit of spin adds " + f(2 * PI * v.s) + " GeV² · " + f(v.s / 0.197327) + " GeV per fm"; } },
+    /* 80 */
+    partons: { s: [["E", "electron leaves with", 1, 9, 0.1, 5, 1, "GeV"], ["t", "at an angle of", 4, 60, 1, 14, 0, "°"]],
+      x: function (v) { var s = Math.sin(v.t * PI / 360), Q = 40 * v.E * s * s, n = 10 - v.E; return [Q, Q / (2 * 0.93827 * n)]; },
+      draw: function (k, v) { var X = this.x(v), x = X[1], cx = k.W * 0.5, cy = k.H * 0.4, R = Math.min(k.W, k.H) * 0.15, t = v.t * PI / 180, L = Math.min(k.W * 0.42, k.H * 0.36) * (0.45 + 0.55 * v.E / 9), c = k.ctx; c.strokeStyle = DIM; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R, 0, 2 * PI); c.stroke(); k.circle(cx, cy, 6, RED); k.line(18, cy, cx - 8, cy, A, 2.5); k.line(cx + 8 * Math.cos(t), cy - 8 * Math.sin(t), cx + L * Math.cos(t), cy - L * Math.sin(t), A, 2.5); k.circle(cx + L * Math.cos(t), cy - L * Math.sin(t), 5, A); k.text("10 GeV", 20, cy - 10, { size: 13, align: "left" }); k.text("proton", cx, cy + R + 18, { size: 13 }); var w = k.W - 40, y = k.H * 0.8; k.rr(20, y, w, 16, 5, "rgba(255,255,255,.1)"); if (x <= 1) k.rr(20, y, Math.max(6, w * x), 16, 5, RED); k.text("share of the proton's momentum", 20, y - 10, { size: 13, align: "left" }); },
+      read: function (v) { var X = this.x(v); return "Q² = " + f(X[0]) + " GeV² · " + (X[1] <= 1 ? "x = " + f(X[1]) : "not possible: x would be above 1"); } },
+    /* 81 */
+    zcoup: { s: [["s", "sin²θ", 0, 0.5, 0.001, 0.231, 3]],
+      P: [["ν left", 0.5, 0], ["e left", -0.5, -1], ["e right", 0, -1], ["u left", 0.5, 2 / 3], ["u right", 0, 2 / 3], ["d left", -0.5, -1 / 3], ["d right", 0, -1 / 3]],
+      draw: function (k, v) { var x0 = k.W * 0.6, S = k.W * 0.34 / 0.5, h = (k.H - 24) / 7; k.line(x0, 8, x0, k.H - 12, DIM, 1); this.P.forEach(function (p, i) { var c = p[1] - p[2] * v.s, y = 12 + i * h; k.text(p[0], 12, y + h * 0.55, { size: 14, align: "left" }); k.rr(c < 0 ? x0 + c * S : x0, y + h * 0.18, Math.max(1, Math.abs(c) * S), h * 0.52, 2, c < 0 ? RED : A); }); },
+      read: function (v) { var a = -0.5 + v.s, b = v.s; return "electron: left " + f(a, 3) + ", right " + f(b, 3) + " · neutrino 0.500"; } },
+    /* 82 */
+    anomsum: { s: [["n", "number of colours", 1, 6, 1, 3, 0], ["a", "Y of the quark pair", 0, 0.6, 0.005, 0.3, 3]],
+      draw: function (k, v) { var ax = axes(k, 34, 22, k.W - 48, k.H - 62, [0, 0.6], [-0.6, 1.5], { zeroY: true, xl: "Y of the quark pair", yl: "left over", xt: [0, 0.2, 0.4, 0.6], yt: [0, 1] }), y = v.n * v.a - 0.5; k.plot(ax, function (x) { var q = v.n * x - 0.5; return q > 1.5 ? NaN : q; }, [0, 0.6], A, 2.5, 300); var z = 0.5 / v.n; if (z <= 0.6) k.circle(ax.X(z), ax.Y(0), 5, INK); if (y <= 1.5) k.circle(ax.X(v.a), ax.Y(y), 7, RED); },
+      read: function (v) { var y = v.n * v.a - 0.5; return "charges u " + f(v.a + 0.5, 3) + ", d " + f(v.a - 0.5, 3) + " · left over " + f(y, 3) + (Math.abs(y) < 0.0075 ? " · balanced" : " · not allowed"); } },
+    /* 83 */
+    cabibbo: { s: [["t", "tilt θ", 0, 45, 0.5, 13, 1, "°"]],
+      draw: function (k, v) { var L = Math.min(k.W * 0.62, k.H * 0.72), x = (k.W - L) / 2, y = k.H * 0.86, t = v.t * PI / 180, C = Math.cos(t), S = Math.sin(t); k.line(x, y, x + L, y, DIM, 2); k.line(x, y, x, y - L, DIM, 2); k.text("d", x + L + 14, y + 5, { size: 16 }); k.text("s", x, y - L - 8, { size: 16 }); k.line(x, y, x + L * C, y - L * S, A, 3); k.line(x, y, x - L * S * 0.999, y - L * C, "rgba(255,255,255,.35)", 2); k.text("d′", x + L * C + 14, y - L * S - 4, { size: 16, color: A }); k.line(x + L * C, y - L * S, x + L * C, y, RED, 1.5, [4, 4]); k.line(x + L * C, y - L * S, x, y - L * S, RED, 1.5, [4, 4]); },
+      read: function (v) { var S = Math.sin(v.t * PI / 180), q = S * S; return "from d " + f(100 * (1 - q), 1) + "% · from s " + f(100 * q, 1) + "%"; } },
+    /* 84 */
+    twopath: { s: [["d", "strong phase δ", 0, 180, 1, 60, 0, "°"], ["p", "weak phase φ", 0, 180, 1, 60, 0, "°"], ["r", "second path r", 0, 1, 0.05, 0.5, 2]],
+      R: function (v) { var d = v.d * PI / 180, p = v.p * PI / 180; return [d + p, d - p].map(function (a) { return [1 + v.r * Math.cos(a), v.r * Math.sin(a)]; }); },
+      draw: function (k, v) { var S = Math.min(k.W / 2.7, k.H / 2.5), x = (k.W - S * 2) / 2 + S * 0.0, y = k.H * 0.42, Z = this.R(v), C = [A, RED]; k.line(x, y, x + S, y, INK, 2.5); Z.forEach(function (z, i) { k.line(x + S, y, x + z[0] * S, y - z[1] * S, C[i], 1.5, [4, 4]); k.line(x, y, x + z[0] * S, y - z[1] * S, C[i], 2.5); k.circle(x + z[0] * S, y - z[1] * S, 5, C[i]); var w = k.W - 40, q = z[0] * z[0] + z[1] * z[1]; k.rr(20, k.H - 38 + i * 18, Math.max(2, w * q / 4), 12, 3, C[i]); }); },
+      read: function (v) { var q = this.R(v).map(function (z) { return z[0] * z[0] + z[1] * z[1]; }), a = q[1] - q[0], s = q[0] + q[1]; return "rates " + f(q[0]) + " and " + f(q[1]) + " · asymmetry " + f(s ? 100 * a / s : 0, 1) + "%"; } },
     /* 38 */
     veff: { s: [["l", "angular momentum ℓ", 0, 3, 1, 1, 0]],
       draw: function (k, v) { var ax = axes(k, 46, 22, k.W - 62, k.H - 60, [0.05, 20], [-15, 8], { xl: "r / a₀", yl: "energy (eV)", xt: [0, 5, 10, 15, 20], yt: [-10, 0], zeroY: true }), cl = clip(-15, 8); k.plot(ax, function (r) { return cl(-27.211 / r); }, [0.05, 20], RED, 1.5, 600); if (v.l) k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r); }, [0.05, 20], DIM, 1.5, 600); k.plot(ax, function (r) { return cl(13.606 * v.l * (v.l + 1) / r / r - 27.211 / r); }, [0.05, 20], A, 2.5, 600); },

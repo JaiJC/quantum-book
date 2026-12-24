@@ -1,0 +1,166 @@
+# Strong when far, weak when near
+
+Pull two magnets apart and the pull fades. Pull two quarks apart and it does not fade at all. Yet when quarks are very close they hardly notice each other. In this workshop you find out why the strong force runs the "wrong" way, how a pure number turns into a mass, and why spinning quark strings lie on a straight line.
+
+You need the running coupling of Chapter 70 and the colour numbers of Chapter 73.
+
+## Derivation 1: where the number 11 comes from
+
+### Treat empty space as a material
+
+A material can weaken a charge by screening it. For a relativistic vacuum the product of its electric and magnetic constants is 1. So a vacuum that screens charge is a vacuum that pushes magnetic fields out, and one that anti-screens charge pulls magnetic fields in.
+
+### Two effects of a charged particle
+
+Every kind of virtual particle does two things in a magnetic field:
+
+- Its *motion* in circles opposes the field. This counts as $-\tfrac13$.
+- Its *spin* lines up with the field. This counts as $(2s)^2$ for spin $s$ along its motion.
+
+For fermions the total gets a minus sign, because the zero-point energy of a fermion field is negative (Chapter 62). The size of these two numbers takes a longer calculation, and here they are quoted.
+
+### Add up
+
+- Gluons, $s = 1$, colour factor 3: $\;3\times\left(4-\tfrac13\right) = 11$.
+- One flavour of quark, $s = \tfrac12$, colour factor 1: $\;-\left(1-\tfrac13\right) = -\tfrac23$.
+
+$$b_0 = 11-\tfrac23n_f$$
+
+> Gluons are little spinning magnets that carry colour. They line up and *strengthen* the field. Photons carry no charge, so they cannot do this for electricity.
+
+## Derivation 2: solve the running
+
+### Turn the equation over
+
+$$\mu\frac{d\alpha_s}{d\mu} = -\frac{b_0}{2\pi}\alpha_s^2 \;\Rightarrow\; \frac{d(1/\alpha_s)}{d\ln\mu} = \frac{b_0}{2\pi}$$
+
+The right side is constant. So $1/\alpha_s$ is a straight line in $\ln\mu$.
+
+### Integrate
+
+$$\frac1{\alpha_s(Q)} = \frac1{\alpha_s(M)}+\frac{b_0}{2\pi}\ln\frac QM$$
+
+## Derivation 3: a mass from a pure number
+
+### Follow the line downwards
+
+At some energy $\Lambda$ the line reaches zero, and the formula says that $\alpha_s$ is infinite there. Then
+
+$$\alpha_s(Q) = \frac{2\pi}{b_0\ln(Q/\Lambda)}$$
+
+### Solve for Λ
+
+$$\Lambda = Q\,e^{-2\pi/(b_0\alpha_s(Q))}$$
+
+Whatever $Q$ you start from, you get the same $\Lambda$. The theory had no scale at the start, and now it has one.
+
+> A mortgage that starts tiny and grows by a fixed rule reaches a million at some date. The rule contains no date, but the date is fixed all the same.
+
+? Does the coupling really become infinite at Λ? || No. The formula was derived for small $\alpha_s$ and cannot be trusted there. It tells you where the strong force becomes strong, and there computers must take over.
+
+## Derivation 4: quarks on a spinning string
+
+### Spin a string
+
+A tube with constant energy $\sigma$ per length joins two light quarks. Let it spin with its ends at the speed of light, and let its half-length be $R$. At a distance $r$ from the centre the speed is $r/R$.
+
+### Add up the energy
+
+$$M = 2\int_0^R\frac{\sigma\,dr}{\sqrt{1-r^2/R^2}} = \pi\sigma R$$
+
+### Add up the turning
+
+$$J = 2\int_0^R\frac{\sigma\,r\,(r/R)\,dr}{\sqrt{1-r^2/R^2}} = \tfrac12\pi\sigma R^2$$
+
+### Remove the length
+
+$$J = \frac{M^2}{2\pi\sigma}$$
+
+Spin grows with the *square* of the mass.
+
+@viz regge The dots are four measured mesons, each a family member of the ρ with more spin. Change the string's tension until the line runs through them.
+
+> For an ordinary spinning rod the energy also grows with the spin, but not in this way. The straight line was found in data in the early 1960s, before anybody spoke of quarks. It is a picture of the string.
+
+## Problems
+
+@problem warm Five flavours
+What is $b_0$ with five flavours of quark?
+@answer $b_0 =$ | 7.667 | 0.01 |
+@verify 11-10/3
+@hint
+$11-\tfrac{10}3$.
+@solution
+$\tfrac{23}3 = 7.667$.
+@plain
+Five flavours count at energies between the bottom and the top quark. Each quark makes the running a little slower.
+
+@problem warm How many flavours would be too many?
+At which $n_f$ would $b_0$ be zero?
+@answer $n_f =$ | 16.5 | 0.05 |
+@verify 11*3/2
+@hint
+$\tfrac23n_f = 11$.
+@solution
+$n_f = 16.5$. So up to 16 flavours the force gets weaker at short distances.
+@plain
+Nature has six. If there were 17 or more, the quarks inside a proton would not look free.
+
+@problem core The strong force at 1 TeV
+Start from $\alpha_s = 0.118$ at 91.19 GeV with $b_0 = \tfrac{23}3$. What is $\alpha_s$ at 1,000 GeV?
+@answer $\alpha_s =$ | 0.0877 | 0.0005 |
+@verify 1/(1/0.118+23/3/(2*PI)*log(1000/91.19))
+@hint
+$\ln(1000/91.19) = 2.395$.
+@solution
+$$\begin{aligned}\dfrac1{0.118}+1.2202\times2.395&=8.475+2.922\\&=11.397\end{aligned}$$
+
+So $\alpha_s = 0.0877$.
+@plain
+At the LHC the strong force can be watched as it grows weaker, jet by jet.
+
+@problem core The force in tonnes
+The string has $\sigma = 0.18\ \text{GeV}^2$. How many tonnes must you hang on a rope to pull equally hard? (1 tonne weighs 9,807 N.)
+@answer force | 14.9 | 0.15 | tonnes
+@verify 0.18/0.1973269804*1.602176634e-10/1e-15/9806.65
+@hint
+Divide by $\hbar c = 0.1973$ GeV fm to get GeV per fm. And 1 GeV is $1.602\times10^{-10}$ J.
+@solution
+$0.18/0.1973 = 0.912$ GeV/fm. That is $\dfrac{1.461\times10^{-10}\ \text{J}}{10^{-15}\ \text{m}} = 1.46\times10^5$ N, or 14.9 tonnes.
+@plain
+The weight of a full lorry, pulling on something far smaller than an atom.
+
+@problem core Find Λ
+Use $\alpha_s = 0.118$ at 91.19 GeV and $b_0 = \tfrac{23}3$. What is $\Lambda$, in MeV?
+@answer $\Lambda =$ | 87.8 | 1.5 | MeV
+@verify 91190*Math.exp(-2*PI/(23/3*0.118))
+@hint
+The exponent is $-6.945$.
+@solution
+$$\begin{aligned}91{,}190\times e^{-6.945}&=91{,}190\times9.63\times10^{-4}\\&=87.8\ \text{MeV}\end{aligned}$$
+@plain
+With more loops the usual definition gives about 210 MeV. A small change in the formula moves $\Lambda$ a lot, because it stands in an exponent. The message stays: a few hundred MeV, the scale of the proton.
+
+@problem core Where the string takes over
+Between heavy quarks the force is $\dfrac{4\alpha_s}{3r^2}+\sigma$. At what distance are the two parts equal, in fm, for $\alpha_s = 0.30$ and $\sigma = 0.18\ \text{GeV}^2$?
+@answer distance | 0.294 | 0.003 | fm
+@verify sqrt(0.4/0.18)*0.1973269804
+@hint
+$r = \sqrt{4\alpha_s/(3\sigma)}$ in $\text{GeV}^{-1}$. Multiply by 0.1973.
+@solution
+$\sqrt{0.40/0.18} = 1.491\ \text{GeV}^{-1}$, which is 0.294 fm.
+@plain
+Heavy quark pairs have about this size. So they feel both parts, and their spectrum lies between that of hydrogen and that of a string.
+
+@problem stretch Predict a meson
+The ρ has spin 1 and a mass of 0.775 GeV. By the string rule, $M^2$ rises by $2\pi\sigma$ for each unit of spin. With $\sigma = 0.18\ \text{GeV}^2$, what is the mass of its relative with spin 4, in GeV?
+@answer mass | 2.00 | 0.01 | GeV
+@verify sqrt(0.775**2+6*PI*0.18)
+@hint
+Three more units of spin.
+@solution
+$M^2 = 0.601+3\times1.131 = 3.994$, so $M = 2.00$ GeV.
+@plain
+The real one, the $a_4$, has about 1.97 GeV. A lorry-strong string, spun four times as hard, gives the mass to within two percent.
+
+@sources D. J. Gross and F. Wilczek, Phys. Rev. Lett. 30, 1343 (1973). H. D. Politzer, Phys. Rev. Lett. 30, 1346 (1973). The spin picture of the number 11: N. K. Nielsen, Am. J. Phys. 49, 1171 (1981). Meson masses: Particle Data Group.
