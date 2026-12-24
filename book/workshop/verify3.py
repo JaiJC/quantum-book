@@ -150,4 +150,31 @@ from scipy.optimize import brentq
 ks = brentq(lambda q_: .5*math.log(math.cosh(4*q_))-q_, .1, 1); ok("71 tipping point and exponent", near(ks, .30469, 1e-4) and near(math.log(2)/math.log(2*math.tanh(4*ks)), 1.338, 1e-3))
 # 72
 zz = symbols("zz", positive=True); ok("72 Schwinger integral", sp.integrate(simplify((1-zz)*2*zz*(1-zz)/(1-zz)**2), (zz,0,1)) == 1)
+# 73
+GM = [np.zeros((3,3), complex) for _ in range(8)]
+for a_, (i_, j_) in zip((0,3,5), ((0,1),(0,2),(1,2))): GM[a_][i_,j_] = GM[a_][j_,i_] = .5; GM[a_+1][i_,j_] = -.5j; GM[a_+1][j_,i_] = .5j
+Tg = [GM[0],GM[1],np.diag([.5,-.5,0]).astype(complex),GM[3],GM[4],GM[5],GM[6],np.diag([1,1,-2])/math.sqrt(12)+0j]
+cm = lambda A_, B_: A_@B_-B_@A_; fs_ = np.array([[[(-2j*np.trace(cm(Tg[i],Tg[j])@Tg[l_])).real for l_ in range(8)] for j in range(8)] for i in range(8)])
+ok("73 algebra closes", all(np.allclose(cm(Tg[i],Tg[j]), 1j*sum(fs_[i,j,l_]*Tg[l_] for l_ in range(8))) for i in range(8) for j in range(8)))
+ok("73 Casimirs 4/3 and 3", np.allclose(sum(q_@q_ for q_ in Tg), 4/3*np.eye(3)) and np.allclose(np.einsum('acd,bcd->ab', fs_, fs_), 3*np.eye(8)))
+ex = lambda H_: (lambda e_: e_[1]@np.diag(np.exp(1j*e_[0]))@e_[1].conj().T)(np.linalg.eigh(H_)); Ua, Va = ex(.01*Tg[0]), ex(.01*Tg[4]); ok("73 four small moves", np.abs(Ua.conj().T@Va.conj().T@Ua@Va - (np.eye(3)-1e-4*cm(Tg[0],Tg[4]))).max() < 2e-6)
+def pairs_(A_, B_): e_ = np.linalg.eigvalsh(sum(np.kron(p_, q_) for p_, q_ in zip(A_, B_))); return sorted((round(v_, 4), int((abs(e_-v_) < 1e-6).sum())) for v_ in set(np.round(e_, 7)))
+bar = [-q_.conj() for q_ in Tg]; ok("73/78 quark-antiquark", pairs_(Tg, bar) == [(-1.3333,1),(.1667,8)]); ok("73/78 two quarks", pairs_(Tg, Tg) == [(-.6667,3),(.3333,6)])
+adj = [-1j*fs_[i] for i in range(8)]; T3s = [np.kron(np.kron(q_,np.eye(3)),np.eye(3))+np.kron(np.kron(np.eye(3),q_),np.eye(3))+np.kron(np.eye(9),q_) for q_ in Tg]; e_ = np.round(np.linalg.eigvalsh(sum(q_@q_ for q_ in T3s)), 6); ok("73 27 = 10+8+8+1", [int((e_ == q_).sum()) for q_ in (6,3,0)] == [10,16,1])
+# 74, 75
+lk = rng.normal(size=4); al_ = rng.normal(size=4); ok("74 loop is unchanged", near((lk+np.roll(al_,-1)-al_).sum(), lk.sum()))
+Ax = lambda x_, y_: ex(.3*math.sin(x_+2*y_)*Tg[0]*2+.2*x_*Tg[4]+.1*y_*Tg[7]); A0x, A0y = .4*Tg[1]+.3*Tg[5], .2*Tg[3]-.5*Tg[2]; h1 = 1e-4; gg = 1.7
+D_ = lambda fn_, i_: (fn_(.3+(i_==0)*h1, .5+(i_==1)*h1)-fn_(.3-(i_==0)*h1, .5-(i_==1)*h1))/(2*h1)
+Ap = lambda i_: (lambda x_, y_: Ax(x_,y_)@[A0x,A0y][i_]@Ax(x_,y_).conj().T - 1j/gg*((Ax(x_+(i_==0)*h1,y_+(i_==1)*h1)-Ax(x_-(i_==0)*h1,y_-(i_==1)*h1))/(2*h1))@Ax(x_,y_).conj().T)
+Fp = D_(Ap(1),0)-D_(Ap(0),1)-1j*gg*cm(Ap(0)(.3,.5),Ap(1)(.3,.5)); F0 = -1j*gg*cm(A0x,A0y); ok("75 field strength only gets turned", np.abs(Fp-Ax(.3,.5)@F0@Ax(.3,.5).conj().T).max() < 1e-5)
+ok("75 roots have length 1", all(near(np.linalg.norm([(cm(Tg[l_],E_)[i_,j_]/E_[i_,j_]).real for l_ in (2,7)]), 1) for i_, j_ in ((0,1),(0,2),(1,2)) for E_ in [np.eye(3)[:,[i_]]@np.eye(3)[[j_],:]]))
+# 76
+sg, pp1, mu, lm, hh_ = symbols("sg pp1 mu lm hh_", positive=True); V_ = -mu**2*(sg**2+pp1**2)/2+lm*(sg**2+pp1**2)**2/4; at = {sg: mu/sqrt(lm), pp1: 0}
+ok("76 masses in the hat", simplify(diff(V_,sg,2).subs(at)-2*mu**2) == 0 and simplify(diff(V_,pp1,2).subs(at)) == 0 and simplify(V_.subs(at)+mu**4/(4*lm)) == 0)
+ok("76 tilt", simplify((diff(V_,pp1,2)-(diff(V_,sg))/sg).subs(pp1,0)) == 0 and near(1.04668**3-1.04668, .1, 1e-3))
+# 77
+gw, gb, vv, W1, W2, W3, B0 = symbols("gw gb vv W1 W2 W3 B0", real=True); act = (gw*(W1*s1+W2*s2+W3*s3)+gb*B0*one)/2*Matrix([0, vv/sqrt(2)])
+ok("77 W, Z and photon", simplify(expand((act.H*act)[0] - vv**2/8*(gw**2*(W1**2+W2**2)+(gw*W3-gb*B0)**2))) == 0)
+# 78
+eps3 = np.array([[[ (i-j)*(j-l_)*(l_-i)/2 for l_ in range(3)] for j in range(3)] for i in range(3)]); Us = ex(sum(q_*T_ for q_, T_ in zip(rng.normal(size=8), Tg))); ok("78 colour singlet", np.allclose(np.einsum('abc,ia,jb,kc->ijk', eps3, Us, Us, Us), eps3) and near((eps3**2).sum(), 6))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

@@ -1,0 +1,166 @@
+# The grammar of symmetry
+
+Turn a cup by 90° forwards and then 90° to the left. Now do it in the other order. The cup ends up differently. That small fact, that the order matters, is the whole of Lie theory. From it you will get eight gluons, the patterns of the hadrons and the numbers that rule the strong force.
+
+You need matrices, and the spin algebra $[S_x,S_y] = iS_z$ from Chapter 39.
+
+## Derivation 1: small steps decide everything
+
+### Take two small steps
+
+Write $U = e^{i\theta A}$ and $V = e^{i\phi B}$ with small angles. Do $V$, then $U$, then undo $V$, then undo $U$.
+
+### Multiply out
+
+First-order terms cancel. The terms $A^2$ and $B^2$ cancel too. What is left is
+
+$$U^{-1}V^{-1}UV\approx1-\theta\phi\,[A,B]$$
+
+### Use the word "group"
+
+The result of four moves of the group must be a move of the group. So it is $e^{i\,(\ldots)}$ with some mixture of the generators $T^c$. Therefore
+
+$$[T^a,T^b] = if^{abc}\,T^c$$
+
+> Parallel parking. Steering and driving are two moves. Combine them forwards and backwards in the right order and the car moves *sideways*, which neither can do alone. The commutator tells you what new move you get.
+
+## Derivation 2: how many generators?
+
+### Say what SU(N) means
+
+These are $N\times N$ matrices with $U^\dagger U = 1$ and determinant 1. For small steps $U = 1+i\theta T$, these conditions become
+
+$$T = T^\dagger, \qquad \text{Tr}\,T = 0$$
+
+### Count
+
+A Hermitian matrix has $N$ real numbers on the diagonal and $N(N-1)/2$ complex ones above it. That makes $N^2$ real numbers. The trace removes one:
+
+$$N^2-1$$
+
+SU(2) has 3 and SU(3) has 8.
+
+## Derivation 3: multiply by adding arrows
+
+### Draw the triplet
+
+Each quark is a point in a plane, given by its two charges. The three form a triangle.
+
+### Combine a quark with an antiquark
+
+Charges add. So put the upside-down triangle of the antiquarks on every corner of the quark triangle. You get nine states: six around a hexagon and three in the centre.
+
+### Split off the singlet
+
+The combination $u\bar u+d\bar d+s\bar s$ does not change when the quarks are mixed. It is a family of one. That leaves $9-1 = 8$:
+
+$$3\otimes\bar3 = 8\oplus1$$
+
+@viz weights Each dot is a place with some charge, and the number says how many states share it. Add more quarks and the patterns of the hadrons appear.
+
+> The particle zoo of the 1950s looked like a random crowd. Then somebody noticed that they were standing in hexagons.
+
+? How do you know the family of eight does not split further? || From any one state of the hexagon the raising and lowering steps lead to every other one, and to two independent states in the centre. A family that you can walk through completely cannot be split.
+
+## Derivation 4: one number for each family
+
+### Define it
+
+$C = \sum_aT^aT^a$ commutes with every generator, as $S^2$ does for spin. So it is one number for a whole family.
+
+### Find it for the quark
+
+Use the normal choice $\text{Tr}(T^aT^b) = \tfrac12\delta^{ab}$. Take the trace of $C = C_F\,1$ in two ways:
+
+$$\sum_{a=1}^{N^2-1}\tfrac12 = N\,C_F \;\Rightarrow\; C_F = \frac{N^2-1}{2N}$$
+
+For three colours $C_F = \tfrac43$. For the family of eight the same number is $C_A = N = 3$.
+
+### Use it for two particles
+
+As with spins, $(T_1+T_2)^2 = T_1^2+T_2^2+2\,T_1\cdot T_2$. So
+
+$$T_1\cdot T_2 = \tfrac12\left(C_\text{pair}-C_1-C_2\right)$$
+
+This tells you whether the strong force between two particles attracts or repels.
+
+## Problems
+
+@problem warm A bigger group
+How many generators does SU(4) have?
+@answer generators | 15 | 0.1 |
+@verify 16-1
+@hint
+$N^2-1$.
+@solution
+$16-1 = 15$.
+@plain
+If you treat the charm quark as a fourth partner, you get patterns in three dimensions with families of 15 and 20.
+
+@problem warm Four turns make one
+Turn by 0.10 rad about x, then 0.10 rad about y, then undo each in the same order. About how large is the turn about z that is left, in rad?
+@answer angle | 0.01 | 0.0005 | rad
+@verify 0.1*0.1
+@hint
+The product of the two angles.
+@solution
+$0.10\times0.10 = 0.010$ rad.
+@plain
+Halve the angles and the leftover is four times smaller. That is why nobody notices it in daily life, where small turns seem to commute.
+
+@problem core What binds a meson
+For a quark and antiquark in the singlet, $C_\text{pair} = 0$. What is $T_1\cdot T_2$?
+@answer $T_1\cdot T_2 =$ | -1.333 | 0.01 |
+@verify 0.5*(0-8/3)
+@hint
+$C_1 = C_2 = \tfrac43$.
+@solution
+$\tfrac12\left(0-\tfrac43-\tfrac43\right) = -\tfrac43$.
+@plain
+Negative means attraction. The singlet is the most strongly bound of all combinations, and it is the only one we ever see.
+
+@problem core Two quarks together
+Two quarks can combine into a family of three with $C_\text{pair} = \tfrac43$. What is $T_1\cdot T_2$ there?
+@answer $T_1\cdot T_2 =$ | -0.667 | 0.005 |
+@verify 0.5*(4/3-8/3)
+@hint
+Use the same formula.
+@solution
+$\tfrac12\left(\tfrac43-\tfrac83\right) = -\tfrac23$.
+@plain
+Two quarks attract each other half as strongly as a quark and an antiquark. That is why three quarks can hold together in a proton.
+
+@problem core The crowded centre
+Three quarks give $3\times3\times3 = 27$ states. How many of them have one u, one d and one s?
+@answer states | 6 | 0.05 |
+@verify 3*2*1
+@hint
+In how many orders can you place three different letters?
+@solution
+$3! = 6$. In families: 1 in the decuplet, 2 in each of the two octets, and 1 in the singlet, which makes $1+2+2+1 = 6$.
+@plain
+Among the real baryons of the octet these two centre states are the $\Lambda$ and the $\Sigma^0$.
+
+@problem core The number for SU(2)
+What is $C_F$ for $N = 2$?
+@answer $C_F =$ | 0.75 | 0.005 |
+@verify 3/4
+@hint
+$\dfrac{N^2-1}{2N}$.
+@solution
+$\tfrac34$, which is $s(s+1)$ for $s = \tfrac12$.
+@plain
+The strange new number is an old friend. For spin you have used it since Chapter 39.
+
+@problem stretch The family of ten
+A family of SU(3) is labelled by two whole numbers $(p,q)$, and $C = \tfrac13\left(p^2+q^2+pq\right)+p+q$. The quark is (1,0). What is $C$ for the decuplet, (3,0)?
+@answer $C =$ | 6 | 0.05 |
+@verify 9/3+3
+@hint
+First check the quark: $\tfrac13+1 = \tfrac43$.
+@solution
+$\tfrac13\times9+3 = 6$.
+@plain
+The number grows with the size of the family, as $s(s+1)$ grows with spin.
+
+@sources M. Gell-Mann, Caltech report CTSL-20 (1961). Y. Ne'eman, Nucl. Phys. 26, 222 (1961). H. Georgi, Lie Algebras in Particle Physics.
