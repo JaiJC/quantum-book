@@ -1,6 +1,6 @@
 # Passing the light along
 
-A leaf catches a photon with one pigment and uses it at another, many pigments away. Hardly anything is lost on the way. In this workshop you find out how two pigments share an excitation, why the hop between them falls with the sixth power of the distance, and why it works so well.
+A leaf catches a photon with one pigment and uses it at another, many pigments away. Little is lost on the way. In this workshop you find out how two pigments share an excitation, why the hop between them falls with the sixth power of the distance, and why it works so well.
 
 You need 2 × 2 matrices and the golden rule (Chapter 45).
 
@@ -51,7 +51,7 @@ Let $R_0$ be the distance at which hopping is as fast as fading ($1/\tau$). Then
 
 $$E = \frac k{k+1/\tau} = \frac1{1+(R/R_0)^6}$$
 
-## Derivation 3: why nearly all arrive
+## Derivation 3: why most arrive
 
 ### Let two exits compete
 
@@ -61,7 +61,7 @@ $$\eta = \frac1{1+\tau_\text{catch}/\tau_\text{loss}}$$
 
 ### Put in the clocks
 
-An undisturbed excitation in an antenna lives for a few nanoseconds. It is caught after some ten to a few hundred picoseconds. So $\eta$ is well above 90%. Nothing else is needed: only hops that are much faster than fading.
+An undisturbed excitation in an antenna lives for a few nanoseconds. It is caught after some ten to a few hundred picoseconds. So $\eta$ is high. It is about 80% for the photosystem that splits water, and up to 97% for the other one. Nothing else is needed: only hops that are much faster than fading.
 
 ? Is the leaf then a perfect machine? || Only in this first step, and only in weak light. Of all the energy that falls on a field, plants store one or a few per cent. Most is lost later, or was never the right colour.
 
@@ -90,7 +90,7 @@ $\dfrac1{1+1/64} = 0.985$.
 Between half and double the distance it falls from 98.5% to 1.5%. A better ruler for such small things is hard to find.
 
 @problem core How strong is the link?
-Two chlorophylls have $\mu^2 = 40$ debye² and lie side by side at 1.0 nm. One debye² per nm³ is 5.034 cm⁻¹. What is $J$ in cm⁻¹?
+Two pigments have $\mu^2 = 40$ debye² and lie side by side at 1.0 nm. One debye² per nm³ is 5.034 cm⁻¹. What is $J$ in cm⁻¹?
 @answer $J =$ | 201 | 1 | cm⁻¹
 @verify 40*5.034
 @hint
@@ -144,4 +144,4 @@ $1+\sin45° = 1.707$.
 @plain
 The other state keeps 0.293. The sum is always 2: light cannot be won, only gathered in fewer lines. In a ring of 18 pigments nearly all of it goes into two of the many states.
 
-@sources T. Förster, Ann. Phys. 437, 55 (1948). H. van Amerongen, L. Valkunas and R. van Grondelle, Photosynthetic Excitons (World Scientific, 2000). R. E. Blankenship, Molecular Mechanisms of Photosynthesis, 2nd ed. (Wiley, 2014).
+@sources T. Förster, Ann. Phys. 437, 55 (1948). H. van Amerongen, L. Valkunas and R. van Grondelle, Photosynthetic Excitons (World Scientific, 2000). R. E. Blankenship, Molecular Mechanisms of Photosynthesis, 2nd ed. (Wiley, 2014). O. Björkman and B. Demmig, Planta 170, 489 (1987), and C. Le Quiniou et al., Biochim. Biophys. Acta 1847, 458 (2015), for the 80% and 97%.

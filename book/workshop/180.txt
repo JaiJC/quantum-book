@@ -126,7 +126,7 @@ The bar is at $0.693$.
 @solution
 $0.693/0.50 = 1.39$.
 @plain
-Whoever gets a hit with a small study has *had to* overrate the effect. So repeats almost always find less than the first report. That is a law, not bad luck.
+Whoever gets a hit with a small study has *had to* overrate the effect. So repeats tend to find less than such a first report. That is arithmetic, not bad luck.
 
 @problem stretch A very bold idea
 An idea starts with the odds 1 to 1000. Each good, independent test multiplies them by 16. How many tests are needed until the odds are at least 10 to 1?

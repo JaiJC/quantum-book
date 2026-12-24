@@ -40,7 +40,7 @@ $$E_G = \frac65\,\frac{Gm^2}r$$
 
 ### Read it
 
-With $m\propto r^3$, the time falls like $\dfrac1{r^5}$. For an atom it is longer than the age of the universe. For a grain of dust it is a tiny moment.
+With $m\propto r^3$, the time falls like $\dfrac1{r^5}$. For a hydrogen atom it is longer than the age of the universe. For a grain of dust it is a tiny moment.
 
 @viz grav174 The collapse time of a droplet of water in two places, if Penrose were right. The dashed line is at 25 ms, the time that Orch-OR needs.
 

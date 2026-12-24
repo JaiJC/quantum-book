@@ -123,7 +123,7 @@ $\Lambda-\varepsilon+\hbar\omega$ is $0.030$ before and $-0.066$ after.
 @solution
 $e^{(0.004356-0.0009)/0.003084} = e^{1.121} = 3.07$.
 @plain
-A clear prediction: a receptor should respond three times less. The tests with single receptors would have seen that. They did not.
+A clear prediction: a receptor should respond three times less. The tests with single receptors looked for a difference and found none.
 
 @problem stretch Guessing with three bottles
 Three bottles, two alike, one different. By chance one finds the odd one in one of three cases. How likely are 8 or more hits in 12 tries by chance, in percent?

@@ -32,7 +32,7 @@ $$\dot c = -(\gamma+i\Delta)\,c+iV(p_1-p_2)$$
 
 ### Let the coherence settle
 
-If the noise is strong, $c$ follows quickly. Set $\dot c = 0$:
+If the noise or the energy difference is large compared with $V$, $c$ follows quickly. Set $\dot c = 0$:
 
 $$c = \frac{iV}{\gamma+i\Delta}\,(p_1-p_2)$$
 

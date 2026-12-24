@@ -50,7 +50,7 @@ If each link that sits right *stays* there with a good chance, one needs no sear
 
 ### See the consequence
 
-The hill slopes towards the goal. So nature does not solve a hard puzzle, and a machine that is good at puzzles is not needed. AlphaFold learned the *results* from some hundred thousand known structures.
+The hill slopes towards the goal. So nature does not search blindly, and a faster search is not what is missing. AlphaFold learned the *results* from some hundred thousand known structures.
 
 ? So what is left for the quantum computer? || Small, stubborn places: metal atoms in enzymes, light in molecules, bonds that break. A few dozen electrons that all depend on one another. That is a narrow field, but an important one.
 

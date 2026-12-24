@@ -1,6 +1,6 @@
 # A molecule told by its density
 
-A wavefunction for benzene needs 126 coordinates. The density of its electrons needs three. Can the small thing know everything that the big one knows? Yes, and the proof fits on half a page. In this workshop you do the proof, build a first formula for the energy, and find the flaw that all cheap formulas share.
+A wavefunction for benzene needs 126 coordinates. The density of its electrons needs three. Can the small thing know everything that the big one knows? Yes, and the proof fits on half a page. In this workshop you do the proof, build a first formula for the energy, and find the flaw that nearly all cheap formulas share.
 
 You need the variational principle (Chapter 46) and the counting of standing waves (Chapter 22).
 

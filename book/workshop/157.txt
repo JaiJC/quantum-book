@@ -28,7 +28,7 @@ $$\frac{[\text{ES}]}{[\text E]_0} = \frac{[\text S]}{K_m+[\text S]}$$
 
 The speed is $k_\text{cat}$ times the number of busy ones. At $[\text S] = K_m$ exactly half are busy.
 
-@viz mm157 Amber: the speed for a given amount of S. Add a molecule that blocks the enzyme (faint: without it) and see that enough S wins again.
+@viz mm157 Amber: the speed for a given amount of S. Add a molecule that takes the place of S in the enzyme (faint: without it) and see that enough S wins again.
 
 > A bakery with ten counters. Two customers are served at once. Of two hundred, most wait, and the bakers cannot go faster.
 

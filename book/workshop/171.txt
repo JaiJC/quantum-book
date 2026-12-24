@@ -113,7 +113,7 @@ $10^{-5}\times10^{-2}\times10^{-3} = 10^{-10}$.
 @solution
 $6.4\times10^9\times10^{-10} = 0.64$.
 @plain
-One slip in ten billion letters. A typist as good as this could copy the Bible some three thousand times and make a single mistake.
+One slip in ten billion letters. Estimates from human blood and brain give about one new error per division. Other methods give more. A typist as good as this could copy the Bible some three thousand times and make a single mistake.
 
 @problem core How fast is balance?
 $k_- = 8.55\times10^7$ per second, and $k_+$ is far smaller. After which time has the share of wrong letters reached 90% of its final value, in ns?
@@ -137,4 +137,4 @@ The product of all is $9.8\times10^{-3}$.
 @plain
 One in a hundred copies, against 0.64 from all causes. With these guessed numbers tunnelling and tautomers would be a side issue. With others it could be more. That is what "not known" means here.
 
-@sources P.-O. Löwdin, Rev. Mod. Phys. 35, 724 (1963). I. J. Kimsey et al., Nature 519, 315 (2015). L. Slocombe, M. Sacchi and J. Al-Khalili, Commun. Phys. 5, 109 (2022). T. A. Kunkel, J. Biol. Chem. 279, 16895 (2004), for proofreading and repair.
+@sources P.-O. Löwdin, Rev. Mod. Phys. 35, 724 (1963). I. J. Kimsey et al., Nature 519, 315 (2015). L. Slocombe, M. Sacchi and J. Al-Khalili, Commun. Phys. 5, 109 (2022). T. A. Kunkel, J. Biol. Chem. 279, 16895 (2004), for proofreading and repair. B. Werner et al., Nat. Commun. 11, 1035 (2020), for errors per division.
