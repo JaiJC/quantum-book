@@ -1,0 +1,166 @@
+# Why there is something left
+
+Matter and antimatter annihilate. If both had been made in exactly equal amounts, there would be only light today. So somewhere the laws must prefer one of them. You will see how a kaon turns into its own antiparticle, and why it takes *two* paths before nature can tell matter from antimatter.
+
+You need two-level systems (Chapter 40) and the CKM phase (Chapter 83).
+
+## Derivation 1: a particle that becomes its opposite
+
+### Find the states with a definite life
+
+The weak force links $K^0$ and $\bar K^0$. If CP is nearly exact, the states with a definite mass and lifetime are
+
+$$K_{S,L}\approx\frac{K^0\pm\bar K^0}{\sqrt2}$$
+
+(The sign that goes with each depends on a convention.)
+
+### Let each evolve
+
+Each gets its own phase and its own decay:
+
+$$K_S\to K_S\,e^{-im_St-\Gamma_St/2}, \qquad K_L\to K_L\,e^{-im_Lt-\Gamma_Lt/2}$$
+
+### Start with a pure $K^0$
+
+It is the sum of both. The amplitude to find $\bar K^0$ is half the difference of the two factors. Square it:
+
+$$\begin{aligned}P(\bar K^0) = \tfrac14\big[&e^{-\Gamma_St}+e^{-\Gamma_Lt}\\&-2e^{-(\Gamma_S+\Gamma_L)t/2}\cos\Delta m\,t\big]\end{aligned}$$
+
+> Two tuning forks with nearly the same pitch. First they sound together, then against each other. Here one of them also dies away fast.
+
+## Derivation 2: why two pions are forbidden
+
+### Find the CP of two pions
+
+For two pions without angular momentum, $\pi^+\pi^-$ or $\pi^0\pi^0$, CP gives $+1$. Swapping the charges and mirroring the space cancel.
+
+### Compare the kaons
+
+One mixture of $K^0$ and $\bar K^0$ has CP $= +1$ and may turn into two pions. There is much room for this, so it lives briefly: it is the $K_S$. The other has CP $= -1$ and must make three pions or leptons, which is slow.
+
+### See the discovery
+
+After many metres of flight only $K_L$ is left. If it still makes two pions, CP is broken. In 1964 it did, twice in a thousand decays.
+
+## Derivation 3: it takes two
+
+### One path is never enough
+
+A decay has the amplitude $A_1e^{i\phi}$. For antiparticles the weak phase flips: $A_1e^{-i\phi}$. The rate is the square of the size, and the size is the same. Nothing shows.
+
+### Add a second path
+
+Let the second path have the weak phase $\phi$, which flips, and a phase $\delta$ from the strong force, which does not:
+
+$$A = 1+r\,e^{i(\delta+\phi)}, \qquad \bar A = 1+r\,e^{i(\delta-\phi)}$$
+
+### Subtract the rates
+
+$$|\bar A|^2-|A|^2 = 2r\left[\cos(\delta-\phi)-\cos(\delta+\phi)\right] = 4r\sin\delta\sin\phi$$
+
+Both phases are needed. If either is zero, matter and antimatter behave alike.
+
+@viz twopath Amber is the particle, red the antiparticle. Set either phase to zero and the two arrows become equally long.
+
+> You walk 1 km north and then turn left by some angle and walk on. Your twin turns right. Both end equally far from home. But if the first leg was already turned a little to one side, the twins end at different distances.
+
+? Then why did nobody notice CP violation in everyday matter? || Because the paths that contain all three generations are tiny. Protons and electrons are made of the first generation only, and there the phase hides far down in the decimals.
+
+## Derivation 4: what a universe needs
+
+### Break the number
+
+If the number of baryons never changed, an equal start would stay equal.
+
+### Break C and CP
+
+Otherwise each process that makes a baryon has a twin that makes an antibaryon just as often.
+
+### Leave equilibrium
+
+In perfect equilibrium the numbers of particles depend only on their mass, and by CPT particles and antiparticles have equal mass. So the numbers would be equal.
+
+These are Sakharov's three conditions.
+
+## Problems
+
+@problem warm How fast is it gone?
+$K_S$ has a lifetime of 0.0895 ns. What fraction is left after 0.20 ns?
+@answer fraction | 0.107 | 0.002 |
+@verify Math.exp(-0.2/0.0895)
+@hint
+$e^{-t/\tau}$.
+@solution
+$e^{-2.235} = 0.107$.
+@plain
+After 2 ns, less than one in a billion is left. That is how you get a clean beam of $K_L$: just wait.
+
+@problem warm Measure an asymmetry
+In a sample, 525 particles and 475 antiparticles decay in some way. What is the asymmetry, difference divided by sum?
+@answer asymmetry | 0.05 | 0.0005 |
+@verify 50/1000
+@hint
+$50/1000$.
+@solution
+$0.05$. The random error for 1,000 events is about $1/\sqrt{1000} = 0.03$.
+@plain
+So this result proves nothing yet. To see 2.45% clearly, as LHCb did for baryons in 2025, you need tens of thousands of decays.
+
+@problem core Turned into its opposite
+With $\tau_S = 0.0895$ ns, $\tau_L = 51.2$ ns and $\Delta m = 5.29\ \text{ns}^{-1}$, what is the chance that a $K^0$ is found as a $\bar K^0$ after 0.20 ns?
+@answer chance | 0.196 | 0.003 |
+@verify 0.25*(Math.exp(-0.2/0.0895)+Math.exp(-0.2/51.16)-2*Math.exp(-0.1*(1/0.0895+1/51.16))*cos(1.058))
+@hint
+$\cos1.058 = 0.4907$, and $e^{-(\Gamma_S+\Gamma_L)t/2} = 0.3265$.
+@solution
+$$\begin{aligned}\tfrac14\left[0.107+0.996-2\times0.3265\times0.4907\right]&=\tfrac14\times0.783\\&=0.196\end{aligned}$$
+@plain
+After one fifth of a billionth of a second there is a one in five chance that the particle has become its own antiparticle.
+
+@problem core Use both phases
+Take $r = 0.30$, $\delta = 30^\circ$ and $\phi = 60^\circ$. What is $\dfrac{|\bar A|^2-|A|^2}{|\bar A|^2+|A|^2}$?
+@answer asymmetry | 0.192 | 0.002 |
+@verify 4*0.3*0.5*sin(PI/3)/(2*(1+0.09+0.6*cos(PI/6)*0.5))
+@hint
+The sum is $2\left(1+r^2+2r\cos\delta\cos\phi\right)$.
+@solution
+Above: $4\times0.3\times0.5\times0.866 = 0.5196$. Below: $2\times(1.09+0.2598) = 2.6996$. The ratio is 0.192.
+@plain
+A second path that is only 30% as strong can give an effect of almost 20%.
+
+@problem core Two in a thousand
+The $K_L$ contains a small piece of the other kind, with amplitude $2.23\times10^{-3}$. Its rate to $\pi^+\pi^-$ is that number squared, times the rate of the $K_S$. The $K_S$ goes to $\pi^+\pi^-$ in 69.2% of its decays. What percentage of $K_L$ decays is this? Use $\tau_L/\tau_S = 571.6$.
+@answer percentage | 0.197 | 0.003 | %
+@verify (2.232e-3)**2*0.692*571.6*100
+@hint
+A long life gives the rare decay more time: multiply by $\tau_L/\tau_S$.
+@solution
+$$\begin{aligned}4.98\times10^{-6}\times0.692\times571.6&=1.97\times10^{-3}\end{aligned}$$
+
+That is 0.197%.
+@plain
+This is the number that Cronin and Fitch saw: about two in a thousand.
+
+@problem core How empty is the universe?
+There are $6.1\times10^{-10}$ baryons for each photon of the cosmic background, and 411 such photons in each cm³. How many baryons are in a cubic metre, on average?
+@answer baryons | 0.251 | 0.003 | per m³
+@verify 411*1e6*6.1e-10
+@hint
+$1\ \text{m}^3 = 10^6\ \text{cm}^3$.
+@solution
+$411\times10^6\times6.1\times10^{-10} = 0.251$.
+@plain
+One proton in four cubic metres. All stars and people come from this thin leftover. The photons are the ash of everything that annihilated.
+
+@problem stretch How far to look
+In the BaBar experiment the B mesons moved with $\beta\gamma = 0.56$. The difference between $B^0$ and $\bar B^0$ goes as $\sin(\Delta m\,t)$ with $\Delta m = 0.507\ \text{ps}^{-1}$. How far does a B fly until the sine reaches its first maximum, in mm?
+@answer distance | 0.520 | 0.005 | mm
+@verify 0.56*0.299792458*PI/(2*0.507)
+@hint
+$t = \dfrac{\pi}{2\Delta m} = 3.10$ ps. The distance is $\beta\gamma\,c\,t$, and $c = 0.2998$ mm/ps.
+@solution
+$0.56\times0.2998\times3.098 = 0.520$ mm.
+@plain
+Half a millimetre decides whether you see the difference between matter and antimatter. That is why these experiments have silicon sensors close to the collision point.
+
+@sources J. H. Christenson et al., Phys. Rev. Lett. 13, 138 (1964). A. D. Sakharov, JETP Lett. 5, 24 (1967). BaBar Collaboration, Phys. Rev. Lett. 87, 091801 (2001). Particle Data Group for kaon and B meson data.

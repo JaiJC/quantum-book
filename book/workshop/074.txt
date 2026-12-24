@@ -1,0 +1,167 @@
+# What is real, and what is only bookkeeping
+
+Heights above sea level depend on where you put the zero. The slope of a hill does not. Gauge theory is this idea, taken seriously at every point of space. Here you will build it on a grid of points, where everything is simple arithmetic with angles.
+
+You need Chapter 67 and the magnetic phase of Chapter 42.
+
+## Derivation 1: comparing two arrows fairly
+
+### Put an arrow at every point
+
+Each point of a grid carries a phase, $\psi_A = e^{i\theta_A}$. The zero of the angle may be chosen separately at each point: $\theta_A\to\theta_A+\alpha_A$.
+
+### Try to compare neighbours
+
+The difference $\theta_B-\theta_A$ changes under such a choice. So it means nothing.
+
+### Add a link
+
+Give the step from $A$ to $B$ its own angle $\ell_{AB}$, and let it change by
+
+$$\ell_{AB}\to\ell_{AB}+\alpha_B-\alpha_A$$
+
+Then $\theta_B-\theta_A-\ell_{AB}$ does not change at all.
+
+> To compare prices in London and Tokyo you need the exchange rate. If Japan strikes three zeros off its currency, the price and the rate change together, and the comparison stays the same.
+
+## Derivation 2: loops are real
+
+### Go around a square
+
+Add the links $A\to B\to C\to D\to A$. The changes are
+
+$$(\alpha_B-\alpha_A)+(\alpha_C-\alpha_B)+(\alpha_D-\alpha_C)+(\alpha_A-\alpha_D) = 0$$
+
+Every $\alpha$ appears once with a plus and once with a minus.
+
+@viz linkloop Turn the zero at two of the corners. All links at those corners change, but the sum around the square does not.
+
+### Find out what it is
+
+Let the squares be small, with side $a$, and $\ell = eA\,a$. Opposite sides nearly cancel, and what is left is a slope:
+
+$$\oint\ell = e\,a^2\left(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\right) = e\,B\,a^2$$
+
+It is the magnetic flux through the square.
+
+> Change money from pounds to yen to dollars and back to pounds. If you end up with more than you had, that is a real gain. No choice of units can explain it away. A magnetic field is such a gain, in phase.
+
+## Derivation 3: count what is left
+
+### Count the links
+
+In three dimensions each point of the grid owns three links. To know how a link moves you need two numbers: its angle, and how fast the angle changes, which is the electric field there. That makes $3\times2 = 6$ numbers for each point.
+
+### Remove the bookkeeping
+
+One angle $\alpha$ per point is a free choice. Subtract one number.
+
+### Remove the constraint
+
+Gauss's law fixes one combination of the electric fields at each point, because the charges decide it. Subtract one more:
+
+$$6-1-1 = 4$$
+
+### Pair them up
+
+A wave needs two numbers, like the position and the speed of a pendulum. So four numbers are two waves: the two polarizations of light.
+
+> One number is only a matter of taste and one is decided by the charges. What is left is enough for two pendulums at each point, and no more.
+
+## Derivation 4: this freedom cannot break
+
+### Try to find a direction
+
+Could the arrows $e^{i\theta_A}$ all choose to point one way, as in a magnet? Take the average over everything that the theory allows.
+
+### Use the freedom at one point
+
+Turning only the arrow at $A$, together with its links, costs no energy at all. So every angle at $A$ is equally likely:
+
+$$\langle e^{i\theta_A}\rangle = \frac1{2\pi}\int_0^{2\pi}e^{i\alpha}d\alpha = 0$$
+
+In a magnet, turning a single spin costs energy because of its neighbours. Here the links absorb everything.
+
+? Then what do people mean by "the Higgs breaks the symmetry"? || It is a handy way of talking after a choice of zeros has been fixed. The physical facts, such as the mass of the W, can be stated with loops and other unchanging quantities only.
+
+## Problems
+
+@problem warm Around the square
+The links around a square are 0.4, 0.7, −0.3 and 0.2 rad. What is the loop phase, in rad?
+@answer phase | 1.0 | 0.01 | rad
+@verify 0.4+0.7-0.3+0.2
+@hint
+Add them.
+@solution
+$0.4+0.7-0.3+0.2 = 1.0$.
+@plain
+It is the only number about these four links that a measurement could find.
+
+@problem warm Change the zeros
+A link from A to B has the phase 0.9. The zero at A is turned by $\alpha_A = 0.5$ and at B by $\alpha_B = 0.2$. What is the new link?
+@answer link | 0.6 | 0.01 | rad
+@verify 0.9+0.2-0.5
+@alt 1.2~Check the direction: plus the end, minus the start.
+@hint
+$\ell+\alpha_B-\alpha_A$.
+@solution
+$0.9+0.2-0.5 = 0.6$.
+@plain
+The link changed although nothing happened. A single link has no meaning on its own.
+
+@problem core An electron around a square
+An electron goes around a square of 1.0 µm² in a field of 1.0 mT. What phase $e\Phi/\hbar$ does it pick up, in rad?
+@answer phase | 1.52 | 0.01 | rad
+@verify e*1e-3*1e-12/hbar
+@hint
+$\Phi = 10^{-15}$ T m².
+@solution
+$$\frac{1.602\times10^{-19}\times10^{-15}}{1.0546\times10^{-34}} = 1.52$$
+@plain
+A field weaker than a fridge magnet's turns the phase by almost a quarter of a circle. Electron waves are superb compasses.
+
+@problem core One full turn
+A metal ring has a radius of 0.50 µm. How much must the field change to turn the phase by $2\pi$, in mT?
+@answer field | 5.27 | 0.04 | mT
+@verify h/(e*PI*0.25e-12)*1e3
+@hint
+$\Phi = h/e = 4.136\times10^{-15}$ T m².
+@solution
+$$B = \frac{4.136\times10^{-15}}{\pi\times(0.50\times10^{-6})^2} = 5.27\times10^{-3}\ \text{T}$$
+@plain
+The electrical resistance of such tiny cold rings really goes up and down with just this period. The loop phase can be read with a voltmeter.
+
+@problem core Light in four dimensions
+Suppose space had four dimensions and not three. How many polarizations would light have?
+@answer polarizations | 3 | 0.05 |
+@verify (4*2-1-1)/2
+@hint
+Each point owns four links, so $4\times2 = 8$ numbers. Subtract the choice and the constraint, then divide by 2.
+@solution
+$(8-1-1)/2 = 3$.
+@plain
+Sideways means every direction except the one of motion. In four dimensions there are three of those.
+
+@problem core A price for flux
+On a grid the energy of a square is proportional to $1-\cos\Phi$, with $\Phi$ the loop phase. For small $\Phi$ this is $\tfrac12\Phi^2$, as in Maxwell's theory. By how many percent is $\tfrac12\Phi^2$ too large at $\Phi = 0.50$?
+@answer excess | 2.10 | 0.03 | %
+@verify (0.125/(1-cos(0.5))-1)*100
+@hint
+$\cos0.50 = 0.87758$.
+@solution
+$0.125/0.12242 = 1.0210$.
+@plain
+The grid is a good approximation when the loops are small. That is how computers calculate with fields: make the grid finer until the answer stops changing.
+
+@problem stretch Reading a force from loops
+On a grid for the strong force, a loop of $r\times t$ steps has an average that contains $e^{-\sigma rt}$ and also factors from its edges. The edges cancel in $\chi = -\ln\dfrac{W_{22}\,W_{11}}{W_{12}\,W_{21}}$. A computer gives $W_{11} = 0.60$, $W_{12} = W_{21} = 0.38$ and $W_{22} = 0.17$. What is $\chi$?
+@answer $\chi =$ | 0.348 | 0.003 |
+@verify -log(0.17*0.60/0.38**2)
+@hint
+The areas are 4, 1, 2 and 2: $4+1-2-2 = 1$.
+@solution
+$$-\ln\frac{0.17\times0.60}{0.38^2} = -\ln0.7064 = 0.348$$
+@plain
+This number is the energy per length of the string between two quarks, in units of the grid. If it stays the same for larger loops, the force never fades. Quarks are then locked in.
+
+@sources H. Weyl, Z. Phys. 56, 330 (1929). K. G. Wilson, Phys. Rev. D 10, 2445 (1974). S. Elitzur, Phys. Rev. D 12, 3978 (1975). M. Creutz, Phys. Rev. Lett. 45, 313 (1980).

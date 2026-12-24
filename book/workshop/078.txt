@@ -1,0 +1,148 @@
+# Three colours, counted four ways
+
+Nobody has ever seen a colour. And yet we know that there are three, not two and not four. In this workshop you find the evidence yourself: in a particle that should not exist, in collisions, in the decay of the W and in a flash of light from a pion.
+
+You need Chapter 73 for the group SU(3) and Chapter 67 for $e^+e^-\to\mu^+\mu^-$.
+
+## Derivation 1: a particle that should not exist
+
+### Look at the Δ⁺⁺
+
+It is made of three up quarks with all spins parallel, in the lowest state of motion. Swap two quarks: the flavour is the same, the spin is the same, the place is the same. The state does not change sign.
+
+### Remember the rule
+
+Quarks are fermions. The state *must* change sign (Chapter 43). Something is missing.
+
+### Add a label
+
+Let each quark have a colour, 1, 2 or 3, and combine them with a sign for each order:
+
+$$\frac{1}{\sqrt6}\sum\epsilon_{abc}\,q_aq_bq_c$$
+
+Here $\epsilon_{123} = 1$, and it flips its sign whenever two labels are swapped. Now everything fits.
+
+### See that it is colourless
+
+If you mix the three colours with a matrix $U$, the sum is multiplied by $\det U$, which is 1 in SU(3). Nothing changes. The proton and all its relatives are neutral in colour.
+
+> A tricycle needs three different wheels here. One of each, in every order, with the right sign. That can only be done if there are exactly as many colours as quarks.
+
+## Derivation 2: count in collisions
+
+### Compare quarks with muons
+
+$e^+e^-\to\mu^+\mu^-$ has a rate proportional to the square of the muon's charge, 1. A quark pair is made in just the same way, with its own charge, and once for each colour:
+
+$$R = N_c\sum_qQ_q^2$$
+
+Later the quarks turn into jets of hadrons, but by then the count is settled.
+
+### Put in numbers
+
+Above the charm and below the bottom threshold:
+
+$$R = 3\left(\tfrac49+\tfrac19+\tfrac19+\tfrac49\right) = \tfrac{10}{3}$$
+
+## Derivation 3: who attracts whom?
+
+### Copy electricity
+
+Two charges have the energy $\dfrac{\alpha\,q_1q_2}{r}$. For colour, replace $q_1q_2$ by $T_1\cdot T_2$ from Chapter 73:
+
+$$V = \frac{\alpha_s}{r}\,T_1\cdot T_2, \qquad T_1\cdot T_2 = \tfrac12(C_\text{pair}-C_1-C_2)$$
+
+### Work through the pairs
+
+- Quark and antiquark, singlet: $\tfrac12(0-\tfrac83) = -\tfrac43$.
+- Quark and antiquark, octet: $\tfrac12(3-\tfrac83) = +\tfrac16$.
+- Two quarks, family of three: $\tfrac12(\tfrac43-\tfrac83) = -\tfrac23$.
+- Two quarks, family of six: $\tfrac12(\tfrac{10}3-\tfrac83) = +\tfrac13$.
+
+@viz colourforce The same two particles attract or repel, depending on how their colours are combined. The colourless pair wins.
+
+> In electricity it is simple: like repels, unlike attracts. With three colours there are shades in between, and the strongest pull goes to the combination that hides all its colour.
+
+? Is this formula the whole force between quarks? || No. It holds only at short distances, below about 0.2 fm. Further out the energy grows in proportion to the distance, and that is the subject of Chapter 79.
+
+## Problems
+
+@problem warm Without colour
+What would $R$ be with u, d and s quarks if there were only one colour?
+@answer $R =$ | 0.667 | 0.004 |
+@verify 4/9+2/9
+@hint
+Add the squares of the charges.
+@solution
+$\tfrac49+\tfrac19+\tfrac19 = \tfrac23$.
+@plain
+Experiments between 1.5 and 3 GeV find a little over 2. The factor of three cannot be missed.
+
+@problem warm The next step
+What is $R$ with u, d, s and c quarks in three colours?
+@answer $R =$ | 3.333 | 0.02 |
+@verify 3*(8/9+2/9)
+@hint
+$3\times\tfrac{10}9$.
+@solution
+$\tfrac{10}3 = 3.33$.
+@plain
+When the charm quark was found in 1974, $R$ climbed by $\tfrac43$, just what a new quark with charge $\tfrac23$ must add.
+
+@problem core With gluons
+Quarks may send out a gluon, and this raises $R$ by the factor $1+\dfrac{\alpha_s}\pi$. What is $R$ with five quarks at an energy where $\alpha_s = 0.14$?
+@answer $R =$ | 3.83 | 0.02 |
+@verify 11/3*(1+0.14/PI)
+@hint
+$R_0 = \tfrac{11}3$.
+@solution
+$3.667\times1.0446 = 3.83$.
+@plain
+Turn it around, and the small excess over 11/3 measures the strength of the strong force.
+
+@problem core The W counts too
+A W can turn into $e\nu$, $\mu\nu$, $\tau\nu$, $u\bar d$ or $c\bar s$, each with the same strength, and quarks come in three colours. What fraction goes to $e\nu$?
+@answer fraction | 0.111 | 0.001 |
+@verify 1/9
+@alt 0.2~Each quark pair counts three times.
+@hint
+$3+2\times3 = 9$ equal ways.
+@solution
+$1/9 = 0.111$.
+@plain
+The measured value is 0.107, a little less because gluons help the quark channels. With one colour it would be 0.2.
+
+@problem core And so does the tau
+A tau can turn into a neutrino plus $e\nu$, $\mu\nu$ or a $\bar ud$ pair. With three colours, what fraction goes to electrons in this simple count?
+@answer fraction | 0.2 | 0.002 |
+@verify 1/5
+@hint
+$1+1+3$ ways.
+@solution
+$1/5 = 0.20$.
+@plain
+The measured value is 0.178. Again gluons help the quarks, here more strongly because the energy is lower and the strong force is stronger.
+
+@problem core An atom of heavy quarks
+A bottom quark and its antiquark circle each other like a hydrogen atom with $\alpha\to\tfrac43\alpha_s$ and reduced mass $\tfrac12m_b$. The binding energy is $\tfrac14m_b\left(\tfrac43\alpha_s\right)^2$. What is it for $m_b = 4.8$ GeV and $\alpha_s = 0.35$, in GeV?
+@answer binding | 0.261 | 0.002 | GeV
+@verify 4.8/4*(4*0.35/3)**2
+@hint
+$\tfrac43\times0.35 = 0.467$.
+@solution
+$1.2\times0.2178 = 0.261$ GeV.
+@plain
+Hydrogen has 13.6 eV. This "atom" is bound twenty million times more strongly. The estimate is rough, because at its edge the long-range part of the force already matters.
+
+@problem stretch A flash from a pion
+A neutral pion turns into two photons through a loop of quarks. The amplitude is proportional to $N_c$, and theory gives $\Gamma = \dfrac{\alpha^2m_\pi^3}{64\pi^3f_\pi^2}\left(\dfrac{N_c}{3}\right)^2$. With $m_\pi = 134.98$ MeV, $f_\pi = 92.1$ MeV and $N_c = 3$, what is $\Gamma$, in eV?
+@answer $\Gamma =$ | 7.78 | 0.05 | eV
+@verify (1/137.035999)**2*134.9768**3/(64*PI**3*92.1**2)*1e6
+@hint
+$\alpha^2 = 5.325\times10^{-5}$ and $64\pi^3 = 1984.4$.
+@solution
+$$\frac{5.325\times10^{-5}\times2.459\times10^6}{1984.4\times8482} = 7.78\times10^{-6}\ \text{MeV}$$
+@plain
+The measured value is about 7.8 eV. In this formula one colour would give nine times less. (The charges of the quarks are kept fixed here.) A particle that lives for $10^{-16}$ s has counted the colours of the quarks.
+
+@sources O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964). M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). Particle Data Group for R, the W and tau decay fractions, and the pion width.

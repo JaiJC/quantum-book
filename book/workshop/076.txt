@@ -1,0 +1,170 @@
+# Fair laws, lopsided world
+
+A round dinner table has a napkin between every two guests. Nothing says whether to take the left one or the right one. As soon as one guest chooses, everyone must follow. The rule was fair and the outcome is not. You will see what this does to a field, and why it makes particles without mass.
+
+You need to find the minimum of a function and to know that $V\approx\tfrac12m^2x^2$ near a minimum means a mass $m$ (Chapter 58).
+
+## Derivation 1: the hat
+
+### Write the potential
+
+Take two real fields $\sigma$ and $\pi$, with
+
+$$V = -\tfrac12\mu^2(\sigma^2+\pi^2)+\tfrac14\lambda(\sigma^2+\pi^2)^2$$
+
+It depends only on the distance $\rho$ from the centre. It is perfectly round.
+
+### Find the lowest points
+
+$$\frac{dV}{d\rho} = -\mu^2\rho+\lambda\rho^3 = 0 \;\Rightarrow\; \rho = v = \frac{\mu}{\sqrt\lambda}$$
+
+The centre is a hilltop. The lowest points form a circle, all equally deep.
+
+### Choose one
+
+The world must sit somewhere on the circle. Call that direction $\sigma$.
+
+## Derivation 2: one heavy ripple and one free one
+
+### Move outwards
+
+Put $\sigma = v+s$ and $\pi = 0$. The second derivative at the minimum is
+
+$$m_s^2 = -\mu^2+3\lambda v^2 = 2\mu^2$$
+
+### Move sideways
+
+Put $\sigma = v$ and look in the $\pi$ direction:
+
+$$m_\pi^2 = -\mu^2+\lambda v^2 = 0$$
+
+@viz hat A cut through the hat. Below zero the slider makes a plain bowl. Add a tilt and the free ripple gets a small mass.
+
+> Roll a marble in the brim of a hat. Up the wall it swings back and forth. Along the brim nothing brings it back. The first is a particle with mass and the second is one without.
+
+## Derivation 3: Goldstone's theorem in three lines
+
+### State the symmetry
+
+A small turn moves the fields by $\delta\phi = \epsilon\,T\phi$, and $V$ does not change:
+
+$$\sum_i\frac{\partial V}{\partial\phi_i}(T\phi)_i = 0$$
+
+### Differentiate once more, at the minimum
+
+The first derivatives of $V$ vanish there. What remains is
+
+$$\sum_i\frac{\partial^2V}{\partial\phi_j\,\partial\phi_i}\,(T\phi_0)_i = 0$$
+
+### Read it
+
+The matrix of second derivatives is the matrix of squared masses. So $T\phi_0$ is a direction with mass zero, unless $T\phi_0 = 0$, which means that the vacuum does not notice this turn.
+
+> Every way of turning the world that makes a different but equally good world gives one massless particle.
+
+### Count
+
+Rotations of $N$ fields have $\tfrac12N(N-1)$ generators. After the choice, only turns of the other $N-1$ fields leave the vacuum alone. The difference is
+
+$$\tfrac12N(N-1)-\tfrac12(N-1)(N-2) = N-1$$
+
+## Derivation 4: pions are nearly free
+
+### Tilt the hat a little
+
+Small quark masses favour one direction. Add $-h\sigma$ to $V$. The minimum moves to where
+
+$$-\mu^2v+\lambda v^3 = h$$
+
+### Find the sideways mass
+
+$$m_\pi^2 = -\mu^2+\lambda v^2 = \frac hv$$
+
+### Read it
+
+The *square* of the pion's mass grows in step with the tilt, that is, with the quark masses.
+
+? Why are pions the lightest of all strongly interacting particles? || Because they would weigh nothing in a world with massless quarks. All other hadrons would still be heavy, since their mass comes from motion and field energy.
+
+## Problems
+
+@problem warm Where is the brim?
+$\mu^2 = 2$ and $\lambda = 0.5$. What is $v$?
+@answer $v =$ | 2 | 0.02 |
+@verify sqrt(2/0.5)
+@hint
+$v^2 = \mu^2/\lambda$.
+@solution
+$\sqrt{2/0.5} = 2$.
+@plain
+A small $\lambda$ gives a wide hat. Weak self-interaction means a large field in empty space.
+
+@problem warm The heavy ripple
+For the same numbers, what is the mass $m_s$ of the outward ripple?
+@answer $m_s =$ | 2 | 0.02 |
+@verify sqrt(4)
+@alt 1.414~That is μ. The mass squared is 2μ².
+@hint
+$m_s^2 = 2\mu^2$.
+@solution
+$\sqrt4 = 2$.
+@plain
+The Higgs boson is this kind of ripple. Its mass tells you how sharply the hat curves at the brim.
+
+@problem core How deep?
+How far below the hilltop does the brim lie, for $\mu^2 = 2$ and $\lambda = 0.5$?
+@answer depth | 2 | 0.02 |
+@verify 4/(4*0.5)
+@hint
+Put $\rho^2 = \mu^2/\lambda$ into $V$.
+@solution
+$$V = -\frac{\mu^4}{2\lambda}+\frac{\mu^4}{4\lambda} = -\frac{\mu^4}{4\lambda} = -\frac{4}{2} = -2$$
+@plain
+Empty space with the field on has less energy than space without it. "Nothing" would be a hilltop.
+
+@problem core Count the free ripples
+Five fields with a symmetry under all rotations choose one direction. How many massless particles appear?
+@answer particles | 4 | 0.05 |
+@verify 10-6
+@hint
+Rotations in five dimensions: $\tfrac12\times5\times4 = 10$. In four: 6.
+@solution
+$10-6 = 4$.
+@plain
+Physicists have used just this pattern, SO(5) to SO(4), in theories where the Higgs boson itself is such a nearly free ripple.
+
+@problem core Heavier quarks, heavier pions
+A computer doubles the masses of the up and down quarks. The real pion has 138 MeV. What pion mass will it find, roughly, in MeV?
+@answer mass | 195 | 2 | MeV
+@verify 138*sqrt(2)
+@alt 276~The square of the mass doubles, not the mass.
+@hint
+$m_\pi^2\propto m_q$.
+@solution
+$138\times\sqrt2 = 195$ MeV.
+@plain
+Computer calculations of the strong force used heavier quarks for many years, because that is easier. This rule let them slide down to the real world.
+
+@problem core A tilted hat
+Take $\mu^2 = \lambda = 1$ and a tilt $h = 0.10$. The minimum is at $v = 1.0467$. What is $m_\pi^2$?
+@answer $m_\pi^2 =$ | 0.0955 | 0.0006 |
+@verify 0.1/1.04668
+@hint
+$h/v$. You can check it with $-1+v^2$.
+@solution
+$0.10/1.0467 = 0.0955$, and $1.0467^2-1 = 0.0956$.
+@plain
+Compare the heavy ripple: $-1+3v^2 = 2.29$. A small tilt gives a light particle beside a heavy one.
+
+@problem stretch Weigh the strange quark
+In the kaon one light quark is replaced by a strange one, so $\dfrac{m_K^2}{m_\pi^2} = \dfrac{m_s+m}{2m}$. Use $m_K = 495.6$ and $m_\pi = 138.0$ MeV. How many times heavier than the light quarks ($m$) is the strange quark?
+@answer $m_s/m =$ | 24.8 | 0.3 |
+@verify 2*(495.6/138)**2-1
+@hint
+Solve for $m_s/m = 2\,\dfrac{m_K^2}{m_\pi^2}-1$.
+@solution
+$2\times12.90-1 = 24.8$.
+@plain
+The best computer calculations give about 27. Nobody can put a quark on a scale, yet a round hat with a small tilt gives the ratio to within ten percent.
+
+@sources Y. Nambu and G. Jona-Lasinio, Phys. Rev. 122, 345 (1961). J. Goldstone, A. Salam and S. Weinberg, Phys. Rev. 127, 965 (1962). Meson masses and the ratio of quark masses: Particle Data Group.

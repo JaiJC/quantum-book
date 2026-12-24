@@ -1,0 +1,164 @@
+# When the phase becomes a matrix
+
+In electromagnetism the hidden freedom is one angle. Yang and Mills asked for more: a whole rotation at each point. Because rotations do not commute, everything changes. The force carriers begin to push and pull each other.
+
+You need Chapter 67 for one angle and Chapter 73 for $[T^a,T^b] = if^{abc}T^c$.
+
+## Derivation 1: the repair works again
+
+### Turn by a matrix
+
+Let $\psi$ have several components and let $\psi\to U(x)\psi$. The plain derivative gives an extra term, $(\partial_\mu U)\psi$.
+
+### Add a matrix field
+
+$$D_\mu = \partial_\mu-igA_\mu, \qquad A_\mu = A^a_\mu T^a$$
+
+Demand $D_\mu\psi\to U\,D_\mu\psi$:
+
+$$\partial_\mu(U\psi)-igA'_\mu U\psi = U\partial_\mu\psi-igUA_\mu\psi$$
+
+### Solve for the new field
+
+$$A'_\mu = UA_\mu U^{-1}-\frac ig(\partial_\mu U)U^{-1}$$
+
+The second term is the old one from Chapter 67. The first is new: the field itself gets *turned*. Whatever is turned by the group carries its charge.
+
+> Photons are neutral postmen: they carry messages between charges but have none themselves. Gluons are postmen who also write letters to each other.
+
+## Derivation 2: the field strength
+
+### Compare two orders
+
+Apply $D$ in two directions and subtract:
+
+$$[D_\mu,D_\nu] = -ig\left(\partial_\mu A_\nu-\partial_\nu A_\mu-ig[A_\mu,A_\nu]\right)$$
+
+For a single angle the last piece is zero. Here it is not.
+
+### Use the algebra
+
+$-ig[A_\mu,A_\nu] = g\,f^{abc}A^a_\mu A^b_\nu\,T^c$, so
+
+$$F^c_{\mu\nu} = \partial_\mu A^c_\nu-\partial_\nu A^c_\mu+g\,f^{abc}A^a_\mu A^b_\nu$$
+
+### Square it
+
+The energy contains $F^2$. Now there are terms with three $A$'s and with four. These are meeting points of three and of four gluons, with no matter present.
+
+@viz orders Take a point on a ball. Turn it about one axis and then the other (amber), or in the other order (red). The gap between the ends is the commutator, and it is why gluons feel each other.
+
+> Two beams of light pass through each other. Two beams of gluons do not.
+
+? Could you build a theory in which each gluon has its own separate strength g? || No. The same $g$ stands in front of the matter coupling and of the three-gluon and four-gluon terms, and the turning rule fails if you change one of them. Measuring any one of them predicts the others.
+
+## Derivation 3: a mass is forbidden
+
+### Try the obvious
+
+Add $m^2A^a_\mu A^{a\mu}$. Under a turn that depends on the place, $A$ gains $-\tfrac ig(\partial U)U^{-1}$, and the sum of squares changes. The term is not allowed.
+
+### Hear Pauli's objection
+
+So all carriers are massless. A massless carrier gives a force that reaches far, like electricity. The weak and strong forces do not. The two ways out are the Higgs field (Chapter 77) and confinement (Chapter 79).
+
+## Derivation 4: ghosts, in one line of school mathematics
+
+### Count a plane twice
+
+Suppose a quantity depends only on the distance $r$ from the centre of a plane. The angle is then mere bookkeeping, as in Chapter 74. You want to integrate over $r$ and leave out the angle:
+
+$$\iint f(r)\,dx\,dy = 2\pi\int_0^\infty f(r)\,r\,dr$$
+
+### Look at the leftover factor
+
+The $2\pi$ is the size of the bookkeeping, and you drop it. But a factor $r$ stays behind. If you simply set $y = 0$ and integrate over $x$, you forget it and get a wrong answer.
+
+### Translate
+
+In Yang–Mills theory the factor that corresponds to $r$ depends on the field $A$. Faddeev and Popov wrote it as an extra pair of fields inside the integral. These are the ghosts.
+
+> Ghosts are not particles. They are the $r$ in $r\,dr$. Leave them out and the chances no longer add up to one.
+
+## Problems
+
+@problem warm Count the carriers
+The Standard Model has the groups SU(3), SU(2) and U(1). How many carriers in total?
+@answer carriers | 12 | 0.05 |
+@verify 8+3+1
+@hint
+$N^2-1$ for the first two, and 1 for U(1).
+@solution
+$8+3+1 = 12$: eight gluons, and four that become $W^+$, $W^-$, $Z$ and the photon.
+@plain
+You can count the force carriers of nature without any experiment, once you know the groups.
+
+@problem warm Field from fields
+In an SU(2) theory with $g = 2$, all fields are constant in space. $A^1_x = 0.5$, $A^2_y = 0.4$, and all others are zero. What is $F^3_{xy}$?
+@answer $F^3_{xy} =$ | 0.4 | 0.004 |
+@verify 2*0.5*0.4
+@alt 0~That would be right for light, where constant potentials give no field.
+@hint
+Only the term $g\,f^{123}A^1_xA^2_y$ is left, and $f^{123} = 1$.
+@solution
+$2\times0.5\times0.4 = 0.4$.
+@plain
+In electromagnetism a constant potential is nothing. Here two harmless constants together make a real field.
+
+@problem core The energy of that field
+A field $F$ costs the energy density $\tfrac12F^2$. What is it for the field you just found?
+@answer energy | 0.08 | 0.001 |
+@verify 0.5*0.16
+@hint
+$\tfrac12\times0.4^2$.
+@solution
+$0.08$. It contains $g^2$ and four powers of $A$: this is the four-gluon meeting.
+@plain
+If you double both potentials, the energy goes up 16 times and not 4 times. The field resists more and more.
+
+@problem core Which one ends where?
+A point starts at the north pole of a ball. Turn it by 90° about x and then by 90° about y. Or the other way round. How far apart are the two end points, as an angle in degrees?
+@answer angle | 90 | 0.5 | °
+@verify 90
+@hint
+Turning about x moves the pole onto the y axis. What does turning about y do to a point on the y axis?
+@solution
+First way: the pole goes to the y axis and then stays there. Second way: it goes to the x axis and then stays there. The two axes are 90° apart.
+@plain
+For small angles the gap is tiny, of the size of the product of the two turns. For large ones it is as large as the turns themselves.
+
+@problem core The W has a big charge
+Under the weak SU(2) an electron has $T_3 = -\tfrac12$ and a $W^+$ has $T_3 = +1$. How many times more strongly does the third carrier couple to the $W^+$ than to the electron, in size?
+@answer factor | 2 | 0.02 |
+@verify 1/0.5
+@hint
+The coupling is $g\,T_3$.
+@solution
+$1/\tfrac12 = 2$.
+@plain
+From 1996 on, the collider LEP made pairs of W bosons and tested this self-coupling. Without it the predicted rate would have been badly wrong.
+
+@problem core Drop the factor and see
+Compute $\displaystyle\iint e^{-r^2}\,\frac{dx\,dy}{2\pi}$ correctly, as $\displaystyle\int_0^\infty e^{-r^2}\,r\,dr$.
+@answer value | 0.5 | 0.004 |
+@verify 0.5
+@alt 0.886~You left out the factor r. That is the integral without the "ghost".
+@hint
+Put $u = r^2$.
+@solution
+$\tfrac12\displaystyle\int_0^\infty e^{-u}du = \tfrac12$.
+@plain
+Without the $r$ you would get $\tfrac12\sqrt\pi = 0.886$. The error is large, and nothing in the wrong formula warns you.
+
+@problem stretch The colour charge of a gluon
+A gluon that turns red into blue has the two charges $\tfrac12$ (for $T^3$) and $\tfrac{\sqrt3}2$ (for $T^8$). What is the length of this arrow of charges?
+@answer length | 1 | 0.01 |
+@verify sqrt(0.25+0.75)
+@hint
+Pythagoras.
+@solution
+$\sqrt{\tfrac14+\tfrac34} = 1$. The gluon that turns red into green has the charges $(1,0)$, also of length 1.
+@plain
+No colour is special. The six gluons that change colour sit at the corners of a perfect hexagon, and the other two sit in its centre.
+
+@sources C. N. Yang and R. L. Mills, Phys. Rev. 96, 191 (1954). L. D. Faddeev and V. N. Popov, Phys. Lett. B 25, 29 (1967). M. E. Peskin and D. V. Schroeder, ch. 15 and 16.

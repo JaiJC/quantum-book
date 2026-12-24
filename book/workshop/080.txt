@@ -1,0 +1,164 @@
+# Building protons on paper
+
+Give a child red and blue bricks and ask which towers of three are possible. The quark model is not much harder. From three quarks and the rules for adding spins you will predict the magnetism of the proton, explain why the Δ is heavier than the proton, and find out how to photograph a quark.
+
+You need to add spins (Chapter 41) and to know the Fermi rule with colour (Chapter 78).
+
+## Derivation 1: a magnet made of three magnets
+
+### Say how the spins combine
+
+The proton is $uud$. The colour part changes sign when two quarks are swapped, so the rest must not. The two $u$ quarks therefore have total spin 1.
+
+### Add the d quark to make spin ½
+
+From the table for adding spin 1 and spin ½:
+
+$$|p\!\uparrow\rangle = \sqrt{\tfrac23}\,|1,1\rangle\,|d\!\downarrow\rangle-\sqrt{\tfrac13}\,|1,0\rangle\,|d\!\uparrow\rangle$$
+
+### Take the average of the magnetism
+
+In the first part both $u$ point up and $d$ points down. In the second the two $u$ cancel:
+
+$$\mu_p = \tfrac23(2\mu_u-\mu_d)+\tfrac13\mu_d = \tfrac43\mu_u-\tfrac13\mu_d$$
+
+### Do the neutron
+
+Swap $u$ and $d$: $\mu_n = \tfrac43\mu_d-\tfrac13\mu_u$.
+
+### Use the charges
+
+If both quarks are equally heavy, $\mu_u = -2\mu_d$. Then $\mu_p = -3\mu_d$ and $\mu_n = 2\mu_d$:
+
+$$\frac{\mu_n}{\mu_p} = -\frac23$$
+
+> The neutron has no charge, and yet it is a magnet. It is like a room full of people whose debts and savings cancel. The money still moves.
+
+## Derivation 2: why the Δ is heavier
+
+### Let the spins feel each other
+
+As in the hydrogen atom (Chapter 45), two neighbouring spins have an energy $A\,\mathbf S_i\cdot\mathbf S_j$. Add it for the three pairs.
+
+### Use the total spin
+
+$(\mathbf S_1+\mathbf S_2+\mathbf S_3)^2$ contains three squares, each $\tfrac34$, and twice the sum over pairs. So
+
+$$\sum_{\text{pairs}}\mathbf S_i\cdot\mathbf S_j = \tfrac12\left[J(J+1)-\tfrac94\right]$$
+
+### Put in both cases
+
+For the proton, $J = \tfrac12$, it is $-\tfrac34$. For the Δ, $J = \tfrac32$, it is $+\tfrac34$. The gap is
+
+$$M_\Delta-M_p = \tfrac32A$$
+
+> The same three quarks weigh 300 MeV more when their spins all point the same way. That is a third of a proton, stored in the direction of arrows.
+
+? Do three quarks of 336 MeV each really sit inside a proton? || No. The bare masses of u and d are only a few MeV. The larger number is the effective mass of a quark together with the gluon field that it drags along. The picture works well for some questions and has no strict proof.
+
+## Derivation 3: photograph a quark
+
+### Fire an electron at a proton
+
+The electron passes on the energy $\nu = E-E'$ and the squared momentum
+
+$$Q^2 = 4EE'\sin^2\frac\theta2$$
+
+### Suppose it hits one piece
+
+Let the piece carry a fraction $x$ of the proton's momentum $P$. After the hit it must still be a light, nearly massless particle:
+
+$$(xP+q)^2\approx0$$
+
+### Multiply out
+
+With $q^2 = -Q^2$ and $P\cdot q = M\nu$, and leaving out the small $x^2M^2$,
+
+$$-Q^2+2xM\nu = 0 \;\Rightarrow\; x = \frac{Q^2}{2M\nu}$$
+
+So from the electron alone you know what fraction the quark carried.
+
+@viz partons Choose how the electron leaves. The bar shows which share of the proton's momentum the struck quark had.
+
+> You throw a ball into a dark room and it comes back. From its speed and direction you can tell how heavy the thing was that it hit. If the whole proton had bounced as one piece, $x$ would always be 1.
+
+## Problems
+
+@problem warm Predict the Ω⁻
+The Σ* has 1,385 MeV and the Ξ* has 1,530 MeV. Each step replaces one light quark by a strange one. What should the next one weigh, in MeV?
+@answer mass | 1675 | 2 | MeV
+@verify 1530+145
+@hint
+Add the same step again.
+@solution
+$1530+(1530-1385) = 1675$ MeV.
+@plain
+It was found in 1964 at 1,672 MeV. A missing corner in a triangle turned out to be a real particle.
+
+@problem warm How hard was the hit?
+An electron comes in with 10 GeV and leaves with 5.0 GeV at 20°. What is $Q^2$, in GeV²?
+@answer $Q^2 =$ | 6.03 | 0.04 | GeV²
+@verify 200*sin(PI/18)**2
+@hint
+$4EE' = 200$ and $\sin^210^\circ = 0.03015$.
+@solution
+$200\times0.03015 = 6.03\ \text{GeV}^2$.
+@plain
+This corresponds to seeing details of about $\hbar/Q = 0.08$ fm, ten times smaller than the proton.
+
+@problem core Whom did it hit?
+What fraction $x$ did the struck quark carry in that event? The proton has $M = 0.938$ GeV.
+@answer $x =$ | 0.643 | 0.005 |
+@verify 200*sin(PI/18)**2/(2*0.93827*5)
+@hint
+$\nu = 5.0$ GeV.
+@solution
+$\dfrac{6.03}{2\times0.938\times5.0} = 0.643$.
+@plain
+This quark had almost two thirds of the momentum. That is rare. Most hits find quarks with far less.
+
+@problem core How heavy is a quark in a proton?
+A quark with charge $q$ and mass $m$ has $\mu = \dfrac{qM_p}{m}$ in nuclear magnetons. Then $\mu_p = \tfrac43\mu_u-\tfrac13\mu_d = \dfrac{M_p}m$. Find $m$ from $\mu_p = 2.793$, in MeV.
+@answer $m =$ | 336 | 1.5 | MeV
+@verify 938.272/2.793
+@hint
+$\tfrac43\times\tfrac23+\tfrac13\times\tfrac13 = 1$.
+@solution
+$938.3/2.793 = 336$ MeV.
+@plain
+Three of them make 1,008 MeV, close to the proton's mass. That such a simple picture works so well surprised everyone.
+
+@problem core The strange quark from a magnet
+In the Λ particle the $u$ and $d$ have total spin 0, so only the $s$ quark (charge $-\tfrac13$) is magnetic. The measured moment is $-0.613$ nuclear magnetons. What is the mass of the $s$ quark in it, in MeV?
+@answer $m_s =$ | 510 | 3 | MeV
+@verify 938.272/(3*0.613)
+@hint
+$0.613 = \dfrac{M_p}{3m_s}$.
+@solution
+$\dfrac{938.3}{3\times0.613} = 510$ MeV.
+@plain
+That is about 170 MeV more than for $u$ and $d$. The steps in the decuplet gave about 150. Two very different measurements tell nearly the same story.
+
+@problem core Without the spins
+The nucleon has 939 MeV and the Δ has 1,232 MeV. What would both weigh if spins did not matter, in MeV?
+@answer mass | 1085.5 | 1 | MeV
+@verify (939+1232)/2
+@hint
+The shifts are $-\tfrac34A$ and $+\tfrac34A$.
+@solution
+They are equal and opposite, so the answer lies in the middle: 1,085.5 MeV. And $A = \tfrac23\times293 = 195$ MeV.
+@plain
+The proton is light because its spins are arranged well. So part of the reason why matter is stable lies in this small arrow game.
+
+@problem stretch Same quarks, different weight
+Λ and Σ⁰ are both $uds$. In the Λ the pair $ud$ has spin 0, in the Σ⁰ spin 1. The energy $A$ is smaller by the factor $r = m_u/m_s$ if one of the two is strange, since a quark's magnetism goes as 1/mass. Then the energies are $-\tfrac34A$ for Λ and $A(\tfrac14-r)$ for Σ⁰. With $A = 195.3$ MeV and $r = 336/510$, how much heavier is the Σ⁰, in MeV?
+@answer difference | 66.6 | 0.7 | MeV
+@verify 195.333*(1-336/510)
+@hint
+The difference is $A(1-r)$.
+@solution
+$195.3\times(1-0.659) = 66.6$ MeV.
+@plain
+The measured difference is 77 MeV. The model gets the sign and the size. Without the spin force the two would weigh the same.
+
+@sources A. De Rújula, H. Georgi and S. L. Glashow, Phys. Rev. D 12, 147 (1975). D. Griffiths, Introduction to Elementary Particles, ch. 5. Masses and moments: Particle Data Group.
