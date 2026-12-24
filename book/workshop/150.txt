@@ -1,0 +1,147 @@
+# Numbers that sell
+
+"Our machine has a quantum volume of a million!" What does that mean? And how would you notice that a claim is weak? In this workshop you take three common numbers apart, and learn the arithmetic of being fooled.
+
+You need the bright grains of Chapter 127 and simple chances.
+
+## Derivation 1: quantum volume
+
+### Know the test
+
+Take $n$ qubits and $n$ layers of random gates between random pairs. Look how often the machine gives one of the "heavy" results, the brighter half.
+
+- Perfect machine: $\tfrac12(1+\ln2) = 0.847$.
+- Pure noise: $0.5$.
+
+With a share $F$ of good runs:
+
+$$h = 0.5+0.347\,F$$
+
+### Set the bar
+
+To pass, $h>\tfrac23$. So $F>0.481$.
+
+### Count the gates
+
+There are $\tfrac{n^2}2$ gates, each with the error $\varepsilon$. So $F\approx e^{-n^2\varepsilon/2}$, and the largest $n$ is
+
+$$n\approx\sqrt{\frac{1.46}\varepsilon}$$
+
+### Read it
+
+The "volume" is $2^n$. So half the error gives $\sqrt2$ times more $n$, and that can turn a thousand into a million. The big number says less than it seems to.
+
+@viz qvolume The chance of a heavy result, for wider and wider tests. The bar is at two thirds.
+
+> If you measured cars by two to the power of their speed, a small improvement would look like a miracle.
+
+## Derivation 2: one number for a whole layer
+
+### Measure all at once
+
+Do many gates side by side, and let the whole layer be good with the chance $L$. For $m$ gates, one gate has on average
+
+$$\varepsilon = 1-L^{1/m}$$
+
+This is honest, since it includes the disturbance between neighbours.
+
+## Derivation 3: how to be fooled
+
+### Look at many numbers
+
+Each of $k$ harmless tests gives a "surprise" by luck with the chance 5%. At least one does with
+
+$$1-0.95^k$$
+
+If only the surprising one is published, you see a wonder that is none.
+
+### Compare with a weak opponent
+
+A speedup is a fraction. Its lower half is the *best known* classical method. If the opponent is an old program on one processor, any number is possible.
+
+### Stretch a line
+
+Three points on a graph lie on nearly any curve. Going from there to a machine a thousand times larger is not a measurement.
+
+? So are all these claims false? || No. Many are careful and true for exactly what they state. The art is to read *what* is stated: which task, compared with what, checked by whom.
+
+## Problems
+
+@problem warm What volume?
+A machine passes up to $n = 15$. What is its quantum volume?
+@answer volume | 32768 | 1 |
+@verify 2**15
+@hint
+$2^{15}$.
+@solution
+$32{,}768$.
+@plain
+It sounds like a lot. It means: fifteen qubits, fifteen layers.
+
+@problem warm Twenty tests
+You make 20 harmless tests, each with a 5% chance of a false alarm. What is the chance of at least one alarm?
+@answer chance | 0.642 | 0.002 |
+@verify 1-0.95**20
+@hint
+$1-0.95^{20}$.
+@solution
+$0.642$.
+@plain
+If you look long enough, you always find something. Ask how often they looked.
+
+@problem core How wide?
+The gate error is 0.5%. What is the largest whole $n$ by the formula $\sqrt{1.464/\varepsilon}$?
+@answer $n =$ | 17 | 0.05 |
+@verify Math.floor(sqrt(1.464/0.005))
+@hint
+$\sqrt{292.8}$.
+@solution
+$17.1$, so 17.
+@plain
+You may have a thousand qubits, but at this error only 17 can really work together.
+
+@problem core A wish
+Which gate error do you need for $n = 100$, in units of $10^{-4}$?
+@answer $\varepsilon =$ | 1.46 | 0.01 | ×10⁻⁴
+@verify 1.464/1e4*1e4
+@hint
+$\dfrac{1.464}{n^2}$.
+@solution
+$1.46\times10^{-4}$.
+@plain
+Seven times better than "three nines". And then nobody could check the result by a classical computer any more.
+
+@problem core A whole layer
+A layer of 50 gates is good in 60% of cases. What is the error per gate, in percent?
+@answer $\varepsilon =$ | 1.02 | 0.01 | %
+@verify (1-0.6**(1/50))*100
+@hint
+$1-0.6^{1/50}$.
+@solution
+$1-e^{-0.5108/50} = 1.02\%$.
+@plain
+If the data sheet says 0.3%, that is the best pair, measured alone. In company all are worse.
+
+@problem core Sure enough?
+A machine shows heavy results in 70% of runs. How many runs make sure at two standard errors that it is above $\tfrac23$? One run scatters by $\sqrt{0.7\times0.3}$.
+@answer runs | 756 | 3 |
+@verify 4*0.21/(0.7-2/3)**2
+@hint
+$\dfrac{0.4583}{\sqrt N} = \dfrac{0.0333}2$.
+@solution
+$N = \left(\dfrac{2\times0.4583}{0.03333}\right)^2 = 756$.
+@plain
+Close to the bar you need patience. For 67% it would be some 80,000 runs.
+
+@problem stretch A claim melts
+In 2019 it was said that a computer would need 10,000 years for a certain task. Days later others estimated 2.5 days. By which factor did the claimed lead shrink, in millions?
+@answer factor | 1.46 | 0.01 | million
+@verify 10000*365.25/2.5/1e6
+@hint
+10,000 years are 3.65 million days.
+@solution
+$3.65\times10^6/2.5 = 1.46\times10^6$.
+@plain
+And with 200 seconds the machine still led by a factor of a thousand, until better programs came. Always ask about the opponent.
+
+@sources A. W. Cross et al., Phys. Rev. A 100, 032328 (2019). D. C. McKay et al., arXiv:2311.05933. E. Pednault et al., arXiv:1910.09534 (2019), for the 2.5 days. S. Aaronson and L. Chen, Proc. 32nd CCC (2017), for heavy outputs.

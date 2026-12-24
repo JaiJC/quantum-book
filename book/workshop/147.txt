@@ -1,0 +1,144 @@
+# Computing by looking
+
+Light particles pass through each other without a word. So how can they compute? The answer turns everything around: first weave a big net of entangled light, then only *look* at it, piece by piece. In this workshop you see how looking makes a gate, and how much waste one has to live with.
+
+You need CZ, Hadamard and measurements.
+
+## Derivation 1: a look that moves a state
+
+### Link two qubits
+
+The first carries $\alpha|0\rangle+\beta|1\rangle$. The second is $|+\rangle$. After CZ:
+
+$$\alpha|0\rangle|+\rangle+\beta|1\rangle|-\rangle$$
+
+### Look at the first
+
+Ask it "+ or −?", but with a phase: $\dfrac{|0\rangle\pm e^{i\varphi}|1\rangle}{\sqrt2}$. For the answer + the second is left in
+
+$$\alpha|+\rangle+e^{-i\varphi}\beta|-\rangle$$
+
+### Recognise it
+
+That is the old state, first turned by $\varphi$ about z, and then sent through a Hadamard. The state has moved, *and* a gate was done. The angle of your look chose the gate!
+
+### Correct the other answer
+
+For the answer − an extra X appears. You know this and take it into account for the next look. So the order of looks matters: later angles depend on earlier answers.
+
+> A sculptor does not add anything. He takes away, and the figure is what remains.
+
+## Derivation 2: only half succeed
+
+### Join two nets
+
+To join two pieces of net you let one photon of each meet at a beam splitter and look at them. Two of the four Bell states leave clear traces. The other two look alike.
+
+### Count
+
+All four come equally often. So the joining succeeds in
+
+$$\frac24 = 50\%$$
+
+of cases. With extra photons it can be raised, but never quite to one.
+
+## Derivation 3: many tries at once
+
+### Try n times in parallel
+
+If one source works with the chance $p$, then at least one of $n$ works with
+
+$$1-(1-p)^n$$
+
+### Switch
+
+A fast switch takes the one that worked. So a poor source becomes a reliable one, if you have many and good switches.
+
+@viz multiplex Choose how good one source is and how many you use side by side.
+
+### Mind the loss
+
+Each part through which the light goes loses a little. With the transmission $\eta$ per part, after $m$ parts $\eta^m$ is left. This is the true enemy.
+
+? Why bother, if there is so much waste? || Photons need no cold and keep their state on the way. They travel in fibres that exist already. And chips for light can be made in ordinary factories, so that waste may be affordable.
+
+## Problems
+
+@problem warm Look straight
+You look with $\varphi = 0$ and get +. The state was $|0\rangle$. What is the chance to find the second qubit in 0?
+@answer chance | 0.5 | 0.003 |
+@verify 0.5
+@hint
+$H|0\rangle = |+\rangle$.
+@solution
+$\tfrac12$.
+@plain
+Each look adds a Hadamard for free. After two looks they cancel.
+
+@problem warm Ten kilometres
+Fibre loses 0.2 dB per km. What share of photons survives 10 km?
+@answer share | 0.631 | 0.003 |
+@verify 10**(-0.2)
+@hint
+2 dB.
+@solution
+$10^{-0.2} = 0.631$.
+@plain
+Glass so clear that you could look through kilometres of it. For quantum computing it is still too dark.
+
+@problem core Many small losses
+A photon passes 50 parts, each with 99%. What share arrives?
+@answer share | 0.605 | 0.002 |
+@verify 0.99**50
+@hint
+$0.99^{50}$.
+@solution
+$0.605$.
+@plain
+So 99% is not good enough. The builders aim for 99.9% and more in every part.
+
+@problem core How many sources?
+A source works in 5% of cases. How many do you need side by side for 99%?
+@answer sources | 90 | 0.2 |
+@verify Math.ceil(log(0.01)/log(0.95))
+@hint
+$0.95^n = 0.01$.
+@solution
+$n = \dfrac{4.605}{0.05129} = 89.8$, so 90.
+@plain
+Ninety for one. On a chip of the size of a hand there is room for thousands.
+
+@problem core Wait in a loop
+A photon must wait 1 µs for a decision. How long a fibre does it need? Light runs at $2.04\times10^8$ m/s there.
+@answer length | 204 | 1 | m
+@verify 2.04e8*1e-6
+@hint
+Speed times time.
+@solution
+$204$ m, with a loss of only 1%.
+@plain
+A coil the size of a plate is a memory for light. Faster electronics makes it shorter.
+
+@problem core Three tries
+Joining succeeds with 50%, and you may try three times. What is the chance of at least one success?
+@answer chance | 0.875 | 0.003 |
+@verify 1-0.125
+@hint
+$1-\left(\tfrac12\right)^3$.
+@solution
+$0.875$.
+@plain
+Clever nets do not need every joint. Like a road network, they work if enough of them hold.
+
+@problem stretch The whole cost
+Small nets need six photons at once, each ready with 99%. Making the net then succeeds with $\tfrac1{32}$. How many single sources (90 per photon) are needed for a small net with 99% certainty?
+@answer sources | 83700 | 100 |
+@verify Math.ceil(log(0.01)/log(1-0.99**6/32))*6*90
+@hint
+One attempt succeeds with $0.9415/32 = 0.02942$. How many attempts?
+@solution
+$\dfrac{4.605}{0.02986} = 154.2$, so 155 attempts: $155\times6\times90 = 83{,}700$.
+@plain
+For *one* small piece of net, if nothing is used twice. Real designs reuse their sources millions of times per second, and here lies their chance.
+
+@sources R. Raussendorf and H. J. Briegel, Phys. Rev. Lett. 86, 5188 (2001). E. Knill, R. Laflamme and G. J. Milburn, Nature 409, 46 (2001). S. Bartolucci et al., Nat. Commun. 14, 912 (2023). J. Calsamiglia and N. Lütkenhaus, Appl. Phys. B 72, 67 (2001), for the limit of 50%.

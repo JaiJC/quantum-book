@@ -336,4 +336,43 @@ xg = np.linspace(-14,14,8001); co = lambda a_: np.exp(-(xg-a_*math.sqrt(2))**2/2
 # 142
 Cab = np.eye(4)[[0,1,3,2]]; Cba = np.eye(4)[[0,3,2,1]]; ok("142 swap", near(Cab@Cba@Cab, np.eye(4)[[0,2,1,3]])); ok("142 seven terms", all(4*a_*b_*c_ == a_+b_+c_+(a_^b_^c_)-(a_^b_)-(b_^c_)-(a_^c_) for a_ in (0,1) for b_ in (0,1) for c_ in (0,1)))
 gp = [(i,j) for i in range(10) for j in range(10)]; ok("142 mean distances", near(np.mean([abs(a_[0]-b_[0])+abs(a_[1]-b_[1]) for a_ in gp for b_ in gp if a_ != b_]), 20/3) and near(np.mean([abs(i-j) for i in range(100) for j in range(100) if i != j]), 101/3))
+# 144
+nc = np.arange(-20,21); Ht = lambda r_: np.linalg.eigvalsh(np.diag(4.*nc**2)-r_/2*(np.eye(41,k=1)+np.eye(41,k=-1))); e4 = [Ht(400)[m_] for m_ in range(3)]; ok("144 levels of the bent bowl", near(e4[1]-e4[0], math.sqrt(3200)-1, .02) and near((e4[2]-e4[1])-(e4[1]-e4[0]), -1, .06))
+ok("144 shift of the tone", near(np.linalg.eigvalsh([[500,100],[100,-500]])[1]-500, 9.90, .01))
+# 145
+om_ = 60.; x_,vv = 1.,0.; dt = 1e-3; q_f = 40.; xs_ = []
+for i in range(60000):
+    a_ = -q_f*x_*math.cos(om_*i*dt); vv += a_*dt; x_ += vv*dt; xs_.append(x_)
+sp_ = abs(np.fft.rfft(np.array(xs_)*np.hanning(60000))); w_ = 2*math.pi*np.argmax(sp_[1:2000])/60+2*math.pi/60; ok("145 swing in the shaken field", near(w_, q_f/(math.sqrt(2)*om_), .12))
+th_ = np.linspace(0,2*math.pi,4001); ok("145 area does not depend on the start", all(near(.5*abs(np.sum((x0_+1-np.cos(th_))[:-1]*np.diff(p0_+np.sin(th_))-(p0_+np.sin(th_))[:-1]*np.diff(x0_+1-np.cos(th_)))), math.pi, 1e-3) for x0_,p0_ in ((0,0),(.7,-.4))))
+# 146
+def twor(V_,t_,O_=2*math.pi*2):
+    Hr = np.zeros((4,4)); Hr[0,1]=Hr[1,0]=Hr[0,2]=Hr[2,0]=Hr[1,3]=Hr[3,1]=Hr[2,3]=Hr[3,2]=O_/2; Hr[3,3] = V_; w_,U_ = np.linalg.eigh(Hr); return abs(U_@(np.exp(-1j*w_*t_)*U_[0]))**2
+pb = twor(1e5,.17678); ok("146 pair is faster by root two", near(pb[1]+pb[2],1,1e-3) and pb[3] < 1e-6); pc = twor(2*math.pi*862690/6**6,.18); ok("146 picture at 6 um", .9 < pc[1]+pc[2] < 1 and pc[3] < .03)
+S7 = [r_.replace("0","I").replace("1",c_) for r_ in ("0001111","0110011","1010101") for c_ in "XZ"]; import itertools
+def fatal(T_):
+    els = ["".join(p_[T_.index(i)] if i in T_ else "I" for i in range(7)) for p_ in itertools.product("IXYZ",repeat=3)]
+    grp = set()
+    for bits in itertools.product((0,1),repeat=6):
+        x_ = [0]*7; z_ = [0]*7
+        for b_,g_ in zip(bits,S7):
+            if b_:
+                for i,c_ in enumerate(g_): x_[i] ^= c_=="X"; z_[i] ^= c_=="Z"
+        grp.add("".join("IXZY"[a_+2*c_] for a_,c_ in zip(x_,z_)))
+    return any(not any(anti(e_,g_) for g_ in S7) and e_ not in grp for e_ in els)
+ok("146 seven fatal triples", sum(fatal(list(T_)) for T_ in itertools.combinations(range(7),3)) == 7)
+# 147
+for s_ in (1,-1):
+    f_ = .7; u = rv(2); st_ = np.diag([1,1,1,-1])@np.kron(u,[1/math.sqrt(2)]*2); b_ = np.array([1,s_*np.exp(1j*f_)])/math.sqrt(2); o_ = math.sqrt(2)*(b_.conj()@st_.reshape(2,2)); w_ = H@np.diag([1,np.exp(-1j*f_)])@u; w_ = w_ if s_ == 1 else X@w_; ok("147 look %+d"%s_, near(abs(np.vdot(w_,o_)),1))
+# 148
+SS = sum(np.kron(P,P)/4 for P in (X,Y,Z)); wS,US = np.linalg.eigh(SS); ex_ = lambda th_: US@np.diag(np.exp(-1j*th_*wS))@US.conj().T
+ok("148 swap by waiting", near(abs((ex_(math.pi)@np.eye(4)[1])[2])**2,1) and near(abs((ex_(1.1)@np.eye(4)[1])[2])**2, math.sin(.55)**2))
+def maj(n_): return [np.array(M_) for j in range(n_) for M_ in (pw("Z"*j+"X"+"I"*(n_-j-1)), pw("Z"*j+"Y"+"I"*(n_-j-1)))]
+g_ = maj(3); Hk = 1j*g_[1]@g_[2]+1j*g_[3]@g_[4]; ok("148 halves at the ends are free", near(Hk@g_[0],g_[0]@Hk) and near(Hk@g_[5],g_[5]@Hk) and near(g_[0]@g_[5],-g_[5]@g_[0]) and (abs(np.linalg.eigvalsh(Hk)+2) < 1e-9).sum() == 2)
+# 150, 151
+hv = (pt_*(pt_ > np.median(pt_,1,keepdims=True))).sum(1).mean(); ok("150 heavy results", near(hv, .5*(1+math.log(2)), 2e-3))
+om_ = np.exp(1j*math.pi/4); Tst = np.array([1,om_])/math.sqrt(2); ok("151 two T states", near(np.kron(Tst,Tst), .5*np.array([1,0,0,1j])+om_/2*np.array([0,1,1,0])) and near(T.conj().T@X@T, (X-Y)/math.sqrt(2)) or near(T.conj().T@X@T, (X+Y)/math.sqrt(2)))
+# 153, 154
+ok("153 wait for both", near(np.maximum(rng.geometric(.05,400000),rng.geometric(.05,400000)).mean(), 29.7, .15)); Ts_ = np.linspace(.01,5,5000); ok("154 group and singles are equal", near(np.min(np.exp(2*10*.3*Ts_)/(100*Ts_)), np.min(np.exp(2*.3*Ts_)/(10*Ts_)), 1e-3))
+ok("154 clock", near(1/(2*math.pi*.5*1000*9.19e9)*1e14, 3.46, .01))
 print("\n%d failed" % bad); raise SystemExit(bad > 0)

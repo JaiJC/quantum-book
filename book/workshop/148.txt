@@ -1,0 +1,145 @@
+# One electron, and half an electron
+
+Two bold ideas: catch a single electron in a transistor and use its spin. Or split an electron state into two halves, so far apart that no noise can grasp both. In this workshop you make a gate out of the first idea, and find out what "half" means in the second.
+
+You need singlet and triplet (Chapter 42) and exponentials.
+
+## Derivation 1: a swap by waiting
+
+### Bring two electrons together
+
+Then their energy depends on how the spins stand to each other:
+
+$$H = J\,\mathbf S_1\cdot\mathbf S_2$$
+
+The triplet lies at $+\tfrac J4$, the singlet at $-\tfrac{3J}4$. The gap is $J$.
+
+### Start with "up, down"
+
+$$|{\uparrow\downarrow}\rangle = \frac{|T\rangle+|S\rangle}{\sqrt2}$$
+
+### Wait
+
+The two parts gather a phase difference $\theta = \dfrac{Jt}\hbar$. The chance to find "down, up" is
+
+$$\sin^2\frac\theta2$$
+
+### Stop at the right moment
+
+- $\theta = \pi$: the spins have changed places.
+- $\theta = \tfrac\pi2$: half a swap. Now they are perfectly entangled. This and single-spin turns are enough for everything.
+
+@viz exchange Let the time run. The bars show how the spins stand, and the number how entangled they are.
+
+> Two dancers who hold hands and turn. After half a turn they have changed places. Let go earlier, and each still has the other's swing.
+
+## Derivation 2: count single electrons
+
+### Charge a tiny island
+
+To put one electron on an island with the capacity $C$ costs about $\dfrac{e^2}C$. For a dot of 50 nm this is some meV.
+
+### Compare with heat
+
+At 1 K the heat is $k_BT = 0.086$ meV. So no electron enters or leaves by chance. A small voltage lets them in one by one.
+
+## Derivation 3: half a state at each end
+
+### Write one state as two halves
+
+An electron state can be empty or full. Mathematically it can always be cut into two "real" halves $\gamma_1$ and $\gamma_2$, with $\gamma^2 = 1$ and $\gamma_1\gamma_2 = -\gamma_2\gamma_1$. Usually both sit at the same place, so the cut means nothing.
+
+### Pull them apart
+
+In a special superconducting wire the halves in the *middle* join with their neighbours' halves. One half at each *end* is left over. Together they make one state, and nobody at one end can see if it is full or empty.
+
+### How safe is it?
+
+The halves are not quite at the ends. They fade like $e^{-x/\xi}$ into the wire. Where they overlap, noise can grasp both. So the error falls like
+
+$$e^{-L/\xi}$$
+
+A longer wire is an exponentially better one.
+
+? Has this second idea been shown to work? || It is disputed. There are measurements that fit it, and there are ordinary effects that look much the same. The chapter tells you how to read such claims.
+
+## Problems
+
+@problem warm Change places
+$J/h = 10$ MHz. How long does a full swap take?
+@answer time | 50 | 0.3 | ns
+@verify 1000/20
+@hint
+$\theta = 2\pi\dfrac Jht = \pi$.
+@solution
+$t = \dfrac1{2\times10\text{ MHz}} = 50$ ns.
+@plain
+And the entangling half swap takes 25 ns.
+
+@problem warm The radio of a spin
+What is the frequency of an electron spin at 0.5 T? It is 28.0 GHz per tesla.
+@answer $f =$ | 14.0 | 0.05 | GHz
+@verify 28.0*0.5
+@hint
+Multiply.
+@solution
+$14.0$ GHz.
+@plain
+Microwaves again. So much of the electronics can be shared with superconducting chips.
+
+@problem core Cost of an electron
+What is $\dfrac{e^2}C$ for $C = 50$ aF ($50\times10^{-18}$ F), in meV?
+@answer energy | 3.20 | 0.02 | meV
+@verify 1.602e-19/50e-18*1000
+@hint
+$\dfrac eC$ is a voltage. In eV the number is the same.
+@solution
+$\dfrac{1.602\times10^{-19}}{5\times10^{-17}} = 3.20\times10^{-3}$ V.
+@plain
+Thirty-seven times the heat at 1 K. Such dots work at temperatures where superconducting qubits would fail.
+
+@problem core Quiet neighbours
+A dot covers 100,000 silicon atoms. How many of them disturb with their nuclear spin, if only 0.08% are left of the bad kind?
+@answer atoms | 80 | 0.5 |
+@verify 1e5*0.0008
+@hint
+$10^5\times8\times10^{-4}$.
+@solution
+$80$. In natural silicon it would be 4,685.
+@plain
+From a shouting crowd to a small whispering group.
+
+@problem core A nervous knob
+$J$ depends on a voltage like $e^{V/V_0}$ with $V_0 = 5$ mV. By how many microvolts may the voltage wobble if $J$ must be right to 1%?
+@answer wobble | 50 | 0.5 | µV
+@verify 5000*log(1.01)
+@hint
+$\dfrac{\Delta J}J = \dfrac{\Delta V}{V_0}$.
+@solution
+$0.01\times5\text{ mV} = 50$ µV (49.8 with the logarithm).
+@plain
+A little charge moving nearby is enough to do this. That is the main trouble of these gates.
+
+@problem core Halves make qubits
+How many qubits can you store in 4 halves, if the total must be even?
+@answer qubits | 1 | 0.02 |
+@verify 1
+@hint
+4 halves make 2 states: $2^2 = 4$ cases. Half of them are even.
+@solution
+2 cases, so 1 qubit.
+@plain
+Four halves for one qubit. With $2m$ halves you get $m-1$ qubits.
+
+@problem stretch How long a wire?
+You want $e^{-L/\xi} = 10^{-6}$ with $\xi = 150$ nm. How long must the wire be, in µm?
+@answer $L =$ | 2.07 | 0.01 | µm
+@verify 0.15*6*log(10)
+@hint
+$L = \xi\ln10^6$.
+@solution
+$0.150\times13.82 = 2.07$ µm.
+@plain
+Only two micrometres for one in a million, *if* the wire is clean and the halves really exist. That "if" is where all the work lies.
+
+@sources D. Loss and D. P. DiVincenzo, Phys. Rev. A 57, 120 (1998). G. Burkard et al., Rev. Mod. Phys. 95, 025003 (2023). A. Yu. Kitaev, Phys.-Usp. 44, 131 (2001).
