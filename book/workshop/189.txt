@@ -1,0 +1,152 @@
+# The price of one energy
+
+"Four million qubits, four days." Where do such numbers come from? In this workshop you get them yourself, with a pencil. You need only two counts from the algorithm, one rule for the errors, and some patience. Then you will see which number is worth improving.
+
+You need the surface code (Chapter 139) and the resource pipeline (Chapter 143).
+
+## Derivation 1: how large must the patches be?
+
+### Take the rule for the errors
+
+A patch of the size $d\times d$ fails in one cycle with the chance
+
+$$p_L = 0.1\left(\frac p{0.01}\right)^{(d+1)/2}$$
+
+Here $p$ is the error of the physical gates.
+
+### Count the chances to fail
+
+The algorithm needs $Q$ logical qubits and $T$ Toffoli gates, one after the other. Each Toffoli takes about $d$ cycles. So there are $Q\cdot T\cdot d$ chances.
+
+### Set a budget
+
+All together may fail with 1%:
+
+$$Q\,T\,d\;p_L<0.01$$
+
+### Solve it for the nitrogenase model
+
+$Q = 2142$, $T = 5.3\times10^9$ and $p = 10^{-3}$. Try odd $d$. For $d = 31$: $p_L = 10^{-17}$, and the number of chances is $3.5\times10^{14}$. Together 0.35%. For $d = 29$ it is 3.3%: too much. So $d = 31$.
+
+@viz budget189 The size of the patches needed, for more and more gates. The steps are odd numbers. Better hardware pushes the stairs down.
+
+> A chain letter must pass 350 trillion hands without a single mistake. So each hand must be careful to one part in 100 quadrillion. No hand is. So many hands check each other.
+
+## Derivation 2: multiply out
+
+### Space
+
+A patch has about $2d^2$ physical qubits:
+
+$$2142\times2\times31^2 = 4.1\text{ million}$$
+
+The factories for the magic states come on top.
+
+### Time
+
+One Toffoli after the other, each $d$ cycles of 1 µs:
+
+$$5.3\times10^9\times31\ \mu s = 1.9\text{ days}$$
+
+This is the same order as the published "four million, under four days". The careful paper counts many things that we left out.
+
+## Derivation 3: which number matters?
+
+### See how the size reacts
+
+Solve the rule for $d$. With $g = \log_{10}\dfrac{0.01}p$, a factor of ten more gates needs one more power of ten, and so
+
+$$\Delta d = \frac2g$$
+
+For $p = 10^{-3}$ ($g = 1$) it is 2. For $p = 10^{-4}$ ($g = 2$) it is 1.
+
+### Compare three improvements
+
+- Ten times fewer gates: $d$ falls by 2, and the time falls to a tenth.
+- Ten times better qubits: $d$ is halved. A quarter of the qubits, half of the time.
+- Ten times faster cycles: the time falls to a tenth. The number of qubits stays.
+
+So better *algorithms* save mostly time, and better *qubits* save mostly space.
+
+? Then why do published numbers fall so quickly? || Because all three work at once, and because new codes pack more into a patch. Between 2017 and 2021 the gates fell by a factor of 19,000. So a resource estimate is a photo with a date, not a property of the molecule.
+
+## Problems
+
+@problem warm One patch
+How many physical qubits does a patch with $d = 31$ have, with $2d^2$?
+@answer qubits | 1922 | 2 |
+@verify 2*31**2
+@hint
+$31^2 = 961$.
+@solution
+$2\times961 = 1922$.
+@plain
+Two thousand qubits for a single good one. The word "qubit" in a headline can mean either. Always ask which.
+
+@problem warm How long?
+$T = 5.3\times10^9$ Toffoli gates, each 31 µs. How many days?
+@answer time | 1.90 | 0.02 | days
+@verify 5.3e9*31e-6/86400
+@hint
+A day has 86,400 seconds.
+@solution
+$164{,}300/86{,}400 = 1.90$.
+@plain
+Two days for *one* energy. A mechanism needs dozens. That is a month of machine time, and it would be well spent if the answer is new.
+
+@problem core Test the smaller patch
+For $d = 29$ and $p = 10^{-3}$: $p_L = 10^{-16}$. The number of chances is $2142\times5.3\times10^9\times29$. What is the chance of failure, in percent?
+@answer chance | 3.29 | 0.03 | %
+@verify 2142*5.3e9*29*1e-16*100
+@hint
+$3.292\times10^{14}$ chances.
+@solution
+$3.29\times10^{14}\times10^{-16} = 0.0329$.
+@plain
+Perhaps one would accept that. If the run fails once in 30 times, repeat it. The limit of 1% is a choice, not a law. It decides over 14% more or fewer qubits.
+
+@problem core Better qubits
+With $p = 10^{-4}$, $d = 15$ is enough. How many physical qubits do the 2,142 patches need, in millions?
+@answer qubits | 0.964 | 0.005 | million
+@verify 2142*2*15**2/1e6
+@hint
+$2\times225 = 450$ per patch.
+@solution
+$2142\times450 = 963{,}900$.
+@plain
+Less than a quarter of 4.1 million. That is why the makers fight so hard for each digit in the error rate.
+
+@problem core The old algorithm
+With $T = 10^{14}$ gates of 2017 you need $d = 39$. How many years does it take, with 39 µs per gate?
+@answer time | 124 | 1 | years
+@verify 1e14*39e-6/3.156e7
+@hint
+A year has $3.156\times10^7$ seconds.
+@solution
+$3.9\times10^9/3.156\times10^7 = 123.6$.
+@plain
+From 124 years to two days, on the same imagined machine, by thinking alone. (The 2017 paper assumed much faster gates and so found shorter times.)
+
+@problem core How the size reacts
+For $p = 2\times10^{-3}$, $g = \log_{10}5 = 0.699$. By how much does $d$ grow for ten times more gates?
+@answer $\Delta d =$ | 2.86 | 0.02 |
+@verify 2/(log(5)/log(10))
+@hint
+$\Delta d = 2/g$.
+@solution
+$2/0.699 = 2.86$.
+@plain
+Close to the limit of 1% it gets worse and worse. At the limit itself larger patches do not help at all. So being just below it is not good enough.
+
+@problem stretch The speed limit
+Suppose you may do as much in parallel as you like. Then a Toffoli still takes 10 µs, because each result must be read before the next gate can be chosen. How many hours does the run take at least?
+@answer time | 14.7 | 0.1 | hours
+@verify 5.3e9*10e-6/3600
+@hint
+$5.3\times10^4$ seconds.
+@solution
+$53{,}000/3600 = 14.7$.
+@plain
+Three times faster than before, for many more qubits. The rest is a queue: each gate waits for the last answer. Faster electronics would help more than more qubits.
+
+@sources A. G. Fowler et al., Phys. Rev. A 86, 032324 (2012). J. Lee et al., PRX Quantum 2, 030305 (2021). M. Reiher et al., Proc. Natl Acad. Sci. USA 114, 7555 (2017). The model is simplified. It leaves out the space for routing and the factories.

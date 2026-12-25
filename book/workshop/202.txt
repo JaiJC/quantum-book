@@ -1,0 +1,148 @@
+# Hear the brain without touching it
+
+When you move a finger, some ten thousand nerve cells fire together. The magnetic field of that, outside your head, is a hundred million times weaker than the field of the earth. Atoms in a small glass cell can measure it. In this workshop you calculate the field, see why a few centimetres decide everything, and how atoms are lined up with light.
+
+You need the field of a current and averaging (Chapter 180).
+
+## Derivation 1: the field of a thought
+
+### Take a short current
+
+A current $I$ over a length $\ell$ is a *current dipole* $Q = I\ell$. By the law of Biot and Savart its field at the distance $r$, sideways, is
+
+$$B = \frac{\mu_0}{4\pi}\,\frac Q{r^2}$$
+
+### Put in a brain
+
+A group of cells reaches $Q = 10$ nA·m. At $r = 5.5$ cm:
+
+$$B = 10^{-7}\times\frac{10^{-8}}{(0.055)^2} = 3.3\times10^{-13}\text{ T}$$
+
+That is 330 femtotesla. The earth has 50 microtesla: 150 million times more. (Currents that flow back through the head weaken the field further. So this is an upper estimate.)
+
+### Know what stays hidden
+
+In a perfect sphere, currents that point straight outwards make *no* field outside. The magnetic method sees best the currents that run along the surface, in the walls of the folds.
+
+## Derivation 2: why nearness counts
+
+### Compare two sensors
+
+The source lies at the depth $s$. Sensor 1 is $a_1$ above the head, sensor 2 is $a_2$:
+
+$$\frac{B_1}{B_2} = \left(\frac{s+a_2}{s+a_1}\right)^2$$
+
+### Look at the shallow sources
+
+For $s = 30$ mm, $a_1 = 6$ and $a_2 = 25$ mm it is 2.3. For $s = 15$ mm it is 3.6. The nearer the source, the greater the advantage.
+
+### Translate it into time
+
+Noise averages away like $\dfrac1{\sqrt N}$. A signal $R$ times stronger needs $R^2$ times fewer repetitions, with the same noise. So a field 2.3 times stronger means a measurement 5 times shorter.
+
+@viz scalp202 The field of a source in the brain, at a sensor on the skin and at a sensor behind a cold wall.
+
+> You want to understand a whisper. You can buy a better hearing aid or go two steps closer.
+
+## Derivation 3: line up atoms with light
+
+### Push all to one side
+
+Rubidium atoms are small magnets. Suitable light turns them all in the same direction, at the rate $R$ per second. Collisions disturb the order at the rate $\Gamma$. In balance
+
+$$P = \frac R{R+\Gamma}$$
+
+### Let a field in
+
+Ordered atoms let the light pass. A field across the beam turns them away, and the glass gets darker. In zero field, for $R = \Gamma$ the reaction is the strongest:
+
+$$\text{slope}\propto\frac P{R+\Gamma} = \frac R{(R+\Gamma)^2}$$
+
+(Set the slope in $R$ to zero: $R+\Gamma = 2R$.)
+
+### Read it
+
+Too little light: no order. Too much light: the light holds the atoms so tightly that the field cannot turn them.
+
+? What is still missing for the clinic? || Quiet. The sensors work only near zero field, so the room must be shielded, and coils must cancel the rest. And it must be shown in studies with patients that the better picture leads to better treatment. That takes years, and it cannot be calculated.
+
+## Problems
+
+@problem warm How weak?
+The field is 100 fT, and the earth has 50 µT. How many millions of times weaker is it?
+@answer ratio | 500 | 2 | million
+@verify 50e-6/100e-15/1e6
+@hint
+$\dfrac{5\times10^{-5}}{10^{-13}}$.
+@solution
+$5\times10^8$.
+@plain
+As if you wanted to weigh a raindrop on a loaded truck. A lift or a car outside the house is much louder than your brain.
+
+@problem warm At the skin
+What is $B$ for $Q = 10$ nA·m at $r = 36$ mm, in fT?
+@answer $B =$ | 772 | 3 | fT
+@verify 1e-7*1e-8/0.036**2*1e15
+@hint
+$\dfrac{10^{-15}}{1.296\times10^{-3}}$.
+@solution
+$7.72\times10^{-13}$ T.
+@plain
+More than twice the 330 at the cold sensor. Nothing was improved except the place.
+
+@problem core How many cells?
+One pyramidal cell contributes about 0.5 pA·m when it fires. How many must act together for 10 nA·m, in thousands?
+@answer cells | 20 | 0.2 | thousand
+@verify 1e-8/0.5e-12/1000
+@hint
+Divide.
+@solution
+$10^{-8}/5\times10^{-13} = 20{,}000$.
+@plain
+A patch of the cortex smaller than a square millimetre. (Models give 10,000 to 50,000.) If they do not act at the same time, or point in different directions, you hear nothing.
+
+@problem core A child's head
+In a helmet for adults the sensors sit 40 mm above the head of a child. The source is 20 mm deep. How much stronger is the field at a sensor 6 mm above the skin?
+@answer factor | 5.33 | 0.04 |
+@verify (60/26)**2
+@hint
+$\left(\dfrac{60}{26}\right)^2$.
+@solution
+$2.308^2 = 5.33$.
+@plain
+That is one reason why doctors hope for much in children. And a child may move, because the helmet moves with it.
+
+@problem core Shorter
+With the same noise, how many times fewer repetitions are needed for a field 5.33 times stronger?
+@answer factor | 28.4 | 0.3 |
+@verify 5.33**2
+@hint
+$R^2$.
+@solution
+$5.33^2 = 28.4$.
+@plain
+Two minutes instead of an hour. (In truth the atoms are somewhat noisier than the cold sensors, and a part of the gain is lost.) No child sits still for an hour.
+
+@problem core Order by light
+$R = 300$ and $\Gamma = 100$ per second. How ordered are the atoms, in percent?
+@answer $P =$ | 75 | 0.3 | %
+@verify 100*300/400
+@hint
+$\dfrac R{R+\Gamma}$.
+@solution
+$300/400 = 0.75$.
+@plain
+The tiny majority in a hospital scanner is a few parts in a million (Chapter 177). Here it is nearly all. This is what makes a glass cell the size of a sugar cube so good.
+
+@problem stretch Too much light
+How strong is the reaction for $R = 4\Gamma$, compared with the best one ($R = \Gamma$), in percent?
+@answer reaction | 64 | 0.5 | %
+@verify 100*(4/25)/(1/4)
+@hint
+$\dfrac R{(R+\Gamma)^2}$: $\dfrac4{25}$ against $\dfrac14$.
+@solution
+$0.16/0.25 = 0.64$.
+@plain
+The order is better (80% instead of 50%), and yet the sensor is worse. Someone held too firmly does not feel a light touch.
+
+@sources E. Boto et al., Nature 555, 657 (2018). M. Hämäläinen et al., Rev. Mod. Phys. 65, 413 (1993). S. Murakami and Y. Okada, J. Physiol. 575, 925 (2006). I. K. Kominis et al., Nature 422, 596 (2003).

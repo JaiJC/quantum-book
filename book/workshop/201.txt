@@ -1,0 +1,152 @@
+# Three billion letters in small snippets
+
+A sequencing machine tears your genome into snippets and reads them. Then someone must put the puzzle together. In this workshop you find out how many snippets are needed, how long they must be, and how a table compares two texts. Then you check whether a quantum search would help.
+
+You need the Poisson distribution (Chapter 172) and square roots.
+
+## Derivation 1: how often must you read?
+
+### Throw the snippets at random
+
+The genome has $G$ letters. You read $N$ snippets of the length $L$. On average each letter is read
+
+$$c = \frac{NL}G$$
+
+times. $c$ is the *coverage*.
+
+### Count the holes
+
+The number of snippets over a certain letter follows the Poisson rule. The chance for none is
+
+$$e^{-c}$$
+
+So $G\,e^{-c}$ letters stay unread.
+
+### Count the islands
+
+A piece ends where a snippet ends and no other one covers the place. That happens for each snippet with about $e^{-c}$. So there are some
+
+$$N\,e^{-c}$$
+
+islands without a link between them.
+
+@viz reads201 Random snippets on a genome. Red below: letters nobody has read.
+
+> Rain on a pavement. After an average of one drop per stone, a third is still dry. To wet the last stones you need far more rain than for the first ones.
+
+## Derivation 2: how long must a snippet be?
+
+### Ask for a place that is unique
+
+A text of $k$ letters has $4^k$ versions. If the genome were pure chance, a given text would turn up about $\dfrac G{4^k}$ times.
+
+### Set it to one
+
+$$k = \log_4G$$
+
+For 3.1 billion letters: 15.8. So with 20 letters a snippet would nearly always have only one place.
+
+### Come back to life
+
+The genome is *not* chance. Large parts of it are repeats of each other. A snippet of 150 letters inside a repeat of 6,000 fits in many places. That is the real difficulty, and only longer reading helps against it.
+
+## Derivation 3: compare two texts
+
+### Fill a table
+
+One text at the top, the other at the side. Each cell asks: what is the best score up to here? There are only three ways to come in: from the diagonal (put two letters together), from above or from the left (a gap). So
+
+$$H_{ij} = \max\begin{cases}H_{i-1,j-1}+s\\H_{i-1,j}-g\\H_{i,j-1}-g\\0\end{cases}$$
+
+### Count
+
+$m\times n$ cells, three looks each. The number of possible arrangements is enormous, but the table never looks at one twice.
+
+### Ask the quantum computer
+
+Search in $N$ entries takes $\sqrt N$ questions instead of $N$ (Chapter 115). If one quantum question lasts $t_q$ and a classical one $t_c$, with $P$ computers side by side:
+
+$$\sqrt N\,t_q = \frac{N\,t_c}P\quad\Rightarrow\quad N^* = \left(\frac{P\,t_q}{t_c}\right)^2$$
+
+? Why does the square hurt so much? || Because each factor by which the quantum gates are slower counts twice. With questions of 1 ms against 1 ns and a thousand processors, $N^*$ is $10^{18}$ letters. And before that, the whole text must be loaded into a quantum memory, which nobody has.
+
+## Problems
+
+@problem warm Read once
+You read each letter once *on average*. Which share stays unread, in percent?
+@answer share | 36.8 | 0.2 | %
+@verify 100*exp(-1)
+@hint
+$e^{-1}$.
+@solution
+$0.368$.
+@plain
+More than a third, although you have paid for the whole. Chance does not share out evenly.
+
+@problem warm Number of snippets
+How many snippets of 150 letters do you need for $c = 30$ with $G = 3.1\times10^9$? In millions.
+@answer snippets | 620 | 3 | million
+@verify 30*3.1e9/150/1e6
+@hint
+$N = \dfrac{cG}L$.
+@solution
+$9.3\times10^{10}/150 = 6.2\times10^8$.
+@plain
+That is what a machine delivers for one person today. To compare each with each would be $10^{17}$ pairs. So clever indices are used.
+
+@problem core Unread letters
+With $c = 8$: how many of the 3.1 billion letters stay unread, in millions?
+@answer letters | 1.04 | 0.01 | million
+@verify 3.1e9*exp(-8)/1e6
+@hint
+$e^{-8} = 3.355\times10^{-4}$.
+@solution
+$3.1\times10^9$ times $3.355\times10^{-4}$ is $1.04\times10^6$.
+@plain
+Eight times reading is still not enough. At $c = 30$ less than one letter would be left, by this simple rule. The holes that remain in truth have other causes: places that the machine reads badly.
+
+@problem core By chance
+How often would a given text of 12 letters turn up in a random genome of 3.1 billion?
+@answer times | 185 | 1 |
+@verify 3.1e9/4**12
+@hint
+$4^{12} = 16{,}777{,}216$.
+@solution
+$3.1\times10^9/1.678\times10^7 = 184.8$.
+@plain
+Twelve letters are a street name that exists in every town. Eight more, and the address is clear.
+
+@problem core Correct the machine
+A machine makes an error in 1% of its letters, at random. You read a place 5 times and take the majority. How often is that wrong, in parts per million? ($10\times0.01^3$ is a good estimate)
+@answer errors | 10 | 0.2 | ppm
+@verify 10*0.01**3*1e6
+@hint
+At least 3 of 5 must be wrong: $\binom53 = 10$ ways.
+@solution
+$10\times10^{-6} = 10$ ppm.
+@plain
+From 10,000 per million to 10, just by looking again. (In truth even less, because the three errors would also have to agree.) That is a repetition code, as in Chapter 136.
+
+@problem core When does the search win?
+A quantum question takes 10 µs, a classical one 1 ns, and there is just one processor. What is $N^*$, in millions?
+@answer $N^* =$ | 100 | 1 | million
+@verify (10e-6/1e-9)**2/1e6
+@hint
+$(10^4)^2$.
+@solution
+$10^8$.
+@plain
+That looks good for a genome. But 10 µs per question over a whole text is a dream. And use 1,000 processors, as anyone can rent, and $N^*$ is a million times larger.
+
+@problem stretch A puzzle as an energy
+For a puzzle of $n$ snippets, one bit says "snippet $a$ is at place $i$". How many bits do 100 snippets need?
+@answer bits | 10000 | 10 |
+@verify 100**2
+@hint
+$n$ snippets times $n$ places.
+@solution
+$100\times100 = 10{,}000$.
+@plain
+More than today's annealers have, for a puzzle that a laptop solves at once. A real genome has hundreds of millions of snippets. Here no better chip helps, only another idea.
+
+@sources E. S. Lander and M. S. Waterman, Genomics 2, 231 (1988). T. F. Smith and M. S. Waterman, J. Mol. Biol. 147, 195 (1981). R. Babbush et al., PRX Quantum 2, 010103 (2021).

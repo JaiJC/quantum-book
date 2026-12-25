@@ -1,0 +1,152 @@
+# Folding a chain on squared paper
+
+A protein folds in your body in less than a second or in some minutes. In this workshop you fold one on squared paper. You count the ways, you find a limit that no fold can beat, and you see how a machine can guess the shape of a real protein from its relatives, without solving any physics.
+
+You need counting, and mutual information (Chapter 181).
+
+## Derivation 1: how many ways?
+
+### Walk without crossing yourself
+
+Each step has 4 directions. After the first, going straight back is forbidden: 3 at most. So for $n$ steps
+
+$$c_n\le4\cdot3^{n-1}$$
+
+### Find a lower limit
+
+If you go only up or right, you can never cross yourself: $c_n\ge2^n$.
+
+### Read it
+
+So the number grows like $\mu^n$ with $\mu$ between 2 and 3. The best computers find $\mu = 2.638$. Whatever the exact number is, it grows exponentially. For 9 steps there are 16,268 ways. For 99 steps about $10^{42}$.
+
+### Remove the copies
+
+Turned and mirrored folds are the same: eight copies of nearly every shape. For 10 beads 2,034 really different shapes are left.
+
+## Derivation 2: a limit that no fold can beat
+
+### Colour the paper like a chessboard
+
+Each step goes from black to white or back. So bead number 1, 3, 5 … always sit on one colour, and 2, 4, 6 … on the other.
+
+### Look at a contact
+
+Two beads touch if they are neighbours on the paper but not in the chain. Neighbouring squares have different colours. So **only an odd bead can touch an even one**.
+
+### Count the hands
+
+A bead inside the chain has 4 neighbours. Two of them are taken by the chain. So it can have 2 contacts at most, an end bead 3. If there are $o$ H beads at odd places and $e$ at even places, then, apart from the ends,
+
+$$\text{contacts}\le2\min(o,e)$$
+
+(plus 1 for each end that is an H on the smaller side).
+
+@viz fold193 All 2,034 shapes of a chain with ten beads, sorted by energy. Amber beads avoid water. Dashed: a contact, worth −1.
+
+> At a dance, left shoes pair only with right shoes. However you mix the crowd: if there are only three left shoes, you will not get four pairs.
+
+### See what it is good for
+
+If you find a fold that reaches the limit, you are finished. No machine, quantum or not, can do better. For hard problems a good limit is worth as much as a fast computer.
+
+## Derivation 3: how relatives give the shape away
+
+### Collect the family
+
+The same protein exists in thousands of species, with small changes. Write the sequences below each other.
+
+### Look at two columns
+
+Suppose places 12 and 57 touch. If 12 becomes larger, 57 must become smaller, or the protein does not fold and the animal dies. So the two columns change *together*.
+
+### Measure it
+
+The mutual information of two columns (Chapter 181):
+
+$$I = \sum_{a,b}p_{ab}\log_2\frac{p_{ab}}{p_ap_b}$$
+
+is zero if they do not know about each other. If it is large, the two places probably touch, although they are far apart in the chain. With enough such pairs, the shape follows.
+
+? Is that how AlphaFold works? || This was the idea before it, from the 1990s on. AlphaFold learns such patterns, and many more, from the databases of known shapes. It has learned from the results of nature, not from Schrödinger's equation. That is why it needs no quantum computer.
+
+## Problems
+
+@problem warm The upper limit
+What does $4\cdot3^{n-1}$ give for 9 steps?
+@answer ways | 26244 | 10 |
+@verify 4*3**8
+@hint
+$3^8 = 6561$.
+@solution
+$4\times6561 = 26{,}244$.
+@plain
+The true number is 16,268. In the others the chain runs into itself.
+
+@problem warm Without copies
+Of 16,268 walks, 4 are straight lines. They have only 4 copies each instead of 8. How many different shapes are there?
+@answer shapes | 2034 | 0.5 |
+@verify (16268-4)/8+1
+@hint
+$\dfrac{16268-4}8+1$.
+@solution
+$2033+1 = 2034$.
+@plain
+You could draw them all in a few weeks. The "quantum folding" of such short chains is a rehearsal, not a performance.
+
+@problem core A chain of 20
+$c_n$ is about $1.18\,n^{0.34}\,2.638^n$. How many millions are that for $n = 19$? ($19^{0.34} = 2.72$ and $2.638^{19} = 1.010\times10^8$)
+@answer ways | 324 | 3 | million
+@verify 1.18*2.72*101.0
+@hint
+Multiply.
+@solution
+$1.18\times2.72 = 3.21$, times $1.010\times10^8$ gives $3.24\times10^8$.
+@plain
+Seconds or minutes for a laptop. Each further bead costs a factor of 2.6. Somewhere above 50 beads, trying out everything ends.
+
+@problem core The limit for a sequence
+The chain is HPHPPHHPHH. H sits at the places 1, 3, 6, 7, 9 and 10. How many H are at even places?
+@answer H at even places | 2 | 0.1 |
+@verify 1+1
+@hint
+6 and 10.
+@solution
+Places 6 and 10: two. (Odd: 1, 3, 7, 9.)
+@plain
+Bead 6 has 2 free hands, the end bead 10 has 3. So 5 contacts at most. The best fold has 4. The limit is close, but it is not always reached.
+
+@problem core Which can touch?
+Can bead 4 and bead 8 ever touch? Give their difference in places. If it is even, the answer is no.
+@answer difference | 4 | 0.1 |
+@verify 8-4
+@hint
+Same colour or not?
+@solution
+$8-4 = 4$ is even: same colour, never neighbours.
+@plain
+This is a fault of the paper, not a fact of nature. In a real protein any two places can touch. A model always brings its own rules along, and one must know them.
+
+@problem core Two columns
+In a family, two places are "large, small" in half of the species and "small, large" in the other half. How many bits do they share?
+@answer $I =$ | 1 | 0.01 | bit
+@verify 2*0.5*log(0.5/(0.5*0.5))/log(2)
+@hint
+Two terms: $0.5\log_2\dfrac{0.5}{0.25}$ each.
+@solution
+$2\times0.5\times1 = 1$.
+@plain
+If you know one, you know the other. But careful: relatives share changes simply because they are relatives. Without a correction for that, one sees contacts that do not exist.
+
+@problem stretch A fold per nanosecond
+Your computer tries $10^9$ folds per second. How many years does it need for a chain of 100 beads, with about $10^{42}$ folds? Give the power of ten.
+@answer $\log_{10} =$ | 25.5 | 0.1 |
+@verify log(1e42/1e9/3.156e7)/log(10)
+@hint
+A year has $3.156\times10^7$ seconds.
+@solution
+$10^{33}$ s $= 3.2\times10^{25}$ years.
+@plain
+Grover's search would need $10^{21}$ steps: at a million per second, thirty million years. Neither helps. What helped was to ask another question: not "which of all folds is the best?" but "which folds does nature like?"
+
+@sources K. F. Lau and K. A. Dill, Macromolecules 22, 3986 (1989). N. Madras and G. Slade, The Self-Avoiding Walk (Birkhäuser, 1993). U. Göbel et al., Proteins 18, 309 (1994). J. Jumper et al., Nature 596, 583 (2021). Checked by code: all 2,034 shapes; the best has 4 contacts.

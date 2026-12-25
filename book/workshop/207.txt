@@ -1,0 +1,158 @@
+# One molecule, from start to finish
+
+Now you do everything at once: nuclei, integrals, orbitals, one qubit, an angle, an energy, and at the end an honest report. The molecule is hydrogen, because there you can check every number with a pencil. Whoever has done this once can no longer be impressed by a black box.
+
+You need the workshops of Chapters 184 to 188.
+
+## Derivation 1: from the integrals to one qubit
+
+### Take the two arrangements
+
+At $R = 1.4$ bohr, from the table of Chapter 184:
+
+- both electrons in $\sigma_g$: $E_1 = -1.1167$ hartree,
+- both in $\sigma_u$: $E_2 = +0.4607$ hartree,
+- the link: $K = 0.1812$ hartree.
+
+(All with the repulsion of the nuclei.)
+
+### Ask why there are only two
+
+One electron up and one down in two orbitals: four arrangements. Those with one electron in each orbital change their sign under the mirror. The two others do not. So the mirror keeps them apart.
+
+### Write it with Pauli matrices
+
+$|0\rangle$ is $\sigma_g^2$, and $|1\rangle$ is $\sigma_u^2$:
+
+$$H = g_0+g_zZ+g_xX$$
+
+$$\begin{gathered}g_0 = \tfrac12(E_1+E_2) = -0.3280\\g_z = \tfrac12(E_1-E_2) = -0.7887\\g_x = K = 0.1812\end{gathered}$$
+
+## Derivation 2: two ways to the energy
+
+### Way 1: turn and look
+
+$R_y(\varphi)|0\rangle$ has $\langle Z\rangle = \cos\varphi$ and $\langle X\rangle = \sin\varphi$. So
+
+$$E(\varphi) = g_0+g_z\cos\varphi+g_x\sin\varphi$$
+
+The lowest value is $g_0-\sqrt{g_z^2+g_x^2} = -1.1373$.
+
+### Way 2: phase estimation
+
+Start with $|0\rangle$, the simple picture. The chance to land in the ground state is the squared overlap:
+
+$$p = \tfrac12\left(1+\frac{|g_z|}{\sqrt{g_z^2+g_x^2}}\right) = 0.987$$
+
+> Way 1 feels its way down the valley in the fog. Way 2 rings a bell and listens to the tone.
+
+## Derivation 3: tear the bond
+
+### Let $R$ grow
+
+$E_1$ and $E_2$ approach each other, because "between the atoms" loses its meaning. $K$ grows, in the end to about twice its size.
+
+### See what happens
+
+$|g_z|\to0$: the angle goes to 90°, and $p\to\tfrac12$. The simple picture is now only half of the truth.
+
+@viz bond207 The share of the simple picture in the true state, while you pull the atoms apart. All numbers come from the real integrals.
+
+### Draw the lesson
+
+Here $\tfrac12$ is harmless. But a molecule with $m$ such torn bonds has $2^{-m}$. This is the starting problem of Chapter 188, and you have found it in the smallest molecule there is.
+
+## Derivation 4: the report
+
+### List the errors, the largest first
+
+- **Basis.** The exact energy of H₂ is $-1.1745$ hartree. Ours is $-1.1373$. Missing: 37 mHa. No quantum computer repairs that, because the error is already in the table.
+- **Simple picture.** $-1.1167$ instead of $-1.1373$: 20.6 mHa. This part the calculation repairs.
+- **Shots.** With $10^4$ shots some 10 mHa.
+
+### Say it plainly
+
+The quantum part removed the second largest error of a problem that a pocket calculator solves.
+
+? Then why do all this? || Because the *steps* are the same for a molecule that no pocket calculator solves. And because you now know where to put your finger when someone shows you a curve.
+
+## Problems
+
+@problem warm The middle
+$E_1 = -1.1167$ and $E_2 = 0.4607$. What is $g_0$?
+@answer $g_0 =$ | -0.3280 | 0.0005 | hartree
+@verify (-1.1167+0.4607)/2
+@hint
+The average.
+@solution
+$-0.6560/2 = -0.3280$.
+@plain
+This part belongs to no gate. The quantum computer measures only the rest, and you add this number at home.
+
+@problem warm In electronvolts
+The gain through the second arrangement is 20.55 mHa. How many eV is that?
+@answer gain | 0.559 | 0.003 | eV
+@verify 0.02055*27.2114
+@hint
+One hartree is 27.21 eV.
+@solution
+$0.02055\times27.21 = 0.559$.
+@plain
+More than twenty times $k_BT$. For the total energy it is 2%, for chemistry it is everything.
+
+@problem core The turn
+What is the size of the angle $\varphi$ at the lowest point, in degrees? $\tan\varphi = \dfrac{0.1812}{0.7887}$.
+@answer size of $\varphi$ | 12.94 | 0.05 | °
+@verify atan(0.1812/0.7887)*180/PI
+@hint
+$\arctan0.22975$.
+@solution
+$12.94°$.
+@plain
+Twice the 6.47° of Chapter 187, because a gate $R_y(\varphi)$ turns the amplitudes by only half the angle. If your program is wrong by a factor of two, this is where.
+
+@problem core The binding energy
+In this basis one hydrogen atom has $-0.4666$ hartree. What is the binding energy of H₂ in eV, with $-1.1373$?
+@answer $D =$ | 5.55 | 0.02 | eV
+@verify (1.1373-2*0.4666)*27.2114
+@hint
+$1.1373-0.9332 = 0.2041$ hartree.
+@solution
+$0.2041\times27.21 = 5.55$.
+@plain
+The truth is 4.75 eV. So the bond comes out 17% too strong, because the small basis is even worse for the free atom than for the molecule. "Exact" in a small basis can be far from nature.
+
+@problem core How many shots?
+To keep the shot error at 1.6 mHa with 1 hartree per shot, how many shots do you need, in thousands?
+@answer shots | 391 | 2 | thousand
+@verify (1/0.0016)**2/1000
+@hint
+$625^2$.
+@solution
+$390{,}625$.
+@plain
+For $10^{-5}$ hartree it would be ten billion. Your calculator gave the same digits while you were reading this line.
+
+@problem core Bits for the phase
+Phase estimation divides a range of 2 hartree into $2^b$ steps. How many bits $b$ do you need for steps of 1.6 mHa?
+@answer $b =$ | 10.29 | 0.05 |
+@verify log(2/0.0016)/log(2)
+@hint
+$2^b = 1250$.
+@solution
+$\log_21250 = 10.3$, so 11.
+@plain
+Eleven bits, some two thousand controlled turns in a row, instead of 390,000 separate shots. That is the trade: long and clean, or short and many.
+
+@problem stretch The stretched bond
+At $R = 4$ bohr $E_1 = -0.7611$, $E_2 = -0.5590$ and $K = 0.2651$. What is $p$, the chance to find the ground state from the simple picture, in percent?
+@answer $p =$ | 67.8 | 0.3 | %
+@verify 100*0.5*(1+0.10105/sqrt(0.10105**2+0.2651**2))
+@hint
+$|g_z| = 0.1011$ and $\sqrt{0.01021+0.07028} = 0.28371$.
+@solution
+$\tfrac12(1+0.3562) = 0.678$.
+@plain
+Down from 98.7%. For ten bonds like this one it would be 2%. Now you have seen the whole of Part Five in one molecule: the table, the qubit, the angle, the start, and the honest line at the end.
+
+@sources A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996), ch. 3 and 4. W. Kołos and L. Wolniewicz, J. Chem. Phys. 49, 404 (1968). Checked by code against the integrals of Chapter 184.

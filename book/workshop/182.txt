@@ -1,0 +1,148 @@
+# Where would a quantum computer help at all?
+
+"Quantum computers will change medicine." How do you test such a sentence? In this workshop you build three small tools: one tells you whether a problem *is* quantum, one tells you whether a faster step helps the whole job, and one tells you when a fast machine with a slow start wins.
+
+You need the Boltzmann factor and logarithms.
+
+## Derivation 1: is it quantum at all?
+
+### Compare two energies
+
+A thing with levels a distance $E$ apart lives in a warm place. The warmth offers about $k_BT$. The share in the second level, compared with the first, is
+
+$$e^{-E/k_BT}$$
+
+### Read the three cases
+
+- $E\ll k_BT$: very many levels are in use. The steps blur, and classical physics is enough.
+- $E\approx k_BT$: careful.
+- $E\gg k_BT$: only the lowest level is in use. Here classical physics fails.
+
+### Put in life
+
+At room temperature $k_BT$ is 0.0257 eV. Electrons in molecules have steps of some 2 eV or more: fully quantum. A C–H bond swings with 0.37 eV: quantum too. A slow bending of a whole protein has 0.004 eV or less: classical.
+
+> A staircase seen from the moon is a ramp. Seen by an ant, it is a row of walls.
+
+### Do not stop here
+
+So all of chemistry is quantum. But that does not mean that you need a quantum *computer*. For most molecules, good approximations run on a laptop. The first tool only throws out problems. It does not choose the winners.
+
+## Derivation 2: does the fast step matter?
+
+### Split the job
+
+A job takes the time 1. A share $f$ of it can go to the quantum computer, and there it runs $s$ times faster. The rest stays as it was:
+
+$$T = (1-f)+\frac fs$$
+
+### Find the total gain
+
+$$G = \frac1{(1-f)+f/s}$$
+
+### Let the machine be infinitely fast
+
+$$G_\text{max} = \frac1{1-f}$$
+
+This is Amdahl's law of 1967. If the fast step is 10% of the job, the best computer that can ever be built makes the job 11% faster.
+
+@viz bottle182 The time of the whole job. Red: what stays as it is. Amber: the step that you speed up.
+
+> You fly to another city. The flight takes one hour, the way to and through the airports four. A plane with ten times the speed saves you 54 minutes out of five hours.
+
+## Derivation 3: when does the slow starter win?
+
+### Write down two costs
+
+The classical method takes $a\,c^n$ seconds for the size $n$. It explodes, but it starts cheap. The quantum method takes about $b$ seconds. It grows too, but so slowly that we ignore it here.
+
+### Set them equal
+
+$$a\,c^n = b\quad\Rightarrow\quad n^* = \frac{\log(b/a)}{\log c}$$
+
+### Watch who moves the crossing
+
+Make the quantum machine 100 times faster. $n^*$ shrinks by $\dfrac{\log100}{\log c}$, a fixed step. Now let someone find a better classical method with a smaller $c$. The whole $n^*$ is divided by a smaller number. It grows in proportion, and a small change of $c$ can undo a large change of $b$.
+
+? So can one never know where the crossing is? || One can know it for the methods of today, and one has to write the date next to it. The model system for nitrogenase is the example: the crossing seemed to lie below it, until in 2026 a better classical calculation reached it (Chapter 183).
+
+## Problems
+
+@problem warm How quantum is a bond?
+A C–H bond swings with 3,000 cm⁻¹. At room temperature $k_BT$ is 207 cm⁻¹. What is $\dfrac E{k_BT}$?
+@answer ratio | 14.5 | 0.1 |
+@verify 3000/207.2
+@hint
+Divide.
+@solution
+$3000/207 = 14.5$.
+@plain
+$e^{-14.5}$ is one in two million. So nearly every C–H bond in your body sits on its lowest step and still trembles there. That is the zero-point motion of Chapter 36.
+
+@problem warm The best possible gain
+A step makes up 60% of the job. What is the largest gain that any machine can bring?
+@answer gain | 2.5 | 0.02 |
+@verify 1/(1-0.6)
+@hint
+$\dfrac1{1-f}$.
+@solution
+$1/0.4 = 2.5$.
+@plain
+Good to know before you buy. Ask first where the time goes, and only then how fast the new machine is.
+
+@problem core Ten times faster
+Which share of the job must the fast step have, at least, if the whole job is to become ten times faster? In percent.
+@answer share | 90 | 0.5 | %
+@verify 100*(1-1/10)
+@hint
+Set $\dfrac1{1-f} = 10$.
+@solution
+$1-f = 0.1$.
+@plain
+And that only with an infinitely fast machine. In drug research a large part of the time goes into tests with people. No computer makes it faster to watch patients for a year.
+
+@problem core A real machine
+The step is 90% of the job and becomes 100 times faster. How much faster is the whole job?
+@answer gain | 9.17 | 0.05 |
+@verify 1/(0.1+0.9/100)
+@hint
+$0.1+0.009$.
+@solution
+$1/0.109 = 9.17$.
+@plain
+From 100 times to a million times faster you would gain only a little more: at most 10. After a while the slow rest is all that counts.
+
+@problem core Where they cross
+The classical method takes $10^{-3}\cdot2^n$ seconds, the quantum method $10^5$ seconds. At which $n$ do they meet?
+@answer $n^* =$ | 26.6 | 0.2 |
+@verify log(1e8)/log(2)
+@hint
+$2^n = 10^8$.
+@solution
+$n = 8/\log_{10}2 = 8/0.30103 = 26.6$.
+@plain
+Beyond 27 the machine wins, on paper. $10^5$ seconds are a bit more than a day.
+
+@problem core The rival gets better
+The same, but a new classical method grows only like $1.5^n$. Where do they meet now?
+@answer $n^* =$ | 45.4 | 0.3 |
+@verify log(1e8)/log(1.5)
+@hint
+$\log_{10}1.5 = 0.17609$.
+@solution
+$8/0.17609 = 45.4$.
+@plain
+One good idea of the other side, and the goal moves from 27 to 45. To make up for that, the quantum machine would have to become more than 2,000 times faster.
+
+@problem stretch A chain of three questions
+For a new claim you guess: 50% that the quantum step is really hard for classical methods, 40% that it is the bottleneck if so, and 30% that the machine it needs will be built in time if so. What is the chance that all three hold, in percent?
+@answer chance | 6 | 0.1 | %
+@verify 100*0.5*0.4*0.3
+@hint
+Multiply. Each number already assumes the one before.
+@solution
+$0.5\times0.4\times0.3 = 0.06$.
+@plain
+No single number looks bad, and yet the result is small. That is no reason to give up: one success in twenty can be worth it. It is a reason not to promise it.
+
+@sources G. M. Amdahl, AFIPS Conf. Proc. 30, 483 (1967). S. Lee et al., Nat. Commun. 14, 1952 (2023). R. Santagati et al., Nat. Phys. 20, 549 (2024). H. Zhai et al., arXiv:2601.04621 (2026). The guesses in the last problem are invented.

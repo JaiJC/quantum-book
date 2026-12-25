@@ -1,0 +1,148 @@
+# A funnel for a million molecules
+
+Nobody calculates a million molecules exactly. One sifts: first coarse and cheap, then finer and dearer. Where in this funnel would a quantum computer sit? In this workshop you add up the bill, find out how a sieve loses treasures, and learn why a sampled answer always lies on the high side.
+
+You need simple sums, conditional chance, and the variational principle.
+
+## Derivation 1: the bill
+
+### Add up the steps
+
+$N_1$ molecules enter. Step $i$ costs $c_i$ per molecule and lets the share $a_i$ pass:
+
+$$C = N_1c_1+N_1a_1c_2+N_1a_1a_2c_3+\ldots$$
+
+### See where the money goes
+
+Each step costs (number)·(price). In a good funnel all steps cost about the same. If one of them dominates, sift harder before it.
+
+@viz funnel204 The costs of four steps. Change how many molecules the first sieve lets pass.
+
+> To find a flat, you read 500 adverts, telephone with 30, visit 6, and sleep one night in none. Nobody visits 500.
+
+## Derivation 2: what falls through?
+
+### Give each sieve two numbers
+
+It keeps a good molecule with the chance $t$ and a bad one with the chance $u$.
+
+### Follow the good ones
+
+After several sieves $t_1t_2t_3\ldots$ of the good ones are left. Three sieves with 80% each: only half.
+
+### Follow the purity
+
+Before the sieve one in $K$ is good. Afterwards the ratio of good to bad has grown by
+
+$$\frac tu$$
+
+### Combine both
+
+A sieve is worth something if $\dfrac tu$ is large *and* $t$ stays near 1. A better quantum energy at the end cannot bring back a molecule that the first sieve threw away.
+
+## Derivation 3: why sampled energies are too high
+
+### Pick some arrangements
+
+The full list of arrangements (Chapter 183) is too long. The method SQD lets a quantum computer *suggest* the important ones. A classical computer then builds the matrix of $H$ for these only and finds its lowest energy.
+
+### Use the variational principle
+
+The state found is one of the allowed states of the full problem. So
+
+$$E_\text{sample}\ge E_0$$
+
+### Add one more arrangement
+
+The lowest energy of the larger matrix cannot be higher, because the old state is still allowed. So the energy sinks with every new arrangement, towards the truth.
+
+### Ask what is missing
+
+An arrangement with the weight $w$ is missed by $N$ samples with
+
+$$(1-w)^N\approx e^{-Nw}$$
+
+So the rare ones are missing. If there are very many rare ones, together they can hold much energy.
+
+? So lower is simply better? || Yes, for methods that obey this rule. That makes the comparison fair: the published quantum value for the cluster [4Fe-4S] was $-326.635$ hartree, the classical one $-327.239$. The lower one is nearer to the truth.
+
+## Problems
+
+@problem warm The first step
+A million molecules at 0.01 s each. How many hours of computer time?
+@answer time | 2.78 | 0.02 | hours
+@verify 1e6*0.01/3600
+@hint
+$10^4$ s.
+@solution
+$10{,}000/3600 = 2.78$.
+@plain
+Over lunch. The same million with an exact method of one day each would be 2,700 years.
+
+@problem warm Three sieves
+Each keeps 80% of the good ones. How many of the good ones are left at the end, in percent?
+@answer share | 51.2 | 0.3 | %
+@verify 100*0.8**3
+@hint
+$0.8^3$.
+@solution
+$0.512$.
+@plain
+Half of the treasures are in the waste bin, and nobody will ever know. A failure that no one sees is not repaired.
+
+@problem core How pure?
+One in 1,000 molecules is good. A sieve keeps 80% of the good ones and 1% of the bad ones. How many of those that pass are good, in percent?
+@answer share | 7.41 | 0.05 | %
+@verify 100*0.8/(0.8+999*0.01)
+@hint
+Per 1,000: 0.8 good and 9.99 bad.
+@solution
+$0.8/10.79 = 0.0741$.
+@plain
+From 0.1% to 7.4%, with a program that takes a hundredth of a second. This is why the dear method comes last: it finds the ground prepared.
+
+@problem core Balance the bill
+Step 1 costs 0.01 s for each of $10^6$ molecules. Step 2 costs 1 hour each. How many molecules may pass, if step 2 is to cost just as much as step 1?
+@answer molecules | 2.78 | 0.03 |
+@verify 1e6*0.01/3600
+@hint
+$10^4$ s are 2.78 hours.
+@solution
+$2.78$: not even three.
+@plain
+Too few to be safe. So there must be a step in between, or you spend more on step 2. In practice computers are cheaper than missed molecules.
+
+@problem core How far off?
+$-326.635$ against $-327.239$ hartree. What is the difference in kcal/mol (627.5 per hartree)?
+@answer difference | 379 | 1 | kcal/mol
+@verify (327.239-326.635)*627.5
+@hint
+$0.604\times627.5$.
+@solution
+$379$.
+@plain
+Chemists need 1. And yet the experiment was no failure: it showed that a quantum chip and a large computer can work together. A first flight does not have to cross the ocean.
+
+@problem core A rare arrangement
+An arrangement has the weight $w = 10^{-5}$. How likely is it that $10^5$ samples miss it, in percent?
+@answer chance | 36.8 | 0.2 | %
+@verify 100*exp(-1)
+@hint
+$e^{-Nw}$.
+@solution
+$e^{-1} = 0.368$.
+@plain
+For near certainty you need five times as many. And there may be millions of such rare ones. Drawing by weight finds the large ones again and again.
+
+@problem stretch One more helps a little
+Your list gives the energy 0. A further arrangement lies 1.0 hartree higher and is linked with 0.05. By how many mHa does the energy sink? ($\sqrt{0.25+0.0025} = 0.502494$)
+@answer sinks by | 2.49 | 0.02 | mHa
+@verify 1000*(sqrt(0.2525)-0.5)
+@hint
+Lowest value of $\begin{pmatrix}0&0.05\\0.05&1\end{pmatrix}$.
+@solution
+$0.5-0.502494 = -0.00249$.
+@plain
+A single unimportant arrangement, and already more than chemical accuracy. With thousands of them you understand why the last bit of energy is the hardest one.
+
+@sources J. Robledo-Moreno et al., Sci. Adv. 11, eadu9991 (2025). T. Shirakawa et al., arXiv:2511.00224 (2025). R. Santagati et al., Nat. Phys. 20, 549 (2024). Prices and sieves are examples.

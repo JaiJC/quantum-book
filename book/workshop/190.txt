@@ -1,0 +1,148 @@
+# How do bacteria crack a triple bond?
+
+The air is full of nitrogen, and plants starve for it. The two atoms hold each other with a triple bond, one of the strongest bonds there are. A factory needs heat and high pressure to get past it. A bacterium does it in cool soil. In this workshop you find out what the factory is fighting against, what the bacterium pays, and why its tool is so hard to calculate.
+
+You need equilibrium and $\Delta G = \Delta H-T\Delta S$, and spin addition (Chapter 41).
+
+## Derivation 1: the trouble of the factory
+
+### Look at the balance
+
+$$\mathrm{N_2+3H_2\to2NH_3}$$
+
+At room temperature: $\Delta H = -92.2$ kJ/mol and $\Delta S = -198.7$ J/(mol K). Four molecules of gas become two. So order grows, and heat is set free.
+
+### Ask when it turns round
+
+$\Delta G = \Delta H-T\Delta S$ is zero at
+
+$$T = \frac{\Delta H}{\Delta S} = \frac{92{,}200}{198.7} = 464\text{ K}$$
+
+That is about 190 °C. At normal pressure, ammonia is favoured below it and nitrogen above it.
+
+### See the trap
+
+Below 190 °C the balance is good, but the reaction hardly moves, because the triple bond must first be loosened. Hot, it moves, but the balance is bad. So the factory takes heat *and* presses with some 200 atmospheres, because pressure favours the side with fewer molecules.
+
+> A shop with a good price that is always closed. And one that is always open and too dear. The factory goes to the second one and takes a big wallet along.
+
+## Derivation 2: the bill of the bacterium
+
+### Count the electrons
+
+To make two NH₃ out of N₂ you need 6 electrons. The enzyme uses at least 8. The other two make one H₂.
+
+### Count the fuel
+
+Each electron costs 2 ATP, so 16 in all. In a cell one ATP is worth some 50 kJ/mol:
+
+$$16\times50 = 800\text{ kJ/mol}$$
+
+### Compare
+
+The reaction itself, from N₂ and H₂, would *give* a little energy at room temperature. So the bacterium does not pay for the balance. It pays for the way: each electron is pushed through a gate that opens only with fuel.
+
+## Derivation 3: why the tool is hard to calculate
+
+### Begin with two iron atoms
+
+Each has a large spin $s = \tfrac52$: five electrons in line. The neighbours prefer to point against each other. The energy depends on the total spin $S$:
+
+$$E(S) = \frac J2\left[S(S+1)-2s(s+1)\right]$$
+
+### Get the ladder
+
+The step from $S-1$ to $S$ is $J\cdot S$. For $J = 200$ cm⁻¹ the first step is 200 cm⁻¹, just the size of $k_BT$ at room temperature. So even two irons live in a mixture.
+
+@viz irons190 Two iron atoms: the ladder of their total spin. The bars show how full each step is at this temperature.
+
+### Go on to seven
+
+In a triangle, three spins cannot all point against each other. Somebody is always unhappy, and there are many nearly equal compromises. In the simplest picture, four irons point up and three down. How many ways are there?
+
+$$\binom73 = 35$$
+
+And that is only the count of the *patterns*. The true state is a mixture of far more.
+
+? What do we learn if a machine finds the lowest energy? || Something, but not the mechanism. You need the energies of many states, with hydrogen and nitrogen bound at different places, and of the hills between them. One energy is a first step, not the answer.
+
+## Problems
+
+@problem warm The wasted electrons
+Which share of the 8 electrons goes into H₂, in percent?
+@answer share | 25 | 0.2 | %
+@verify 100*2/8
+@hint
+2 of 8.
+@solution
+$25\%$.
+@plain
+A quarter of the harvest is given away, at the very least. It seems to be part of the mechanism: when nitrogen binds, hydrogen leaves. Some bacteria catch the H₂ and use it again.
+
+@problem warm The turning point
+A similar reaction has $\Delta H = -60$ kJ/mol and $\Delta S = -150$ J/(mol K). At which temperature does it turn round, in kelvin?
+@answer $T =$ | 400 | 1 | K
+@verify 60000/150
+@hint
+$\Delta H/\Delta S$.
+@solution
+$60{,}000/150 = 400$.
+@plain
+If a reaction gives heat and needs order, it has such a point. Cooking it hotter makes it faster and ruins the balance.
+
+@problem core How bad is the balance?
+Use $\Delta H = -92.2$ kJ/mol and $\Delta S = -0.1987$ kJ/(mol K) also at 723 K (450 °C). What is $\Delta G$, in kJ/mol?
+@answer $\Delta G =$ | 51.5 | 0.3 | kJ/mol
+@verify -92.2+0.1987*723
+@hint
+$0.1987\times723 = 143.7$.
+@solution
+$-92.2+143.7 = 51.5$.
+@plain
+Clearly uphill. (In truth $\Delta H$ and $\Delta S$ change a little with the temperature. It gets even a bit worse.) Without pressure, hardly any ammonia would come out.
+
+@problem core What does pressure do?
+All pressures are raised by the same factor of 200. The yield is governed by $\dfrac{p_{\mathrm{NH_3}}^2}{p_{\mathrm{N_2}}p_{\mathrm{H_2}}^3}$. By which factor does this fraction *fall*, if the mixture stays the same? In thousands.
+@answer factor | 40 | 0.2 | thousand
+@verify 200**2/1000
+@hint
+Two powers above, four below.
+@solution
+$200^{4-2} = 40{,}000$.
+@plain
+Then it is far below its balance, and more ammonia forms until it is back. So pressure buys what heat has spoilt. In energy: $RT\ln40{,}000 = 64$ kJ/mol, just more than the 51.5.
+
+@problem core The step of the ladder
+$J = 200$ cm⁻¹. How far is $S = 3$ above $S = 0$, in cm⁻¹? Use $\tfrac J2S(S+1)$.
+@answer energy | 1200 | 2 | cm⁻¹
+@verify 200/2*3*4
+@hint
+$100\times12$.
+@solution
+$1200$ cm⁻¹.
+@plain
+That is 0.15 eV, or 3.4 kcal/mol. The whole ladder of six steps is only 3,000 cm⁻¹ high. A method with an error of 3 kcal/mol does not even see the first steps.
+
+@problem core All directions
+Each of seven irons has $s = \tfrac52$, so 6 directions. How many arrangements are there, in thousands?
+@answer arrangements | 279.9 | 0.5 | thousand
+@verify 6**7/1000
+@hint
+$6^7$.
+@solution
+$279{,}936$.
+@plain
+That still ignores that electrons can hop from iron to iron. (In the real cluster some irons have spin 2.) For the spins alone a laptop is enough. The electrons that move make it hard.
+
+@problem stretch Who is on which step?
+Two irons with $J = 200$ cm⁻¹ at $k_BT = 207$ cm⁻¹. The step $S = 1$ has three directions, $S = 0$ only one. What is the ratio of the numbers on $S = 1$ and on $S = 0$?
+@answer ratio | 1.14 | 0.01 |
+@verify 3*exp(-200/207.2)
+@hint
+$3\,e^{-200/207}$.
+@solution
+$3\times0.381 = 1.14$.
+@plain
+The higher step holds *more* pairs than the lowest one, because it has more room. So at room temperature "the ground state" is not even the most common one. Enzymes work warm. A calculation for zero kelvin has to be translated.
+
+@sources B. M. Hoffman et al., Chem. Rev. 114, 4041 (2014). O. Einsle and D. C. Rees, Chem. Rev. 120, 4969 (2020). T. Lovell et al., J. Am. Chem. Soc. 123, 12392 (2001). H. Zhai et al., arXiv:2601.04621 (2026). $J$ = 200 cm⁻¹ is a round number for illustration.

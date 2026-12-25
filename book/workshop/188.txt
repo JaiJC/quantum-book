@@ -1,0 +1,154 @@
+# Read the energy from an angle
+
+How do you measure the energy of a molecule to six digits without millions of repetitions? You turn the energy into an angle and let the angle grow. In this workshop you build the walk that does this, find out how many steps it needs, and meet the condition in the small print.
+
+You need rotations in a plane and phase estimation (Chapter 113).
+
+## Derivation 1: an energy becomes an angle
+
+### Hide the Hamiltonian in a larger matrix
+
+$H$ is not a gate, because it is not unitary. But with one more qubit you can build a gate that contains $H/\lambda$ in one corner (Chapter 119). Here $\lambda = \sum|c_\ell|$ makes sure that nothing exceeds 1.
+
+### Look at one energy
+
+For the state with the energy $E_k$, write $x = E_k/\lambda$. The gate then lives in a plane, and it looks like
+
+$$\begin{pmatrix}x&\sqrt{1-x^2}\\\sqrt{1-x^2}&-x\end{pmatrix}$$
+
+The corner is $x$. The rest is what a unitary matrix forces upon us. It is a *mirror*.
+
+### Add a second mirror
+
+Flip the sign of the second direction: $\text{diag}(1,-1)$. Two mirrors make a rotation:
+
+$$W = \begin{pmatrix}x&\sqrt{1-x^2}\\-\sqrt{1-x^2}&x\end{pmatrix}$$
+
+### Read the angle
+
+This is a turn by $\theta$ with $\cos\theta = x$:
+
+$$\theta_k = \arccos\frac{E_k}\lambda$$
+
+Each energy has become an angle, exactly, without any time steps.
+
+@viz walk188 The circle of the walk. The height of the energy between −λ and λ decides the angle. The red band is the error of the energy for a fixed error of the angle.
+
+> Nobody climbs a church tower with a ruler. You measure the angle at which you see its top, and geometry gives the height.
+
+## Derivation 2: how many steps?
+
+### From the angle back to the energy
+
+$E = \lambda\cos\theta$, so a small error $\delta\theta$ gives
+
+$$\delta E = \lambda\sin\theta\,\delta\theta\le\lambda\,\delta\theta$$
+
+### Use the best phase measurement
+
+With $n$ steps of this walk, a good phase estimation reaches an error of about $\dfrac\pi{2n}$. So
+
+$$n\approx\frac{\pi\lambda}{2\varepsilon}$$
+
+### Compare with averaging
+
+Averaging needs $(\lambda/\varepsilon)^2$ shots. Here $\varepsilon$ appears without the square. For $\lambda/\varepsilon = 10^5$ that is $1.6\times10^5$ instead of $10^{10}$. The price: all steps must run one after the other, in one single clean circuit.
+
+## Derivation 3: the small print
+
+### Start with a mixture
+
+Your start is $\sum_k\gamma_k|E_k\rangle$. The measurement returns $E_k$ with the chance $|\gamma_k|^2$. So it shows the ground state with $p = |\gamma_0|^2$.
+
+### Repeat
+
+The chance to miss it $r$ times is $(1-p)^r$. To be sure to 99%:
+
+$$r = \frac{\ln0.01}{\ln(1-p)}$$
+
+### Look at a large molecule
+
+If each of $n$ parts is right with the overlap $\gamma_1$, the whole has $\gamma_1^n$. That falls without mercy.
+
+? How do you know that you saw the *ground* state? || You do not know it for sure. You take the lowest value and argue that nothing lies below. If the start has almost no share of the true ground state, all your runs agree on a wrong energy. The start is the scientific part. The machine does the rest.
+
+## Problems
+
+@problem warm An angle
+$E = -120$ and $\lambda = 400$ hartree. What is $\theta$ in degrees?
+@answer $\theta =$ | 107.5 | 0.2 | °
+@verify acos(-0.3)*180/PI
+@hint
+$\arccos(-0.3)$.
+@solution
+$107.5°$.
+@plain
+Energy zero would be 90°. The molecule has bound its electrons, so the hand has turned a bit further.
+
+@problem warm Chance of a hit
+The overlap is $|\gamma_0| = 0.9$. How often do you see the ground state, in percent?
+@answer chance | 81 | 0.3 | %
+@verify 100*0.9**2
+@hint
+Square it.
+@solution
+$0.81$.
+@plain
+For many ordinary molecules the simple Hartree–Fock state is at least that good. The trouble starts with the metals, and just there one wants the machine.
+
+@problem core How many steps?
+$\lambda = 300$ hartree and $\varepsilon = 1.6$ mHa. How many steps of the walk, in thousands?
+@answer steps | 294.5 | 1 | thousand
+@verify PI*300/(2*0.0016)/1000
+@hint
+$\dfrac{\pi\times300}{0.0032}$.
+@solution
+$942.5/0.0032 = 294{,}500$.
+@plain
+Each step loads the whole table of the molecule, with some ten thousand Toffoli gates. So you quickly reach billions.
+
+@problem core Halve the sum
+Someone rewrites the Hamiltonian so that $\lambda$ falls from 300 to 100. By how many thousand steps does the run get shorter?
+@answer saved | 196.3 | 1 | thousand
+@verify PI*200/(2*0.0016)/1000
+@hint
+The steps are proportional to $\lambda$.
+@solution
+Two thirds of 294.5.
+@plain
+The same molecule, the same machine, the same answer, and two thirds of the time saved with paper and pencil. This is how most of the progress since 2017 was made.
+
+@problem core Twenty parts
+Each of 20 parts has the overlap 0.95. What is the chance to see the ground state, in percent?
+@answer chance | 12.9 | 0.2 | %
+@verify 100*0.95**40
+@hint
+$|\gamma_0|^2 = 0.95^{40}$.
+@solution
+$0.95^{20} = 0.3585$, squared 0.1285.
+@plain
+Still fine: eight runs on average. For 100 parts it would be about 1 in 28,500. A product of good parts is not a good whole.
+
+@problem core To be sure
+$p = 0.09$. How many runs do you need to see the ground state at least once with 95%?
+@answer runs | 31.8 | 0.3 |
+@verify log(0.05)/log(0.91)
+@hint
+$\dfrac{\ln0.05}{\ln0.91}$.
+@solution
+$-2.9957/-0.09431 = 31.8$, so 32.
+@plain
+On average one hit in 11 runs. But who wants to be *sure* needs three times as many. Whoever quotes the average quotes the friendlier number.
+
+@problem stretch The error at the edge
+The angle has the error $10^{-5}$. $\lambda = 300$ and $E = -297$ hartree, so $\sin\theta = 0.1411$. What is the error of the energy, in mHa?
+@answer $\delta E =$ | 0.423 | 0.004 | mHa
+@verify 300*sqrt(1-0.99**2)*1e-5*1000
+@hint
+$\lambda\sin\theta\,\delta\theta$.
+@solution
+$300\times0.1411\times10^{-5} = 4.23\times10^{-4}$.
+@plain
+In the middle of the range it would be 3 mHa, seven times more. Near the edge the height hardly changes with the angle, and the energy is measured almost for free. A good choice of the zero point uses this.
+
+@sources G. H. Low and I. L. Chuang, Quantum 3, 163 (2019). R. Babbush et al., Phys. Rev. X 8, 041015 (2018). J. Lee et al., PRX Quantum 2, 030305 (2021). S. Lee et al., Nat. Commun. 14, 1952 (2023).

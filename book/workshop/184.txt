@@ -1,0 +1,164 @@
+# From a drawing to a table of numbers
+
+A computer cannot work with a drawing of a molecule. It needs numbers. In this workshop you make them yourself for hydrogen: first with one bell curve for one atom, then for two atoms, up to the energy that every textbook prints.
+
+You need the variational principle (Chapter 46) and the Gaussian integral.
+
+## Derivation 1: an atom with one bell curve
+
+### Choose the shape
+
+The true orbital of hydrogen is $e^{-r}$. Integrals with it are hard for molecules. So use $e^{-ar^2}$ and choose the best $a$.
+
+### Find the kinetic energy
+
+In atomic units (length in bohr, energy in hartree), the average of $-\tfrac12\nabla^2$ is
+
+$$\langle T\rangle = \tfrac32a$$
+
+A narrow curve (large $a$) costs much motion.
+
+### Find the attraction
+
+$$\Big\langle-\frac1r\Big\rangle = -2\sqrt{\frac{2a}\pi}$$
+
+### Find the best width
+
+Set the slope of the sum to zero:
+
+$$\tfrac32 = \sqrt{\frac2{\pi a}}\quad\Rightarrow\quad a = \frac8{9\pi} = 0.283$$
+
+The energy is $-\dfrac4{3\pi} = -0.424$. The truth is $-0.5$. One bell curve misses 15%. Three of them, added with fixed weights, miss only 1%. This is the basis "STO-3G" of the chapter.
+
+> You have to rebuild a pointed church tower from round hats. One hat is a poor tower. Three of different widths, on top of each other, are not bad.
+
+## Derivation 2: why bell curves?
+
+### Multiply two of them
+
+One sits at $A$, the other at $B$, both with the same $a$. The exponents add:
+
+$$a(r-A)^2+a(r-B)^2 = 2a(r-P)^2+\tfrac a2R^2$$
+
+Here $P$ is the middle, and $R$ is the distance.
+
+### Read it
+
+The product of two bell curves is *one* bell curve, in the middle, with the fixed factor $e^{-aR^2/2}$. So an integral with four orbitals at four atoms becomes one with two bell curves. That is easy, and a computer does billions of them.
+
+@viz gauss184 White: two bell curves at two atoms. Amber: their product. It is a bell curve again, in the middle.
+
+### Read off the overlap
+
+For normalised curves the factor is all that is left:
+
+$$S = e^{-aR^2/2}$$
+
+## Derivation 3: from atoms to the molecule
+
+### Take the numbers for H₂
+
+At $R = 1.4$ bohr the integrals are (Szabo and Ostlund):
+
+$$\begin{gathered}S = 0.6593\\h_{11} = -1.1204,\ h_{12} = -0.9584\end{gathered}$$
+
+### Build the molecular orbital
+
+$\sigma_g = \dfrac{\phi_1+\phi_2}{\sqrt{2(1+S)}}$. Its energy without the other electron is
+
+$$h_{gg} = \frac{h_{11}+h_{12}}{1+S} = -1.2528$$
+
+### Add the repulsion
+
+The four-orbital integral has 16 terms. By symmetry only four kinds are different:
+
+$$J = \frac{(11|11)+(11|22)+4(21|11)+2(21|21)}{2(1+S)^2}$$
+
+With 0.7746, 0.5697, 0.4441 and 0.2970 you get $J = 0.6746$.
+
+### Add up
+
+$$E = 2h_{gg}+J+\frac1R = -1.1167$$
+
+? Where is the Hamiltonian for the quantum computer? || These numbers *are* it. $h_{gg}$, $J$ and their relatives are the coefficients in front of the operators (Chapter 185). The quantum computer never sees an orbital. It sees a table.
+
+## Problems
+
+@problem warm In electronvolts
+The best single bell curve gives $-0.4244$ hartree. One hartree is 27.21 eV. What is the energy in eV?
+@answer $E =$ | -11.55 | 0.02 | eV
+@verify -0.42441*27.2114
+@hint
+Multiply.
+@solution
+$-0.4244\times27.21 = -11.55$.
+@plain
+The truth is $-13.6$. The bell curve is flat at the nucleus, where the real orbital has a point. There it loses most.
+
+@problem warm The overlap of two bell curves
+$a = 0.283$ and $R = 1.4$ bohr. What is $S$?
+@answer $S =$ | 0.758 | 0.003 |
+@verify exp(-0.283*1.4**2/2)
+@hint
+The exponent is $-0.2773$.
+@solution
+$e^{-0.2773} = 0.758$.
+@plain
+The chapter has 0.659. There the orbitals are made tighter, because electrons in a molecule sit closer to the nuclei than in a free atom.
+
+@problem core Test the minimum
+What is the energy for $a = 0.40$, that is $\tfrac32a-2\sqrt{\dfrac{2a}\pi}$?
+@answer $E =$ | -0.409 | 0.003 | hartree
+@verify 1.5*0.4-2*sqrt(0.8/PI)
+@hint
+$\sqrt{0.25465} = 0.50463$.
+@solution
+$0.600-1.0093 = -0.409$.
+@plain
+The width is off by 40%, the energy by just 4%. That is the gift of a minimum: the ground is flat there.
+
+@problem core The orbital energy
+Use $h_{11} = -1.1204$, $h_{12} = -0.9584$ and $S = 0.6593$. What is $h_{uu} = \dfrac{h_{11}-h_{12}}{1-S}$ for the upper orbital?
+@answer $h_{uu} =$ | -0.4755 | 0.001 | hartree
+@verify (-1.1204+0.9584)/(1-0.6593)
+@hint
+$-0.1620/0.3407$.
+@solution
+$-0.4755$.
+@plain
+Much higher than $-1.2528$. This orbital has a node between the nuclei: just where an electron would like to be, it cannot be.
+
+@problem core The total energy
+$h_{gg} = -1.2528$, $J = 0.6746$ and $R = 1.4$. What is $E$?
+@answer $E =$ | -1.1167 | 0.0006 | hartree
+@verify 2*(-1.25282)+0.6746+1/1.4
+@hint
+$1/R = 0.7143$.
+@solution
+$-2.5056+0.6746 = -1.8310$, and with $+0.7143$ it is $-1.1167$.
+@plain
+Two electrons gain 2.5. Their quarrel costs 0.67, that of the nuclei 0.71. What is left is just enough to beat two free atoms.
+
+@problem core How many integrals?
+With $m$ orbitals there are about $\dfrac{m^4}8$ different repulsion integrals. How many millions are that for 100 orbitals?
+@answer integrals | 12.5 | 0.1 | million
+@verify 100**4/8/1e6
+@hint
+$100^4 = 10^8$.
+@solution
+$10^8/8 = 1.25\times10^7$.
+@plain
+Double the orbitals, and it is 16 times more. The electrons repel in pairs, and each pair has four places to fill in. This fourth power will follow you through the whole part.
+
+@problem stretch The coupling of the two configurations
+The number that mixes $\sigma_g^2$ with $\sigma_u^2$ is $K = \dfrac{(11|11)-(11|22)}{2(1-S^2)}$. What is it?
+@answer $K =$ | 0.1812 | 0.0006 | hartree
+@verify (0.7746-0.5697)/(2*(1-0.6593**2))
+@hint
+$1-S^2 = 0.56532$.
+@solution
+$\dfrac{0.2049}{1.13065} = 0.1812$.
+@plain
+Look at the top of the fraction: the cost of both electrons at one atom, minus the cost at two. If that were zero, the simple picture would be right. All of correlation hangs on this difference.
+
+@sources A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996), ch. 3. T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000).

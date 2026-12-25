@@ -1,0 +1,150 @@
+# One slope, two explanations
+
+A signal grows in proportion to the light. The researchers say: "That is the proof for entangled pairs!" Others say: "That is quite ordinary light absorption." Both can point to the same line. In this workshop you learn to read slopes, find the test that decides, and calculate what squeezed light can really save.
+
+You need powers and logarithms, and squeezed noise (Chapter 154).
+
+## Derivation 1: slopes tell the mechanism
+
+### One photon is enough
+
+Each photon has its chance. Twice the light, twice the signal: $S\propto F$.
+
+### Two photons must meet
+
+For ordinary light two photons must happen to be at the same molecule at the same time. Each brings a factor $F$: $S\propto F^2$.
+
+### Pairs that come together
+
+If the photons are born as pairs, the partner is always there. Twice the light, twice the pairs: again $S\propto F$. Add both:
+
+$$S = \sigma_eF+\delta F^2$$
+
+### Draw it with logarithms
+
+A power $F^n$ becomes a straight line with the slope $n$. At weak light the slope is 1, at strong light 2. The bend is at
+
+$$F^* = \frac{\sigma_e}\delta$$
+
+@viz slopes203 The signal of paired photons (amber) and of unpaired ones (dashed). Below the bend, pairs win.
+
+## Derivation 2: the wrong explanation has the same slope
+
+### Look for other ways to slope 1
+
+Some molecules are already warm: they have a bit of energy. For them *one* photon can be enough, although its energy is a little too small. The share of such molecules is $e^{-E/k_BT}$: small, but not zero. This signal, too, goes like $F$.
+
+### Find a test that separates them
+
+- **Delay one photon of each pair.** Pairs that no longer arrive together do nothing. The warm molecules do not notice.
+- **Lose half of the photons.** For pairs, both must survive: the signal falls to $\eta^2 = \tfrac14$. For single photons it falls to $\tfrac12$.
+- **Cool the sample.** Then the warm molecules become fewer.
+
+### Learn from it
+
+Slope 1 *fits* the pairs. But it does not *prove* them. A test is good only if the other explanation would fail it.
+
+> "The street is wet, so it has rained." Or someone washed a car. Look at the roofs.
+
+## Derivation 3: what does squeezed light save?
+
+### Measure in decibels
+
+Squeezing by $s$ dB makes the noise power $10^{-s/10}$, the noise amplitude $10^{-s/20}$.
+
+### Get the same picture with less light
+
+The clearness (signal to noise, as amplitudes) grows like $\sqrt F$ and by the factor $10^{s/20}$. So for the same clearness
+
+$$\frac{F'}F = 10^{-s/10}$$
+
+### Remember the losses
+
+If only the share $\eta$ of the light arrives, the noise power is
+
+$$V = \eta\,10^{-s/10}+(1-\eta)$$
+
+However well you squeeze, it stays above $1-\eta$.
+
+? Is a third more clearness worth all the effort? || Often not. A stronger lamp is cheaper. But if the lamp already kills the cell, there is no other way. Then a third is a third.
+
+## Problems
+
+@problem warm Read a slope
+You raise the light by a factor of 10, and the signal grows by a factor of 100. Which slope does the line have?
+@answer slope | 2 | 0.02 |
+@verify log(100)/log(10)
+@hint
+$\dfrac{\log100}{\log10}$.
+@solution
+$2$.
+@plain
+Two photons that meet by chance. This is how the usual two-photon microscope works, and why it needs such strong flashes.
+
+@problem warm The bend
+$\sigma_e = 10^{-24}$ cm² and $\delta = 10^{-48}$ cm⁴ s. What is $F^* = \dfrac{\sigma_e}\delta$, as a power of ten, in photons per cm² and second?
+@answer $\log_{10} =$ | 24 | 0.1 |
+@verify log(1e-24/1e-48)/log(10)
+@hint
+Subtract the exponents.
+@solution
+$-24+48 = 24$.
+@plain
+Below that, pairs would win by far, *if* $\sigma_e$ were so large. Careful measurements found no sign of such values. With a tiny $\sigma_e$ the bend moves to so little light that nothing is left to see.
+
+@problem core Half of the light
+You dim the *pairs* on their way so that only 50% of the photons survive. How much of a true pair signal is left, in percent?
+@answer signal | 25 | 0.3 | %
+@verify 100*0.5**2
+@hint
+Both partners must arrive.
+@solution
+$0.5\times0.5 = 0.25$.
+@plain
+If 50% is left instead, you see single photons at work. A grey glass for a few pounds can decide the quarrel. It only has to stand at the right place: *behind* the source of the pairs.
+
+@problem core Warm molecules
+A photon lacks 1,000 cm⁻¹ of the energy needed. What share of the molecules has that much already, $e^{-E/k_BT}$ with $k_BT = 207$ cm⁻¹, in percent?
+@answer share | 0.798 | 0.01 | %
+@verify 100*exp(-1000/207)
+@hint
+$e^{-4.831}$.
+@solution
+$0.00798$.
+@plain
+Eight in a thousand. That sounds like nothing. But absorbing one photon is so much easier than absorbing two that this small group can drown everything else.
+
+@problem core Cool it
+The same at 77 K, with $k_BT = 53.5$ cm⁻¹. By which power of ten does the share fall, compared with room temperature?
+@answer powers of ten | 6.02 | 0.03 |
+@verify (1000/53.5-1000/207)/log(10)
+@hint
+$\dfrac{18.69-4.83}{2.3026}$.
+@solution
+$13.86/2.3026 = 6.02$.
+@plain
+A million times fewer. A signal that survives the cold does not come from the warm molecules. A bath of liquid nitrogen is a strong argument.
+
+@problem core Less light, same picture
+2.6 dB of squeezing. How much light do you need for the same clearness, in percent of before?
+@answer light | 55 | 0.3 | %
+@verify 100*10**(-0.26)
+@hint
+$10^{-0.26}$.
+@solution
+$0.5495$.
+@plain
+Nearly half the dose for a living cell. That is real. Compare it with the promise "a million times less light" of the pairs, which did not survive.
+
+@problem stretch Lossy optics
+You make 10 dB of squeezing, but only 80% of the light arrives. How many dB are left?
+@answer squeezing | 5.53 | 0.03 | dB
+@verify -10*log(0.8*0.1+0.2)/log(10)
+@hint
+$V = 0.08+0.20 = 0.28$.
+@solution
+$-10\log_{10}0.28 = 5.53$.
+@plain
+Half of the decibels are gone with a fifth of the light. A microscope has many lenses. So here one does not fight for better sources but for cleaner glass.
+
+@sources C. A. Casacio et al., Nature 594, 201 (2021). D. Tabakaev et al., Phys. Rev. A 103, 033701 (2021). T. Landes et al., Phys. Rev. Research 3, 033154 (2021). C. M. Caves, Phys. Rev. D 23, 1693 (1981). The numbers for the bend are examples.
