@@ -14,7 +14,7 @@ $$\text{memory} = 16\cdot2^n\text{ bytes}$$
 
 ### Find the border
 
-For $n = 30$: 17 gigabytes, a laptop. For $n = 50$: 18 petabytes, the largest machines. So everything below about 50 qubits can simply be calculated, whatever the circuit does.
+For $n = 30$: 17 gigabytes, a laptop. For $n = 50$: 18 petabytes, about what the largest machines hold. So everything below about 50 qubits can in principle simply be calculated, whatever the circuit does.
 
 ### Do not trust the other side
 
@@ -44,7 +44,7 @@ A circuit on $n$ qubits with the depth $d$ has about $\dfrac{nd}2$ two-qubit gat
 
 ### Add the third condition
 
-The land in between contains above all circuits that are *random*. A useful problem must be there too. Until now no one has shown one from biology.
+The land in between contains above all circuits that are *random*. A useful problem must be there too. As far as we know, no one has shown one from biology yet.
 
 ## Derivation 3: how to read a trend
 
@@ -54,7 +54,7 @@ The land in between contains above all circuits that are *random*. A useful prob
 
 ### Do not draw the line on
 
-If this went on, one would need a single qubit in about 20 years after 2021. That is nonsense. Each such fall ends at a floor: the number of logical qubits itself, here some 2,000.
+If this went on, one would need a single qubit in about 20 years after 2021. That is nonsense. Each such fall ends at a floor. The machine must at least hold the state of the molecule: 108 logical qubits here, and each of them needs many physical ones. The number of logical qubits fell too, from 2,142 in 2021 to about 130 in the leanest version of 2026.
 
 ### Ask what was compared
 

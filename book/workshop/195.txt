@@ -22,7 +22,7 @@ If two systems have the same ratios, they do *exactly* the same. Only the clock 
 
 $$s = \frac{J_\text{leaf}}{J_\text{ions}}$$
 
-> A model of a ship in a tank. If the right ratios fit, its waves look like those of the great ship, only smaller and faster. Here the model is not faster but hundreds of thousands of times *slower*. That is a gift: one can watch.
+> A model of a ship in a tank. If the right ratios fit, its waves look like those of the great ship, only smaller and faster. Here the model is not faster but *slower*: hundreds of thousands of times in a superconducting circuit, and about a hundred billion times in the ions. That is a gift: one can watch.
 
 ## Derivation 2: noise to order
 
@@ -70,7 +70,7 @@ $$\eta = \left(\frac k{k+\ell}\right)^N\approx e^{-N\ell/k}$$
 
 The rate $k$ depends on the noise as in Chapter 161: $k\propto\dfrac\gamma{\gamma^2+\Delta^2/\hbar^2}$. So $\eta$ is best where the noise fits the energy difference.
 
-? What did the experiments teach us about leaves? || Little that was new, and their authors did not claim it. They show that one can control such a system and that the theory of helpful noise is right in clean conditions. To learn something new, one would need a network that no classical computer can handle.
+? What did the experiments teach us about leaves? || Little that was new about the leaf itself. They show that one can control such a system and that the theory of helpful noise is right in clean conditions. To learn something new, one would need a network that no classical computer can handle.
 
 ## Problems
 

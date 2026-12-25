@@ -66,7 +66,7 @@ $$V = \eta\,10^{-s/10}+(1-\eta)$$
 
 However well you squeeze, it stays above $1-\eta$.
 
-? Is a third more clearness worth all the effort? || Often not. A stronger lamp is cheaper. But if the lamp already kills the cell, there is no other way. Then a third is a third.
+? Is a quarter less light worth all the effort? || Often not. A stronger lamp is cheaper. But if the lamp already kills the cell, there is no other way. Then a quarter is a quarter.
 
 ## Problems
 
@@ -90,7 +90,7 @@ Subtract the exponents.
 @solution
 $-24+48 = 24$.
 @plain
-Below that, pairs would win by far, *if* $\sigma_e$ were so large. Careful measurements found no sign of such values. With a tiny $\sigma_e$ the bend moves to so little light that nothing is left to see.
+Below that, pairs would win by far, *if* $\sigma_e$ were so large. Some groups reported values up to about $10^{-16}$ cm². Careful measurements with well-known dyes found at most about $10^{-25}$. With a tiny $\sigma_e$ the bend moves to so little light that nothing is left to see.
 
 @problem core Half of the light
 You dim the *pairs* on their way so that only 50% of the photons survive. How much of a true pair signal is left, in percent?
@@ -126,15 +126,15 @@ $13.86/2.3026 = 6.02$.
 A million times fewer. A signal that survives the cold does not come from the warm molecules. A bath of liquid nitrogen is a strong argument.
 
 @problem core Less light, same picture
-2.6 dB of squeezing. How much light do you need for the same clearness, in percent of before?
-@answer light | 55 | 0.3 | %
-@verify 100*10**(-0.26)
+1.3 dB of squeezing, as in the experiment with living cells. How much light do you need for the same clearness, in percent of before?
+@answer light | 74.1 | 0.3 | %
+@verify 100*10**(-0.13)
 @hint
-$10^{-0.26}$.
+$10^{-0.13}$.
 @solution
-$0.5495$.
+$0.7413$.
 @plain
-Nearly half the dose for a living cell. That is real. Compare it with the promise "a million times less light" of the pairs, which did not survive.
+A quarter less light for a living cell. That is real. Compare it with the huge savings once promised for the pairs, which did not survive.
 
 @problem stretch Lossy optics
 You make 10 dB of squeezing, but only 80% of the light arrives. How many dB are left?
@@ -147,4 +147,4 @@ $-10\log_{10}0.28 = 5.53$.
 @plain
 Half of the decibels are gone with a fifth of the light. A microscope has many lenses. So here one does not fight for better sources but for cleaner glass.
 
-@sources C. A. Casacio et al., Nature 594, 201 (2021). D. Tabakaev et al., Phys. Rev. A 103, 033701 (2021). T. Landes et al., Phys. Rev. Research 3, 033154 (2021). C. M. Caves, Phys. Rev. D 23, 1693 (1981). The numbers for the bend are examples.
+@sources C. A. Casacio et al., Nature 594, 201 (2021). D. Tabakaev et al., Phys. Rev. A 103, 033701 (2021). T. Landes et al., Phys. Rev. Research 3, 033154 (2021). A. Mikhaylov et al., J. Phys. Chem. Lett. 13, 1489 (2022). C. M. Caves, Phys. Rev. D 23, 1693 (1981). The numbers for the bend are examples. K. M. Parzuchowski et al., Phys. Rev. Applied 15, 044012 (2021).

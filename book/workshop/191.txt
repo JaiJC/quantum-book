@@ -56,7 +56,7 @@ $$k = P_2k_2+P_4k_4$$
 
 ### See the trouble
 
-The gap $\delta$ and both hills are small differences of huge energies. If a method is wrong by 3 kcal/mol, the shares are wrong by a factor of more than a hundred, and possibly it chooses the wrong road.
+The gap $\delta$ and both hills are small differences of huge energies. If a method is wrong by 3 kcal/mol, the ratio of the shares is wrong by a factor of more than a hundred, and possibly it chooses the wrong road.
 
 ## Derivation 3: how sure is the crossing?
 
@@ -83,7 +83,7 @@ $\dfrac1{1-f}$.
 @solution
 $1/0.05 = 20$.
 @plain
-The body does not notice that it cleans badly. The next pill comes on time, and the level climbs for days.
+The body does not notice that it cleans badly. The next pill comes on time, and the level climbs until the small way out keeps up.
 
 @problem warm A drug with two ways
 Only half of another drug goes this way. What is the factor at most?

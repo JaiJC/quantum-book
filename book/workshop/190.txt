@@ -121,7 +121,7 @@ $100\times12$.
 @solution
 $1200$ cm⁻¹.
 @plain
-That is 0.15 eV, or 3.4 kcal/mol. The whole ladder of six steps is only 3,000 cm⁻¹ high. A method with an error of 3 kcal/mol does not even see the first steps.
+That is 0.15 eV, or 3.4 kcal/mol. The whole ladder, up to $S = 5$, is only 3,000 cm⁻¹ high. A method with an error of 3 kcal/mol does not even see the first steps.
 
 @problem core All directions
 Each of seven irons has $s = \tfrac52$, so 6 directions. How many arrangements are there, in thousands?

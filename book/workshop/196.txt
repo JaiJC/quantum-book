@@ -79,7 +79,7 @@ $4\times4096\times81$.
 @solution
 $1{,}327{,}104$.
 @plain
-As one state, 21 megabytes. A telephone photo is not much smaller.
+As one state, 21 megabytes: a handful of telephone photos.
 
 @problem warm The matrix
 At 16 bytes per number, how many terabytes does the matrix with $D^2$ numbers need, for $D = 1.327\times10^6$?
@@ -123,7 +123,7 @@ $t = \dfrac{\sqrt3}\sigma$.
 @solution
 $\dfrac{1.732}{6.283\times10^7} = 2.76\times10^{-8}$ s.
 @plain
-The compass must keep its electrons apart for about a microsecond: 36 times longer. So the bird's signal comes from the late, flat part and not from the first dip.
+The compass must keep its electrons apart for about a microsecond: 36 times longer. So in this simple picture the late, flat part counts more than the first dip.
 
 @problem core The end value
 One of the electrons has *no* nuclei at all, so $G_2 = 1$. What is $P_S$ at late times?

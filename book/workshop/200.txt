@@ -87,7 +87,7 @@ $0.9^{15}$.
 @solution
 $0.2059$.
 @plain
-One in five good studies ends with empty hands. Such studies are seldom published. The happy ones are.
+One in five good studies ends with empty hands. Such studies are published less often than the happy ones.
 
 @problem core Exactly two
 The true rate is 10%. How often do you get exactly 2 hits in 15, in percent? ($0.9^{13} = 0.2542$)
@@ -98,7 +98,7 @@ $\binom{15}2 = 105$.
 @solution
 $105\times0.01\times0.2542 = 0.267$.
 @plain
-So with 10% just as with 13% or 20%, two hits are the most normal thing in the world.
+So with 10% just as with 13% or 20%, two hits are nothing unusual.
 
 @problem core Three times better?
 One arm really has 10%, the other 30%. How many molecules per arm do you need?

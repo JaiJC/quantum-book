@@ -38,7 +38,11 @@ For $s = 30$ mm, $a_1 = 6$ and $a_2 = 25$ mm it is 2.3. For $s = 15$ mm it is 3.
 
 ### Translate it into time
 
-Noise averages away like $\dfrac1{\sqrt N}$. A signal $R$ times stronger needs $R^2$ times fewer repetitions, with the same noise. So a field 2.3 times stronger means a measurement 5 times shorter.
+Noise averages away like $\dfrac1{\sqrt N}$. A signal $R$ times stronger needs $R^2$ times fewer repetitions, *with the same noise*. So a field 2.3 times stronger would mean a measurement 5 times shorter.
+
+### Subtract the noise
+
+The glass cells are noisier than the cold sensors, and that eats much of the gain. In a study with children the signals were 2.3 to 4.6 times larger, but the clearness (signal to noise) was only 27 to 60% better.
 
 @viz scalp202 The field of a source in the brain, at a sensor on the skin and at a sensor behind a cold wall.
 
@@ -121,7 +125,7 @@ $R^2$.
 @solution
 $5.33^2 = 28.4$.
 @plain
-Two minutes instead of an hour. (In truth the atoms are somewhat noisier than the cold sensors, and a part of the gain is lost.) No child sits still for an hour.
+On paper: two minutes instead of an hour. In truth the glass cells are noisier. With a clearness 27 to 60% better, as measured, it is 1.6 to 2.6 times shorter. Still welcome: no child sits still for an hour.
 
 @problem core Order by light
 $R = 300$ and $\Gamma = 100$ per second. How ordered are the atoms, in percent?
@@ -132,7 +136,7 @@ $\dfrac R{R+\Gamma}$.
 @solution
 $300/400 = 0.75$.
 @plain
-The tiny majority in a hospital scanner is a few parts in a million (Chapter 177). Here it is nearly all. This is what makes a glass cell the size of a sugar cube so good.
+The tiny majority in a hospital scanner is about ten parts in a million (Chapter 177). Here it is nearly all. This is what makes a glass cell the size of a sugar cube so good.
 
 @problem stretch Too much light
 How strong is the reaction for $R = 4\Gamma$, compared with the best one ($R = \Gamma$), in percent?
@@ -145,4 +149,4 @@ $0.16/0.25 = 0.64$.
 @plain
 The order is better (80% instead of 50%), and yet the sensor is worse. Someone held too firmly does not feel a light touch.
 
-@sources E. Boto et al., Nature 555, 657 (2018). M. Hämäläinen et al., Rev. Mod. Phys. 65, 413 (1993). S. Murakami and Y. Okada, J. Physiol. 575, 925 (2006). I. K. Kominis et al., Nature 422, 596 (2003).
+@sources E. Boto et al., Nature 555, 657 (2018). M. Hämäläinen et al., Rev. Mod. Phys. 65, 413 (1993). S. Murakami and Y. Okada, J. Physiol. 575, 925 (2006). O. Feys et al., Radiology 304, 429 (2022), for the children. I. K. Kominis et al., Nature 422, 596 (2003).

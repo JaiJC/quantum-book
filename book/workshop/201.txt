@@ -147,6 +147,6 @@ $n$ snippets times $n$ places.
 @solution
 $100\times100 = 10{,}000$.
 @plain
-More than today's annealers have, for a puzzle that a laptop solves at once. A real genome has hundreds of millions of snippets. Here no better chip helps, only another idea.
+More than today's annealers have, for a puzzle that is small for a laptop. A real genome has hundreds of millions of snippets. Here no better chip helps, only another idea.
 
 @sources E. S. Lander and M. S. Waterman, Genomics 2, 231 (1988). T. F. Smith and M. S. Waterman, J. Mol. Biol. 147, 195 (1981). R. Babbush et al., PRX Quantum 2, 010103 (2021).

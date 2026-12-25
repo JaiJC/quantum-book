@@ -54,7 +54,7 @@ $$E_\text{sample}\ge E_0$$
 
 ### Add one more arrangement
 
-The lowest energy of the larger matrix cannot be higher, because the old state is still allowed. So the energy sinks with every new arrangement, towards the truth.
+The lowest energy of the larger matrix cannot be higher, because the old state is still allowed. So the energy never rises with a new arrangement. It stays or sinks, towards the truth.
 
 ### Ask what is missing
 
@@ -64,7 +64,7 @@ $$(1-w)^N\approx e^{-Nw}$$
 
 So the rare ones are missing. If there are very many rare ones, together they can hold much energy.
 
-? So lower is simply better? || Yes, for methods that obey this rule. That makes the comparison fair: the published quantum value for the cluster [4Fe-4S] was $-326.635$ hartree, the classical one $-327.239$. The lower one is nearer to the truth.
+? So lower is simply better? || Yes, for methods that obey this rule. That makes the comparison fair: the first published quantum value for the cluster [4Fe-4S] was $-326.635$ hartree, the classical one $-327.239$. The lower one is nearer to the truth. A later, quite different classical method agrees with it. In November 2026 a preprint with the quantum method came down to $-327.235$, largely because it began from a better classical starting point. That is close, but not lower.
 
 ## Problems
 
@@ -113,7 +113,7 @@ $2.78$: not even three.
 Too few to be safe. So there must be a step in between, or you spend more on step 2. In practice computers are cheaper than missed molecules.
 
 @problem core How far off?
-$-326.635$ against $-327.239$ hartree. What is the difference in kcal/mol (627.5 per hartree)?
+The first published values: $-326.635$ against $-327.239$ hartree. What is the difference in kcal/mol (627.5 per hartree)?
 @answer difference | 379 | 1 | kcal/mol
 @verify (327.239-326.635)*627.5
 @hint
@@ -121,7 +121,7 @@ $0.604\times627.5$.
 @solution
 $379$.
 @plain
-Chemists need 1. And yet the experiment was no failure: it showed that a quantum chip and a large computer can work together. A first flight does not have to cross the ocean.
+Chemists need 1. A run of 2026 came within about 3. And even the first experiment was no failure: it showed that a quantum chip and a large computer can work together. A first flight does not have to cross the ocean.
 
 @problem core A rare arrangement
 An arrangement has the weight $w = 10^{-5}$. How likely is it that $10^5$ samples miss it, in percent?
@@ -145,4 +145,4 @@ $0.5-0.502494 = -0.00249$.
 @plain
 A single unimportant arrangement, and already more than chemical accuracy. With thousands of them you understand why the last bit of energy is the hardest one.
 
-@sources J. Robledo-Moreno et al., Sci. Adv. 11, eadu9991 (2025). T. Shirakawa et al., arXiv:2511.00224 (2025). R. Santagati et al., Nat. Phys. 20, 549 (2024). Prices and sieves are examples.
+@sources J. Robledo-Moreno et al., Sci. Adv. 11, eadu9991 (2025). T. Shirakawa et al., arXiv:2511.00224 (2025). K. Kumar et al., arXiv:2611.04496 (2026), preprint. For the second classical method: arXiv:2509.25720 (2025). R. Santagati et al., Nat. Phys. 20, 549 (2024). Prices and sieves are examples.

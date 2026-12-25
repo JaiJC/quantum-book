@@ -28,7 +28,7 @@ Only single bits and pairs. That is just what the machine understands.
 
 ### Too soft
 
-Suppose each block brings an energy $E_a<0$. Without a rule, the machine takes *all* of them. If you add a second block $b$ to a valid choice, you gain $|E_b|$ and pay $P$. So you need
+Suppose each block brings an energy $E_a<0$. Without a rule, the machine takes *all* of them. If you add a second block $b$ to a valid choice, you gain $|E_b|$ and pay $P$. So you are always on the safe side with
 
 $$P>\max_b|E_b|$$
 
@@ -62,7 +62,7 @@ $$r = \frac{\ln0.01}{\ln(1-p)}$$
 
 Such a number, times the length of a run, is the fair way to compare machines.
 
-? And the quantum annealer? || It goes through thin, high walls instead of over them. That helps in landscapes built for it. For the design of proteins nobody has shown yet that it beats good classical programs.
+? And the quantum annealer? || It goes through thin, high walls instead of over them. That helps in landscapes built for it. For the design of proteins we know of no proof that it beats good classical programs.
 
 ## Problems
 
@@ -108,7 +108,7 @@ $\dfrac{20\times19}2$.
 @solution
 $190$.
 @plain
-On the chip each qubit has only a few neighbours. So several qubits must be chained together to play one bit. The rule eats up the machine.
+On today's chips each qubit has 15 to 20 neighbours, and most bits of a real problem have more. So several qubits must be chained together to play one bit. The rule eats up the machine.
 
 @problem core A chance in three
 One run hits the best answer with $p = \tfrac13$. How many runs do you need for 99%?
