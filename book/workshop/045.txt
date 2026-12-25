@@ -156,4 +156,226 @@ To see where the ratio comes from, balance the jumps: $N_2(A + Bu) = N_1Bu$ with
 @plain
 For visible light the ratio is about e⁸⁰, so stimulated emission almost never happens by itself. To make a laser you must first turn the population upside down.
 
-@sources The sodium lifetime, 16.25 to 16.30 ns, was measured by beam-gas-laser spectroscopy: Phys. Rev. Lett. 76, 2862 (1996).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hitting a spring, softly or fast | 40
+An oscillator rests in its ground state. A force pushes it for a while: $F(t) = F_0e^{-t^2/\tau^2}$. How likely is it to end one step up?
+@part 6 First order
+Show that the amplitude is $\dfrac{iF_0x_s}\hbar\sqrt\pi\,\tau\,e^{-\omega^2\tau^2/4}$ with $x_s = \langle1|x|0\rangle = \sqrt{\hbar/2m\omega}$. You may use $\int e^{-t^2/\tau^2}e^{i\omega t}dt = \sqrt\pi\,\tau\,e^{-\omega^2\tau^2/4}$ over all times.
+@work
+The push is $V = -F(t)x$, so $\langle1|V|0\rangle = -F(t)x_s$. The step has the energy $\hbar\omega$. The formula of Derivation 1 gives
+
+$$c_1 = -\frac i\hbar\int(-F(t)x_s)\,e^{i\omega t}dt$$
+
+and the integral is the one given: the Fourier transform of the push at the frequency $\omega$.
+@marks
+- 2 The matrix element
+- 2 The right phase $e^{i\omega t}$
+- 2 The result
+@part 5 The best pulse
+For a fixed $F_0$, which $\tau$ gives the largest chance?
+@answer $\omega\tau =$ | 1.414 | 0.01 |
+@verify sqrt(2)
+@work
+$$P = \pi\left(\frac{F_0x_s}\hbar\right)^2\tau^2e^{-\omega^2\tau^2/2}$$
+
+Set the derivative of $2\ln\tau - \tfrac12\omega^2\tau^2$ to zero: $\dfrac2\tau = \omega^2\tau$, so $\omega\tau = \sqrt2$. A shorter push does too little, a longer one pushes back and forth against the swing.
+@marks
+- 1 The chance
+- 3 The maximum
+- 1 Why there is one
+@part 5 Slow means nothing happens
+What is the chance for $\omega\tau = 10$, compared with the best one? What does this say about slow changes?
+@work
+The ratio is
+
+$$\frac{100\,e^{-50}}{2\,e^{-1}} = 136\,e^{-50} \approx 3\times10^{-20}$$
+
+The force in the middle is just as strong, and yet nothing remains when it has gone. The spring was pulled aside and let back so gently that it never left its lowest state. This is the *adiabatic theorem*: a system follows a slow change and stays on its own rung.
+@marks
+- 2 The ratio
+- 2 The spring follows
+- 1 Naming the rule
+@part 4 Beyond first order
+For a spring the exact answer is known: $P_1 = \lambda e^{-\lambda}$, where $\lambda$ is the first-order chance. By how much is the first order wrong for $\lambda = 0.1$? Give $P_1$.
+@answer $P_1 =$ | 0.0905 | 0.0005 |
+@verify 0.1*exp(-0.1)
+@work
+$0.1\times e^{-0.1} = 0.0905$, against 0.1. The first order is about 10% too large, which is just the size of $\lambda$. The error of a first-order chance is about as large, in proportion, as the chance itself.
+@marks
+- 2 The value
+- 2 The rule of thumb
+@plain
+Carry a cup of tea slowly and it stays calm, even if you carry it far. Jerk it at just the rhythm at which it sloshes and it spills. "Slow" and "fast" are measured against the rhythm of the thing itself.
+
+@long The glow of hydrogen | 50
+How long does an excited hydrogen atom live? All you need is the golden rule, one integral and a count of light waves.
+@part 6 Count the waves
+Light in a large box of volume $\mathcal V$ has one state (per polarization) for each volume $(2\pi)^3/\mathcal V$ of $\mathbf k$-space. Show that the number of states per unit of energy, for directions within $d\Omega$, is
+
+$$\rho = \frac{\mathcal V\omega^2}{(2\pi)^3\hbar c^3}\,d\Omega$$
+@work
+A shell piece has the volume $k^2\,dk\,d\Omega$. With $k = \omega/c$ and $E = \hbar\omega$, $dk = dE/\hbar c$:
+
+$$\frac{\mathcal V}{(2\pi)^3}\cdot\frac{\omega^2}{c^2}\cdot\frac{dE}{\hbar c}\,d\Omega$$
+
+Divide by $dE$.
+@marks
+- 2 The volume of the shell piece
+- 2 From $k$ to energy
+- 2 The result
+@part 6 The rate
+The coupling to one light wave with polarization $\boldsymbol\epsilon$ has $|V|^2 = \dfrac{\hbar\omega}{2\varepsilon_0\mathcal V}\,|\boldsymbol\epsilon\cdot\mathbf d|^2$, with the dipole $\mathbf d = e\langle f|\mathbf r|i\rangle$. Summed over both polarizations and all directions, $|\boldsymbol\epsilon\cdot\mathbf d|^2$ gives $\tfrac{8\pi}3d^2$. Show that
+
+$$\Gamma = \frac{\omega^3d^2}{3\pi\varepsilon_0\hbar c^3}$$
+@work
+Golden rule:
+
+$$\Gamma = \frac{2\pi}\hbar\cdot\frac{\hbar\omega}{2\varepsilon_0\mathcal V}\cdot\frac{\mathcal V\omega^2}{8\pi^3\hbar c^3}\cdot\frac{8\pi}3d^2$$
+
+The volume cancels, as it must: the atom does not care how large the box is. The numbers give
+
+$$\frac{2\pi\cdot8\pi}{2\cdot8\pi^3\cdot3} = \frac1{3\pi}$$
+@marks
+- 2 Putting the pieces into the rule
+- 2 The volume cancels
+- 2 The constants
+@part 4 The dipole of 2p → 1s
+In Bohr radii $R_{1s} = 2e^{-r}$ and $R_{2p} = re^{-r/2}/\sqrt{24}$; the angles give $1/\sqrt3$. Find $\langle1s|z|2p_0\rangle$ in units of $a_0$.
+@answer integral | 0.745 | 0.004 | a₀
+@verify 2*24/1.5**5/sqrt(72)
+@work
+$$\frac2{\sqrt{72}}\int_0^\infty r^4e^{-3r/2}dr = \frac2{\sqrt{72}}\cdot\frac{4!}{(3/2)^5}$$
+
+That is $0.2357\times3.160 = 0.745$.
+@marks
+- 2 The integral with $r^4$
+- 2 The value
+@part 4 The lifetime
+The light has 10.2 eV, so $\omega = 1.55\times10^{16}$ per second. How long does the 2p state live on average, in ns?
+@answer lifetime | 1.60 | 0.02 | ns
+@verify 3*PI*8.8541878e-12*hbar*299792458**3/((0.75*Ry*1.602176634e-19/hbar)**3*(1.602176634e-19*0.744936*5.29177e-11)**2)*1e9
+@work
+The dipole is $d = 0.745\,ea_0$, which is $6.32\times10^{-30}$ C m. Then
+
+$$\Gamma = \frac{(1.55\times10^{16})^3(6.32\times10^{-30})^2}{3\pi\varepsilon_0\hbar c^3} = 6.3\times10^8\ \text{s}^{-1}$$
+
+$1/\Gamma = 1.6$ ns. In this time the light wave swings about four million times, so the line is very sharp.
+@marks
+- 2 Putting in the numbers
+- 1 The lifetime
+- 1 Many swings, so a sharp line
+@plain
+An excited atom does not decide to shine. There are countless light waves it could give its energy to, and the coupling to each is tiny. The sum of all these chances is a steady rate. The factor $\omega^3$ is why blue transitions are fast and radio transitions take ages.
+
+@long Sweeping through a crossing | 45
+Two levels move towards each other: $\pm\tfrac12\alpha t$, where $\alpha$ is the speed of the sweep. A weak coupling $V$ links them. Does the system stay on its line, or does it change over?
+@part 6 Weak coupling
+Start in state 1. Show that the first-order amplitude for state 2 has the size
+
+$$|c_2| = \frac V\hbar\left|\int_{-\infty}^\infty e^{i\alpha t^2/2\hbar}\,dt\right| = \frac V\hbar\sqrt{\frac{2\pi\hbar}\alpha}$$
+
+You may use $\left|\int e^{iat^2}dt\right| = \sqrt{\pi/a}$.
+@work
+The difference of the two energies is $\alpha t$. It now changes with time, so the phase is its integral over time:
+
+$$\frac1\hbar\int_0^t\alpha t'\,dt' = \frac{\alpha t^2}{2\hbar}$$
+
+This replaces $\omega_{fi}t$. With $a = \alpha/2\hbar$ the integral has the size $\sqrt{2\pi\hbar/\alpha}$.
+@marks
+- 3 The phase as an integral
+- 2 $a = \alpha/2\hbar$
+- 1 The result
+@part 4 When does it happen?
+The chance is $P_2 = \dfrac{2\pi V^2}{\hbar\alpha}$. At what time, roughly, does the jump take place, and how long does it last?
+@work
+Far from $t = 0$ the phase races and the little arrows cancel. Only while $\alpha t^2/2\hbar$ is less than about 1 do they add up. So it happens at the crossing, within a time of about $\sqrt{2\hbar/\alpha}$ on either side.
+@marks
+- 2 The arrows cancel far away
+- 2 The time
+@part 5 Strong coupling
+Landau, Zener, Stückelberg and Majorana solved this exactly in 1932: the chance to stay on the *straight* line, in state 1, is
+
+$$P_1 = e^{-2\pi V^2/\hbar\alpha}$$
+
+Check it against part (a), and describe a very slow sweep.
+@work
+For weak coupling $e^{-x}\approx1 - x$, so $P_2 = 1 - P_1\approx2\pi V^2/\hbar\alpha$, as in part (a).
+
+For a very slow sweep $\alpha\to0$ the exponent is huge and $P_1\to0$. The system always changes over to state 2. In the picture of the avoided crossing (Chapter 44) this means that it stays on its *own curved* level the whole time. That is the adiabatic theorem again.
+@marks
+- 2 The check
+- 2 The slow sweep
+- 1 Staying on the curved level
+@part 5 A qubit sweep
+Let $V/h = 1.0$ MHz, and let the distance between the levels change by 20 MHz per µs. What is the chance to change over? Show first that the exponent is $4\pi^2(V/h)^2$ divided by the sweep rate in Hz per second.
+@answer $P_2 =$ | 0.861 | 0.005 |
+@verify 1-exp(-4*PI**2*1e12/2e13)
+@work
+With $V = hf$, $\alpha = hs$ and $\hbar = h/2\pi$:
+
+$$\frac{2\pi h^2f^2}{(h/2\pi)\,hs} = \frac{4\pi^2f^2}s = \frac{39.5\times10^{12}}{2\times10^{13}} = 1.97$$
+
+$$P_2 = 1 - e^{-1.97} = 0.861$$
+
+The first order would give 1.97, which is no chance at all. Sweep five times slower and $P_2$ is above 0.9999.
+@marks
+- 2 The exponent
+- 2 The chance
+- 1 First order fails here
+@plain
+Drive slowly past a junction and you can take the bend. Drive too fast and you go straight on. The formula says how slow is slow enough, and it is used to flip atoms, nuclei and qubits reliably, even if the strength of the pulse is not known exactly.
+
+@long How Einstein got light from atoms | 45
+In 1916, ten years before Schrödinger's equation, Einstein found the laws of light emission by asking for balance only. Repeat it. Atoms with two levels, $E_2 - E_1 = hf$, sit in light of energy density $u(f)$. They go up at the rate $Bu$, down at the rate $B'u$ (pushed by the light) and at the rate $A$ (on their own).
+@part 5 Balance
+In thermal balance $N_2/N_1 = e^{-hf/k_BT}$ (one state each). Find $u$.
+@work
+As many must go up as down: $N_1Bu = N_2(B'u + A)$. Solve:
+
+$$u = \frac A{B\,N_1/N_2 - B'} = \frac A{Be^{hf/k_BT} - B'}$$
+@marks
+- 2 The balance
+- 1 The Boltzmann factor
+- 2 $u$
+@part 5 Very hot
+As $T$ grows, $u$ must grow without limit. What follows for $B$ and $B'$? Does it agree with this workshop?
+@work
+For $T\to\infty$ the exponential goes to 1, and $u\to\infty$ needs $B - B' = 0$. So light pushes atoms up and down equally strongly.
+
+Derivation 1 says the same: $|\langle f|V|i\rangle|^2 = |\langle i|V|f\rangle|^2$.
+@marks
+- 3 $B = B'$
+- 2 The link to the matrix element
+@part 5 Planck's law
+At low frequencies old physics is right: $u = \dfrac{8\pi f^2}{c^3}k_BT$. Use it to find $A/B$ and write down $u$.
+@work
+For $hf\ll k_BT$ the bracket $e^{hf/k_BT} - 1$ is $hf/k_BT$:
+
+$$u\to\frac AB\cdot\frac{k_BT}{hf} \;\Rightarrow\; \frac AB = \frac{8\pi hf^3}{c^3}$$
+
+$$u = \frac{8\pi hf^3}{c^3}\,\frac1{e^{hf/k_BT} - 1}$$
+
+That is Planck's law, from counting jumps alone. (That $A/B$ is the same at every frequency range follows because neither depends on $T$.)
+@marks
+- 2 The limit
+- 2 $A/B$
+- 1 Planck's law
+@part 5 Why lasers are hard
+The ratio of pushed to unprompted emission is $1/(e^{hf/k_BT} - 1)$. Evaluate it for green light, 500 nm, in light as hot as the Sun's surface (5800 K). What must a laser do about it? ($hc/k_B = 14388$ µm K)
+@answer ratio | 0.00705 | 0.0001 |
+@verify 1/(exp(14387.77/(0.5*5800))-1)
+@work
+$$\frac{hf}{k_BT} = \frac{14388}{0.5\times5800} = 4.96, \qquad \frac1{e^{4.96} - 1} = 0.0071$$
+
+Even in the Sun, only about 1 green photon in 140 is made by pushing. A laser needs far more light in *one* wave, held between mirrors. And since $B = B'$, it needs more atoms up than down, or the light is swallowed faster than it grows.
+@marks
+- 2 The number
+- 1 Much light in one wave
+- 2 More atoms up than down
+@plain
+Einstein needed no theory of the atom. He asked only that matter and light can live together in peace, and out came an effect nobody had seen: light that copies itself. The laser was built 44 years later.
+
+@sources The sodium lifetime, 16.25 to 16.30 ns, was measured by beam-gas-laser spectroscopy: Phys. Rev. Lett. 76, 2862 (1996). C. Zener, Proc. R. Soc. Lond. A 137, 696 (1932).

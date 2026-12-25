@@ -155,4 +155,236 @@ Count: $4 + 2 + 2 = 8 = 2^3$.
 @plain
 Three quarks in a proton have to choose among these. The two different ways of making ½ are the reason the proton's structure is subtle.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long One table, and what it says about pions | 45
+Combine a spin 1 with a spin ½. The mixing numbers are called Clebsch–Gordan coefficients. Then use them for something that seems quite different.
+@part 6 The states with $J = \tfrac32$
+Start from $|\tfrac32,\tfrac32\rangle = |1,{\uparrow}\rangle$ and step down twice.
+@work
+On the left the step is $\sqrt{\tfrac{15}4 - \tfrac34} = \sqrt3$. On the right $J_-$ acts on each part: $\sqrt2$ for the spin 1 and 1 for the spin ½:
+
+$$|\tfrac32,\tfrac12\rangle = \sqrt{\tfrac23}\,|0,{\uparrow}\rangle + \sqrt{\tfrac13}\,|1,{\downarrow}\rangle$$
+
+The next step on the left is 2. On the right the first term gives $\sqrt{\tfrac23}\left(\sqrt2\,|{-1},{\uparrow}\rangle + |0,{\downarrow}\rangle\right)$ and the second $\sqrt{\tfrac13}\,\sqrt2\,|0,{\downarrow}\rangle$. Together, divided by 2:
+
+$$|\tfrac32,-\tfrac12\rangle = \sqrt{\tfrac13}\,|{-1},{\uparrow}\rangle + \sqrt{\tfrac23}\,|0,{\downarrow}\rangle$$
+@marks
+- 2 The first step
+- 3 The second step
+- 1 Both are normalized
+@part 4 The states with $J = \tfrac12$
+Find $|\tfrac12,\tfrac12\rangle$ and $|\tfrac12,-\tfrac12\rangle$, up to a sign.
+@work
+Each must be at right angles to the state above with the same $M$. Swap the numbers and change one sign:
+
+$$|\tfrac12,\tfrac12\rangle = \sqrt{\tfrac23}\,|1,{\downarrow}\rangle - \sqrt{\tfrac13}\,|0,{\uparrow}\rangle$$
+
+$$|\tfrac12,-\tfrac12\rangle = \sqrt{\tfrac13}\,|0,{\downarrow}\rangle - \sqrt{\tfrac23}\,|{-1},{\uparrow}\rangle$$
+@marks
+- 2 The argument with right angles
+- 2 Both states
+@part 6 The same table for particles
+Protons and neutrons are two states of one particle with "isospin" ½: p is ↑ and n is ↓. The pions $\pi^+, \pi^0, \pi^-$ are the three states of isospin 1. At a certain energy, pions scatter from protons only through the total isospin $\tfrac32$. Find the relative rates of $\pi^+p\to\pi^+p$, $\pi^-p\to\pi^0n$ and $\pi^-p\to\pi^-p$.
+@work
+$\pi^+p$ is $|1,{\uparrow}\rangle$, all of it $J = \tfrac32$. Its amplitude is 1 (times a common factor).
+
+$\pi^-p$ is $|{-1},{\uparrow}\rangle$. Its overlap with $|\tfrac32,-\tfrac12\rangle$ is $\sqrt{1/3}$. On the way out we need the overlap with the final state:
+
+- to $\pi^-p$: $\sqrt{\tfrac13}\cdot\sqrt{\tfrac13} = \tfrac13$
+- to $\pi^0n$: $\sqrt{\tfrac13}\cdot\sqrt{\tfrac23} = \tfrac{\sqrt2}3$
+
+The squares are $1 : \tfrac29 : \tfrac19$, or $9 : 2 : 1$.
+@marks
+- 2 The states of the pions and the proton
+- 2 The two amplitudes: way in times way out
+- 2 $9:2:1$
+@part 4 The total
+How many times larger is the total rate for $\pi^+p$ than for $\pi^-p$?
+@answer ratio | 3 | 0.03 |
+@verify 9/(2+1)
+@work
+$9/(2 + 1) = 3$. Measured at the peak, near a total energy of 1232 MeV, the ratio is indeed close to 3. It shows that a short-lived particle with isospin $\tfrac32$ is at work, today called the Δ.
+@marks
+- 2 The sum of both ways for $\pi^-$
+- 2 The ratio, and what it shows
+@plain
+Pions and protons do not spin into each other here. Yet the same table applies, because two kinds of thing that can be swapped obey the same algebra as arrows in space. Whoever learns one table has learned many.
+
+@long Two spins of one, and two kinds of heavy hydrogen | 40
+The nucleus of heavy hydrogen, the deuteron, has spin 1. A $\text{D}_2$ molecule has two of them.
+@part 4 Count
+Which totals $J$ are possible? Check that no state is lost.
+@work
+$J = 2, 1, 0$, with $5 + 3 + 1 = 9 = 3\times3$ states.
+@marks
+- 2 The totals
+- 2 The count
+@part 7 The three states with $M = 0$
+Find $|2,0\rangle$, $|1,0\rangle$ and $|0,0\rangle$. Write $|a,b\rangle$ for the two single values of $m$.
+@work
+Step down from $|1,1\rangle$. First
+
+$$|2,1\rangle = \tfrac1{\sqrt2}\left(|1,0\rangle + |0,1\rangle\right)$$
+
+Then with the step $\sqrt6$ on the left and $\sqrt2$ for each on the right:
+
+$$|2,0\rangle = \tfrac1{\sqrt6}\left(|1,{-1}\rangle + 2\,|0,0\rangle + |{-1},1\rangle\right)$$
+
+For $J = 1$, the state with $M = 1$ must be $\tfrac1{\sqrt2}(|1,0\rangle - |0,1\rangle)$. Step down:
+
+$$|1,0\rangle = \tfrac1{\sqrt2}\left(|1,{-1}\rangle - |{-1},1\rangle\right)$$
+
+The last one must be at right angles to both:
+
+$$|0,0\rangle_{\text{tot}} = \tfrac1{\sqrt3}\left(|1,{-1}\rangle - |0,0\rangle + |{-1},1\rangle\right)$$
+@marks
+- 3 $J = 2$
+- 2 $J = 1$
+- 2 $J = 0$
+@part 4 A surprise in the middle
+Two spin-1 particles have $J = 1$ and $M = 0$. What is the chance that both have $m = 0$? And for $J = 2$?
+@answer for $J = 2$ | 0.667 | 0.005 |
+@verify 4/6
+@work
+For $J = 1$ the piece $|0,0\rangle$ is missing, so the chance is *zero*. For $J = 2$ it is $(2/\sqrt6)^2 = \tfrac23$. For $J = 0$ it is $\tfrac13$. The three add to 1, as they must.
+@marks
+- 2 Zero for $J = 1$
+- 2 $\tfrac23$ for $J = 2$
+@part 5 Swap the nuclei
+Which totals are unchanged by a swap, and which change sign? Deuterons are bosons, and a molecule turning with $\ell$ units gets the factor $(-1)^\ell$ from a swap. How much more often do warm $\text{D}_2$ molecules have even $\ell$ than odd, because of the nuclear states?
+@answer ratio | 2 | 0.03 |
+@verify (5+1)/3
+@work
+$J = 2$ and $J = 0$ are symmetric: $5 + 1 = 6$ states. $J = 1$ changes sign: 3 states.
+
+For bosons the whole state must stay the same. So even $\ell$ goes with the 6 states and odd $\ell$ with the 3. In warm gas the ratio is $6 : 3 = 2$. The lines of its rotation alternate in strength, 2 to 1. For ordinary hydrogen, with spin ½ fermions, it is 3 to 1 in favour of *odd* $\ell$.
+@marks
+- 2 The symmetry of each $J$
+- 2 Linking it to even and odd $\ell$
+- 1 The ratio
+@plain
+You can read off the spin of a nucleus from the brightness of lines made by whole turning molecules. The nuclei hardly touch the rotation. They only insist on the right sign when they change places.
+
+@long Hydrogen in a magnetic field | 45
+The spins of electron and proton in hydrogen have the energy $\dfrac A{\hbar^2}\,\mathbf S_1\cdot\mathbf S_2$ with $A/h = 1420.4$ MHz. Now add a field $B$. It acts mainly on the electron, with $\pm\mu_BB$ for spin up or down. ($\mu_B/h = 13.996$ MHz per mT)
+@part 6 The matrix
+Use the states ↑↑, ↑↓, ↓↑, ↓↓ (electron first). Show that ↑↑ and ↓↓ stay by themselves, and that the other two have the matrix
+
+$$\begin{pmatrix}-\tfrac A4 + \mu_BB&\tfrac A2\\\tfrac A2&-\tfrac A4 - \mu_BB\end{pmatrix}$$
+@work
+Write the dot product with ladder operators:
+
+$$S_{1z}S_{2z} + \tfrac12\left(S_{1+}S_{2-} + S_{1-}S_{2+}\right)$$
+
+The first term gives $+\tfrac14\hbar^2$ for equal spins and $-\tfrac14\hbar^2$ for opposite ones. The others turn ↑↓ into ↓↑ and back, with $\tfrac12\hbar^2$, and give zero on ↑↑ and ↓↓. The field adds $+\mu_BB$ when the electron is up and $-\mu_BB$ when it is down.
+@marks
+- 2 The dot product with ladder operators
+- 2 The diagonal
+- 2 The off-diagonal
+@part 5 All four energies
+Find them and check the case $B = 0$.
+@work
+$$E_{\uparrow\uparrow} = \tfrac A4 + \mu_BB, \qquad E_{\downarrow\downarrow} = \tfrac A4 - \mu_BB$$
+
+For the 2×2 block, a common $-\tfrac A4$ and the rest squares to a number:
+
+$$E_\pm = -\tfrac A4\pm\sqrt{\tfrac{A^2}4 + (\mu_BB)^2}$$
+
+For $B = 0$ this is $\tfrac A4$ three times and $-\tfrac34A$ once: triplet and singlet, a distance $A$ apart.
+@marks
+- 1 The two simple ones
+- 3 The square root
+- 1 The check
+@part 5 A good clock transition
+Compare how $E_+ - E_-$ and $E_{\uparrow\uparrow} - E_-$ shift in a weak field. By how many kHz does the first one move at 1 mT?
+@answer shift | 276 | 2 | kHz
+@verify (sqrt(1420.4058**2+4*13.99624**2)-1420.4058)*1000
+@work
+$$E_+ - E_- = \sqrt{A^2 + 4(\mu_BB)^2}\approx A + \frac{2(\mu_BB)^2}A$$
+
+There is no term with $B$ alone. With $\mu_BB/h = 14.0$ MHz:
+
+$$\frac{2\times13.996^2}{1420.4}\ \text{MHz} = 0.276\ \text{MHz}$$
+
+The other line moves by $\mu_BB$ at once, which is 14 MHz, some 50 times more. Clocks use the first kind, because small stray fields hardly touch it.
+@marks
+- 2 The expansion
+- 2 The number
+- 1 Why clocks use it
+@part 4 Which picture is right?
+What are the states $E_\pm$ at $B = 0$ and in a very strong field? Where does the change happen?
+@work
+At $B = 0$ they are $(\uparrow\downarrow\pm\downarrow\uparrow)/\sqrt2$. In a strong field the diagonal wins and they are simply ↑↓ and ↓↑. The change comes where $\mu_BB$ is about half of $A$:
+
+$$B = \frac{710\ \text{MHz}}{14.0\ \text{MHz/mT}} = 51\ \text{mT}$$
+@marks
+- 2 Both limits
+- 2 The field in between
+@plain
+In a weak field the two spins hold on to each other and act as one. In a strong field each listens to the field alone. In between, the states change smoothly from one to the other. The formula with the root is called the Breit–Rabi formula.
+
+@long Why the yellow lines split in four and six | 45
+Put a sodium lamp in a magnet. The energy of an electron in a weak field is $\mu_BB(L_z + 2S_z)/\hbar$. The 2 makes everything harder. For decades nobody understood the pattern.
+@part 6 Project on J
+$L_z + 2S_z = J_z + S_z$. In a level with fixed $j$ only the part of $\mathbf S$ along $\mathbf J$ survives:
+
+$$\langle S_z\rangle = \frac{\langle\mathbf S\cdot\mathbf J\rangle}{\hbar^2j(j+1)}\,\langle J_z\rangle$$
+
+Show that the shift is $g\,\mu_BB\,m$ with
+
+$$g = 1 + \frac{j(j+1) + s(s+1) - \ell(\ell+1)}{2j(j+1)}$$
+@work
+From $\mathbf L = \mathbf J - \mathbf S$ we get $L^2 = J^2 + S^2 - 2\,\mathbf S\cdot\mathbf J$, so
+
+$$\mathbf S\cdot\mathbf J = \tfrac12\left(J^2 + S^2 - L^2\right)$$
+
+Its value is $\tfrac12\hbar^2[j(j+1) + s(s+1) - \ell(\ell+1)]$. Put it in, with $\langle J_z\rangle = m\hbar$. The 1 comes from $J_z$ itself.
+@marks
+- 3 $\mathbf S\cdot\mathbf J$ by squares
+- 2 Putting it together
+- 1 Where the 1 comes from
+@part 5 Three numbers
+Find $g$ for $s_{1/2}$, $p_{1/2}$ and $p_{3/2}$.
+@answer $g(p_{3/2}) =$ | 1.333 | 0.01 |
+@verify 1+(15/4+3/4-2)/(2*15/4)
+@work
+- $s_{1/2}$: $1 + \dfrac{3/4 + 3/4 - 0}{3/2} = 2$
+- $p_{1/2}$: $1 + \dfrac{3/4 + 3/4 - 2}{3/2} = \tfrac23$
+- $p_{3/2}$: $1 + \dfrac{15/4 + 3/4 - 2}{15/2} = \tfrac43$
+
+The first is pure spin, so it must be 2.
+@marks
+- 1 $s_{1/2}$
+- 2 $p_{1/2}$
+- 2 $p_{3/2}$
+@part 5 Count the lines
+Light needs $\Delta m = 0$ or $\pm1$. How many lines come from $p_{1/2}\to s_{1/2}$, and where are they?
+@work
+Upper levels shift by $\pm\tfrac13$, lower ones by $\pm1$, in units of $\mu_BB$. The four jumps give, upper minus lower:
+
+- $\tfrac12\to\tfrac12$: $\tfrac13 - 1 = -\tfrac23$
+- $-\tfrac12\to-\tfrac12$: $+\tfrac23$
+- $\tfrac12\to-\tfrac12$: $\tfrac13 + 1 = +\tfrac43$
+- $-\tfrac12\to\tfrac12$: $-\tfrac43$
+
+Four lines, and none in the old place. For $p_{3/2}$ the same count gives six.
+@marks
+- 2 The shifts of the levels
+- 2 The four lines
+- 1 No line in the middle
+@part 4 How far?
+In a field of 1 T, how far does the outermost of these four lines move, in meV? ($\mu_B = 5.788\times10^{-5}$ eV/T)
+@answer shift | 0.0772 | 0.001 | meV
+@verify 4/3*0.05788
+@work
+$\tfrac43\times5.788\times10^{-5}\ \text{eV} = 7.72\times10^{-5}$ eV. The line itself has 2.1 eV, so this is 4 parts in 100 000. A good spectrometer sees it easily.
+@marks
+- 2 The factor $\tfrac43$
+- 2 The number
+@plain
+Physicists called this the "anomalous" Zeeman effect, because it did not fit. The puzzle was the electron's spin, which nobody knew about. A pattern of lines that refuses to be simple is often the first sign of something new.
+
 @sources NASA, Voyager Golden Record cover explanation. The Pioneer plaques carry the same hydrogen diagram.

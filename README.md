@@ -247,7 +247,7 @@ A workshop is a second page for a core chapter: the full derivation, hands-on di
 - `@problem warm|core|stretch Title` starts a problem. It needs `@answer label | value | tolerance | unit`, `@verify formula`, `@hint`, `@solution` and `@plain`. `@alt value~message` explains a common mistake.
 - `@long Title | minutes` starts a long problem worth 20 marks. Each `@part marks Title` needs `@work` and `@marks` (lines `- 2 what earns them`), and may have `@answer` with `@verify`. End with `@plain`. Readers mark their own working.
 
-The build recomputes every answer from its `@verify` formula and stops if they disagree. `python3 book/workshop/verify.py`, `verify2.py`, `verify3.py`, `verify4.py`, `verify5.py`, `verify6.py` and `verify7.py` (need `sympy`, `numpy` and `scipy`) check key steps of the derivations. `209.txt` is a practice exam: the same format, with its own label.
+The build recomputes every answer from its `@verify` formula and stops if they disagree. `python3 book/workshop/verify.py`, `verify2.py`, `verify3.py`, `verify4.py`, `verify5.py`, `verify6.py`, `verify7.py` and `verify8.py` (need `sympy`, `numpy` and `scipy`) check key steps of the derivations. `209.txt` is a practice exam: the same format, with its own label.
 
 ---
 

@@ -160,4 +160,238 @@ $$\begin{aligned}\frac{h^2}{2\pi mk_B} &= \frac{(6.626\times10^{-34})^2}{2\pi\ti
 @plain
 When the atoms' waves are as long as the distance between them, they overlap and act as one. This Bose–Einstein condensate was first made in 1995.
 
-@sources M. H. Anderson et al., Science 269, 198 (1995), for the first condensate. It formed near 170 nK, at a density of 2.5 × 10¹² atoms per cm³.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long What a touch costs | 40
+Two particles in a box of length $L$ sit in the levels 1 and 2. They repel only when they touch: $V = g\,\delta(x_1 - x_2)$. Find what this costs for each kind of particle, to first order (the average of $V$).
+@part 5 Particles you can tell apart
+Show that the average is $g\displaystyle\int\phi_1^2\phi_2^2\,dx$, and work it out with $\phi_n = \sqrt{2/L}\,\sin(n\pi x/L)$.
+@work
+The wave is $\phi_1(x_1)\phi_2(x_2)$. The spike sets $x_1 = x_2 = x$, which leaves one integral. With $\sin^2a = \tfrac12(1 - \cos2a)$:
+
+$$\frac4{L^2}\cdot\frac14\int_0^L\left(1 - \cos\tfrac{2\pi x}L\right)\left(1 - \cos\tfrac{4\pi x}L\right)dx$$
+
+Every term with a cosine, and also the product of the two, averages to zero over the box. What is left is $\dfrac1{L^2}\cdot L = \dfrac1L$. The cost is $g/L$.
+@marks
+- 2 The spike leaves one integral
+- 2 The cosines average to zero
+- 1 $g/L$
+@part 6 Identical particles
+Do the same for $\psi_\pm$, which is $\tfrac1{\sqrt2}$ times
+
+$$\phi_1(x_1)\phi_2(x_2)\pm\phi_2(x_1)\phi_1(x_2)$$
+@work
+At $x_1 = x_2 = x$ the bracket is $\phi_1\phi_2\pm\phi_2\phi_1$:
+
+- plus sign: $\psi_+ = \sqrt2\,\phi_1\phi_2$, so $|\psi_+|^2 = 2\phi_1^2\phi_2^2$ and the cost is $2g/L$.
+- minus sign: $\psi_- = 0$, so the cost is zero.
+
+Particles with the minus sign are never in the same place, so they cannot touch.
+@marks
+- 2 The waves at equal places
+- 2 $2g/L$
+- 2 Zero for the minus sign
+@part 5 Electrons with spin
+For two electrons, which spin state goes with which wave? How far apart do the levels lie if $g/L = 0.10$ eV? Give (singlet minus triplet) in eV.
+@answer difference | 0.20 | 0.002 | eV
+@verify 2*0.10
+@work
+The whole state must change sign. The singlet changes sign itself, so it goes with $\psi_+$. The triplet does not, so it goes with $\psi_-$.
+
+Singlet: $+0.20$ eV. Triplet: 0. The state with *parallel* spins is lower by 0.20 eV, although the force does not mention spin at all.
+@marks
+- 3 Linking spin state and wave
+- 2 The number, and which one is lower
+@part 4 Both in level 1
+Now put both in level 1. Which spin state is possible, and what does the touch cost?
+@answer cost | 1.5 | 0.02 | g/L
+@verify 4*3/8
+@work
+$\psi = \phi_1(x_1)\phi_1(x_2)$ is symmetric, so only the singlet is possible. The cost is
+
+$$g\int\phi_1^4\,dx = \frac{4g}{L^2}\cdot\frac38L = \frac32\cdot\frac gL$$
+
+since the average of $\sin^4$ is $\tfrac38$.
+@marks
+- 2 Only the singlet
+- 2 The cost
+@plain
+The electrons obey a rule about signs, not about spins. But the rule links the sign of the wave to the spin, and so an electric repulsion ends up deciding how the spins point. That is how a piece of iron becomes a magnet.
+
+@long A dead star held up by a sign | 50
+When a star like the Sun has burnt out, nothing hot is left to hold it up. What stops gravity is the exclusion principle. Treat the star as a ball of radius $R$ and mass $M$ with evenly spread matter. There are two atomic mass units $m_u$ of matter for each electron, so the number of electrons is $N = M/2m_u$.
+@part 6 The two energies
+Use $\langle E\rangle = \tfrac35E_F$ to write the kinetic energy of the electrons as $A/R^2$. The energy of gravity is $-B/R$ with $B = \tfrac35GM^2$. Find $A$.
+@work
+The density is $n = N/(\tfrac43\pi R^3)$, so $3\pi^2n = \dfrac{9\pi N}{4R^3}$ and
+
+$$E_F = \frac{\hbar^2}{2m}\left(\frac{9\pi N}4\right)^{2/3}\frac1{R^2}$$
+
+Times $\tfrac35N$:
+
+$$A = \frac{3\hbar^2}{10m}\left(\frac{9\pi}4\right)^{2/3}N^{5/3}$$
+
+$m$ is the mass of the *electron*. Being light, electrons carry nearly all of this energy.
+@marks
+- 2 The density
+- 2 $E_F$ as a function of $R$
+- 2 $A$
+@part 5 The balance
+Find the radius of lowest energy. What happens to it when the star is heavier?
+@work
+$$-\frac{2A}{R^3} + \frac B{R^2} = 0 \;\Rightarrow\; R = \frac{2A}B$$
+
+$A$ grows as $M^{5/3}$ and $B$ as $M^2$, so
+
+$$R\propto M^{-1/3}$$
+
+A *heavier* star of this kind is *smaller*.
+@marks
+- 2 The minimum
+- 2 The power of $M$
+- 1 Heavier means smaller
+@part 5 The size of a dead Sun
+Find $R$ for the mass of the Sun, $1.99\times10^{30}$ kg, in km. Use $N = 5.99\times10^{56}$ and
+
+$$R = \frac{\hbar^2}{GmM^2}\left(\frac{9\pi}4\right)^{2/3}N^{5/3}$$
+@answer $R =$ | 7250 | 80 | km
+@verify hbar**2/(6.6743e-11*me*1.98841e30**2)*(9*PI/4)**(2/3)*(1.98841e30/2/1.66053907e-27)**(5/3)/1000
+@work
+- $N^{5/3} = 4.25\times10^{94}$
+- $(9\pi/4)^{2/3} = 3.68$
+- $GmM^2 = 2.40\times10^{20}$ (SI units)
+
+$$R = \frac{1.112\times10^{-68}\times3.68\times4.25\times10^{94}}{2.40\times10^{20}} = 7.2\times10^6\ \text{m}$$
+
+That is close to the size of the Earth (6370 km). Such stars exist and are called white dwarfs.
+@marks
+- 3 Putting in the numbers
+- 1 The result
+- 1 Comparing it with the Earth
+@part 4 When it fails
+In this star the fastest electrons already have a momentum of about $0.9\,mc$. For very fast electrons the energy is $pc$ and not $p^2/2m$. How does the kinetic energy then depend on $R$, and what follows?
+@work
+$p_F\propto1/R$, so the energy $pc$ also goes as $1/R$, the same power as gravity. The total is $(A' - B)/R$, with $A'\propto M^{4/3}$ and $B\propto M^2$.
+
+For a small mass $A'$ wins and the star can find a balance. Above a certain mass $B$ wins at every radius, and nothing stops the fall. A careful calculation puts the limit at about 1.4 solar masses. It is named after Subrahmanyan Chandrasekhar.
+@marks
+- 2 Both go as $1/R$
+- 2 A largest mass
+@plain
+The minus sign that builds the periodic table also holds up stars. It has a limit, though. Above it a star must become something denser, a neutron star or a black hole.
+
+@long Two photons, one mirror | 40
+Two identical photons arrive from opposite sides at a mirror that reflects the fraction $R$ and lets through $T = 1 - R$. The amplitudes are $i\sqrt R$ and $\sqrt T$.
+@part 5 Particles you can tell apart
+What is the chance that one comes out on each side, if the photons differ (in colour, say)?
+@work
+There are two ways: both pass, or both are reflected. If the photons differ, the two ways can be told apart, so add *chances*:
+
+$$P_\text{diff} = T^2 + R^2$$
+
+For $R = \tfrac12$ this is $\tfrac12$.
+@marks
+- 2 The two ways
+- 2 Adding chances, with the reason
+- 1 The result
+@part 5 Identical photons
+Now they are the same in every way.
+@work
+The two ways end in the same final state, so add *amplitudes*:
+
+$$\sqrt T\sqrt T + (i\sqrt R)(i\sqrt R) = T - R$$
+
+$$P_\text{same} = (T - R)^2$$
+
+At $R = T = \tfrac12$ it is zero. The photons always leave together.
+@marks
+- 2 Adding amplitudes, with the reason
+- 2 $i\cdot i = -1$
+- 1 The result
+@part 6 A real mirror
+In an experiment $R = 0.55$. By what fraction does the rate of "one on each side" drop when the photons are made identical? Give $(P_\text{diff} - P_\text{same})/P_\text{diff}$.
+@answer dip | 0.980 | 0.005 |
+@verify 2*0.55*0.45/(0.55**2+0.45**2)
+@work
+$$P_\text{diff} = 0.3025 + 0.2025 = 0.505, \qquad P_\text{same} = 0.1^2 = 0.010$$
+
+$$\frac{0.505 - 0.010}{0.505} = 0.980$$
+
+In general it is $2RT/(R^2 + T^2)$. For classical light waves this dip can never be deeper than one half. A deeper dip proves that single photons are at work.
+@marks
+- 3 Both chances
+- 2 The dip
+- 1 What it proves
+@part 4 And electrons?
+What is the chance for two identical electrons with the same spin at such a mirror?
+@work
+For fermions the swapped way counts with a minus sign:
+
+$$T - (i\sqrt R)^2 = T + R = 1$$
+
+They *always* leave on different sides, whatever $R$ is. They have to: two of them in the same outgoing wave is forbidden.
+@marks
+- 2 The minus sign
+- 2 Always apart
+@plain
+Nothing pushes the photons together. Two ways of doing the same thing cancel, and only the ways with both on one side are left. This dip is the standard test of whether two photons are truly identical, which light-based quantum computers depend on.
+
+@long The cold cloud in a trap | 45
+Bosons in a bowl-shaped trap with frequency $\omega$ can all fall into the lowest state. When does it start? Count energies from the lowest level. A state of energy $E$ holds on average $\dfrac1{e^{E/k_BT} - 1}$ particles at the moment when the lowest state begins to fill.
+@part 5 Count the states
+Show that for large $E$ the number of states below $E$ is about $\dfrac{E^3}{6(\hbar\omega)^3}$, and find the number per unit of energy.
+@work
+Each state is a point $(n_x, n_y, n_z)$ with $n_x + n_y + n_z<E/\hbar\omega$. These points fill a corner pyramid with three edges of length $E/\hbar\omega$. Its volume is $\tfrac16$ of the cube. The number per unit of energy is the derivative:
+
+$$\rho(E) = \frac{E^2}{2(\hbar\omega)^3}$$
+@marks
+- 2 The pyramid
+- 1 The factor $\tfrac16$
+- 2 The derivative
+@part 6 The full house
+Show that the higher states together can hold at most
+
+$$N_\text{max} = \zeta(3)\left(\frac{k_BT}{\hbar\omega}\right)^3$$
+
+You may use $\displaystyle\int_0^\infty\frac{x^2dx}{e^x - 1} = 2\zeta(3)$ with $\zeta(3) = 1.202$.
+@work
+Add up states times particles per state, with $x = E/k_BT$:
+
+$$\int_0^\infty\frac{E^2}{2(\hbar\omega)^3}\,\frac{dE}{e^{E/k_BT} - 1} = \frac{(k_BT)^3}{2(\hbar\omega)^3}\int_0^\infty\frac{x^2dx}{e^x - 1}$$
+
+The integral is $2\zeta(3)$, and the 2 cancels.
+@marks
+- 3 The sum as an integral
+- 2 The substitution
+- 1 The result
+@part 5 How cold?
+A trap has $\omega/2\pi = 100$ Hz and holds 40 000 atoms. At which temperature does the crowding start, in nK?
+@answer $T =$ | 154 | 2 | nK
+@verify h*100/kB*(4e4/1.2020569)**(1/3)*1e9
+@work
+Solve $N = N_\text{max}$:
+
+$$k_BT_c = \hbar\omega\left(\frac N{1.202}\right)^{1/3} = 32.2\,\hbar\omega$$
+
+$\hbar\omega/k_B = 4.80$ nK, so $T_c = 154$ nK. Note that this is 32 times larger than the spacing of the levels. The crowding begins long before the cold alone would force it.
+@marks
+- 2 Solving for $T$
+- 2 The number
+- 1 $k_BT_c\gg\hbar\omega$
+@part 4 Below the limit
+What fraction of the atoms is in the lowest state at half this temperature?
+@answer fraction | 0.875 | 0.005 |
+@verify 1-0.5**3
+@work
+The higher states still hold only $N_\text{max}\propto T^3$, which is $N(T/T_c)^3$. The rest is in the lowest state:
+
+$$1 - \left(\frac T{T_c}\right)^3 = 1 - \tfrac18 = 0.875$$
+@marks
+- 2 $T^3$
+- 2 The fraction
+@plain
+Think of a hotel whose upper floors have room for only so many guests. As it gets colder the rooms upstairs close. Everyone else must stay in the lobby, all in the same place, doing the same thing.
+
+@sources M. H. Anderson et al., Science 269, 198 (1995), for the first condensate. It formed near 170 nK, at a density of 2.5 × 10¹² atoms per cm³. S. Chandrasekhar, Astrophys. J. 74, 81 (1931). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987).

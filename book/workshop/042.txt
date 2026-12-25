@@ -159,4 +159,238 @@ $$\pi r^2B = \frac{(2n+1)\pi\hbar}{e} = \left(n + \tfrac12\right)\frac he$$
 @plain
 Each step up adds exactly one flux quantum, whatever the field and whatever the mass. Metals are mapped with this fact.
 
-@sources G. E. Hale, Astrophys. J. 28, 315 (1908). Nobel Prize in Physics 1985, press release (quantum Hall effect). Lithium splitting: 10.05 GHz, against 516 GHz for sodium.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Landau levels without choosing A | 45
+Derivation 2 needed a special vector potential. Here you get the same levels from one commutator, and also see why each level holds so many states. Take $q>0$ and $\boldsymbol\pi = \mathbf p - q\mathbf A$, the "motion" part of the momentum.
+@part 5 The key commutator
+Show that $[\pi_x, \pi_y] = i\hbar qB$ for every choice of $\mathbf A$.
+@work
+$$[\pi_x,\pi_y] = -q[p_x, A_y] - q[A_x, p_y]$$
+
+Since $[p_x, f] = -i\hbar\,\partial f/\partial x$, and $[A_x, p_y] = +i\hbar\,\partial A_x/\partial y$:
+
+$$= i\hbar q\left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) = i\hbar qB$$
+
+Only the curl appears, and that is the field itself.
+@marks
+- 2 The two terms
+- 2 The derivatives
+- 1 The curl
+@part 6 A ladder appears
+Let $a = (\pi_x + i\pi_y)/\sqrt{2\hbar qB}$. Show that $[a, a^\dagger] = 1$ and find the energies.
+@work
+$$[a,a^\dagger] = \frac{[\pi_x + i\pi_y,\ \pi_x - i\pi_y]}{2\hbar qB} = \frac{-2i\,[\pi_x,\pi_y]}{2\hbar qB} = 1$$
+
+Multiply out $a^\dagger a$:
+
+$$a^\dagger a = \frac{\pi_x^2 + \pi_y^2 + i[\pi_x,\pi_y]}{2\hbar qB} = \frac{\pi_x^2 + \pi_y^2}{2\hbar qB} - \tfrac12$$
+
+With $\omega_c = qB/m$ this is $H = \hbar\omega_c\left(a^\dagger a + \tfrac12\right)$, so $E_n = \hbar\omega_c(n + \tfrac12)$.
+@marks
+- 2 $[a,a^\dagger]$
+- 2 $a^\dagger a$, with the half
+- 2 The energies
+@part 5 The centre of the circle
+The middle of the orbit is $X = x + \pi_y/qB$, $Y = y - \pi_x/qB$. Show that $X$ does not change in time, but that $[X, Y] = -i\hbar/qB$.
+@work
+$$[X,\pi_x] = [x,\pi_x] + \frac{[\pi_y,\pi_x]}{qB} = i\hbar - i\hbar = 0$$
+
+$[X,\pi_y] = 0$ as well, and the same for $Y$. So both commute with $H$: the centre stays where it is. But
+
+$$[X,Y] = -\frac{[x,\pi_x]}{qB} + \frac{[\pi_y,y]}{qB} - \frac{[\pi_y,\pi_x]}{(qB)^2}$$
+
+The three terms are $-1$, $-1$ and $+1$ times $i\hbar/qB$. The sum is $-i\hbar/qB$.
+@marks
+- 2 $X$ commutes with the motion
+- 1 So the centre stays
+- 2 $[X,Y]$
+@part 4 How many fit?
+$X$ and $Y$ are like position and momentum, so each state needs the area $2\pi\times\hbar/qB$. How large is that at 10 T, in nm²?
+@answer area | 414 | 3 | nm²
+@verify 6.62607015e-34/1.602176634e-19/10*1e18
+@work
+In phase space each state takes the area $h = 2\pi\hbar$ (Chapter 47). Here $\hbar$ is replaced by $\hbar/qB$:
+
+$$\frac h{qB} = \frac{4.136\times10^{-15}\ \text{T m}^2}{10\ \text{T}} = 4.14\times10^{-16}\ \text{m}^2 = 414\ \text{nm}^2$$
+
+That is the area through which one flux quantum passes, as in Derivation 2.
+@marks
+- 2 The argument from phase space
+- 2 The number
+@plain
+A magnetic field turns the plane into something odd: you cannot know exactly *where* a circle is centred. Left–right and up–down no longer fit together. That fuzziness counts the states, and it is behind the quantum Hall effect.
+
+@long The quantum Hall effect | 45
+Electrons in a thin layer feel a strong field $B$. Add a weak electric field $\mathcal E$ along $x$. Derive the resistance that Klaus von Klitzing measured in 1980. Take $q>0$.
+@part 6 Tilted levels
+Add $-q\mathcal Ex$ to the spring of Derivation 2, centred at $x_k = \hbar k/qB$. Show that
+
+$$E = \hbar\omega_c\left(n+\tfrac12\right) - q\mathcal Ex_k - \tfrac12m\left(\frac{\mathcal E}B\right)^2$$
+@work
+Complete the square in $\tfrac12m\omega_c^2(x - x_k)^2 - q\mathcal Ex$. The bottom moves to
+
+$$x_k + \frac{q\mathcal E}{m\omega_c^2}$$
+
+and its height is
+
+$$-q\mathcal Ex_k - \frac{q^2\mathcal E^2}{2m\omega_c^2}$$
+
+With $\omega_c = qB/m$ the last term is $\tfrac12m\mathcal E^2/B^2$. The spring itself is unchanged, so its levels are too.
+@marks
+- 2 The new centre
+- 2 The new height
+- 2 Tidying up with $\omega_c$
+@part 4 They drift sideways
+A wave moves with $v = \dfrac1\hbar\dfrac{dE}{dk}$. Find $v$.
+@work
+Only $x_k$ depends on $k$, and $dx_k/dk = \hbar/qB$:
+
+$$v_y = -\frac{q\mathcal E}\hbar\cdot\frac\hbar{qB} = -\frac{\mathcal E}B$$
+
+The electrons drift at right angles to the push, all with the same speed. Mass and charge do not matter.
+@marks
+- 2 The derivative
+- 2 Sideways, and equal for all
+@part 6 The current
+Let exactly $\nu$ levels be full. Each holds $qB/h$ electrons per area. Find the current per width, and show that the Hall resistance is $h/\nu q^2$.
+@work
+$$\text{current per width} = n\,q\,|v| = \frac{\nu qB}h\cdot q\cdot\frac{\mathcal E}B = \frac{\nu q^2}h\,\mathcal E$$
+
+Multiply by the width $w$: the current is $I = \dfrac{\nu q^2}h\,\mathcal Ew$, and $\mathcal Ew$ is the voltage across the strip. So
+
+$$R = \frac VI = \frac h{\nu q^2}$$
+
+The field, the size and the material have all dropped out.
+@marks
+- 2 Number times charge times speed
+- 2 From current per width to resistance
+- 2 What has dropped out
+@part 4 The number
+What is $R$ for $\nu = 2$, in ohms?
+@answer $R =$ | 12906 | 60 | Ω
+@verify h/(2*1.602176634e-19**2)
+@work
+$$\frac h{e^2} = \frac{6.626\times10^{-34}}{(1.602\times10^{-19})^2} = 25\,813\ \Omega$$
+
+Half of it is 12 906 Ω. In real samples, dirt pins the leftover electrons in place. So the value stays exactly the same over a whole range of fields, a flat step. Your calculation gives the height of the step, not yet its width.
+@marks
+- 2 $h/e^2$
+- 1 The number
+- 1 What the model leaves open
+@plain
+A dirty chip, cut by hand, gives a resistance made only of Planck's constant and the electron's charge. It is so exact that the ohm is now realized with it.
+
+@long A ring round a magnetic thread | 40
+An electron can move only on a ring of radius $R$. Through the middle goes a flux $\Phi$, and the electron never touches it. Let $f = \Phi/\Phi_0$ with $\Phi_0 = h/e$. Use the charge $q = e>0$ for simplicity.
+@part 5 The levels
+On the ring $\mathbf A$ points along the ring and has the size $\Phi/2\pi R$. Show that $E_n = \dfrac{\hbar^2}{2mR^2}(n - f)^2$ with whole numbers $n$.
+@work
+The wave $e^{in\phi}$ must fit after one round, so $n$ is whole. The momentum along the ring is $\hbar n/R$. Then
+
+$$p - qA = \frac{\hbar n}R - \frac{e\Phi}{2\pi R} = \frac\hbar R\left(n - \frac{e\Phi}h\right)$$
+
+Square it and divide by $2m$.
+@marks
+- 1 $n$ is whole
+- 1 The size of $\mathbf A$
+- 3 The energy
+@part 5 Adding a whole quantum
+What happens to the set of all levels when $f$ grows by exactly 1? Sketch the lowest energy as a function of $f$.
+@work
+$(n - f - 1)^2$ with $n + 1$ in place of $n$ is $(n - f)^2$. So the *set* of levels is the same as before; only the labels have moved by one.
+
+The lowest energy is a row of parabolas, with zeros at $f = 0, 1, 2, \dots$ and sharp peaks at $f = \tfrac12, \tfrac32, \dots$. At a peak two values of $n$ have the same energy, $\tfrac14\hbar^2/2mR^2$.
+@marks
+- 2 The set repeats
+- 2 The sketch
+- 1 The peaks at one half
+@part 6 A current that never stops
+In the lowest state the current is $I = -dE/d\Phi$. Find its largest value for $R = 100$ nm, in nA. ($\hbar^2/m = 0.0762$ eV nm²)
+@answer $I =$ | 0.148 | 0.002 | nA
+@verify hbar**2/(2*me*1e-14*h/1.602176634e-19)*1e9
+@work
+$$I = \frac{\hbar^2}{mR^2\Phi_0}(n - f)$$
+
+In the lowest state $|n - f|$ is at most $\tfrac12$. So
+
+$$\frac{\hbar^2}{mR^2} = \frac{0.0762}{10^4}\ \text{eV} = 7.62\times10^{-6}\ \text{eV}$$
+
+$$I = \tfrac12\cdot\frac{7.62\times10^{-6}\times1.602\times10^{-19}\ \text{J}}{4.136\times10^{-15}\ \text{T m}^2} = 0.148\ \text{nA}$$
+@marks
+- 2 The derivative
+- 2 $|n - f|\le\tfrac12$
+- 2 The number
+@part 4 Why it does not run down
+No battery drives this current. Why does it not contradict the conservation of energy?
+@work
+The electron is in its *lowest* state for the given flux. It has no lower state to fall into, so it cannot give off energy. A current in the ground state is no engine: you cannot take energy out of it.
+
+Such currents were measured in small rings of ordinary metal at very low temperature.
+@marks
+- 2 It is the ground state
+- 2 No energy can be taken out
+@plain
+The electron feels only a thing it never touches. If the flux is a whole number of quanta, nothing at all has changed for it. In a superconducting ring, pairs of electrons with charge $2e$ do this together, and there the flux comes only in steps of $h/2e$.
+
+@long Where the electron's 2 comes from | 45
+Why does the spin count twice in a magnetic field? Write the kinetic energy with the Pauli matrices, as $H = \dfrac{(\boldsymbol\sigma\cdot\boldsymbol\pi)^2}{2m}$ with $\boldsymbol\pi = \mathbf p - q\mathbf A$. Without a field this is just $p^2/2m$.
+@part 6 Multiply out
+Let $\mathbf B$ point along $z$. Use $\sigma_x\sigma_y = i\sigma_z = -\sigma_y\sigma_x$ and $[\pi_x,\pi_y] = i\hbar qB$ to show that
+
+$$(\boldsymbol\sigma\cdot\boldsymbol\pi)^2 = \pi^2 - \hbar qB\,\sigma_z$$
+@work
+Each square gives 1: $\sigma_x^2\pi_x^2 = \pi_x^2$ and so on. The mixed terms in the plane are
+
+$$\sigma_x\sigma_y\,\pi_x\pi_y + \sigma_y\sigma_x\,\pi_y\pi_x = i\sigma_z[\pi_x,\pi_y]$$
+
+That is $i\cdot i\hbar qB\,\sigma_z = -\hbar qB\,\sigma_z$. The terms with $\pi_z$ vanish in the same way, because $\pi_z$ commutes with the other two when the field is along $z$.
+@marks
+- 2 The squares
+- 3 The mixed terms make a commutator
+- 1 The terms with $\pi_z$
+@part 4 Read off g
+A magnet with spin $S_z = \tfrac12\hbar\sigma_z$ has the energy $-g\,\dfrac q{2m}\,BS_z$. What is $g$?
+@answer $g =$ | 2 | 0.01 |
+@verify 2
+@work
+Our extra term is $-\dfrac{\hbar qB}{2m}\sigma_z = -\dfrac{qB}{2m}\cdot2S_z$. Compare: $g = 2$. An orbit has 1 in the same place.
+@marks
+- 2 Writing $\hbar\sigma_z$ as $2S_z$
+- 2 $g = 2$
+@part 5 Levels in pairs
+Find all energies for motion in the plane. Which are shared by two spin directions, and which level is alone?
+@work
+The Landau levels give $\hbar\omega_c(n + \tfrac12)$ and the spin adds $\mp\tfrac12\hbar\omega_c$:
+
+$$E = \hbar\omega_c\left(n + \tfrac12\mp\tfrac12\right)$$
+
+So the energies are $0, 1, 2, \dots$ times $\hbar\omega_c$. The level $N\ge1$ comes from $n = N$ with one spin direction and from $n = N - 1$ with the other. The level 0 has only one spin direction and stands alone, with exactly zero energy.
+@marks
+- 2 The energies
+- 2 The pairs
+- 1 The lonely zero
+@part 5 The crack in the 2
+If $g$ were exactly 2, a spin flip and a step in orbit would have the same frequency. In fact $\tfrac12(g - 2) = 0.00115965$. How large is the difference of the two frequencies in a field of 5 T, in MHz?
+@answer difference | 162 | 1 | MHz
+@verify 1.602176634e-19*5/(2*PI*me)*0.00115965/1e6
+@work
+The orbit frequency is
+
+$$\frac{eB}{2\pi m} = 140.0\ \text{GHz}$$
+
+The spin flips at $\tfrac g2$ times this. The difference is $\tfrac12(g-2)$ times it:
+
+$$0.00115965\times139.96\ \text{GHz} = 162\ \text{MHz}$$
+
+By measuring this small difference directly, for one electron held in a trap, $g/2$ was found to about one part in $10^{13}$.
+@marks
+- 2 The orbit frequency
+- 2 The difference
+- 1 Why it is clever to measure the difference
+@plain
+The 2 is not a new law. It follows once the spin is built into the motion. The tiny rest, one part in a thousand, comes from the electron's own light field, and theory and experiment agree on it to many digits.
+
+@sources G. E. Hale, Astrophys. J. 28, 315 (1908). Nobel Prize in Physics 1985, press release (quantum Hall effect). Lithium splitting: 10.05 GHz, against 516 GHz for sodium. K. von Klitzing, G. Dorda and M. Pepper, Phys. Rev. Lett. 45, 494 (1980). Currents in metal rings: A. C. Bleszynski-Jayich et al., Science 326, 272 (2009). The electron magnet: X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023).
