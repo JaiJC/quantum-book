@@ -195,4 +195,215 @@ $$s = 1600\ \text{fm}, \qquad e^{-1600/386.16} = e^{-4.143} = 0.0159$$
 @plain
 For a one-particle theory this is a real violation of causality. It is the price of throwing away the negative-energy half of the mathematics.
 
-@sources M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 2. Particle masses: Particle Data Group and CODATA 2022.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The end of the cosmic-ray spectrum | 45
+Space is filled with cold light left over from the Big Bang. For a fast enough proton this faint light is a wall. Calculate where the wall stands. ($\hbar = c = 1$; $m_p = 938.3$ MeV, $m_\pi = 135.0$ MeV)
+@part 6 The threshold
+A proton of energy $E$ meets a photon of energy $\epsilon$ head-on. What is the invariant mass squared of the pair, for $E\gg m_p$?
+@work
+$$s = (E + \epsilon)^2 - (p - \epsilon)^2 = E^2 - p^2 + 2\epsilon(E + p)$$
+
+With $E^2 - p^2 = m_p^2$ and $p\approx E$:
+
+$$s = m_p^2 + 4E\epsilon$$
+
+The photon adds to it four times the product of the energies.
+@marks
+- 2 Setting up $s$
+- 2 Cancelling $\epsilon^2$
+- 2 The fast limit
+@part 5 Making a pion
+Show that $p + \gamma\to p + \pi^0$ needs $E>\dfrac{m_\pi(2m_p + m_\pi)}{4\epsilon}$.
+@work
+At the threshold the proton and the pion are at rest next to each other in the frame of the centre of mass. So $s = (m_p + m_\pi)^2$:
+
+$$4E\epsilon = (m_p + m_\pi)^2 - m_p^2 = m_\pi(2m_p + m_\pi)$$
+@marks
+- 3 At rest together
+- 2 The formula
+@part 5 The number
+The average photon of the background has $\epsilon = 6.34\times10^{-4}$ eV. Find the threshold in units of $10^{20}$ eV.
+@answer $E =$ | 1.07 | 0.01 | × 10²⁰ eV
+@verify 134.977*(2*938.272+134.977)*1e12/(4*6.34e-4)/1e20
+@work
+$$m_\pi(2m_p + m_\pi) = 135.0\times2011.5 = 2.715\times10^5\ \text{MeV}^2$$
+
+$$E = \frac{2.715\times10^{17}\ \text{eV}^2}{2.536\times10^{-3}\ \text{eV}} = 1.07\times10^{20}\ \text{eV}$$
+
+That is 17 J in one proton, the energy of a brick dropped on your foot. Some photons have more than the average energy, so the wall begins somewhat lower, near $5\times10^{19}$ eV.
+@marks
+- 2 The units
+- 2 The number
+- 1 Why the real edge is lower
+@part 4 What it means for us
+Each such collision costs the proton about a fifth of its energy, and collisions come every few tens of millions of light years. What follows for protons above the wall?
+@work
+After a few hundred million light years at most, a proton has fallen below the wall. So protons that reach us with more must come from our own neighbourhood in space. The number of cosmic rays does drop steeply near this energy, though part of the drop may have other causes, such as heavier nuclei or the limits of the sources.
+@marks
+- 2 Only near sources
+- 2 The drop, with due care
+@plain
+To us the light from the Big Bang is colder than any winter. The fast proton runs into it so hard that each soft photon becomes a gamma ray. Kenneth Greisen, and Georgiy Zatsepin with Vadim Kuzmin, saw this in 1966, a year after the background was found.
+
+@long One particle becomes two | 40
+A pion at rest decays into a muon and a neutrino. Two conservation laws fix everything. ($m_\pi = 139.57$ MeV, $m_\mu = 105.66$ MeV; take the neutrino as massless.)
+@part 6 The energies
+Show that $E_\mu = \dfrac{m_\pi^2 + m_\mu^2}{2m_\pi}$ and find the momentum.
+@work
+The momenta are equal and opposite, with size $p$. The neutrino has $E_\nu = p$. So
+
+$$E_\mu = m_\pi - p, \qquad E_\mu^2 = p^2 + m_\mu^2$$
+
+Square the first: $m_\pi^2 - 2m_\pi p + p^2 = p^2 + m_\mu^2$. So
+
+$$p = \frac{m_\pi^2 - m_\mu^2}{2m_\pi}$$
+
+and $E_\mu = m_\pi - p$ gives the claim.
+@marks
+- 2 Momentum and energy balance
+- 2 $p$
+- 2 $E_\mu$
+@part 4 The muon's speed
+Find the kinetic energy of the muon, in MeV.
+@answer $K =$ | 4.12 | 0.02 | MeV
+@verify (139.570-105.658)**2/(2*139.570)
+@work
+$$K = E_\mu - m_\mu = \frac{(m_\pi - m_\mu)^2}{2m_\pi} = \frac{33.91^2}{279.1} = 4.12\ \text{MeV}$$
+
+The neutrino gets 29.8 MeV, seven times as much. The light one always takes the larger share.
+@marks
+- 2 The formula
+- 2 The number
+@part 5 How do we know there is a neutrino?
+Every muon from a pion at rest has the same energy. In the decay of a muon, the electrons have all energies up to about half the muon's mass. What does each tell you?
+@work
+With *two* particles in the end, energy and momentum fix both energies. One sharp value means exactly one unseen partner.
+
+With *three*, the momentum can be shared in many ways. A spread of energies means at least two unseen partners. And the electron gets most when the other two fly together against it. Then we are back to two sides, and it takes half the energy.
+@marks
+- 2 Sharp line: two bodies
+- 2 Spread: three bodies
+- 1 The upper end
+@part 5 In flight
+A pion with $\gamma = 10$ decays. The neutrino goes straight ahead. What is its energy, in MeV?
+@answer $E_\nu =$ | 594 | 4 | MeV
+@verify 10*(1+sqrt(0.99))*29.792
+@work
+In the pion's frame $E_\nu = p = 29.8$ MeV. Going over to our frame:
+
+$$E' = \gamma(E_\nu + vp) = \gamma(1 + v)\,E_\nu$$
+
+With $v = \sqrt{1 - 1/100} = 0.995$: $E' = 10\times1.995\times29.79 = 594$ MeV. Backwards it would be only $10\times0.005\times29.8 = 1.5$ MeV. This is how beams of neutrinos are aimed: speed up the parents.
+@marks
+- 2 The change of frame
+- 2 The number
+- 1 Use for beams
+@plain
+Bookkeeping can show you what you cannot see. The neutrino was found on paper in this way, by Wolfgang Pauli in 1930, for another decay. It took 26 years to catch one.
+
+@long The leak, exactly | 45
+Derivation 2 estimated how a particle leaks out of the light cone. Now do the integral properly, for two events at the same time, a distance $s$ apart:
+
+$$D = \int\frac{dp}{2\pi}\,\frac{e^{ips}}{2\sqrt{p^2 + m^2}}$$
+@part 5 The right variable
+Put $p = m\sinh\eta$. Show that $D = \dfrac1{4\pi}\displaystyle\int_{-\infty}^\infty e^{ims\sinh\eta}d\eta$. Why is $\eta$ so natural?
+@work
+$dp = m\cosh\eta\,d\eta$ and $\sqrt{p^2+m^2} = m\cosh\eta$. They cancel, and only the exponential is left.
+
+A change of frame shifts every $\eta$ by the same amount (it is the "rapidity", and rapidities simply add). So $d\eta$ is the same for all observers.
+@marks
+- 3 The substitution
+- 2 Shifts of $\eta$
+@part 5 Turn the path
+Move the path to $\eta + i\tfrac\pi2$. Show that $D = \dfrac1{2\pi}\displaystyle\int_0^\infty e^{-ms\cosh\eta}d\eta$.
+@work
+$\sinh(\eta + i\tfrac\pi2) = i\cosh\eta$, so $e^{ims\sinh\eta}$ becomes $e^{-ms\cosh\eta}$. On the way, for heights $\alpha$ between 0 and $\tfrac\pi2$, the size of the integrand is $e^{-ms\cosh\eta\sin\alpha}$. It dies away at both ends, so nothing is lost. The function is even in $\eta$, which gives twice the integral from 0:
+
+$$D = \frac2{4\pi}\int_0^\infty e^{-ms\cosh\eta}d\eta$$
+@marks
+- 2 $\sinh$ turns into $i\cosh$
+- 2 Why the path may be moved
+- 1 The factor 2
+@part 5 Far away
+Show that for $ms\gg1$ the result is $D\approx\dfrac1{2\pi}\sqrt{\dfrac\pi{2ms}}\;e^{-ms}$.
+@work
+Only small $\eta$ count, where $\cosh\eta\approx1 + \tfrac12\eta^2$:
+
+$$e^{-ms}\int_0^\infty e^{-ms\eta^2/2}d\eta = e^{-ms}\cdot\tfrac12\sqrt{\frac{2\pi}{ms}} = e^{-ms}\sqrt{\frac\pi{2ms}}$$
+@marks
+- 2 Only small $\eta$ count
+- 2 The bell curve
+- 1 The result
+@part 5 A check, and the cure
+In the workshop's last problem $ms = 1600/386.16 = 4.143$. The exact integral is $9.49\times10^{-3}$. What does the formula give, in units of $10^{-3}$? And why is $D(s) - D(-s) = 0$ the way out?
+@answer integral | 9.77 | 0.1 | × 10⁻³
+@verify sqrt(PI/(2*1600/386.159))*exp(-1600/386.159)*1e3
+@work
+$$\sqrt{\frac\pi{8.287}}\times e^{-4.143} = 0.6157\times0.01587 = 9.77\times10^{-3}$$
+
+3% too large. The leak is real and does not vanish.
+
+But $D$ depends only on the *size* of $s$. If nature always subtracts the way back from the way there, the result is exactly zero outside the cone. The way back is taken by the antiparticle, which must have the same mass, or the two would not cancel.
+@marks
+- 2 The number
+- 2 The subtraction gives zero
+- 1 The masses must be equal
+@plain
+Relativity and quantum theory together force every particle to have a partner of exactly the same mass. Nobody had to look for antimatter to know this. The two theories simply cannot be married without it.
+
+@long Tearing pairs out of nothing | 45
+A strong electric field $\mathcal E$ can pull an electron and a positron out of empty space. Treat it as tunnelling. ($\hbar = c = 1$)
+@part 5 The barrier
+In the field an electron with total energy 0 has the momentum $p^2 = (e\mathcal Ex)^2 - m^2$. Where is it forbidden, and how wide is this region?
+@work
+The rule is $(E - V)^2 = p^2 + m^2$ with $E = 0$ and $V = -e\mathcal Ex$. $p^2$ is negative for $|x|<m/e\mathcal E$. The width is
+
+$$\frac{2m}{e\mathcal E}$$
+
+Over this distance the field supplies the energy $2m$, enough for a pair. To the left lie the states of negative energy, to the right those of an ordinary electron.
+@marks
+- 2 The momentum
+- 2 The width
+- 1 The energy $2m$
+@part 6 The exponent
+Use $T\approx e^{-2\int\kappa\,dx}$ (Chapter 47) to show that $T = e^{-\pi m^2/e\mathcal E}$.
+@work
+$\kappa = \sqrt{m^2 - (e\mathcal Ex)^2}$. With $x = \dfrac m{e\mathcal E}y$:
+
+$$2\int\kappa\,dx = \frac{2m^2}{e\mathcal E}\int_{-1}^1\sqrt{1 - y^2}\,dy = \frac{2m^2}{e\mathcal E}\cdot\frac\pi2$$
+
+The last integral is half the area of a circle. The exact theory of Schwinger (1951) has the same exponent.
+@marks
+- 2 $\kappa$
+- 3 The half circle
+- 1 The result
+@part 5 The critical field
+In ordinary units the exponent is $\pi\mathcal E_c/\mathcal E$ with $\mathcal E_c = \dfrac{m^2c^3}{e\hbar}$. Find $\mathcal E_c$ in units of $10^{18}$ V/m.
+@answer $\mathcal E_c =$ | 1.32 | 0.015 | × 10¹⁸ V/m
+@verify (me*299792458)**2*299792458/(1.602176634e-19*hbar)/1e18
+@work
+Simplest is $\mathcal E_c = \dfrac{mc^2}{e}\cdot\dfrac1{\hbar/mc}$:
+
+$$\frac{5.11\times10^5\ \text{V}}{3.86\times10^{-13}\ \text{m}} = 1.32\times10^{18}\ \text{V/m}$$
+
+Such a field gives an electron its own rest energy within one Compton wavelength.
+@marks
+- 2 The form with a voltage over a length
+- 2 The number
+- 1 The meaning
+@part 4 Below it
+How large is $T$ in a field of $10^{17}$ V/m? Is it worth trying?
+@work
+$$T = e^{-\pi\times13.2} = e^{-41.6}\approx10^{-18}$$
+
+There are very many places and moments where it could happen: a cube of the size of the Compton wavelength is tiny, and so is the time light needs to cross it. So a small $T$ is not the end of the story. Still, the exponent makes the rate collapse as the field gets weaker. No one has yet pulled pairs out of empty space with a steady field.
+@marks
+- 2 The number
+- 2 Many tries against a tiny chance
+@plain
+Empty space is an insulator, like glass. Raise the voltage far enough and even it breaks down. The spark is made of matter and antimatter.
+
+@sources M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 2. Particle masses: Particle Data Group and CODATA 2022. K. Greisen, Phys. Rev. Lett. 16, 748 (1966). J. Schwinger, Phys. Rev. 82, 664 (1951).

@@ -156,3 +156,211 @@ $$\rho_{12} = \tfrac12|00\rangle\langle00| + \tfrac12|11\rangle\langle11|$$
 There is no coherence. This is an ordinary mixture of "both 0" and "both 1", without any entanglement.
 @plain
 If you lose one of the three, the other two have only an ordinary agreement. The environment does this to everything, and the next chapters show the result.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Can entanglement be shared? | 45
+Three qubits are in the W state $\tfrac1{\sqrt3}\left(|001\rangle + |010\rangle + |100\rangle\right)$. How strongly is each pair linked, and is there a limit?
+@part 5 Throw one away
+Find the density matrix of the first two qubits.
+@work
+Sort by the third qubit:
+
+$$\tfrac1{\sqrt3}|00\rangle|1\rangle + \sqrt{\tfrac23}\,|\Psi^+\rangle|0\rangle, \qquad |\Psi^+\rangle = \tfrac{|01\rangle + |10\rangle}{\sqrt2}$$
+
+The two states of the third qubit are orthogonal, so there is no cross term:
+
+$$\rho = \tfrac13|00\rangle\langle00| + \tfrac23|\Psi^+\rangle\langle\Psi^+|$$
+@marks
+- 2 Sorting by the third qubit
+- 2 The mixture
+- 1 Why there is no cross term
+@part 5 The link of a pair
+For a mixture whose only coherence is $c$ between $|01\rangle$ and $|10\rangle$, the concurrence is $C = 2\max\left(0,\ |c| - \sqrt{\rho_{00}\rho_{11}}\right)$, where $\rho_{00}$ and $\rho_{11}$ are the chances of $|00\rangle$ and $|11\rangle$. Find it.
+@answer $C =$ | 0.667 | 0.005 |
+@verify 2/3
+@work
+$c = \tfrac23\cdot\tfrac12 = \tfrac13$, and the chance of $|11\rangle$ is zero. So $C = \tfrac23$. Compare with the state $\tfrac1{\sqrt2}(|000\rangle + |111\rangle)$, in which each pair has *no* entanglement at all.
+@marks
+- 2 The coherence
+- 2 $C$
+- 1 The comparison
+@part 5 One against the rest
+Treat qubits 2 and 3 as one partner. For a pure state $C^2 = 4\det\rho_A$. Find $C^2$ between qubit 1 and the other two.
+@work
+Qubit 1 is 1 with the chance $\tfrac13$ and 0 with $\tfrac23$. The parts with 1 and 0 go with orthogonal states of the others, so $\rho_A$ is diagonal:
+
+$$C^2 = 4\cdot\tfrac13\cdot\tfrac23 = \tfrac89$$
+@marks
+- 3 $\rho_A$
+- 2 $C^2$
+@part 5 The budget
+Compare $\tfrac89$ with the sum of the squares for the two pairs. In 2000 it was proved that $C_{12}^2 + C_{13}^2\le C_{1(23)}^2$ always holds. What does it say about two particles with $C_{12} = 1$?
+@work
+$$\left(\tfrac23\right)^2 + \left(\tfrac23\right)^2 = \tfrac89$$
+
+The W state uses up the whole budget in pairs. The other state has $C_{1(23)}^2 = 1$ and zero in the pairs: all its entanglement is among three.
+
+If $C_{12} = 1$, then $C_{13}^2\le0$. A pair that is fully entangled has nothing left for anyone else.
+@marks
+- 2 The sum
+- 1 Comparing the two states
+- 2 The conclusion for $C_{12} = 1$
+@plain
+Entanglement is monogamous. That is why it can guard a secret: if Alice and Bob find that they are perfectly linked, no eavesdropper anywhere can be linked with them.
+
+@long Is a noisy pair still entangled? | 45
+A source should give singlets, but a fraction $1 - V$ of the pairs is random junk: $\rho = V\,|\Psi^-\rangle\langle\Psi^-| + \tfrac{1-V}4\cdot1$. Asher Peres found a wonderfully simple test in 1996.
+@part 5 The test
+Flip only Bob's part of the matrix about its diagonal (rows become columns). Show that a mixture of product states stays a proper density matrix.
+@work
+A product $\rho_A\otimes\rho_B$ becomes $\rho_A\otimes\rho_B^T$. The transposed matrix has the same eigenvalues as $\rho_B$, so none is negative, and its trace is 1. It is a possible state. A mixture of such products is then a mixture of possible states, which is again possible.
+
+So if a negative eigenvalue appears, the state was *not* a mixture of products. It is entangled.
+@marks
+- 2 One product
+- 1 The mixture
+- 2 What a negative eigenvalue proves
+@part 6 Do it
+In the order 00, 01, 10, 11 the singlet part has $\tfrac12$ at (01,01) and (10,10) and $-\tfrac12$ at (01,10) and (10,01). Where do these go when Bob's part is flipped? Find the smallest eigenvalue.
+@work
+The entry between $|01\rangle$ and $|10\rangle$ belongs to Alice $0\to1$ and Bob $1\to0$. Bob's flip makes it $0\to1$ for both, so it links $|00\rangle$ and $|11\rangle$. With $j = \tfrac{1-V}4$ the block of 00 and 11 is
+
+$$\begin{pmatrix}j&-\tfrac V2\\-\tfrac V2&j\end{pmatrix}$$
+
+Its eigenvalues are $j\pm\tfrac V2$. The smaller one is
+
+$$\frac{1-V}4 - \frac V2 = \frac{1 - 3V}4$$
+
+The other block gives $\tfrac{1+V}4$ twice, never negative.
+@marks
+- 2 Where the entries go
+- 2 The block
+- 2 The smallest eigenvalue
+@part 4 The border
+Above which $V$ is the pair certainly entangled?
+@answer $V =$ | 0.333 | 0.003 |
+@verify 1/3
+@work
+$1 - 3V<0$ for $V>\tfrac13$. For two qubits the test is known to be complete, so for $V\le\tfrac13$ the pair is *not* entangled, although it still contains a third of singlets.
+@marks
+- 2 The border
+- 2 What holds below it
+@part 5 Between the borders
+From Chapter 51, beating Bell's limit with these pairs needs $V>1/\sqrt2$. What can you say about pairs with $V = 0.5$?
+@work
+They are entangled, since $0.5>\tfrac13$. But their CHSH value is $2\sqrt2\times0.5 = 1.41$, so this test sees nothing. Being entangled and beating Bell's limit are two different things: the second is harder.
+
+Such pairs are still useful. By working on many of them, Alice and Bob can purify a few good pairs.
+@marks
+- 2 Entangled
+- 2 No violation of the limit
+- 1 Two different things
+@plain
+The flip is like running time backwards for Bob alone. A pair with only ordinary, shared knowledge does not mind. An entangled pair turns into something impossible, and so gives itself away.
+
+@long Einstein's own example | 45
+The famous paper of 1935 did not speak of spins. It used the positions and momenta of two particles. Take units with $[X,P] = i$ for each.
+@part 5 It is allowed
+Show that $X_1 - X_2$ and $P_1 + P_2$ can both be known exactly.
+@work
+$$[X_1 - X_2,\ P_1 + P_2] = [X_1,P_1] - [X_2,P_2] = i - i = 0$$
+
+They commute, so a state can have sharp values of both. If you measure $X_1$, you know $X_2$. If you measure $P_1$ instead, you know $P_2$, although $X_2$ and $P_2$ do not commute. That was the point of Einstein, Podolsky and Rosen.
+@marks
+- 2 The commutator
+- 1 Both can be sharp
+- 2 The argument of the paper
+@part 6 What ordinary pairs can do
+For a product state show that
+
+$$D = \Delta(X_1 - X_2)^2 + \Delta(P_1 + P_2)^2\ge2$$
+@work
+In a product state the two particles vary independently, so the squares add:
+
+$$D = \left(\Delta X_1^2 + \Delta P_1^2\right) + \left(\Delta X_2^2 + \Delta P_2^2\right)$$
+
+For each particle $\Delta X\,\Delta P\ge\tfrac12$, and $a^2 + b^2\ge2ab$, so each bracket is at least 1. Mixing product states only adds spread. So every pair that is not entangled has $D\ge2$.
+@marks
+- 2 Independent spreads add as squares
+- 3 Each bracket is at least 1
+- 1 Mixtures
+@part 5 Make such a pair
+Send two squeezed light waves on a half-silvered mirror: the first has $\Delta X_a^2 = \tfrac12s$, the second $\Delta P_b^2 = \tfrac12s$, with $s<1$. After the mirror $X_a = (X_1 - X_2)/\sqrt2$ and $P_b = (P_1 + P_2)/\sqrt2$. Find $D$.
+@work
+$$\Delta(X_1 - X_2)^2 = 2\,\Delta X_a^2 = s, \qquad \Delta(P_1+P_2)^2 = 2\,\Delta P_b^2 = s$$
+
+So $D = 2s$. Any squeezing at all, $s<1$, gives entanglement. For $s\to0$ this becomes the state of the 1935 paper.
+@marks
+- 3 Both spreads
+- 1 $D = 2s$
+- 1 Any squeezing is enough
+@part 4 In the laboratory
+Squeezing is given in decibels: 10 dB means that the variance is ten times smaller. What is $D$ for 6.0 dB?
+@answer $D =$ | 0.502 | 0.005 |
+@verify 2*10**(-0.6)
+@work
+$s = 10^{-0.6} = 0.251$, so $D = 0.50$, far below 2.
+@marks
+- 2 $s$ from decibels
+- 2 $D$
+@plain
+The pair Einstein thought up to show that something is missing can be made with lasers and a mirror. It does what the theory says. One question of the paper remains open to debate: what it means.
+
+@long Turning weak links into strong ones | 45
+Alice and Bob share pairs $\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$. They need perfect pairs, but can only work on their own halves and phone each other.
+@part 5 Trim it
+Alice sends her qubit through a filter $F = \begin{pmatrix}f&0\\0&1\end{pmatrix}$ that sometimes swallows it. For which $f$ is the pair perfect if it comes through? How often does it?
+@answer chance | 0.40 | 0.004 |
+@verify 2*0.2
+@work
+After the filter: $f\sqrt{0.8}\,|00\rangle + \sqrt{0.2}\,|11\rangle$. The two are equal for $f = \sqrt{0.2/0.8} = \tfrac12$. The chance to come through is the length squared:
+
+$$\tfrac14\times0.8 + 0.2 = 0.4$$
+
+In general it is twice the smaller weight.
+@marks
+- 2 $f$
+- 2 The chance
+- 1 The general rule
+@part 5 Two pairs at once
+Take two such pairs together. Alice measures only *how many* of her qubits are 1, not which. Show that the result "one" leaves a perfect pair, and find its chance.
+@answer chance | 0.32 | 0.004 |
+@verify 2*0.8*0.2
+@work
+The amplitudes of the joint state are
+
+$$0.8\,|00\rangle|00\rangle + 0.4\left(|01\rangle|01\rangle + |10\rangle|10\rangle\right) + 0.2\,|11\rangle|11\rangle$$
+
+(first Alice's two qubits, then Bob's). The result "one" keeps the bracket, whose two parts are *equal*. That is one perfect pair. Its chance is $2\times0.4^2 = 0.32$.
+@marks
+- 2 The joint state
+- 2 Two equal parts
+- 1 The chance
+@part 6 Very many pairs
+With $n$ pairs, the result "$k$ ones" leaves $\binom nk$ equal parts, which is as good as $\log_2\binom nk$ perfect pairs. For large $n$, $k$ is nearly always close to $0.2n$. How many perfect pairs per weak pair do they get? Use $\log_2\binom nk\approx nH(k/n)$ with
+
+$$H(p) = -p\log_2p - (1-p)\log_2(1-p)$$
+@answer yield | 0.722 | 0.005 |
+@verify -0.2*log2(0.2)-0.8*log2(0.8)
+@work
+$$\begin{aligned}H(0.2) &= 0.2\times2.322 + 0.8\times0.322\\[4pt]&= 0.464 + 0.258 = 0.722\end{aligned}$$
+
+This is exactly the entropy of Alice's half, the "bits of entanglement" of Derivation 2. Now the name has a meaning: 1000 weak pairs are worth 722 perfect ones.
+@marks
+- 2 $k\approx0.2n$
+- 2 The number
+- 2 The link with the entropy
+@part 4 No gain from nothing
+Why can local work never make more entanglement on average? Give the argument for a pair with no entanglement at all.
+@work
+A product state $|a\rangle|b\rangle$ stays a product whatever Alice does to $|a\rangle$ and Bob to $|b\rangle$. A phone call lets them choose their steps together, which can make a *mixture* of products, but that is not entangled either. So from zero they get zero. If they could raise the average for weak pairs, they could run a cycle and make it from less and less, against the count above.
+@marks
+- 2 Products stay products
+- 2 A phone call only mixes
+@plain
+Weak entanglement is like thin soup. You can boil it down, and lose nothing in the end if the pot is large enough. But no amount of cooking makes soup from water.
+
+@sources Sharing: V. Coffman, J. Kundu and W. K. Wootters, Phys. Rev. A 61, 052306 (2000). The flip test: A. Peres, Phys. Rev. Lett. 77, 1413 (1996). Positions and momenta: L.-M. Duan et al., Phys. Rev. Lett. 84, 2722 (2000). Many weak pairs: C. H. Bennett et al., Phys. Rev. A 53, 2046 (1996).

@@ -144,4 +144,193 @@ With $+1$ everywhere, all three rows and the first two columns are right. Only t
 @plain
 Quantum mechanics gets 6 out of 6. As with Bell's game, the gap between 5 and 6 can be measured in the laboratory, and it has been.
 
-@sources G. Kirchmair et al., Nature 460, 494 (2009), for the nine-measurement square. Y. Y. Fein et al., Nature Phys. 15, 1242 (2019). S. Pedalino et al., Nature 649, 866 (2026). XENONnT limits: arXiv:2209.15082 (2022). MAQRO space proposal: arXiv:1201.4756 (2012).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Riding on the wave | 45
+In Bohm's theory each particle always has a place. It is guided by the wave with the velocity $v = \dfrac\hbar m\,\text{Im}\,\dfrac{\psi'}\psi$. See how this can agree with every prediction of quantum mechanics.
+@part 5 The guide
+Write $\psi = Re^{iS/\hbar}$ with real $R$ and $S$. Find $v$. What does the particle do in the ground state of a box?
+@work
+$\dfrac{\psi'}\psi = \dfrac{R'}R + \dfrac{iS'}\hbar$, so $v = \dfrac{S'}m$. This is the usual momentum over mass, with $S'$ as the momentum.
+
+The ground state of a box is real, so $S' = 0$ and the particle *stands still*. A strange picture, but not a contradiction: a measurement of momentum disturbs the wave, and the particle then moves off with one of the expected speeds.
+@marks
+- 3 $v = S'/m$
+- 2 It stands still, with a comment
+@part 6 Why the chances come out right
+Let many particles be spread with the density $|\psi|^2$ at the start. Show that they are spread with $|\psi|^2$ at all later times.
+@work
+A crowd of density $\varrho$ moving with $v$ obeys $\dot\varrho + (\varrho v)' = 0$. Schrödinger's equation gives for $|\psi|^2$
+
+$$\frac{\partial|\psi|^2}{\partial t} + j' = 0, \qquad j = \frac\hbar m\,\text{Im}(\psi^*\psi') = |\psi|^2v$$
+
+So $|\psi|^2$ obeys the very same equation. If both start equal, they stay equal.
+@marks
+- 2 The equation for a crowd
+- 2 $j = |\psi|^2v$
+- 2 Same equation, same start
+@part 5 A spreading packet
+A free bell-shaped packet at rest has the width $\sigma(t) = \sigma_0\sqrt{1 + (\hbar t/2m\sigma_0^2)^2}$. Show that a particle that starts at $x_0$ moves to $x_0\,\sigma(t)/\sigma_0$. Where is an electron after 100 fs if $\sigma_0 = 1$ nm and $x_0 = 1$ nm? Answer in nm.
+@answer $x =$ | 5.87 | 0.05 | nm
+@verify sqrt(1+(hbar*1e-13/(2*me*1e-18))**2)
+@work
+In one dimension, paths cannot cross, because the wave gives only one velocity at each place. So the share of the crowd to the left of a particle never changes. A bell curve that keeps its shape and only gets wider then carries each particle along in proportion.
+
+$$\frac{\hbar t}{2m\sigma_0^2} = \frac{5.79\times10^{-5}\times10^{-13}}{10^{-18}} = 5.79$$
+
+$$x = \sqrt{1 + 5.79^2} = 5.87\ \text{nm}$$
+@marks
+- 3 No crossing, so everything stretches
+- 2 The number
+@part 4 The price
+For two entangled particles the guide is $\psi(x_1, x_2)$. What follows for the velocity of particle 1?
+@work
+$v_1 = \dfrac\hbar m\,\text{Im}\,\dfrac{\partial_1\psi}\psi$ depends on where particle 2 is *at this moment*, however far away it is. The theory is openly non-local, as Bell's theorem demands of any theory with definite places. Nobody can use it for signals, since the places are only known with the chances $|\psi|^2$.
+@marks
+- 2 The dependence on $x_2$
+- 2 Non-local, but no signals
+@plain
+The theory gives up neither particles nor logic. It pays with an instant link across any distance. Its predictions are the same as in the textbook, so no experiment on non-relativistic particles can decide between them.
+
+@long Is the wave only in our heads? | 50
+A weather forecast is about our knowledge. Two different forecasts can be true of the same sky. Could two different *wavefunctions* belong to the same real situation? In 2012 Pusey, Barrett and Rudolph found a proof that rules out many such views.
+@part 4 The idea to be tested
+Take $|0\rangle$ and $|+\rangle$. Suppose there is a chance $q>0$ that a particle prepared as $|0\rangle$ and one prepared as $|+\rangle$ end up in exactly the *same* real state. Two particles are prepared separately, each as $|0\rangle$ or $|+\rangle$. What follows for the pair?
+@work
+With a chance of at least $q^2$, both particles are in real states that fit *either* preparation. In these cases nothing real tells whether the pair was prepared as 00, 0+, +0 or ++. This uses the assumption that separate preparations give independent real states.
+@marks
+- 2 $q^2$
+- 2 The pair fits all four preparations
+@part 6 Four special states
+Now measure the pair in these four states:
+
+$$\begin{aligned}\xi_1 &= \tfrac1{\sqrt2}(|0\rangle|1\rangle + |1\rangle|0\rangle)\\[4pt]\xi_2 &= \tfrac1{\sqrt2}(|0\rangle|{-}\rangle + |1\rangle|{+}\rangle)\\[4pt]\xi_3 &= \tfrac1{\sqrt2}(|{+}\rangle|1\rangle + |{-}\rangle|0\rangle)\\[4pt]\xi_4 &= \tfrac1{\sqrt2}(|{+}\rangle|{-}\rangle + |{-}\rangle|{+}\rangle)\end{aligned}$$
+
+Show that $\xi_1$ never comes out for the preparation 00, and find a preparation for each of the others.
+@work
+- $\xi_1$ and 00: each term contains $\langle0|1\rangle = 0$.
+- $\xi_2$ and 0+: $\langle0|0\rangle\langle+|-\rangle = 0$ and $\langle0|1\rangle = 0$.
+- $\xi_3$ and +0: $\langle0|1\rangle = 0$ in the first term and $\langle+|-\rangle = 0$ in the second.
+- $\xi_4$ and ++: each term contains $\langle+|-\rangle = 0$.
+
+Each result is impossible for one of the preparations.
+@marks
+- 2 $\xi_1$
+- 4 The other three
+@part 4 A proper measurement
+Check that $\xi_1$ and $\xi_2$ are orthogonal.
+@work
+$$2\langle\xi_1|\xi_2\rangle = \langle1|{-}\rangle + \langle0|{+}\rangle = -\tfrac1{\sqrt2} + \tfrac1{\sqrt2} = 0$$
+
+(From $\langle0|0\rangle$ in the first terms and $\langle1|1\rangle$ in the second.) The other pairs work in the same way. So these four are a complete set of results, and one of them must come out.
+@marks
+- 3 The overlap
+- 1 One of the four must come out
+@part 6 The contradiction
+Finish the proof. Which views are hit, and which are not?
+@work
+Take a pair in the "fits everything" case. The measurement must give one of the four results. But each result is forbidden for one of the preparations. Since the real state does not tell how it was prepared, a forbidden result would sometimes occur. Quantum mechanics says never. So $q = 0$: different wavefunctions always belong to different real states.
+
+This hits views in which there *is* a real state and the wavefunction only describes our partial knowledge of it. It does not hit QBism or Copenhagen, which deny that there is such a hidden real state behind the wavefunction. And it needs the assumption of independent preparation.
+@marks
+- 3 The contradiction
+- 2 What is hit and what is not
+- 1 The assumption
+@plain
+A theorem cannot tell you what is real. It can only tell you which combinations of beliefs do not fit together. That is still a lot more than slogans can do.
+
+@long Counting worlds, or weighing them | 45
+In the many-worlds view every result happens. Then what does a chance of 90% mean? Measure $N$ qubits, each in the state $\sqrt{0.9}\,|1\rangle + \sqrt{0.1}\,|0\rangle$.
+@part 4 The branches
+How many branches are there? What is the amplitude of one with $k$ ones, and its weight (amplitude squared)?
+@work
+There are $2^N$ branches. The amplitude is $\left(\sqrt{0.9}\right)^k\left(\sqrt{0.1}\right)^{N-k}$ and the weight is $0.9^k\,0.1^{N-k}$. There are $\binom Nk$ branches of this kind.
+@marks
+- 2 The number
+- 2 The weight
+@part 6 Just counting
+Suppose each branch counts the same. What share of ones would a typical observer see? What is wrong with that?
+@work
+Most branches have $k$ close to $N/2$, whatever the amplitudes are. For $N = 100$, 96% of them have between 40 and 60 ones. Typical observers would find 50%.
+
+But in the laboratory we find 90%. So counting branches is wrong. It is not even well defined: a stray photon that splits a branch in two would change the count.
+@marks
+- 3 Counting gives one half
+- 2 It contradicts the experiment
+- 1 The number of branches is not well defined
+@part 6 Weighing
+Add up the weights instead. Show that the share of ones has the average 0.9 and the spread $\sqrt{0.09/N}$. What is the spread for $N = 100$?
+@answer spread | 0.03 | 0.0005 |
+@verify sqrt(0.9*0.1/100)
+@work
+The weights $\binom Nk0.9^k0.1^{N-k}$ are those of a biased coin. One toss has the average 0.9 and the variance $0.9\times0.1$. $N$ independent tosses add up, and the share $k/N$ has the variance $0.09/N$. For 100 the spread is 0.03.
+
+For $N\to\infty$ the total weight of all branches with a "wrong" share goes to zero.
+@marks
+- 2 The average
+- 3 The spread
+- 1 The limit
+@part 4 The honest gap
+Does this prove the rule for chances?
+@work
+No. We have shown that the branches with a wrong share have little *weight*. To conclude that you will hardly find yourself in one, you must already treat weight as chance. That is what was to be proved.
+
+People have tried to close the gap with arguments about rational bets, or about symmetry. Whether they succeed is debated.
+@marks
+- 2 Where the argument goes in a circle
+- 2 What has been tried
+@plain
+The mathematics tells you which worlds are heavy. It does not tell you by itself why you should expect to wake up in a heavy one. Whoever says that this is settled, in either direction, says too much.
+
+@long The heat of collapse | 45
+If wavefunctions really collapse now and then, energy cannot be conserved exactly. Work out how much heat the GRW theory predicts. Each nucleon is hit at the rate $r = 10^{-16}$ per second, and a hit multiplies the wave by a bell curve of width $a = 100$ nm.
+@part 6 One hit
+On average a hit multiplies $\rho(x,x')$ by $e^{-(x-x')^2/4a^2}$. Show that $\langle p^2\rangle$ grows by $\hbar^2/2a^2$ for each direction.
+@work
+$\langle p^2\rangle = -\hbar^2\int\dfrac{\partial^2\rho}{\partial x^2}\Big|_{x'=x}dx$ (Chapter 52). The factor is 1 at $x = x'$, its first derivative is 0 there, and its second is $-\dfrac1{2a^2}$. So the extra term is $+\dfrac{\hbar^2}{2a^2}$.
+
+Making a wave narrower costs momentum. It is the uncertainty principle.
+@marks
+- 2 $\langle p^2\rangle$ from $\rho$
+- 3 The second derivative
+- 1 The link with uncertainty
+@part 5 The energy
+Find the energy per hit for a nucleon, for all three directions, in units of $10^{-28}$ J.
+@answer energy | 4.99 | 0.05 | × 10⁻²⁸ J
+@verify 3*hbar**2/(4*mp*1e-14)*1e28
+@work
+$$\Delta E = 3\cdot\frac{\hbar^2}{2a^2}\cdot\frac1{2m} = \frac{3\hbar^2}{4ma^2} = 5.0\times10^{-28}\ \text{J}$$
+
+That is $3\times10^{-9}$ eV.
+@marks
+- 2 Three directions, over $2m$
+- 3 The number
+@part 5 Warm by itself?
+How much power is this per kilogram? How much would a gas of hydrogen have warmed up since the Big Bang, $4.35\times10^{17}$ s ago, in mK? (Use $E = \tfrac32k_BT$.)
+@answer warming | 1.05 | 0.02 | mK
+@verify 3*hbar**2/(4*mp*1e-14)*1e-16*4.35e17/(1.5*kB)*1e3
+@work
+Per nucleon: $5.0\times10^{-28}\times10^{-16} = 5.0\times10^{-44}$ W. A kilogram has $6.0\times10^{26}$ of them: $3\times10^{-17}$ W.
+
+$$\frac{5.0\times10^{-44}\times4.35\times10^{17}}{1.5\times1.38\times10^{-23}} = 1.0\times10^{-3}\ \text{K}$$
+
+A thousandth of a degree in the whole age of the universe.
+@marks
+- 2 The power
+- 3 The warming
+@part 4 How to look for it
+Heating is hopeless to see in this version. Name two other ways to test such theories, and say what a null result means.
+@work
+- Interference of heavier and heavier molecules: a collapse would wash out the stripes.
+- A charged particle that is kicked gives off light. Detectors deep underground look for such faint X-rays.
+
+Finding nothing does not kill the idea. It rules out certain values of $r$ and $a$. The larger $r$ is, the easier it is to test. If the allowed region shrinks to nothing, the theory is dead.
+@marks
+- 2 Two tests
+- 2 What a null result means
+@plain
+This is what makes collapse theories good science: they stick their necks out. They say that a brick, left alone, gets a tiny bit warmer. An interpretation that predicts nothing new can never be wrong, and never be found right.
+
+@sources G. Kirchmair et al., Nature 460, 494 (2009), for the nine-measurement square. Y. Y. Fein et al., Nature Phys. 15, 1242 (2019). S. Pedalino et al., Nature 649, 866 (2026). XENONnT limits: arXiv:2209.15082 (2022). MAQRO space proposal: arXiv:1201.4756 (2012). D. Bohm, Phys. Rev. 85, 166 (1952). M. F. Pusey, J. Barrett and T. Rudolph, Nature Phys. 8, 475 (2012). G. C. Ghirardi, A. Rimini and T. Weber, Phys. Rev. D 34, 470 (1986).

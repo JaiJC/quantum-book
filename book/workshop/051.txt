@@ -162,4 +162,198 @@ The left side is $(-1)^3 = -1$. But quantum mechanics says $+1$, every single ti
 @plain
 Here there are no inequalities and no averages. One run is enough for a flat contradiction. This is the argument of Greenberger, Horne and Zeilinger.
 
-@sources B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A model with little arrows | 40
+Try to beat quantum mechanics with common sense. Each pair of particles carries opposite arrows $\pm\boldsymbol\lambda$ in a random direction. A magnet along $\mathbf a$ answers $+1$ if the arrow has a part along $\mathbf a$, and $-1$ otherwise.
+@part 6 The correlation
+Let Bob flip his answers, so that equal settings always agree. Show that $E(\theta) = 1 - \dfrac{2\theta}\pi$ for an angle $\theta$ between the settings.
+@work
+Both answers depend only on which side of a plane the arrow is. Alice's plane is at right angles to $\mathbf a$, Bob's to $\mathbf b$. The two planes cut the globe into four wedges. In two of them, each with the opening $\theta$, the answers differ. Their share of the globe is $2\theta/2\pi = \theta/\pi$. So
+
+$$E = 1 - 2\cdot\frac\theta\pi$$
+@marks
+- 2 Two planes, four wedges
+- 2 The share $\theta/\pi$
+- 2 From share to $E$
+@part 4 Where it agrees
+Compare with $\cos\theta$ at 0°, 90° and 180°. Why was it easy to believe in such models?
+@work
+Both give $1, 0, -1$. If you test only equal, crossed and opposite settings, the model looks perfect. The difference shows only at the angles in between.
+@marks
+- 2 The three angles
+- 2 The difference is in between
+@part 5 Its CHSH value
+With the angles of Derivation 2, $S = 3E(\theta) - E(3\theta)$. Find it for $\theta\le60°$.
+@answer $S =$ | 2 | 0.01 |
+@verify 3*(1-0.5)-(1-1.5)
+@work
+$$S = 3 - \frac{6\theta}\pi - 1 + \frac{6\theta}\pi = 2$$
+
+It sits exactly on Bell's limit, for *every* such angle, and never goes above it.
+@marks
+- 3 Putting it in
+- 2 Always 2
+@part 5 The test at 45°
+How large is $E$ at 45° in the model and in nature? With 1000 pairs at this angle, by how many standard errors do they differ? (The error of $E$ is $\sqrt{(1-E^2)/N}$.)
+@answer standard errors | 9.3 | 0.2 |
+@verify (cos(PI/4)-0.5)/sqrt(0.5/1000)
+@work
+Model: 0.5. Nature: $\cos45° = 0.707$. The error is
+
+$$\sqrt{\frac{1 - 0.5}{1000}} = 0.0224, \qquad \frac{0.207}{0.0224} = 9.3$$
+
+A thousand pairs are enough to rule this model out for good.
+@marks
+- 2 Both values
+- 2 The error
+- 1 The result
+@plain
+The model draws straight lines where nature draws a cosine. Bell's theorem says more: *no* model of this kind can do better than the straight line in the CHSH test, however cleverly you build it.
+
+@long A contradiction in one sentence | 45
+Lucien Hardy found a proof without any averages. Take the state $\tfrac1{\sqrt3}\left(|00\rangle + |01\rangle + |10\rangle\right)$. Alice and Bob each choose between two questions: Z (0 or 1?) and X ($+$ or $-$?), with $|\pm\rangle = \tfrac1{\sqrt2}(|0\rangle\pm|1\rangle)$.
+@part 3 Both ask Z
+Can both get 1?
+@work
+There is no $|11\rangle$ in the state. So never.
+@marks
+- 3 Never, because the amplitude is zero
+@part 6 One asks X
+Suppose Alice asks X and gets "$-$". Show that Bob's Z is then certainly 1.
+@work
+Project Alice's part on $\langle{-}| = \tfrac1{\sqrt2}(\langle0| - \langle1|)$:
+
+$$\tfrac1{\sqrt6}\left[\left(|0\rangle + |1\rangle\right) - |0\rangle\right] = \tfrac1{\sqrt6}|1\rangle$$
+
+The first bracket goes with Alice's 0, the last term with her 1. Only $|1\rangle$ is left for Bob. By symmetry the same holds the other way round.
+@marks
+- 2 Projecting
+- 3 Only $|1\rangle$ is left
+- 1 The mirror case
+@part 5 Both ask X
+What is the chance that both get "$-$"?
+@answer $P =$ | 0.0833 | 0.001 |
+@verify 1/12
+@work
+Project what is left for Bob on $\langle{-}|$:
+
+$$\langle{-}|\,\tfrac1{\sqrt6}|1\rangle = -\tfrac1{\sqrt{12}} \;\Rightarrow\; P = \tfrac1{12}$$
+
+It happens about once in twelve tries.
+@marks
+- 3 The amplitude
+- 2 The chance
+@part 6 The trap
+Suppose the particles carried answers to both questions from the start, and neither could know what the other is asked. Take one of the pairs with "$-$" and "$-$". What would they have answered to Z and Z?
+@work
+- Alice's "$-$" means that Bob, had he been asked Z, would have said 1.
+- Bob's "$-$" means that Alice, had she been asked Z, would have said 1.
+
+The answers were there from the start and do not depend on the far question. So this pair would have given 1 and 1 to Z and Z. But that *never* happens. Contradiction. No such answers can exist.
+@marks
+- 2 Both conclusions
+- 2 Where "ready answers" and "locality" enter
+- 2 The contradiction
+@plain
+Four sentences, and all are true in experiments: sometimes A and B. A always goes with C. B always goes with D. C and D never. In ordinary logic one of them must be false. Nature's particles are not carrying a list of answers.
+
+@long The clicks that never came | 45
+Real detectors miss some particles. For decades critics could say: the pairs you did see were not a fair sample. How good must a detector be to close this gap?
+@part 5 Why it matters
+Suppose particles may *refuse* to answer when they do not like the question, and the experimenters throw these cases away. Explain how a local model can then fake $S>2$.
+@work
+A pair carries fixed answers and also a rule for when to stay silent. It can answer only if the two settings happen to suit its plan. Among the pairs that are kept, the plan then seems to depend on *both* settings, because the settings decided which pairs were kept. The proof of the limit needs the same set of pairs for all four settings. That is no longer true.
+@marks
+- 3 The selection depends on both settings
+- 2 The proof needs the same pairs throughout
+@part 6 Count everything
+Throw nothing away: if no click comes, write $+1$. Each detector sees a particle with the chance $\eta$. For the best quantum strategy, whose single results are $\pm1$ equally often, show that
+
+$$S = 2\sqrt2\,\eta^2 + 2(1-\eta)^2$$
+@work
+There are three cases for each pair of settings:
+
+- both click, chance $\eta^2$: the usual correlation, together $2\sqrt2$.
+- one clicks, the other writes $+1$: the average is that of a single result, which is 0.
+- none clicks, chance $(1-\eta)^2$: the product is always $+1$, so $S = 1 + 1 + 1 - 1 = 2$.
+
+Now the limit $|S|\le2$ holds without any assumption about fairness.
+@marks
+- 2 Both click
+- 2 One clicks
+- 2 None clicks
+@part 5 The border
+For which $\eta$ is $S>2$?
+@answer $\eta =$ | 0.828 | 0.003 |
+@verify 2/(1+sqrt(2))
+@work
+$$2\sqrt2\,\eta^2 + 2 - 4\eta + 2\eta^2>2 \;\Rightarrow\; (\sqrt2 + 1)\,\eta>2$$
+
+So $\eta>\dfrac2{1+\sqrt2} = 0.828$. Philippe Eberhard showed in 1993 that weakly entangled pairs do better: then $\tfrac23$ is enough.
+@marks
+- 2 The inequality
+- 2 The number
+- 1 $\eta$ is the whole chain, not just the detector
+@part 4 The other gap
+Alice's setting must not be able to reach Bob before he has finished. Their stations are 1.3 km apart. How long may choosing and measuring take, in µs?
+@answer time | 4.3 | 0.1 | µs
+@verify 1300/299792458*1e6
+@work
+$$t = \frac{1300\ \text{m}}{3.00\times10^8\ \text{m/s}} = 4.3\ \mu\text{s}$$
+
+In 2015 a group in Delft closed both gaps at once over this distance. Two other groups, using photons, did so in the same year.
+@marks
+- 2 The light time
+- 2 Everything must fit into it
+@plain
+A good experiment asks: how could I be fooled? It took more than forty years, from the first tests in the 1970s to those of 2015, to leave the fooling theories nowhere to hide.
+
+@long A game between two limits | 40
+Alice and Bob each get a random bit, $x$ and $y$, and answer with a bit each, without talking. They win if their answers are equal, except when $x = y = 1$: then the answers must differ.
+@part 5 From S to winning
+Show that the chance to win is $\tfrac12 + \tfrac S8$, and evaluate it for the best local plan and the best quantum plan.
+@answer quantum | 0.854 | 0.004 |
+@verify 0.5+2*sqrt(2)/8
+@work
+For one pair of questions the chance to agree is $\tfrac12(1+E)$ and to differ $\tfrac12(1-E)$. Average over the four pairs, which are equally likely:
+
+$$\tfrac14\left[\tfrac42 + \tfrac12(E_{00} + E_{01} + E_{10} - E_{11})\right] = \tfrac12 + \tfrac S8$$
+
+Local: $S = 2$ gives 0.75. Quantum: $S = 2\sqrt2$ gives 0.854.
+@marks
+- 2 The chance for one pair of questions
+- 1 The average
+- 2 Both numbers
+@part 5 The perfect box
+Imagine a box that always wins: whatever $x$ and $y$, both outputs are random, but they agree or differ exactly as needed. What is $S$? Can Alice use the box to send Bob a message?
+@work
+Each $E$ is $\pm1$ as wished, so $S = 4$. Bob's output is 0 or 1 with the chance ½ each, *whatever* Alice puts in. So he learns nothing about $x$. The box breaks no speed limit, and yet it is stronger than anything quantum. Sandu Popescu and Daniel Rohrlich pointed this out in 1994.
+@marks
+- 2 $S = 4$
+- 3 Bob's output does not depend on $x$
+@part 5 What such a box would allow
+Alice holds two bits, $a_0$ and $a_1$. Bob wants to know one of them, of his choice $y$. With one box and *one* bit sent by Alice he can get it. Alice feeds in $x = a_0\oplus a_1$ and gets $A$. She sends $m = a_0\oplus A$. Show that Bob, with the output $B$ for his input $y$, finds $m\oplus B = a_y$. ($\oplus$ is adding without carrying.)
+@work
+The box gives $A\oplus B = xy$. So
+
+$$m\oplus B = a_0\oplus A\oplus B = a_0\oplus(a_0\oplus a_1)\,y$$
+
+For $y = 0$ this is $a_0$. For $y = 1$ it is $a_0\oplus a_0\oplus a_1 = a_1$. One bit was sent, and Bob could open either of two drawers.
+@marks
+- 2 What the box does, as a formula
+- 3 Both cases
+@part 5 Why does nature stop short?
+What is known, and what is not?
+@work
+That no signal can be sent is *not* the reason, because the perfect box sends none either. Tsirelson's bound follows from the rules for operators (Derivation 3). People have looked for a simple principle that singles it out. One proposal: a message of $m$ bits must never give access to more than $m$ bits, whichever Bob chooses to look at. The box of part (c) breaks this, and quantum mechanics obeys it. Whether there is one final reason is an open question.
+@marks
+- 2 No-signalling is not enough
+- 2 The proposal about messages
+- 1 It is open
+@plain
+Nature plays this game better than common sense allows, but not as well as she could without breaking any speed limit. Nobody knows for sure why she stops at 85%.
+
+@sources B. Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949. L. Hardy, Phys. Rev. Lett. 71, 1665 (1993). P. H. Eberhard, Phys. Rev. A 47, R747 (1993). S. Popescu and D. Rohrlich, Found. Phys. 24, 379 (1994).
