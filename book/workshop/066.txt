@@ -173,4 +173,208 @@ $$\frac{31.01\times3.162\times10^{-26}\times0.10}{360\times2.16\times10^{-19}} =
 @plain
 That is about the weight of a tenth of a microgram. In 1997 Steve Lamoreaux measured forces of this kind with a lens on a delicate twisting balance.
 
-@sources H. B. G. Casimir, Proc. K. Ned. Akad. Wet. 51, 793 (1948). S. K. Lamoreaux, Phys. Rev. Lett. 78, 5 (1997). R. L. Jaffe, Phys. Rev. D 72, 021301 (2005). Nobel Prize in Physics 2012, press release.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The atom in a mirrored room | 50
+How fast an excited atom gives off light is not a property of the atom alone. It also depends on the room. Show this with the quantized field.
+@part 6 In free space
+An atom couples to the field with $-d\,\mathcal E$. One photon wave in a volume $V$ has the strength $\mathcal E_1^2 = \dfrac{\hbar\omega}{2\varepsilon_0V}$. There are $\dfrac{V\omega^2}{\pi^2c^3}$ waves per unit of $\omega$. With the golden rule show that
+
+$$\Gamma_0 = \frac{\omega^3d^2}{3\pi\varepsilon_0\hbar c^3}$$
+@work
+The golden rule: $\Gamma = \dfrac{2\pi}{\hbar^2}\,|{\rm coupling}|^2\times$ (waves per $\omega$). The field points in all directions, so on average a third of $d^2$ counts:
+
+$$\frac{2\pi}{\hbar^2}\cdot\frac{d^2}3\cdot\frac{\hbar\omega}{2\varepsilon_0V}\cdot\frac{V\omega^2}{\pi^2c^3} = \frac{\omega^3d^2}{3\pi\varepsilon_0\hbar c^3}$$
+
+The volume cancels, as it must.
+@marks
+- 2 The golden rule
+- 2 The third
+- 2 The result
+@part 4 Test it on hydrogen
+For $2p\to1s$, $\omega = 1.55\times10^{16}$ per second and $d = 0.745\,ea_0 = 6.32\times10^{-30}$ C m. What is the lifetime, in ns?
+@answer lifetime | 1.60 | 0.02 | ns
+@verify 3*PI*8.8541878e-12*1.054571817e-34*299792458**3/(1.5495e16**3*6.316e-30**2)*1e9
+@work
+$$\Gamma_0 = \frac{(1.55\times10^{16})^3(6.32\times10^{-30})^2}{3\pi\varepsilon_0\hbar c^3} = 6.3\times10^8\ \text{s}^{-1}$$
+
+One over this is 1.60 ns, the measured value.
+@marks
+- 3 The number
+- 1 The comparison
+@part 6 In a small mirror box
+A box with mirrors has one wave at the atom's frequency. It is not perfectly sharp: its width is $\omega/Q$. At the centre of the peak there are $\dfrac{2Q}{\pi\omega}$ waves per unit of $\omega$. If the atom sits at the strongest place and points along the field, show that
+
+$$\frac\Gamma{\Gamma_0} = \frac{3}{4\pi^2}\,\frac{Q\lambda^3}V$$
+@work
+Now there is no factor $\tfrac13$, but the field at the strongest place is stronger than on average. In the formula this is taken care of by letting $V$ stand for the volume that the wave really fills, with $\mathcal E_1^2 = \hbar\omega/2\varepsilon_0V$ at the peak. Then
+
+$$\Gamma = \frac{2\pi}{\hbar^2}\,d^2\,\frac{\hbar\omega}{2\varepsilon_0V}\cdot\frac{2Q}{\pi\omega} = \frac{2Qd^2}{\hbar\varepsilon_0V}$$
+
+Divide by $\Gamma_0$: $\dfrac{6\pi Qc^3}{\omega^3V}$. With $c/\omega = \lambda/2\pi$ this is $\dfrac{6\pi}{8\pi^3}\cdot\dfrac{Q\lambda^3}V$.
+@marks
+- 3 $\Gamma$ in the box
+- 3 The ratio
+@part 4 Both ways
+How much faster is it for $Q = 10^4$ and $V = \lambda^3$? And what happens if the box is too small for any wave of this frequency?
+@answer factor | 760 | 5 |
+@verify 3e4/(4*PI*PI)
+@work
+$\dfrac{3\times10^4}{39.5} = 760$ times faster. This is used to build sources that give single photons on demand.
+
+If no wave fits, there is nothing to emit into. The atom stays excited, far longer than in free space. Both effects have been seen. (Edward Purcell pointed out the first in 1946.)
+@marks
+- 2 The number
+- 2 The other case
+@plain
+A singer in a bathroom sounds loud and in a snowfield thin. An excited atom is such a singer. It cannot give its note to a room that has no place for it.
+
+@long Light can turn a wheel | 40
+A photon has not only energy and momentum. It also carries a twist. Work out how large it is, and turn something with it.
+@part 5 The twist of a photon
+Turn the coordinates by an angle $\alpha$ about the direction of motion. Show that the circular polarizations $\boldsymbol\epsilon_\pm = (1,\pm i)/\sqrt2$ only get a phase. What spin does the photon carry along its motion?
+@work
+Turning the vector $(1, \pm i)$ gives
+
+$$(\cos\alpha\mp i\sin\alpha,\;\sin\alpha\pm i\cos\alpha) = e^{\mp i\alpha}(1,\pm i)$$
+
+A state with spin $m\hbar$ along the axis gets $e^{-im\alpha}$. So $m = \pm1$: the photon carries $\pm\hbar$. The value 0, which a massive particle of spin 1 also has, would be a shake along the motion, and light has none.
+@marks
+- 3 The turn
+- 1 $\pm\hbar$
+- 1 No zero
+@part 5 Energy against twist
+A circular beam brings the power $P$. How much angular momentum per second does it bring?
+@work
+It brings $P/\hbar\omega$ photons per second with $\hbar$ each:
+
+$$\frac{P}{\hbar\omega}\cdot\hbar = \frac P\omega$$
+
+$\hbar$ has dropped out. So Maxwell's theory must know this result as well, and it does.
+@marks
+- 3 The result
+- 2 $\hbar$ cancels
+@part 5 The wheel
+A half-wave plate turns left into right circular light. Which torque acts on it for 1.0 W at 1064 nm, in units of $10^{-15}$ N m?
+@answer torque | 1.13 | 0.01 | × 10⁻¹⁵ N m
+@verify 2*1064e-9/(2*PI*299792458)*1e15
+@work
+Each photon goes from $+\hbar$ to $-\hbar$, so the plate takes up $2\hbar$:
+
+$$\frac{2P}\omega = \frac{2\times1.0}{1.77\times10^{15}} = 1.13\times10^{-15}\ \text{N m}$$
+@marks
+- 2 The factor 2
+- 3 The number
+@part 5 Can it be seen?
+Richard Beth measured such a torque in 1936 with a plate that hung on a thin quartz fibre. Suggest how one can see so small an effect. Where is it used today?
+@work
+- Let the light pass the plate several times, so that the twist adds up.
+- Switch the twist to and fro in step with the natural swing of the fibre, so that the swings build up, as on a playground swing.
+- Work in a good vacuum.
+
+Today a focused laser holds tiny beads and cells and can spin them. In a good vacuum such beads turn more than a billion times per second.
+@marks
+- 3 Two good ideas
+- 2 A use
+@plain
+Sunlight does not twist you, because left and right photons come in equal numbers. But choose only one kind, and light becomes a very, very gentle screwdriver.
+
+@long Quieter than nothing | 45
+The vacuum jitters, and in a detector for gravitational waves this jitter is the main noise at high frequencies. You cannot remove it. But you can move it to where it does not hurt.
+@part 5 Two hands of a clock
+Write one mode as $\mathcal E\propto X\cos\omega t + Y\sin\omega t$ with $X = (a + a^\dagger)/\sqrt2$ and $Y = (a - a^\dagger)/(i\sqrt2)$. Find $[X,Y]$ and the jitter of both in the vacuum.
+@work
+$$[X,Y] = \frac1{2i}\left([a,-a^\dagger] + [a^\dagger,a]\right) = \frac{-2}{2i} = i$$
+
+So $\Delta X\,\Delta Y\ge\tfrac12$.
+
+In the vacuum $\langle X^2\rangle = \langle Y^2\rangle = \tfrac12$. It has the smallest product possible, shared equally.
+@marks
+- 3 The commutator
+- 2 The vacuum
+@part 5 Squeeze
+A crystal pumped with light of $2\omega$ makes photons in pairs: $H = \tfrac{i\hbar\kappa}2\left(a^{\dagger2} - a^2\right)$. Show that $X$ grows as $e^{\kappa t}$ and $Y$ shrinks as $e^{-\kappa t}$.
+@work
+$\dot a = \dfrac i\hbar[H,a]$. With $[a^{\dagger2},a] = -2a^\dagger$: $\dot a = \dfrac i\hbar\cdot\dfrac{i\hbar\kappa}2\cdot(-2a^\dagger) = \kappa a^\dagger$. In the same way $\dot a^\dagger = \kappa a$. So $\dot X = \kappa X$ and $\dot Y = -\kappa Y$.
+
+The product of the two jitters stays the same. Nothing is won for free.
+@marks
+- 3 $\dot a$
+- 1 $X$ and $Y$
+- 1 The product
+@part 6 Losses are poison
+Decibels count factors of ten: 10 dB means that $\langle Y^2\rangle$ is ten times smaller than in the vacuum. On the way to the counter 20% of the light is lost, and the same share of fresh vacuum comes in. How many dB are left?
+@answer squeezing left | 5.5 | 0.1 | dB
+@verify 0-10*log10(0.8*0.1+0.2)
+@work
+$$\frac{\langle Y^2\rangle}{\langle Y^2\rangle_{\rm vac}} = 0.8\times0.1 + 0.2\times1 = 0.28$$
+
+$-10\log_{10}0.28 = 5.5$ dB. Even with perfect squeezing, 0.2 would be left: 7 dB. So for squeezed light every lens and every mirror has to be excellent.
+@marks
+- 3 Mixing with the vacuum
+- 2 The number
+- 1 The limit
+@part 4 Why it helps
+A gravitational wave changes the *phase* of the light in LIGO. Which of the two jitters should be squeezed? What gets worse, and when does that matter?
+@work
+Squeeze the jitter in the phase. The jitter in the amplitude then grows. It pushes the mirrors to and fro at random, by the pressure of light. This matters at low frequencies, where the mirrors have time to move. At high frequencies the gain is pure. LIGO has used squeezed light in its observations since 2019, and now squeezes differently at different frequencies.
+@marks
+- 2 The phase
+- 2 The price
+@plain
+A balloon keeps its volume. Press it from the sides and it gets longer. The uncertainty of the vacuum is such a balloon, and you may choose where it bulges.
+
+@long The jitter that shifts hydrogen | 50
+Dirac's equation says that $2s_{1/2}$ and $2p_{1/2}$ have the same energy. They do not. In 1948 Theodore Welton found a simple picture for the reason: the vacuum field shakes the electron.
+@part 6 How much does it shake?
+In the wave of frequency $\omega$ a free electron swings by $\delta x = \dfrac{e\mathcal E}{m\omega^2}$. The vacuum field has the energy $\tfrac12\hbar\omega$ per wave. Show that the sum over all waves is
+
+$$\langle\delta r^2\rangle = \frac{2\alpha}\pi\left(\frac\hbar{mc}\right)^2\int\frac{d\omega}\omega$$
+@work
+Half of the energy is electric: $\tfrac12\varepsilon_0\langle\mathcal E^2\rangle V = \tfrac14\hbar\omega$ per wave. With $\dfrac{V\omega^2d\omega}{\pi^2c^3}$ waves:
+
+$$\langle\mathcal E^2\rangle = \int\frac{\hbar\omega^3}{2\pi^2\varepsilon_0c^3}\,d\omega$$
+
+$$\langle\delta r^2\rangle = \int\frac{e^2}{m^2\omega^4}\cdot\frac{\hbar\omega^3}{2\pi^2\varepsilon_0c^3}\,d\omega$$
+
+Put in $e^2 = 4\pi\varepsilon_0\hbar c\,\alpha$.
+@marks
+- 2 The field per wave
+- 2 The sum
+- 2 The result
+@part 5 A blurred proton
+A shaken electron feels the average potential: $\delta V = \tfrac16\langle\delta r^2\rangle\nabla^2V$. For hydrogen $\nabla^2V = \dfrac{e^2}{\varepsilon_0}\delta(\mathbf r)$. Which states are shifted, and in which direction?
+@work
+The shift is $\tfrac16\langle\delta r^2\rangle\dfrac{e^2}{\varepsilon_0}|\psi(0)|^2$. Only $s$ states have $\psi(0)\ne0$. It is positive: blurred, the electron feels the deep point of the potential less, so it is bound less strongly. So $2s$ should lie above $2p$.
+@marks
+- 2 The formula
+- 2 Only $s$ states
+- 1 Upwards
+@part 5 The number
+The integral runs from the atom's own frequencies up to $mc^2/\hbar$. Bethe's calculation gives $\ln\dfrac{mc^2}{17.8\,\text{Ry}} = 7.65$. For $2s$, $|\psi(0)|^2 = 1/8\pi a_0^3$, and the shift becomes $\dfrac{\alpha^5mc^2}{6\pi}\times7.65$. What frequency is this, in MHz?
+@answer shift | 1038 | 6 | MHz
+@verify (1/137.036)**5*510998.95/(6*PI)*log(510998.95/(17.8*13.6057))*1.602176634e-19/h/1e6
+@work
+$$\frac{2.07\times10^{-11}\times5.11\times10^5\ \text{eV}}{18.85}\times7.65 = 4.29\times10^{-6}\ \text{eV}$$
+
+Divided by $h$: 1038 MHz.
+@marks
+- 3 The energy
+- 2 The frequency
+@part 4 Compare
+Measured: 1058 MHz. What is missing? How large is the shaking, compared with the atom?
+@work
+The upper end of the integral was only guessed. The full theory of QED treats fast photons correctly. It adds the electron's extra magnetism and the pairs in the vacuum around the proton, and it agrees with experiment to about one part in a hundred thousand.
+
+$$\sqrt{\frac{2\alpha}\pi\times7.65}\times386\ \text{fm} = 73\ \text{fm}$$
+
+The atom is about a thousand times larger.
+@marks
+- 2 What is missing
+- 2 The size
+@plain
+Hold a camera in a trembling hand and a bright point becomes a small smear. The electron's hand trembles because the vacuum does. So it sees the proton a little less sharply, and holds on a little less firmly.
+
+@sources H. B. G. Casimir, Proc. K. Ned. Akad. Wet. 51, 793 (1948). S. K. Lamoreaux, Phys. Rev. Lett. 78, 5 (1997). R. L. Jaffe, Phys. Rev. D 72, 021301 (2005). Nobel Prize in Physics 2012, press release. R. A. Beth, Phys. Rev. 50, 115 (1936). H. A. Bethe, Phys. Rev. 72, 339 (1947). T. A. Welton, Phys. Rev. 74, 1157 (1948). M. Tse et al., Phys. Rev. Lett. 123, 231107 (2019).

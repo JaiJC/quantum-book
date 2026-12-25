@@ -183,4 +183,206 @@ $$M_W = \sqrt{\frac{0.02454}{1.6495\times10^{-5}\times0.2312}} = 80.2\ \text{GeV
 @plain
 The slow decay of the muon told physicists how heavy the W had to be, years before a machine could make one. It was found at CERN in 1983. The measured mass is 80.4 GeV.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long One picture or two? | 45
+Two particles scatter by exchanging a light one. If the two are *identical*, there is a second picture. Its effect can be seen with a counter. Units: $\hbar = c = 1$.
+@part 5 The second picture
+Two identical bosons with mass $M$ exchange a particle of mass $m$. Draw both diagrams and write the amplitude.
+@work
+The particle that comes out at the angle $\theta$ may have been either of the two that went in. So the momentum handed over is $p_1 - p_3$ or $p_1 - p_4$:
+
+$$\mathcal M = -g^2\left[\frac1{t - m^2} + \frac1{u - m^2}\right]$$
+
+The two are *added before* squaring, because nobody can say which one happened.
+@marks
+- 2 Two diagrams
+- 2 The amplitude
+- 1 Adding first
+@part 5 Slow or fast, a right angle is special
+In the centre frame $t = -2p^2(1-\cos\theta)$ and $u = -2p^2(1+\cos\theta)$. Compare $|\mathcal M|^2$ at 90° with the sum of the two squares, which you would expect for two particles that can be told apart but are not looked at.
+@work
+At 90° $t = u$. The amplitude doubles and its square is four times one term. The sum of the squares is only twice one term. So identical bosons come out at a right angle *twice* as often.
+@marks
+- 2 $t = u$
+- 3 The factor 2
+@part 6 Away from the middle
+Let $4p^2 = 4m^2$. Find the same ratio at 60°.
+@answer ratio | 1.8 | 0.01 |
+@verify (1/2+1/4)**2/(1/4+1/16)
+@work
+$t = -2m^2(1 - \tfrac12) = -m^2$ and $u = -3m^2$. So the two terms are $\dfrac1{2m^2}$ and $\dfrac1{4m^2}$ in size:
+
+$$\frac{\left(\tfrac12 + \tfrac14\right)^2}{\tfrac14 + \tfrac1{16}} = \frac{0.5625}{0.3125} = 1.8$$
+
+Towards 0° one term becomes larger than the other and the ratio falls. Here it only falls to $1.2^2/1.04 = 1.38$ at 0°, because the exchanged particle is heavy. At high energy it goes to 1.
+@marks
+- 2 $t$ and $u$
+- 2 The ratio
+- 2 The trend
+@part 4 Fermions
+What changes for two electrons with the same spin direction?
+@work
+The two amplitudes are *subtracted*. At 90° they cancel exactly: nothing comes out there. For opposite spins you can tell the electrons apart by their spin, and nothing cancels. (With slow electrons the spin does not flip on the way.) A counter at 90° can therefore tell you about spin.
+@marks
+- 2 The minus sign, and zero at 90°
+- 2 Opposite spins
+@plain
+If you can say "it was this one", you add chances. If nature herself cannot say it, you add arrows. There is no third way, and no way to cheat.
+
+@long Trees are classical | 45
+Why do we say that loops are the quantum part? Solve a *classical* field equation step by step and watch the diagrams grow.
+@part 6 Solve by feeding back
+A classical field obeys $(-\nabla^2 + m^2)\phi = J + \tfrac g2\phi^2$. Write $\phi = GJ + \cdots$, where $G$ is the solution for a point source, and find the terms up to $g^2$. Draw them.
+@work
+Turn it into $\phi = G\left(J + \tfrac g2\phi^2\right)$ and feed it to itself:
+
+- order 0: $GJ$, a line from the source;
+- order 1: $\tfrac g2G(GJ)^2$, two lines from sources that join into one;
+- order 2: $\tfrac{g^2}2G\left[(GJ)\,G(GJ)^2\right]$, one of the two lines forks again.
+
+Every term is a tree: it forks, but it never closes.
+@marks
+- 2 Feeding back
+- 3 The terms
+- 1 They are trees
+@part 5 Count the trees
+A tree whose points each join three lines has $n$ outside lines with labels. How many are there for $n = 3, 4, 5$? For $n = 8$?
+@answer trees with 8 lines | 10395 | 1 |
+@verify 11*9*7*5*3
+@work
+For $n = 3$ there is one. To add a new outside line, attach it to any line of the tree. A tree with $n$ outside lines has $n - 3$ inside lines, together $2n - 3$. So the number is multiplied by 3, then 5, then 7, …
+
+$$1,\;3,\;15,\;105,\;945,\;10395$$
+
+for $n = 3$ to 8. (These are the numbers of Wick's dance again.)
+@marks
+- 2 Attaching a new line
+- 2 $2n-3$ lines
+- 1 The number
+@part 5 Put back Planck's constant
+The weight of a history is $e^{iS/\hbar}$. How many powers of $\hbar$ belong to a point, to an inside line and to a whole diagram?
+@work
+Each point comes from $S/\hbar$: one factor $1/\hbar$. An inside line is the inverse of the free part of $S/\hbar$: one factor $\hbar$. Together $\hbar^{I-V}$. Since $L = I - V + 1$,
+
+$$\hbar^{L-1}$$
+
+Each loop costs one factor $\hbar$ more. For $\hbar\to0$ only the trees are left.
+@marks
+- 2 Points and lines
+- 2 $I - V = L - 1$
+- 1 The classical limit
+@part 4 Two examples
+Say for each whether it is there in the classical theory: (1) two electrons repel each other; (2) light scatters off light in empty space.
+@work
+(1) Yes: exchange of one photon is a tree. It is Coulomb's law.
+
+(2) No. Maxwell's equations are linear, and two beams pass through each other. Light can only meet light through a loop of electrons. The effect has been seen at the LHC, in lead nuclei that pass each other closely.
+@marks
+- 2 A tree
+- 2 A loop
+@plain
+A classical field is a family tree: causes join and produce effects. A loop means that something is its own great-grandparent. No classical story allows that, but quantum theory adds up such stories as well.
+
+@long When a loop becomes real | 50
+A loop can do more than change a number a little. Above a certain energy it gets an *imaginary* part, and that part is something you can touch. Take a loop of two lines with mass $m$ and the total momentum $p$, with $s = p^2$.
+@part 5 The formula
+Chapter 69's workshop shows that this loop is
+
+$$B(s) = \frac1{16\pi^2}\int_0^1dx\,\ln\frac{\Lambda^2}{m^2 - x(1-x)s}$$
+
+For which $s$ does the logarithm get a negative argument somewhere?
+@work
+$x(1-x)$ is largest at $x = \tfrac12$, where it is $\tfrac14$. So $m^2 - x(1-x)s<0$ is possible only for
+
+$$s>4m^2$$
+
+That is exactly the energy needed to make two *real* particles of mass $m$.
+@marks
+- 3 The condition
+- 2 Its meaning
+@part 5 The imaginary part
+The rule $s\to s + i\epsilon$ gives $\ln\dfrac1{-|A| - i\epsilon} = -\ln|A| + i\pi$. Show that $\text{Im}\,B = \dfrac1{16\pi}\sqrt{1 - \dfrac{4m^2}s}$.
+@work
+Each $x$ with a negative argument gives $\pi$. The argument is negative between the roots of $x(1-x) = m^2/s$:
+
+$$x = \tfrac12\left(1\pm\sqrt{1 - 4m^2/s}\right)$$
+
+They are $\sqrt{1 - 4m^2/s}$ apart. Times $\dfrac\pi{16\pi^2}$.
+@marks
+- 2 $\pi$ for each such $x$
+- 2 The roots
+- 1 The result
+@part 4 A number
+How large is the root for $s = 16m^2$? What is it physically?
+@answer root | 0.866 | 0.004 |
+@verify sqrt(1-4/16)
+@work
+$\sqrt{1 - \tfrac4{16}} = 0.866$. In the centre frame each particle has the energy $\sqrt s/2$, and $\sqrt{1 - 4m^2/s} = p/E$: it is the *speed* of the two particles.
+@marks
+- 2 The number
+- 2 The speed
+@part 6 Unitarity again
+In $\phi^4$ theory the amplitude to first order is $-\lambda$, and the loop adds $\tfrac12\lambda^2B$. Compare with the optical theorem $2\,\text{Im}\mathcal M = \tfrac12\cdot\dfrac p{4\pi\sqrt s}|\mathcal M|^2$. (The ½ is for identical particles, the rest is the two-body count of Chapter 65.)
+@work
+Left: $2\cdot\tfrac12\lambda^2\cdot\dfrac v{16\pi} = \dfrac{\lambda^2v}{16\pi}$.
+
+Right: $p = \tfrac12v\sqrt s$, so
+
+$$\tfrac12\cdot\frac v{8\pi}\,\lambda^2 = \frac{\lambda^2v}{16\pi}$$
+
+They agree. The loop knows how often the two lines come out as real particles.
+@marks
+- 2 The left side
+- 3 The right side
+- 1 The meaning
+@plain
+Below the threshold the pair in the loop is a loan that must be paid back. Above it the loan can become a gift: the pair may leave. The imaginary part is the entry in the books for what has left.
+
+@long Why like charges repel | 45
+Exchange of a particle without spin gives attraction. Why does exchange of a photon make two electrons repel each other? And why does gravity attract?
+@part 5 Charge has a direction in time
+A photon is exchanged between two currents. The amplitude is that of Derivation 2 with $g^2$ replaced by $-e^2\,j_1\cdot j_2$, where $j = (1,\mathbf v)$ for a slow charge $e$ with velocity $\mathbf v$, and $j_1\cdot j_2 = j_1^0j_2^0 - \mathbf j_1\cdot\mathbf j_2$. What is the force between two charges at rest?
+@work
+At rest $j_1\cdot j_2 = 1$. So $V = +\dfrac{e^2}{4\pi r}$, with the sign opposite to that for spin 0: like charges repel. For opposite charges the product of the charges changes its sign, and they attract.
+
+The minus sign is not a free choice. The two polarizations of light, which are *sideways*, must have positive chances. In the metric the time part then has the opposite sign.
+@marks
+- 2 The potential
+- 1 Opposite charges
+- 2 Where the sign comes from
+@part 5 Side by side
+Two equal charges fly next to each other, both with velocity $\mathbf v$ at right angles to the line between them. By what factor is the force smaller than at rest at the same distance, if you count only $j_1\cdot j_2$? Take $v = 0.9$.
+@answer factor | 0.19 | 0.002 |
+@verify 1-0.81
+@work
+$j_1\cdot j_2 = 1 - v^2 = 0.19$. The electric repulsion is still there, but the two parallel currents attract magnetically and nearly cancel it.
+
+(For fast charges, the fields are also pressed together sideways by $\gamma$. The full force in our frame is $\gamma(1-v^2) = 1/\gamma = 0.44$ times that at rest. That is just the slowing of time.)
+@marks
+- 2 The number
+- 2 Magnetic attraction
+- 1 The honest remark
+@part 5 Spin 2
+For gravity the source is not a charge but the energy table $T^{\mu\nu}$. Each of its two indices gets such a sign. What follows for two masses at rest?
+@work
+The part that counts is $T^{00}T^{00}$. One time index gives one minus sign against the case of spin 0. Two indices give two minus signs, which cancel. So we are back at attraction. And $T^{00}$, the energy, is always positive, so there is no "opposite mass" that would be pushed away.
+@marks
+- 3 Two signs cancel
+- 2 Energy is positive
+@part 5 Feel the rule
+Sum it up in a rule for spin 0, 1 and 2, and use it: the strong force between nucleons has a long-range part from pions (spin 0) and at short distance a part from the $\omega$ meson (spin 1, mass 783 MeV). What do you expect at short distance, and what is its range?
+@work
+Even spin: like attracts like. Odd spin: like repels like.
+
+The $\omega$ couples to the number of nucleons as a photon couples to charge. So two nucleons should repel at short distance. The range is $\hbar c/m = 197/783 = 0.25$ fm. There is such a hard core. Quarks add to it, and the pion's force also depends on spin, so this is only part of the story.
+@marks
+- 2 The rule
+- 2 Repulsion and range
+- 1 A word of caution
+@plain
+Whether two things pull or push was once a list to learn by heart. Now it is a matter of counting the arrows on the messenger.
+
 @sources R. P. Feynman, Phys. Rev. 76, 749 and 769 (1949). M. E. Peskin and D. V. Schroeder, ch. 4 and 10. G_F, sin²θ and the W mass: Particle Data Group.

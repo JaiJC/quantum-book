@@ -178,4 +178,201 @@ First order gives $\beta^2 = 0.5$. The factor $e^{-\beta^2}$ comes from all the 
 @plain
 This is how a radio aerial makes photons. The lowest order is a good guide for a weak push, and the full sum repairs the odds for a strong one.
 
-@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A series you can sum to the end | 50
+A field mode with frequency $\omega$ is pushed by a classical source: $H_I = J(t)\left(a\,e^{-i\omega t} + a^\dagger e^{i\omega t}\right)$. Here the S-matrix can be found exactly.
+@part 6 Undo the time order
+For operators whose commutator $[A,B]$ is a number, $e^{A+B} = e^Ae^Be^{-[A,B]/2}$. Use it to explain why
+
+$$S = e^{i\theta}\,e^{\beta a^\dagger - \beta^*a}, \qquad \beta = -i\int J(t)\,e^{i\omega t}dt$$
+
+with some real number $\theta$.
+@work
+Cut the time into small steps. Then $S$ is a product of factors $e^{-iH_I(t_j)\Delta t}$, with later times to the left. The commutator of $H_I$ at two times is a *number*:
+
+$$J(t)J(t')\left(e^{-i\omega(t-t')} - e^{i\omega(t-t')}\right)$$
+
+It is imaginary. So joining the factors into one exponential gives only a phase $e^{i\theta}$. In the exponent stands $-i\int H_I\,dt = \beta a^\dagger - \beta^*a$.
+@marks
+- 2 Small steps
+- 2 The commutator is a number
+- 2 The exponent
+@part 5 What comes out
+Start with the vacuum. Show that the chance of finding $n$ quanta is $P_n = e^{-|\beta|^2}\dfrac{|\beta|^{2n}}{n!}$.
+@work
+Use the same formula with $A = \beta a^\dagger$, $B = -\beta^*a$, $[A,B] = |\beta|^2$:
+
+$$S|0\rangle = e^{i\theta}e^{-|\beta|^2/2}\,e^{\beta a^\dagger}|0\rangle = e^{i\theta}e^{-|\beta|^2/2}\sum_n\frac{\beta^n}{\sqrt{n!}}|n\rangle$$
+
+since $e^{-\beta^*a}|0\rangle = |0\rangle$. Square the amplitudes.
+@marks
+- 2 Splitting the exponential
+- 2 The state
+- 1 The chances
+@part 5 A bell-shaped push
+Take $J(t) = J_0e^{-t^2/2\tau^2}$ with $J_0 = \tau = \omega = 1$. How many quanta are made on average, and what is the chance that nothing happens?
+@answer chance of nothing | 0.099 | 0.001 |
+@verify exp(-2*PI*exp(-1))
+@work
+$|\beta| = J_0\tau\sqrt{2\pi}\,e^{-\omega^2\tau^2/2}$, so
+
+$$|\beta|^2 = 2\pi e^{-1} = 2.31, \qquad P_0 = e^{-2.31} = 0.099$$
+@marks
+- 3 $\beta$
+- 2 The numbers
+@part 4 Gentle hands
+What happens for a very slow push, $\omega\tau\gg1$? What does this say about light, where $\omega$ can be as small as you like?
+@work
+$|\beta|^2\propto e^{-\omega^2\tau^2}$ is practically zero: a slow push makes nothing, even if it is strong.
+
+But for light there are always waves with $\omega\ll1/\tau$. For them every push is sudden. So a charge that is knocked always gives off some very soft photons.
+@marks
+- 2 The slow push
+- 2 Soft photons
+@plain
+Most series in physics can be followed for only a few terms. This one can be followed to the end, and it says something simple: a classical push makes a Poisson rain of quanta. A radio aerial does this all day.
+
+@long The theory that knew where it would fail | 45
+Enrico Fermi's theory of the weak force has a point-like interaction with the strength $G_F = 1.166\times10^{-5}\ \text{GeV}^{-2}$. It fits all slow processes very well. Use unitarity to find where it must break down.
+@part 5 The largest possible cross section
+A wave with angular momentum $J$ scatters with $S = 1 + iT$. For a collision that turns $i$ into something *else*, show that the chance is at most 1, and that this gives $\sigma\le\dfrac{(2J+1)\pi}{k^2}$. You may use that $\sigma = \dfrac{(2J+1)\pi}{k^2}|T_{fi}|^2$.
+@work
+The rows of $S$ have length 1: $\sum_f|S_{fi}|^2 = 1$. For $f\ne i$, $S_{fi} = iT_{fi}$. So $|T_{fi}|^2\le1$, and the bound follows.
+
+In a picture: the beam with angular momentum $J$ passes in a ring at the distance $J/k$ from the axis. $(2J+1)\pi/k^2$ is the area of that ring. You cannot take out more than comes in.
+@marks
+- 3 The rows of $S$
+- 2 The bound
+@part 5 Fermi's cross section
+For $\nu_\mu e^-\to\mu^-\nu_e$ at high energy the theory gives $\sigma = \dfrac{2G_F^2s}\pi$ for left-handed electrons, all with $J = 0$. How could you guess the dependence on $G_F$ and $s$?
+@work
+The amplitude has one factor $G_F$, so $\sigma\propto G_F^2$, which has the units 1/energy⁴. An area has 1/energy². At high energy the only other number is $s$, so $\sigma\propto G_F^2s$. The full calculation gives $2/\pi$. (For a beam of unpolarized electrons only half take part.)
+@marks
+- 2 $G_F^2$
+- 3 Units give $s$
+@part 5 The crash
+In the centre frame $k^2 = s/4$. At what energy $\sqrt s$, in GeV, does Fermi's theory break the bound?
+@answer $\sqrt s =$ | 617 | 5 | GeV
+@verify sqrt(sqrt(2)*PI/1.1663788e-5)
+@work
+$$\frac{2G_F^2s}\pi = \frac{4\pi}s \;\Rightarrow\; s = \frac{\sqrt2\,\pi}{G_F}$$
+
+$$\sqrt s = \sqrt{\frac{4.443}{1.166\times10^{-5}}} = 617\ \text{GeV}$$
+
+Above it the theory would say that more particles scatter than arrive.
+@marks
+- 3 Setting them equal
+- 2 The number
+@part 5 The rescue
+The W boson replaces $G_F$ by $G_F\cdot\dfrac{M_W^2}{M_W^2 + |q^2|}$. Why does this help? Was the prediction right?
+@work
+At large momentum transfer the amplitude no longer grows. It falls as $1/|q^2|$, so the cross section levels off instead of growing with $s$.
+
+The W has a mass of 80 GeV, well below 617 GeV. So something new did have to come, and it came in time. The same kind of argument for collisions of W bosons with each other gave a limit near 1 TeV. That is why physicists were sure that the LHC would find the Higgs boson or something else that does its work.
+@marks
+- 2 The amplitude stops growing
+- 1 The W is below the limit
+- 2 The second use of the argument
+@plain
+A good theory with a dimension in its coupling carries its own date of expiry. It does not tell you what comes next. But it tells you how far you have to look.
+
+@long A particle that hardly exists | 45
+Some particles live so briefly that they show up only as a bump in a cross section. The $\Delta$, found by Fermi's group in 1952, is the classic case. Read its life from the bump.
+@part 5 The shape
+If only one outcome is possible, $S = e^{2i\delta}$. Near a resonance $\tan\delta = \dfrac{\Gamma/2}{E_0 - E}$. Show that $|T|^2 = |S - 1|^2 = \dfrac{\Gamma^2}{(E - E_0)^2 + \Gamma^2/4}$.
+@work
+$|e^{2i\delta} - 1|^2 = 4\sin^2\delta$, and
+
+$$\sin^2\delta = \frac{\tan^2\delta}{1 + \tan^2\delta} = \frac{\Gamma^2/4}{(E-E_0)^2 + \Gamma^2/4}$$
+
+At the peak it is 4, the most that is possible. Half the height is reached at $E_0\pm\Gamma/2$, so $\Gamma$ is the full width.
+@marks
+- 2 $4\sin^2\delta$
+- 2 The formula
+- 1 The width
+@part 5 How long does it stay?
+A wave packet comes out later by $2\hbar\,d\delta/dE$. Find the delay at the peak for $\Gamma = 117$ MeV, in units of $10^{-23}$ s.
+@answer delay | 2.25 | 0.02 | × 10⁻²³ s
+@verify 4*hbar/(117e6*1.602176634e-19)*1e23
+@work
+At the peak $d\delta/dE = 2/\Gamma$. The delay is
+
+$$\frac{4\hbar}\Gamma = \frac{4\times6.58\times10^{-22}\ \text{MeV s}}{117\ \text{MeV}} = 2.25\times10^{-23}\ \text{s}$$
+
+four times the average lifetime $\hbar/\Gamma$. Light crosses a proton in about $6\times10^{-24}$ s. So pion and proton circle each other for a few such times. (The factor 4 holds at the exact peak. Averaged over a broad packet it is less.)
+@marks
+- 2 The slope of $\delta$
+- 2 The number
+- 1 A comparison
+@part 6 How high is the bump?
+The $\Delta$ has spin $\tfrac32$. A pion has spin 0 and a proton ½. The largest cross section is $\dfrac{4\pi}{k^2}\cdot\dfrac{2J+1}{2\cdot1}$. At the peak $\hbar k = 227$ MeV/$c$. What is it in millibarn? (1 fm² = 10 mb)
+@answer $\sigma =$ | 190 | 2 | mb
+@verify 8*PI*(197.327/227.17)**2*10
+@work
+$\dfrac{2J+1}2 = 2$: four spin states of the $\Delta$, shared out over two of the proton.
+
+$$\sigma = 8\pi\left(\frac{197.3}{227.2}\right)^2 = 18.96\ \text{fm}^2 = 190\ \text{mb}$$
+
+Measured: about 200 mb. So the height tells the spin. With $J = \tfrac12$ it could be only 95 mb.
+@marks
+- 2 The spin factor
+- 2 The number
+- 2 What the height proves
+@part 4 Is it a particle?
+Nobody will ever see the track of a $\Delta$. Would you call it a particle?
+@work
+It has a definite average mass, spin and charge, and it shows up the same way whether it is made by pions, photons or electrons. In these respects it is as good a particle as the neutron. It is only less patient. "Particle" here means a fixed bump at a definite place in the S-matrix.
+@marks
+- 2 What is the same in all processes
+- 2 A reasoned opinion
+@plain
+You recognize a bell by its ring. A long ring has a pure pitch and a short one is more like a thud. The $\Delta$ is a thud, but it is always the same thud.
+
+@long Counting spin with a movie run backwards | 45
+Has the pion a spin? In 1951 two groups found out by comparing one reaction with the same reaction run backwards.
+@part 5 Forwards and backwards
+If nature's rules are the same when time runs backwards, $|\mathcal M|^2$ is equal for $A\to B$ and $B\to A$, summed over all spins. The cross section is an *average* over the spins that come in and a *sum* over those that go out. Show that
+
+$$\frac{\sigma(A\to B)}{\sigma(B\to A)} = \frac{g_B\,p_B^2}{g_A\,p_A^2}$$
+
+at the same total energy, where $g$ counts the spin states of a pair and $p$ is its momentum.
+@work
+From Chapter 65, $\sigma(A\to B)\propto\dfrac1{s}\dfrac{p_B}{p_A}\cdot\dfrac1{g_A}\sum|\mathcal M|^2$, and the other way $\dfrac1s\dfrac{p_A}{p_B}\cdot\dfrac1{g_B}\sum|\mathcal M|^2$. The sums are equal and cancel in the ratio.
+@marks
+- 2 Average in, sum out
+- 2 The momenta
+- 1 The ratio
+@part 6 The case of the pion
+Use $\pi^+d\to pp$. The deuteron has spin 1, the pion the unknown spin $S$. Two protons are identical, so only half of the directions count as different. Find $\sigma(\pi^+d\to pp)/\sigma(pp\to\pi^+d)$.
+@work
+$g_A = 3(2S+1)$ and $g_B = 2\times2 = 4$. The half reduces the number of final states with two protons:
+
+$$\frac{\sigma(\pi^+d\to pp)}{\sigma(pp\to\pi^+d)} = \frac12\cdot\frac4{3(2S+1)}\cdot\frac{p_p^2}{p_\pi^2} = \frac2{3(2S+1)}\,\frac{p_p^2}{p_\pi^2}$$
+@marks
+- 2 The spin counts
+- 2 The half
+- 2 The result
+@part 5 Put in numbers
+In the centre frame let the pion have $p_\pi = 100$ MeV. Then the protons have $p_p = 412.6$ MeV. What ratio do you expect for $S = 0$? And for $S = 1$?
+@answer ratio for $S=0$ | 11.35 | 0.06 |
+@verify 2/3*(412.6/100)**2
+@work
+$(412.6/100)^2 = 17.0$. For $S = 0$: $\tfrac23\times17.0 = 11.3$. For $S = 1$ it is three times smaller, 3.8. The two are so different that even a rough measurement decides. The answer was $S = 0$.
+@marks
+- 2 $S = 0$
+- 2 $S = 1$
+- 1 Even a rough measurement decides
+@part 4 What did we not need?
+List what you did not have to know. What did you have to believe?
+@work
+We did not need the strong force, nor the size of $\mathcal M$, nor how a deuteron is built. We had to believe that the strong force does not care about the direction of time, and that all spin states are equally likely when the beam is not polarized.
+@marks
+- 2 Not needed
+- 2 Believed
+@plain
+Count the doors into a room and the doors out of it. If you know that the traffic is fair, you can learn the number of doors from the traffic alone, without ever seeing the house.
+
+@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. Spin of the pion: R. Durbin, H. Loar and J. Steinberger, Phys. Rev. 83, 646 (1951). Properties of the Δ: Particle Data Group.
