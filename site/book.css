@@ -210,6 +210,24 @@ pre.code .cm { color: #7c766b; }
 .prob .pn { font: 500 .95rem var(--mono); color: var(--amber); }
 .prob.done .pn::after { content: " ✓"; }
 .lv { font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.long { border: 1px solid var(--amber-line); border-radius: 12px; padding: 1.1rem 1.2rem .6rem; margin: 0 0 1.8rem; }
+.long.done { border-color: var(--amber); }
+.long .ph { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; margin-bottom: .6rem; }
+.long .ph h3 { flex: 1 1 12rem; margin: 0; }
+.long .pn { font: 500 .95rem var(--mono); color: var(--amber); }
+.long .lp { border-top: 1px solid var(--rule); padding-top: .9rem; margin-top: .6rem; }
+.long h4 { font: 500 1rem/1.4 var(--serif); margin: 0 0 .5rem; }
+.long .ln { color: var(--amber); }
+.long .mk { font: 400 .68rem var(--mono); color: var(--ink2); white-space: nowrap; margin-left: .3em; }
+.long .fb:empty { min-height: 0; }
+.long .fb { margin-bottom: .5em; }
+.marks { border: 1px dashed var(--amber-line); border-radius: 8px; padding: .4rem .8rem .6rem; margin: 0 0 1rem; min-width: 0; }
+.marks legend { font: 400 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); padding: 0 .4em; }
+.marks label { display: grid; grid-template-columns: auto 1.2rem minmax(0, 1fr); gap: .6rem; align-items: baseline; padding: .35rem 0; font-size: .9em; line-height: 1.45; cursor: pointer; }
+.marks b { font: 500 .85rem var(--mono); color: var(--amber); }
+.marks input { accent-color: var(--amber); width: 1.05rem; height: 1.05rem; }
+.tally { font: 400 .8rem var(--mono); color: var(--ink2); }
+.tally b { color: var(--amber); }
 .lv.stretch { color: var(--red, #e0735a); }
 .prob .fb:empty { min-height: 0; }
 .prob .fb { margin-bottom: .5em; }

@@ -238,3 +238,262 @@ $$P_4 = e^{-4}\,\frac{4^4}{4!} = 0.01832\times10.67 = 0.195$$
 To see where the formula comes from, write $|\alpha\rangle = \sum c_n|n\rangle$ and apply $a$. Matching coefficients gives $c_{n+1}\sqrt{n+1} = \alpha c_n$, so $c_n = c_0\,\alpha^n/\sqrt{n!}$. Normalizing gives $|c_0|^2 = e^{-|\alpha|^2}$.
 @plain
 Even a perfectly steady laser delivers photons at random. With an average of 4, you see exactly 4 only about a fifth of the time.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A spring that is not quite perfect | 40
+Real bonds and real circuits have a small extra term in $x^4$. You need its average on every rung, and you can get it without a single integral. Use $X = (a + a^\dagger)/\sqrt2$.
+@part 6 Let $X^2$ act on a rung
+Find $X^2|n\rangle$ as a sum of three rungs.
+@work
+Expand, keeping the order:
+
+$$X^2 = \tfrac12\left(a^2 + a^{\dagger2} + aa^\dagger + a^\dagger a\right)$$
+
+The last two terms give $2n + 1$. The first two move by two rungs, with one root for each step:
+
+$$a^2|n\rangle = \sqrt{n(n-1)}\,|n-2\rangle$$
+
+$$a^{\dagger2}|n\rangle = \sqrt{(n+1)(n+2)}\,|n+2\rangle$$
+
+So $X^2|n\rangle$ is one half of
+
+$$\begin{aligned}&\sqrt{n(n-1)}\,|n-2\rangle + (2n+1)|n\rangle\\[4pt]&\quad+ \sqrt{(n+1)(n+2)}\,|n+2\rangle\end{aligned}$$
+@marks
+- 2 The expansion in the right order
+- 2 The middle term, $2n+1$
+- 2 The two outer terms
+@part 5 The average of $X^4$
+$\langle n|X^4|n\rangle$ is the length squared of $X^2|n\rangle$. Why? Use this to find it, and evaluate it for $n = 2$.
+@answer $\langle X^4\rangle =$ | 9.75 | 0.05 |
+@verify 0.75*(2*4+2*2+1)
+@work
+$X^2$ is Hermitian, so $\langle n|X^2X^2|n\rangle$ is the state $X^2|n\rangle$ multiplied by itself. Different rungs do not overlap, so we add the squares:
+
+$$\begin{aligned}\langle X^4\rangle &= \tfrac14\left[n(n-1) + (2n+1)^2\right.\\[4pt]&\qquad\left. + (n+1)(n+2)\right]\\[4pt]&= \tfrac34\left(2n^2 + 2n + 1\right)\end{aligned}$$
+
+For $n = 2$ this is $\tfrac34\times13 = 9.75$.
+@marks
+- 1 Hermitian, so it is a length squared
+- 2 Adding three squares
+- 1 The formula
+- 1 The number
+@part 5 The ladder bends
+Let the extra energy be $\lambda\hbar\omega X^4$ with a tiny $\lambda$. To first order each level moves by the average of the extra term (Chapter 44). Show that the gap from $n$ to $n + 1$ is $\hbar\omega\left[1 + 3\lambda(n + 1)\right]$.
+@work
+The shift of level $n$ is $\tfrac34\lambda\hbar\omega(2n^2 + 2n + 1)$. The difference between neighbours comes from
+
+$$\begin{aligned}2(n+1)^2 &+ 2(n+1) - 2n^2 - 2n\\[4pt]&= 4(n+1)\end{aligned}$$
+
+Times $\tfrac34\lambda\hbar\omega$ this is $3\lambda\hbar\omega(n+1)$, on top of the old gap $\hbar\omega$. For $\lambda>0$ the rungs move apart, for $\lambda<0$ they move together.
+@marks
+- 1 The shift of one level
+- 3 The difference
+- 1 What the sign of $\lambda$ does
+@part 4 Why a qubit needs a bad spring
+In a certain circuit $\hbar\omega/h = 5$ GHz and $\lambda = -0.01$. By how many MHz does the second gap ($1\to2$) differ from the first ($0\to1$)? Why would $\lambda = 0$ be useless for a qubit?
+@answer difference | -150 | 2 | MHz
+@verify 3*(-0.01)*5000
+@work
+The gaps are $1 + 3\lambda$ and $1 + 6\lambda$, so they differ by $3\lambda\hbar\omega$:
+
+$$3\times(-0.01)\times5000\ \text{MHz} = -150\ \text{MHz}$$
+
+With $\lambda = 0$ all gaps are equal. A pulse that lifts 0 to 1 would then also lift 1 to 2, 2 to 3 and so on. The circuit would climb the ladder and not stay in two levels.
+@marks
+- 2 The number, with its sign
+- 2 Equal gaps: the pulse cannot stop at 1
+@plain
+A perfect spring is beautiful and useless for computing. The small flaw makes each step a different note, so that a pulse can play just one of them. Many superconducting qubits are springs with a flaw of about this size (Chapter 144).
+
+@long From rungs to a swinging pendulum | 40
+A rung never moves. Yet a real pendulum swings. The bridge is the state with $a|\alpha\rangle = \alpha|\alpha\rangle$, whose shares are $c_n = c_0\,\alpha^n/\sqrt{n!}$.
+@part 5 Let time run
+Show that after the time $t$ the state is again of this kind, with $\alpha$ replaced by $\alpha e^{-i\omega t}$ (apart from an overall phase).
+@work
+Each rung turns its own phase, $e^{-i(n + 1/2)\omega t}$. So the share of rung $n$ becomes
+
+$$c_0\,\frac{\alpha^n}{\sqrt{n!}}\,e^{-in\omega t}\,e^{-i\omega t/2} = c_0\,\frac{(\alpha e^{-i\omega t})^n}{\sqrt{n!}}\,e^{-i\omega t/2}$$
+
+That is the same recipe with a new number, $\alpha(t) = \alpha e^{-i\omega t}$. The last factor is the same for all rungs and has no effect. And $|\alpha|$ stays the same.
+@marks
+- 2 A phase for every rung
+- 2 Putting $e^{-in\omega t}$ into the power
+- 1 The overall phase does not matter
+@part 5 Where is it?
+Find $\langle X\rangle$ and $\langle P\rangle$ as functions of time, for real $\alpha>0$ at the start. Use $P = (a - a^\dagger)/(i\sqrt2)$.
+@work
+$a$ acting to the right gives $\alpha(t)$. Acting to the left, $a^\dagger$ gives $\alpha(t)^*$. So
+
+$$\langle X\rangle = \frac{\alpha(t) + \alpha(t)^*}{\sqrt2} = \sqrt2\,\alpha\cos\omega t$$
+
+$$\langle P\rangle = \frac{\alpha(t) - \alpha(t)^*}{i\sqrt2} = -\sqrt2\,\alpha\sin\omega t$$
+
+These are the equations of a classical swing with amplitude $\sqrt2\,\alpha$ (in units of $x_0$).
+@marks
+- 2 The averages of $a$ and $a^\dagger$
+- 2 $\langle X\rangle$ and $\langle P\rangle$
+- 1 The classical swing
+@part 6 It never spreads
+Show that $\Delta X\,\Delta P = \tfrac12$ at every moment.
+@work
+Write $X^2$ with every $a^\dagger$ to the left, using $aa^\dagger = a^\dagger a + 1$:
+
+$$X^2 = \tfrac12\left(a^2 + a^{\dagger2} + 2a^\dagger a + 1\right)$$
+
+In this order every $a$ becomes $\alpha(t)$ and every $a^\dagger$ becomes $\alpha(t)^*$:
+
+$$\langle X^2\rangle = \tfrac12\left[\left(\alpha(t) + \alpha(t)^*\right)^2 + 1\right] = \langle X\rangle^2 + \tfrac12$$
+
+So $\Delta X^2 = \tfrac12$, whatever $t$ is. In the same way
+
+$$\langle P^2\rangle = \langle P\rangle^2 + \tfrac12$$
+
+and $\Delta X\,\Delta P = \tfrac12$, the smallest product allowed.
+@marks
+- 2 Putting the operators in order
+- 2 $\Delta X^2 = \tfrac12$
+- 1 The same for $P$
+- 1 The product
+@part 4 A real pendulum
+A 1 g ball swings once per second with an amplitude of 1 cm. Its swing holds $|\alpha|^2 = \dfrac{m\omega A^2}{2\hbar}$ quanta on average. Find the number, in units of $10^{27}$. How big is the relative spread of the energy, about $1/|\alpha|$?
+@answer quanta | 2.98 | 0.03 | × 10²⁷
+@verify 1e-3*2*PI*1e-4/(2*hbar)/1e27
+@work
+The amplitude is $A = \sqrt2\,\alpha x_0$ with $x_0^2 = \hbar/m\omega$, so $|\alpha|^2 = m\omega A^2/2\hbar$:
+
+$$\frac{10^{-3}\times6.283\times10^{-4}}{2\times1.055\times10^{-34}} = 2.98\times10^{27}$$
+
+The number of quanta varies by about $|\alpha|$, so the relative spread is $1/|\alpha| = 1.8\times10^{-14}$. Nobody would ever notice.
+@marks
+- 2 The number
+- 2 The spread $|\alpha|$ out of $|\alpha|^2$
+@plain
+A swinging ball is not on one high rung. It is spread over a vast number of neighbouring rungs, in step with each other. Their phases make a small bell that swings without getting wider. Laser light is the same state of a light wave.
+
+@long A round bowl: spin from springs | 45
+An electron in a flat, round bowl has two equal springs, one along $x$ and one along $y$, with operators $a_x$ and $a_y$. Define two new ones:
+
+$$a_\pm = \frac{a_x \mp i\,a_y}{\sqrt2}$$
+@part 5 Two good ladders
+Show that $a_+$ and $a_-$ behave like the operators of two independent springs.
+@work
+$a_x$ commutes with $a_y$ and $a_y^\dagger$. So
+
+$$[a_+, a_+^\dagger] = \tfrac12\left([a_x,a_x^\dagger] + [a_y,a_y^\dagger]\right) = 1$$
+
+because $(-i)(+i) = 1$. For the mixed one $a_-^\dagger = (a_x^\dagger - ia_y^\dagger)/\sqrt2$, so the second term gets $(-i)(-i) = -1$:
+
+$$[a_+, a_-^\dagger] = \tfrac12\left(1 - 1\right) = 0$$
+
+The two ladders do not disturb each other.
+@marks
+- 2 $[a_+,a_+^\dagger] = 1$, and the same for $a_-$
+- 2 The mixed commutator is zero
+- 1 The conclusion
+@part 5 Energies and counting
+Show that $H = \hbar\omega(N_+ + N_- + 1)$ with $N_\pm = a_\pm^\dagger a_\pm$. How many states have the energy $\hbar\omega(N + 1)$?
+@work
+Multiply out:
+
+$$N_\pm = \tfrac12\left(N_x + N_y \mp i a_x^\dagger a_y \pm i a_y^\dagger a_x\right)$$
+
+In the sum the mixed terms cancel: $N_+ + N_- = N_x + N_y$. Each spring adds its $\tfrac12$, so $H = \hbar\omega(N_+ + N_- + 1)$.
+
+For a given $N$, $n_+$ can be $0, 1, \dots, N$, and $n_-$ is what is left. That makes $N + 1$ states.
+@marks
+- 3 The mixed terms and why they cancel
+- 2 $N + 1$ states
+@part 6 Which way round?
+Show that the angular momentum is $L_z = xp_y - yp_x = \hbar(N_+ - N_-)$. Which values does it have in the shell $N$?
+@work
+Put $X = (a + a^\dagger)/\sqrt2$ and $P = (a - a^\dagger)/(i\sqrt2)$ into $XP_y - YP_x$. The terms $a_xa_y$ and $a_x^\dagger a_y^\dagger$ cancel, and what is left is
+
+$$\frac{L_z}\hbar = i\left(a_y^\dagger a_x - a_x^\dagger a_y\right)$$
+
+From part (b) the difference $N_+ - N_-$ is exactly this. So a $+$ quantum carries $+\hbar$ and a $-$ quantum carries $-\hbar$.
+
+In the shell $N$: $n_+ - n_- = N,\ N-2,\ \dots,\ -N$. The values go in steps of *two*.
+@marks
+- 2 $L_z$ in terms of $a_x$ and $a_y$
+- 2 Recognizing $N_+ - N_-$
+- 2 The values, in steps of two
+@part 4 An artificial atom
+Fill the bowl with electrons. Each state holds two of them. After how many electrons are the first three shells full?
+@answer electrons | 12 | 0.1 |
+@verify 2*(1+2+3)
+@work
+The shells $N = 0, 1, 2$ have 1, 2 and 3 states. With two spins they hold 2, 4 and 6 electrons, so shells close at 2, 6 and 12.
+
+In 1996 electrons were added one by one to a small round disc of semiconductor. At 2, 6 and 12 electrons it took extra energy to add the next one.
+@marks
+- 2 2, 4 and 6 places
+- 2 Shells close at 2, 6 and 12
+@plain
+Two straight swings, a quarter turn out of step, make a circle. That is all $a_+$ does. The bowl has its own little periodic table, with other magic numbers than the atoms, and it was found in the laboratory just as this counting says.
+
+@long Newton's equation, with operators | 40
+Until now the states moved and the operators stood still. One can also do it the other way round. In the Heisenberg picture $\dfrac{dA}{dt} = \dfrac i\hbar[H,A]$, and the state stays as it is.
+@part 5 The moving ladder
+Find $a(t)$ for the spring.
+@work
+With $H = \hbar\omega(a^\dagger a + \tfrac12)$ and $[a^\dagger a, a] = [a^\dagger,a]\,a = -a$,
+
+$$\frac{da}{dt} = \frac i\hbar\cdot\hbar\omega\cdot(-a) = -i\omega a$$
+
+$$a(t) = a\,e^{-i\omega t}, \qquad a^\dagger(t) = a^\dagger e^{i\omega t}$$
+@marks
+- 2 The commutator
+- 2 The equation and its solution
+- 1 $a^\dagger(t)$
+@part 5 Position as a function of time
+Show that
+
+$$\hat x(t) = \hat x\cos\omega t + \frac{\hat p}{m\omega}\sin\omega t$$
+@work
+In natural units $X(t) = (ae^{-i\omega t} + a^\dagger e^{i\omega t})/\sqrt2$. Use $e^{\pm i\omega t} = \cos\omega t\pm i\sin\omega t$ and sort:
+
+$$X(t) = \frac{a + a^\dagger}{\sqrt2}\cos\omega t + \frac{a - a^\dagger}{i\sqrt2}\sin\omega t$$
+
+The two fractions are $X$ and $P$. Go back to ordinary units with $x_0 = \sqrt{\hbar/m\omega}$ and $\hat p = (\hbar/x_0)P$, so $x_0P = \hat p/m\omega$. This is the classical solution, letter for letter, with operators for the starting values.
+@marks
+- 2 Putting in $a(t)$
+- 2 Sorting into $X$ and $P$
+- 1 The ordinary units
+@part 5 A squeezed start
+At $t = 0$ a bell stands at rest in the middle, with *half* the width of the ground state: $\Delta x_0 = \tfrac12s$, where $s = \sqrt{\hbar/2m\omega}$. It has $\Delta p_0 = \hbar/2\Delta x_0$, and
+
+$$\Delta x(t)^2 = \Delta x_0^2\cos^2\omega t + \left(\frac{\Delta p_0}{m\omega}\right)^2\sin^2\omega t$$
+
+By what factor is it wider after a quarter of a period?
+@answer factor | 4 | 0.03 |
+@verify 2/0.5
+@work
+After a quarter of a period the cosine is zero and the sine is one:
+
+$$\Delta x = \frac{\Delta p_0}{m\omega} = \frac{\hbar}{2m\omega\,\Delta x_0} = \frac{s^2}{\Delta x_0} = 2s$$
+
+It began at $\tfrac12s$, so it is 4 times wider. After half a period it is narrow again. The width breathes *twice* per period. (The mixed term with $xp + px$ is zero for such a bell at the start.)
+@marks
+- 1 Only the momentum part is left
+- 2 $s^2/\Delta x_0$
+- 1 The factor
+- 1 It breathes twice per period
+@part 5 Looking twice
+Find $[\hat x(t),\hat x(0)]$. What does it mean for someone who wants to measure the position again and again?
+@work
+Only the $\hat p$ term fails to commute with $\hat x$:
+
+$$[\hat x(t),\hat x(0)] = \frac{\sin\omega t}{m\omega}[\hat p,\hat x] = -\frac{i\hbar}{m\omega}\sin\omega t$$
+
+In general the two positions cannot both be known exactly. The first look kicks the momentum, and later the kick shows up in the position. But the sine is zero after every half period. A look at just those moments is not disturbed by the look before.
+@marks
+- 2 The commutator
+- 2 The first look disturbs the second
+- 1 Except at half periods
+@plain
+In this picture Newton's equation is still true, word for word. Quantum physics sits only in the starting values, which refuse to commute. The trick of looking at just the right moments is used to measure tiny forces more gently than seems possible.
+
+@sources Shells at 2, 6 and 12 electrons: S. Tarucha et al., Phys. Rev. Lett. 77, 3613 (1996).

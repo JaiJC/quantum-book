@@ -227,3 +227,288 @@ $$F = \frac{2E_1}{L} = \frac{2\times0.376\ \text{eV}}{1\ \text{nm}} = 0.752\ \te
 That is 120 pN, more than ten times the force of a typical muscle motor protein.
 @plain
 Part of the reason solid things resist being squashed is this: electrons push back when you give them less room.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The narrowest trap: a single spike | 35
+Shrink a well until it is only a spike at $x = 0$, but so deep that it still matters. The potential is $V = -\alpha\,\delta(x)$. The symbol $\delta(x)$ means a spike of zero width whose area is 1, so $\int\delta(x)f(x)\,dx = f(0)$. The strength $\alpha>0$ has units of energy times length.
+@part 4 What a spike does to the slope
+$\psi$ itself does not jump. Integrate the Schrödinger equation from $-\varepsilon$ to $\varepsilon$, let $\varepsilon\to0$, and find the jump in $\psi'$ at $x = 0$.
+@work
+Start from
+
+$$-\frac{\hbar^2}{2m}\psi'' - \alpha\,\delta(x)\psi = E\psi$$
+
+Integrate each term over the tiny interval. The first gives the change in slope. The second gives $\psi(0)$, by the rule for the spike. The right-hand side is a finite function over a vanishing width, so it goes to zero:
+
+$$-\frac{\hbar^2}{2m}\left[\psi'(0^+) - \psi'(0^-)\right] - \alpha\,\psi(0) = 0$$
+
+$$\psi'(0^+) - \psi'(0^-) = -\frac{2m\alpha}{\hbar^2}\,\psi(0)$$
+
+The curve has a kink there, and its slope turns downwards.
+@marks
+- 1 Integrating the whole equation over a small interval
+- 1 Saying why the right-hand side vanishes
+- 2 The correct jump, including its sign
+@part 6 The one bound state
+Look for a state with $E<0$. Show that there is exactly one, and find its energy. Then put in an electron and $\alpha = 0.5$ eV nm. Use $\sqrt{2m\times1\ \text{eV}}/\hbar = 5.123\ \text{nm}^{-1}$.
+@answer $E =$ | -1.64 | 0.02 | eV
+@verify 0-(0.5*kap/2)**2
+@work
+Away from the spike $V = 0$, so $\psi'' = \kappa^2\psi$ with $\kappa = \sqrt{-2mE}/\hbar$. On each side only the decaying exponential is allowed. The height must match at $x = 0$, so both sides have the same constant:
+
+$$\psi = C\,e^{-\kappa|x|}$$
+
+The slope is $-\kappa C$ just to the right and $+\kappa C$ just to the left. The jump is $-2\kappa C$. Put this into part (a):
+
+$$-2\kappa C = -\frac{2m\alpha}{\hbar^2}C \;\Rightarrow\; \kappa = \frac{m\alpha}{\hbar^2}$$
+
+There is only one value of $\kappa$, so there is only one state:
+
+$$E = -\frac{\hbar^2\kappa^2}{2m} = -\frac{m\alpha^2}{2\hbar^2}$$
+
+For the number, call $K = 5.123\ \text{nm}^{-1}$. In these units $2m/\hbar^2 = K^2$ per eV, so
+
+$$\kappa = \tfrac12\alpha K^2 = 6.56\ \text{nm}^{-1}$$
+
+$$E = -\left(\frac{\kappa}{K}\right)^2 = -(1.281)^2 = -1.64\ \text{eV}$$
+@marks
+- 1 Decaying exponentials on both sides
+- 1 The same height at the spike
+- 2 Using the jump to get $\kappa$
+- 1 The formula for $E$, and the word "one"
+- 1 The number
+@part 4 Where is the particle?
+Normalize the state. What is the probability of finding the particle within a distance $1/\kappa$ of the spike?
+@answer $P =$ | 0.865 | 0.004 |
+@verify 1-exp(-2)
+@work
+The two sides are equal, so
+
+$$2C^2\int_0^\infty e^{-2\kappa x}dx = \frac{C^2}{\kappa} = 1 \;\Rightarrow\; C = \sqrt\kappa$$
+
+$$P = 2\kappa\int_0^{1/\kappa}e^{-2\kappa x}dx = 1 - e^{-2} = 0.865$$
+@marks
+- 2 $C = \sqrt\kappa$
+- 2 The integral and its value
+@part 6 Check it against a well you know
+Take the finite well of Derivation 2, of width $2a$ and depth $V_0$. Its bottom is now at $-V_0$ and its rim at zero. Let $a\to0$ while $2aV_0 = \alpha$ stays fixed. Show that the even states give your $\kappa$, and that no odd state survives.
+@work
+For even states $k\tan ka = \kappa$. The well is getting deep, so $E$ becomes negligible beside $V_0$, and $k^2\approx2mV_0/\hbar^2$. Then
+
+$$(ka)^2\approx\frac{2mV_0a^2}{\hbar^2} = \frac{m\alpha a}{\hbar^2}\to0$$
+
+For a small angle $\tan ka\approx ka$, so
+
+$$\kappa\approx k^2a = \frac{2mV_0a}{\hbar^2} = \frac{m\alpha}{\hbar^2}$$
+
+That is part (b) again. An odd state needs $z_0>\pi/2$. Here $z_0 = \sqrt{m\alpha a}/\hbar\to0$, so there is none.
+@marks
+- 2 Keeping $2aV_0$ fixed, and seeing that $ka\to0$
+- 2 Small-angle step to $\kappa = m\alpha/\hbar^2$
+- 2 Why no odd state survives
+@plain
+A spike is the simplest trap there is, with one number in and one state out. Physicists use it as a sketch of a short-range force. On a line it always holds exactly one state, and most of the particle is outside the trap, where there is no force at all.
+
+@long Two spikes: why atoms stick together | 40
+Now put two equal spikes at $x = \pm a$. This is the simplest model of a molecule with one electron. Write $\beta = m\alpha/\hbar^2$, which is the $\kappa$ of a single spike from the problem before. At each spike the slope jumps by $-2\beta\psi$.
+@part 5 The even state
+Solve in the three regions for a wave that is the same on both sides. Show that $\kappa = \beta\left(1 + e^{-2\kappa a}\right)$.
+@work
+Between the spikes the even solution is $B\cosh\kappa x$. To the right of them it is $Ce^{-\kappa x}$. At $x = a$ the heights agree:
+
+$$B\cosh\kappa a = Ce^{-\kappa a}$$
+
+The slope jumps by $-2\beta$ times that height:
+
+$$-\kappa Ce^{-\kappa a} - \kappa B\sinh\kappa a = -2\beta B\cosh\kappa a$$
+
+Replace $Ce^{-\kappa a}$ using the first line and divide by $-B\cosh\kappa a$:
+
+$$\kappa\left(1 + \tanh\kappa a\right) = 2\beta$$
+
+Since $1 + \tanh y = \dfrac{2}{1 + e^{-2y}}$, this is
+
+$$\kappa = \beta\left(1 + e^{-2\kappa a}\right)$$
+
+By symmetry the left-hand spike gives the same condition.
+@marks
+- 1 cosh inside and a decaying wave outside
+- 2 Both matching conditions at one spike
+- 2 The algebra to the result
+@part 5 The odd state
+Do the same for a wave that changes sign in the middle. Show that this state exists only if $2\beta a>1$.
+@work
+Now the middle is $B\sinh\kappa x$. The same steps give $\kappa(1 + \coth\kappa a) = 2\beta$, and so
+
+$$\kappa = \beta\left(1 - e^{-2\kappa a}\right)$$
+
+$\kappa = 0$ always solves this, but it is no bound state. Draw both sides against $\kappa$. The right-hand side starts at zero with slope $2\beta a$ and bends over. It crosses the straight line again only if it starts out steeper than the line, whose slope is 1. So we need $2\beta a>1$.
+@marks
+- 2 sinh inside, and the new condition
+- 1 Noticing that $\kappa = 0$ does not count
+- 2 Comparing the slopes at the start
+@part 5 Numbers
+Take $\beta a = 1$. By how much is the even state deeper than the state of one lonely spike? Give $E_\text{even}/E_1$. Repeating $y\to1 + e^{-2y}$ on a calculator is enough.
+@answer ratio | 1.230 | 0.006 |
+@verify root(y=>y-1-exp(-2*y),0.5,2)**2
+@work
+With $y = \kappa a$ and $\beta a = 1$ we need $y = 1 + e^{-2y}$. Start from $y = 1$: 1.135, 1.103, 1.110, 1.109. So $\kappa = 1.109\,\beta$. Energy goes as $\kappa^2$:
+
+$$\frac{E_\text{even}}{E_1} = 1.109^2 = 1.230$$
+
+For the odd state $y = 1 - e^{-2y}$ gives 0.797, so its ratio is 0.635. One state sank and the other rose.
+@marks
+- 2 The equation in $y$
+- 2 A solution to three figures
+- 1 Squaring it
+@part 5 Far apart
+For $\beta a\gg1$ show that the gap between the two levels is $4|E_1|e^{-2\beta a}$. What does this say about the force between the "atoms"?
+@work
+The exponential is now tiny, so we may put $\kappa\approx\beta$ inside it: $\kappa\approx\beta(1\pm e^{-2\beta a})$. Square, and drop the tiny number squared:
+
+$$E\approx E_1\left(1\pm2e^{-2\beta a}\right)$$
+
+The gap is $4|E_1|e^{-2\beta a}$. The even level gets deeper as the spikes come closer. A system whose energy falls when its parts approach is being pulled together. So an electron in the even state attracts the two atoms, and one in the odd state pushes them apart.
+@marks
+- 2 Replacing $\kappa$ by $\beta$ in the exponent, with a reason
+- 1 The gap
+- 2 Energy that falls with distance means attraction
+@plain
+The electron glues the atoms together because it can spread over both of them. A chemist calls the even state bonding and the odd one antibonding. Real molecules also have a repulsion between the nuclei, which stops them from falling into each other.
+
+@long A state that is not a level | 40
+A particle in a box from 0 to $L$ is prepared with $\Psi = Ax(L - x)$. It looks very much like the ground state, but it is not. How different is it?
+@part 4 Normalize it
+Find $A$.
+@work
+$$\int_0^L x^2(L-x)^2dx = L^5\left(\tfrac13 - \tfrac24 + \tfrac15\right) = \frac{L^5}{30}$$
+
+So $A = \sqrt{30/L^5}$.
+@marks
+- 2 Squaring and expanding correctly
+- 2 The value of $A$
+@part 6 Split it into levels
+Write $\Psi = \sum c_n\phi_n$. Show that only odd $n$ appear, and find $c_n$. How likely is it that a measurement gives the energy $E_1$?
+@answer $P_1 =$ | 0.99855 | 0.0002 |
+@verify 960/PI**6
+@work
+The coefficient is an overlap:
+
+$$c_n = \sqrt{\frac2L}\,A\int_0^Lx(L-x)\sin\frac{n\pi x}Ldx$$
+
+Integrate by parts twice. The boundary terms vanish each time or combine to
+
+$$\int_0^Lx(L-x)\sin\frac{n\pi x}Ldx = \frac{2L^3}{(n\pi)^3}\left[1 - (-1)^n\right]$$
+
+For even $n$ this is zero, as it must be: $\Psi$ is symmetric about the middle and those levels are not. For odd $n$ the bracket is 2, and
+
+$$c_n = \sqrt{\frac{60}{L^6}}\cdot\frac{4L^3}{(n\pi)^3} = \frac{8\sqrt{15}}{(n\pi)^3}$$
+
+$$P_1 = c_1^2 = \frac{960}{\pi^6} = 0.99855$$
+@marks
+- 1 The overlap written down
+- 2 The integral
+- 1 Why even $n$ vanish, by symmetry or by formula
+- 2 $c_n$ and $P_1$
+@part 5 The average energy, directly
+Find $\langle E\rangle$ from $\Psi$ itself. Give it as a multiple of $E_1$.
+@answer $\langle E\rangle/E_1 =$ | 1.0132 | 0.001 |
+@verify 10/PI**2
+@work
+$\Psi'' = -2A$, so $H\Psi = \hbar^2A/m$, a constant. Then
+
+$$\langle E\rangle = \frac{\hbar^2A^2}{m}\int_0^Lx(L-x)dx = \frac{\hbar^2}{m}\cdot\frac{30}{L^5}\cdot\frac{L^3}6 = \frac{5\hbar^2}{mL^2}$$
+
+Divide by $E_1 = \pi^2\hbar^2/2mL^2$ to get $10/\pi^2 = 1.0132$.
+@marks
+- 2 $H\Psi$
+- 2 The integral
+- 1 The ratio
+@part 5 The same energy again, as a sum
+The average must also be $\sum P_nE_n$. Set the two equal. What sum over odd numbers have you just found?
+@work
+$P_n = 960/(n\pi)^6$ and $E_n = n^2E_1$, so
+
+$$\sum_{n\ \text{odd}}\frac{960}{\pi^6n^4}\,E_1 = \frac{10}{\pi^2}\,E_1$$
+
+$$1 + \frac1{3^4} + \frac1{5^4} + \cdots = \frac{\pi^4}{96}$$
+
+Check: $1 + 0.01235 + 0.0016 + \dots\approx1.0147$, and $\pi^4/96 = 1.0147$.
+@marks
+- 2 $\sum P_nE_n$ with the right $P_n$ and $E_n$
+- 2 The sum
+- 1 A check with two or three terms
+@plain
+The guess was wrong in shape by very little, and its energy is too high by only 1.3%. A guess can never come out too low, because every other level lies above the first. That is the variational method of Chapter 46, and it is how most of chemistry is calculated.
+
+@long A wall in the middle | 40
+Put a thin wall in the centre of a box of width $L$: $V = +\alpha\,\delta(x - L/2)$. Its strength is $g = m\alpha L/\hbar^2$, a pure number. At the wall the slope jumps by $+\dfrac{2m\alpha}{\hbar^2}\psi$.
+@part 5 The levels that do not care
+Show that every level with even $n$ keeps its energy and its wave exactly, however strong the wall is.
+@work
+For even $n$, $\sin(n\pi x/L)$ is zero at $x = L/2$. The wall multiplies $\psi$ at that point, and $\psi$ is zero there. So there is no jump in the slope, and the old wave still solves the equation, with the old boundary conditions and the old energy.
+
+$$\psi\left(\tfrac L2\right) = \sin\frac{n\pi}2 = 0\quad(n\ \text{even})$$
+@marks
+- 2 The node sits at the wall
+- 2 No jump, so the old solution still works
+- 1 Saying "for any strength"
+@part 6 The levels that do
+For the symmetric states let $y = kL/2$. Derive the condition $y\cot y = -g/2$.
+@work
+Left of the wall $\psi = A\sin kx$. By symmetry, right of it $\psi = A\sin k(L-x)$. Both are zero at the outer walls and they agree in the middle.
+
+The slope just left of the wall is $kA\cos y$. Just right of it the slope is $-kA\cos y$. So
+
+$$-2kA\cos y = \frac{2m\alpha}{\hbar^2}\,A\sin y$$
+
+$$k\cot y = -\frac{m\alpha}{\hbar^2}$$
+
+Multiply by $L/2$:
+
+$$y\cot y = -\frac{m\alpha L}{2\hbar^2} = -\frac g2$$
+@marks
+- 2 Waves that vanish at the outer walls and match in the middle
+- 2 The two slopes
+- 2 The jump and the tidy form
+@part 4 A strong wall
+For $g = 10$, how many times higher is the ground-state energy than without the wall? The solution lies between $y = 2.6$ and $y = 2.7$.
+@answer ratio | 2.85 | 0.02 |
+@verify (2*root(y=>y*cos(y)+5*sin(y),1.6,3.1)/PI)**2
+@work
+Solve $y\cot y = -5$:
+
+- $y = 2.60$ gives $-4.32$
+- $y = 2.70$ gives $-5.71$
+- $y = 2.654$ gives $-5.00$
+
+Without the wall $y = \pi/2$. Energy goes as $y^2$:
+
+$$\left(\frac{2.654}{\pi/2}\right)^2 = 2.85$$
+@marks
+- 2 Finding $y$ to three figures
+- 1 Comparing with $\pi/2$
+- 1 Squaring
+@part 5 The two limits
+What happens for $g\to\infty$? And show that for small $g$ the shift is the wall's average, $\alpha|\phi_1(L/2)|^2$.
+@work
+**Very strong wall.** $y\cot y\to-\infty$ means $y\to\pi$ from below. Then $k\to2\pi/L$, which is the energy of $n = 2$. The levels join up in pairs. This makes sense: the wall has cut the box into two boxes of width $L/2$, and the particle can be in either.
+
+**Very weak wall.** Let $y = \pi/2 + \delta$ with small $\delta$. Then $\cot y\approx-\delta$, so $\tfrac\pi2\delta\approx\tfrac g2$ and $\delta = g/\pi$. The energy goes up by
+
+$$\frac{\Delta E}{E_1} = \frac{2\delta}{\pi/2} = \frac{4g}{\pi^2}$$
+
+The average of the wall in the old state is $\alpha\cdot\tfrac2L\sin^2\tfrac\pi2 = 2\alpha/L$. Divide it by $E_1 = \pi^2\hbar^2/2mL^2$:
+
+$$\frac{2\alpha}{L}\cdot\frac{2mL^2}{\pi^2\hbar^2} = \frac{4g}{\pi^2}$$
+
+They agree.
+@marks
+- 2 $g\to\infty$: pairs of levels, two half boxes
+- 2 The small shift from $y$
+- 1 The same number from the average
+@plain
+Two rooms with a thick wall between them have pairs of nearly equal levels. The gap within a pair measures how easily the particle passes the wall. The ammonia molecule has just such a pair, and the first maser ran on its gap. The last part is your first taste of perturbation theory (Chapter 44).
