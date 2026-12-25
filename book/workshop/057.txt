@@ -197,4 +197,211 @@ $$\begin{aligned}\sqrt{1-0.4507} &= 0.7411\\[4pt] 511.0\times0.2589 &= 132.3\ \t
 @plain
 Schrödinger's equation says 115 keV, 13% too little. For heavy atoms relativity is not a small spice any more. The measured value is slightly below 132.3, mainly because a real nucleus is not a point.
 
-@sources P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928). C. D. Anderson, The Positive Electron, Phys. Rev. 43, 491 (1933), for the track, the field times radius and the comparison with a proton.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hydrogen according to Dirac | 55
+Dirac's equation can be solved exactly for hydrogen. The usual way is long. Here is a short one that uses what you know from Chapter 56. ($\hbar = c = 1$)
+@part 5 Almost Klein–Gordon
+Squaring Dirac's equation in the field of a proton gives the Klein–Gordon equation with one extra term. In place of $L^2 - \alpha^2$ there stands
+
+$$L^2 - \alpha^2 - i\alpha\,\sigma_r$$
+
+(or $+i$ for the other pair of components), where $\sigma_r = \boldsymbol\sigma\cdot\mathbf r/r$. What does the extra term describe, and what is $\sigma_r^2$?
+@work
+It contains the spin and the direction of the electric field. It is the force of the electric field on the *moving* magnet of the electron, the spin–orbit effect, here without any approximation. And $\sigma_r^2 = 1$, like the square of a Pauli matrix along any direction.
+@marks
+- 3 Spin and electric field
+- 2 The square is 1
+@part 6 A clever operator
+Let $K = 1 + \boldsymbol\sigma\cdot\mathbf L$. You may use three facts: $K^2 = (j + \tfrac12)^2$, $L^2 = K(K - 1)$, and $K\sigma_r = -\sigma_rK$. Show that with $\mathcal M = K + i\alpha\,\sigma_r$
+
+$$\mathcal M^2 = \left(j+\tfrac12\right)^2 - \alpha^2, \qquad \mathcal M(\mathcal M - 1) = L^2 - \alpha^2 - i\alpha\,\sigma_r$$
+@work
+$$\mathcal M^2 = K^2 + i\alpha(K\sigma_r + \sigma_rK) - \alpha^2\sigma_r^2$$
+
+The bracket is zero, which gives the first claim. Then
+
+$$\mathcal M^2 - \mathcal M = K^2 - \alpha^2 - K - i\alpha\sigma_r$$
+
+and $K^2 - K = L^2$.
+@marks
+- 3 The square, with the vanishing bracket
+- 3 The second relation
+@part 5 The energies
+So $\mathcal M(\mathcal M-1)$ plays the part of $l'(l'+1)$. With $\gamma = \sqrt{(j+\frac12)^2 - \alpha^2}$ show that
+
+$$E = \frac m{\sqrt{1 + \dfrac{\alpha^2}{\left(n - j - \frac12 + \gamma\right)^2}}}$$
+@work
+$\mathcal M$ has the values $\pm\gamma$. So $l'(l'+1) = \gamma(\gamma\mp1)$, which gives $l' = \gamma - 1$ or $l' = \gamma$. Everything else is as in Chapter 56, with $n' = n_r + l' + 1$ in place of $n - \delta$. So $n'$ is $\gamma$ plus a whole number.
+
+For $\alpha\to0$, $\gamma\to j + \tfrac12$ and $n'$ must become $n$. So $n' = n - (j + \tfrac12) + \gamma$.
+@marks
+- 2 The values of $l'$
+- 1 The formula from Chapter 56
+- 2 Fixing the whole number
+@part 4 Test it
+Expand for small $\alpha$ and compare with the fine structure of Chapter 44. What are the two gaps between $2p_{3/2}$, $2p_{1/2}$ and $2s_{1/2}$? Give the first in GHz.
+@answer gap | 10.95 | 0.08 | GHz
+@verify ((g=>1/sqrt(1+(1/137.036/g)**2))(sqrt(4-1/137.036**2))-(g=>1/sqrt(1+(1/137.036/g)**2))(1+sqrt(1-1/137.036**2)))*510998.95*1.602176634e-19/h/1e9
+@work
+With $\gamma\approx j+\tfrac12 - \dfrac{\alpha^2}{2j+1}$ the expansion gives the known
+
+$$E\approx m - \frac{m\alpha^2}{2n^2} - \frac{m\alpha^4}{2n^3}\left[\frac1{j+\frac12} - \frac3{4n}\right]$$
+
+$2p_{3/2} - 2p_{1/2} = 45.3$ µeV, or 10.95 GHz. $2s_{1/2}$ and $2p_{1/2}$ have the same $n$ and $j$, so the gap is exactly 0.
+
+In 1947 Willis Lamb and Robert Retherford measured this second gap: about 1 GHz, not 0. That small number started modern quantum electrodynamics.
+@marks
+- 2 The first gap
+- 1 The second gap is zero
+- 1 The Lamb shift
+@plain
+Two theories, one with spin and one without, share a single formula. You only replace $l$ by $j$. That is why the levels depend only on $n$ and the total angular momentum $j$, which was a riddle in Chapter 44.
+
+@long The electron that cannot stand still | 45
+What is the *velocity* of a Dirac electron? The answer is so strange that it was argued about for years. Take one direction: $H = \alpha p + \beta m$. ($\hbar = c = 1$)
+@part 5 Always the speed of light
+Find $\dot x = i[H,x]$. Which values can a measurement of this velocity give?
+@work
+$[p, x] = -i$, so $\dot x = i\cdot\alpha\cdot(-i) = \alpha$. Since $\alpha^2 = 1$, its eigenvalues are $+1$ and $-1$: always the speed of light, never less!
+@marks
+- 3 $\dot x = \alpha$
+- 2 Its values
+@part 6 It trembles
+Solve $\dot\alpha = i[H,\alpha]$. Show first that $H\alpha + \alpha H = 2p$.
+@work
+The sum $H\alpha + \alpha H$ is
+
+$$p(\alpha^2 + \alpha^2) + m(\beta\alpha + \alpha\beta) = 2p$$
+
+So
+
+$$\dot\alpha = i(H\alpha - \alpha H) = 2i(p - \alpha H)$$
+
+$p$ and $H$ do not change in time. The solution is
+
+$$\alpha(t) = pH^{-1} + \left(\alpha(0) - pH^{-1}\right)e^{-2iHt}$$
+
+A steady part and a rapidly turning part.
+@marks
+- 2 The anticommutator
+- 2 The equation
+- 2 The solution
+@part 5 Read it
+What is the steady part for an electron of energy $E$? How fast is the trembling for an electron at rest, in units of $10^{20}$ Hz, and how large is it?
+@answer frequency | 2.47 | 0.02 | × 10²⁰ Hz
+@verify 2*me*299792458**2/h/1e20
+@work
+The steady part is $p/E$, the ordinary speed. The trembling has the frequency $2E$, at rest $2mc^2/h = 2.47\times10^{20}$ Hz. Its size is about $\dfrac{1}{2m}$, or $\hbar/2mc = 193$ fm.
+@marks
+- 1 The steady part
+- 2 The frequency
+- 2 The size
+@part 4 Is it real?
+Show that a state made *only* of positive energies does not tremble. What then is the trembling?
+@work
+The turning part swaps the sign of the energy: it anticommutes with $H$. So its average in a state with only positive energies is zero. It appears only if positive and negative energies are mixed. A sharp place needs such a mixture, as Chapter 55 showed.
+
+For a free electron nobody has seen it. But in 2010 a single trapped ion was made to obey the same equation with other numbers, and there the trembling was seen.
+@marks
+- 2 It needs both signs of the energy
+- 2 What has been seen
+@plain
+An electron squeezed to a point is never just an electron. It is mixed with its antiparticle, and the two beat against each other like two notes slightly out of tune. That beat is the trembling.
+
+@long No way back in graphene | 45
+In a sheet of carbon one atom thick, electrons move like massless Dirac particles: $H = v\,\boldsymbol\sigma\cdot\mathbf p + V(x)$. Here $\boldsymbol\sigma$ is not the spin; it says how the wave is shared between two sorts of places in the honeycomb.
+@part 5 Head-on
+Let the electron move along $x$ only: $H = v\sigma_xp + V(x)$. Show that $\sigma_x$ is conserved whatever $V(x)$ is. What does it mean for reflection?
+@work
+$\sigma_x$ commutes with $\sigma_x$, with $p$ and with $V(x)$. So $[H,\sigma_x] = 0$. The velocity is $v\sigma_x$, so an electron that moves to the right keeps moving to the right. It *cannot* be reflected, however high the barrier is.
+@marks
+- 2 The commutator
+- 1 The velocity
+- 2 No reflection
+@part 5 At an angle
+A wave with energy $E>0$ and direction $\phi$ is $\tfrac1{\sqrt2}\left(1, e^{i\phi}\right)$. Check it. What is the wave that comes back from a step along $y$?
+@work
+$\sigma_x\cos\phi + \sigma_y\sin\phi$ has $e^{-i\phi}$ at the upper right and $e^{i\phi}$ at the lower left. Acting on $(1, e^{i\phi})$ it gives $(1, e^{i\phi})$. Right.
+
+At the step $p_y$ is kept and $p_x$ is reversed, so the direction is $\pi - \phi$ and the wave is $(1, -e^{-i\phi})$.
+@marks
+- 3 The check
+- 2 The reflected wave
+@part 6 A very high step
+For a very high step the wave beyond it moves straight on, as $(1, 1)$. Match the two components and show that $R = \tan^2\tfrac\phi2$.
+@work
+$$1 + r = t, \qquad e^{i\phi} - r\,e^{-i\phi} = t$$
+
+$$r = \frac{e^{i\phi} - 1}{e^{-i\phi} + 1}$$
+
+The sizes are $|e^{i\phi} - 1| = 2\sin\tfrac\phi2$ and $|e^{-i\phi} + 1| = 2\cos\tfrac\phi2$. So $R = \tan^2\tfrac\phi2$.
+@marks
+- 2 The two conditions
+- 2 $r$
+- 2 The sizes
+@part 4 How much comes back?
+Find $R$ for 0° and for 30°. Why is this a problem for making switches out of graphene?
+@answer $R(30^\circ) =$ | 0.0718 | 0.001 |
+@verify tan(PI/12)**2
+@work
+At 0° it is zero, as in part (a). At 30° it is $\tan^215° = 0.072$. Even the highest barrier lets nearly everything through.
+
+A transistor must be able to say "off". In plain graphene a voltage cannot stop the current. One has to open a gap, which gives the electrons a mass.
+@marks
+- 2 Both numbers
+- 2 The problem with switches
+@plain
+To turn round, the electron would have to change its inner arrow, and nothing in a smooth hill can do that. What Klein found puzzling in 1929 for real electrons can be measured today in a flake from a pencil.
+
+@long The mirror of matter | 45
+Dirac's equation has solutions of negative energy. Show that each is an electron's twin with the opposite charge. ($\hbar = c = 1$)
+@part 6 Turn it round
+Dirac's equation in a field is $\gamma^\mu(i\partial_\mu - qA_\mu)\psi = m\psi$. Suppose there is a matrix $C$ with $C(\gamma^\mu)^*C^{-1} = -\gamma^\mu$. Show that $\psi_c = C\psi^*$ obeys the same equation with $-q$.
+@work
+Take the complex conjugate of the equation: $(\gamma^\mu)^*(-i\partial_\mu - qA_\mu)\psi^* = m\psi^*$. Multiply by $C$ from the left and put $C^{-1}C$ in the middle:
+
+$$-\gamma^\mu(-i\partial_\mu - qA_\mu)\,C\psi^* = m\,C\psi^*$$
+
+$$\gamma^\mu(i\partial_\mu + qA_\mu)\psi_c = m\psi_c$$
+
+The mass is the same. The charge has changed its sign.
+@marks
+- 2 The conjugate
+- 2 Using $C$
+- 2 Same mass, opposite charge
+@part 5 Energy and spin
+If $\psi\propto e^{-iEt}$ with $E<0$, what is the energy of $\psi_c$? What happens to momentum and spin?
+@work
+$\psi^*\propto e^{+iEt} = e^{-i|E|t}$: a *positive* energy $|E|$. In the same way $e^{ipx}$ becomes $e^{-ipx}$, so the momentum changes sign, and so does the spin.
+
+So a *missing* electron with energy $-|E|$, momentum $\mathbf p$ and spin up acts as a particle with energy $|E|$, momentum $-\mathbf p$, spin down and charge $+e$. That is Dirac's hole.
+@marks
+- 2 The energy
+- 2 Momentum and spin
+- 1 The picture of the hole
+@part 4 An atom without a nucleus
+An electron and a positron can circle each other. What is the binding energy of this "positronium", in eV?
+@answer binding | 6.80 | 0.04 | eV
+@verify Ry/2
+@work
+The masses are equal, so the reduced mass is $m/2$. Every energy of hydrogen is halved: $13.6/2 = 6.80$ eV. The atom is twice as large as hydrogen.
+@marks
+- 2 The reduced mass
+- 2 The energy
+@part 5 The end
+At rest the two can vanish into light. Why must there be at least two photons? What is the energy of each, and where is this used?
+@work
+One photon always has momentum. The pair at rest has none, so one photon alone cannot carry off the energy. Two photons with opposite directions can. Each has the energy $m$, so 511 keV (the binding is negligible).
+
+In a PET scan a patient gets a substance that gives off positrons. Each one meets an electron, and two detectors on opposite sides click together. The line between them runs through the place where it happened.
+@marks
+- 2 Momentum
+- 2 The energy
+- 1 The use
+@plain
+Dirac wanted a better equation for one particle and got two particles. He did not dare at first to say so. The positron was found in 1932, and now it is made to order in hospitals.
+
+@sources P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928). C. D. Anderson, The Positive Electron, Phys. Rev. 43, 491 (1933), for the track, the field times radius and the comparison with a proton. M. I. Katsnelson, K. S. Novoselov and A. K. Geim, Nature Phys. 2, 620 (2006). R. Gerritsma et al., Nature 463, 68 (2010).

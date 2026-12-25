@@ -171,3 +171,218 @@ $$\tfrac12\left(1 + \frac{\sqrt2}{2}\right) = 0.854$$
 To see why: for a measurement along $\mathbf n$, you are right with probability $\tfrac12 + \tfrac14\mathbf n\cdot(\mathbf r_1 - \mathbf r_2)$. That is largest when $\mathbf n$ points along the difference.
 @plain
 States that are not perpendicular can never be told apart for certain. Quantum cryptography is built on that failure.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long How a qubit forgets | 45
+A qubit in state 1 can drop to 0 and give its energy away. In a short experiment this happens with the chance $p$. Work out what it does to the density matrix.
+@part 5 The two stories
+Either nothing is given off or one quantum is. The two cases act on the state with
+
+$$K_0 = \begin{pmatrix}1&0\\0&\sqrt{1-p}\end{pmatrix}, \qquad K_1 = \begin{pmatrix}0&\sqrt p\\0&0\end{pmatrix}$$
+
+Show that the chances of the two cases always add to 1.
+@work
+The chance of a case is the length squared of $K|\psi\rangle$, which is $\langle\psi|K^\dagger K|\psi\rangle$. Add them:
+
+$$K_0^\dagger K_0 + K_1^\dagger K_1 = \begin{pmatrix}1&0\\0&1-p\end{pmatrix} + \begin{pmatrix}0&0\\0&p\end{pmatrix} = 1$$
+
+So the sum is $\langle\psi|\psi\rangle = 1$ for every state.
+@marks
+- 2 The chance as a length squared
+- 2 Both products
+- 1 The sum is the identity
+@part 5 The new matrix
+We do not know which case happened, so $\rho\to K_0\rho K_0^\dagger + K_1\rho K_1^\dagger$. Find the new entries.
+@work
+$$\rho_{11}\to(1-p)\rho_{11}, \qquad \rho_{00}\to\rho_{00} + p\,\rho_{11}$$
+
+$$\rho_{01}\to\sqrt{1-p}\;\rho_{01}$$
+
+The trace stays 1. The upper level empties by the factor $1-p$, but the coherence shrinks only by the *root* of it.
+@marks
+- 2 The diagonal
+- 2 The coherence
+- 1 The trace
+@part 5 Two times
+Let the upper level empty as $e^{-t/T_1}$ and the coherence fade as $e^{-t/T_2}$. Find $T_2$ if nothing else happens. What changes if the frequency of the qubit also wobbles, which fades the coherence by a further $e^{-t/T_\varphi}$?
+@work
+$1 - p = e^{-t/T_1}$, so the coherence goes as $e^{-t/2T_1}$ and $T_2 = 2T_1$. That is the best possible. With wobble the exponents add:
+
+$$\frac1{T_2} = \frac1{2T_1} + \frac1{T_\varphi}$$
+@marks
+- 2 $T_2 = 2T_1$
+- 2 The sum of rates
+- 1 $2T_1$ is an upper limit
+@part 5 Find the culprit
+A qubit has $T_1 = 50$ µs and $T_2 = 70$ µs. What is $T_\varphi$, in µs? Which fault should the engineers work on first?
+@answer $T_\varphi =$ | 233 | 2 | µs
+@verify 1/(1/70-1/100)
+@work
+$$\frac1{T_\varphi} = \frac1{70} - \frac1{100} = 0.00429 \;\Rightarrow\; T_\varphi = 233\ \mu\text{s}$$
+
+The energy loss contributes 0.0100 per µs, the wobble only 0.0043. So the loss of energy is the larger problem.
+@marks
+- 2 The equation
+- 1 The number
+- 2 The comparison of the two rates
+@plain
+There are two ways to spoil a qubit: let it fall, or let it lose count of time. Falling also makes it lose count, but only half as fast. Two simple experiments tell the engineers which of the two is to blame.
+
+@long One matrix, many recipes | 40
+A machine gives out $|0\rangle$ or $|+\rangle$, each half of the time. What exactly can you ever know about it?
+@part 4 The matrix
+Find $\rho$ and its Bloch arrow.
+@work
+$$\rho = \tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix} + \tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix} = \begin{pmatrix}\tfrac34&\tfrac14\\\tfrac14&\tfrac14\end{pmatrix}$$
+
+The arrow is half way between $(0,0,1)$ and $(1,0,0)$: $\mathbf r = (\tfrac12, 0, \tfrac12)$, with the length $1/\sqrt2$.
+@marks
+- 2 $\rho$
+- 2 The arrow
+@part 5 Another recipe
+Find the eigenvalues of $\rho$. Which two *orthogonal* states, with which chances, make the same $\rho$?
+@answer larger chance | 0.854 | 0.004 |
+@verify 0.5*(1+1/sqrt(2))
+@work
+The eigenvalues are $\tfrac12(1\pm r) = 0.854$ and $0.146$. The states lie along the arrow and against it. The arrow points 45° from the vertical, so the first state is
+
+$$\cos22.5°\,|0\rangle + \sin22.5°\,|1\rangle$$
+
+A machine that gives this state 85.4% of the time and the opposite one otherwise has the same $\rho$. Nobody can tell the two machines apart.
+@marks
+- 2 The eigenvalues
+- 2 The states from the direction of the arrow
+- 1 No experiment can tell
+@part 5 All recipes
+Let $\rho = \sum_i|a_i\rangle\langle a_i|$, where each $|a_i\rangle$ has its chance built into its length. Show that $|b_j\rangle = \sum_iU_{ji}|a_i\rangle$ gives the same $\rho$ for every unitary $U$.
+@work
+$$\sum_j|b_j\rangle\langle b_j| = \sum_{i,k}\Big(\sum_jU_{ji}U_{jk}^*\Big)|a_i\rangle\langle a_k|$$
+
+The bracket is 1 for $i = k$ and 0 otherwise, because $U$ is unitary. What is left is $\sum|a_i\rangle\langle a_i|$. So there are infinitely many recipes for each mixed state.
+@marks
+- 2 Writing out the sum
+- 2 Using that $U$ is unitary
+- 1 The conclusion
+@part 6 How much news per particle?
+The sender tosses a coin for each particle, which is 1 bit. The most that a receiver can learn per particle is the entropy of $\rho$ (Holevo's limit for pure states). Find it, in bits.
+@answer limit | 0.601 | 0.004 | bits
+@verify (p=>-p*log2(p)-(1-p)*log2(1-p))(0.5*(1+1/sqrt(2)))
+@work
+$$S = -0.854\log_20.854 - 0.146\log_20.146$$
+
+$$= 0.195 + 0.406 = 0.601\ \text{bits}$$
+
+Less than 1, because the two states overlap. With $|0\rangle$ and $|1\rangle$ it would be a full bit.
+@marks
+- 2 The formula with eigenvalues, not with ½ and ½
+- 2 The number
+- 2 Why it is below 1
+@plain
+A mixed state is like a cake: you can taste what is in it, but not in which order things went into the bowl. Different recipes, same cake.
+
+@long The most honest guess | 45
+You know only the average energy of a system. Which density matrix should you write down? The one that claims least: the one with the largest entropy $S = -\sum p_n\ln p_n$.
+@part 6 Find it
+Make $S$ as large as possible with $\sum p_n = 1$ and $\sum p_nE_n = E$ fixed.
+@work
+Change the $p_n$ a little. The change of $S$ is $-\sum(\ln p_n + 1)\,\delta p_n$. It must vanish for every change that keeps both sums, so $\ln p_n$ can only be a constant plus a multiple of $E_n$:
+
+$$\ln p_n = -\beta E_n - \ln Z$$
+
+$$p_n = \frac{e^{-\beta E_n}}Z, \qquad Z = \sum e^{-\beta E_n}$$
+
+That is the Boltzmann rule, with $\beta = 1/k_BT$. As a matrix, $\rho = e^{-\beta H}/Z$.
+@marks
+- 2 The change of $S$
+- 2 The two conditions
+- 2 The Boltzmann rule
+@part 4 Energy from Z
+Show that $E = -\dfrac{d\ln Z}{d\beta}$.
+@work
+$$-\frac1Z\frac{dZ}{d\beta} = \frac1Z\sum E_ne^{-\beta E_n} = \sum p_nE_n$$
+@marks
+- 2 The derivative
+- 2 Recognizing the average
+@part 5 Two levels
+Take the energies 0 and $\varepsilon$, and $x = \varepsilon/k_BT$. Find the energy and show that the heat capacity is
+
+$$C = k_B\,\frac{x^2e^x}{(1+e^x)^2}$$
+@work
+$$E = \frac\varepsilon{e^x + 1}$$
+
+$C = dE/dT$ and $dx/dT = -x/T$:
+
+$$C = \frac{\varepsilon\,e^x}{(e^x+1)^2}\cdot\frac xT = k_B\,\frac{x^2e^x}{(1+e^x)^2}$$
+@marks
+- 2 The energy
+- 2 The chain rule
+- 1 The result
+@part 5 A tell-tale bump
+What is $C$ for very low and very high temperature? It has its peak at $x = 2.40$. In a crystal the bump is seen at 1.0 K. How far apart are the two levels, in µeV?
+@answer $\varepsilon =$ | 207 | 2 | µeV
+@verify 2.3994*kB/1.602176634e-19*1e6
+@work
+Cold: $x\to\infty$ and $C\to0$, because there is not enough heat to lift anything. Hot: $x\to0$ and $C\to0$, because both levels are already equally full. In between there must be a bump.
+
+$$\varepsilon = 2.40\,k_BT = 2.40\times86.2\ \mu\text{eV} = 207\ \mu\text{eV}$$
+@marks
+- 2 Both limits with a reason
+- 2 The number
+- 1 Why there must be a bump
+@plain
+The thermal state is not a claim about what atoms do. It is the most modest description that fits what you know. And a thermometer with a heater can find two levels that are a fifth of a thousandth of an electronvolt apart.
+
+@long Two states that look alike | 45
+You get $|0\rangle$ or $|+\rangle$, each with the chance ½. You may measure once. There are two different ways to play.
+@part 6 Fewest mistakes
+You must always answer. Let $M$ be the projector for the answer "0". Show that the chance to be right is $\tfrac12 + \tfrac12\,\text{Tr}\,[M(\rho_1 - \rho_2)]$ and find its largest value.
+@answer $P =$ | 0.854 | 0.004 |
+@verify 0.5+0.25*sqrt(2)
+@work
+$$P = \tfrac12\,\text{Tr}(M\rho_1) + \tfrac12\,\text{Tr}[(1-M)\rho_2] = \tfrac12 + \tfrac12\,\text{Tr}[M(\rho_1-\rho_2)]$$
+
+The best $M$ picks out the positive eigenvalue of $\rho_1 - \rho_2 = \tfrac12(\mathbf r_1 - \mathbf r_2)\cdot\boldsymbol\sigma$. It is half the distance between the two arrows, $\tfrac12\sqrt2$. So
+
+$$P = \tfrac12 + \tfrac14\sqrt2 = 0.854$$
+@marks
+- 2 The chance to be right
+- 2 Choosing the positive eigenvalue
+- 2 The number
+@part 5 Never a mistake
+Now you may say "I don't know", but must never be wrong. Which result proves that the state was *not* $|0\rangle$? Why can you not find out both with certainty every time?
+@work
+The result 1 in the usual basis has zero chance for $|0\rangle$. So it proves $|+\rangle$. In the same way the result "$-$" proves $|0\rangle$, since $|+\rangle$ never gives it.
+
+You cannot always tell them apart, because the two proofs need measurements that do not commute. States that overlap cannot be told apart with certainty.
+@marks
+- 2 "1" proves $|+\rangle$
+- 2 "$-$" proves $|0\rangle$
+- 1 The two do not commute
+@part 5 The best of these
+A general measurement may use $E_1 = q\,|1\rangle\langle1|$ and $E_2 = q\,|{-}\rangle\langle{-}|$, with the rest, $1 - E_1 - E_2$, for "don't know". The rest must not be negative. Find the largest $q$.
+@work
+$|1\rangle\langle1| + |{-}\rangle\langle{-}| = 1 + \tfrac12(\mathbf s_1 + \mathbf s_2)\cdot\boldsymbol\sigma$, where the two arrows $(0,0,-1)$ and $(-1,0,0)$ add to one of length $\sqrt2$. Its largest eigenvalue is $1 + \tfrac{\sqrt2}2$. So
+
+$$q = \frac1{1 + 1/\sqrt2} = 0.586$$
+@marks
+- 2 The sum of the two projectors
+- 2 Its largest eigenvalue
+- 1 $q$
+@part 4 How often do you succeed?
+With this $q$, what is the chance to get a definite answer? Compare it with the overlap of the two states.
+@answer $P =$ | 0.293 | 0.003 |
+@verify 1-1/sqrt(2)
+@work
+For $|+\rangle$ the chance of $E_1$ is $q\,|\langle1|+\rangle|^2 = \tfrac q2$. The same holds for the other state:
+
+$$P = \frac q2 = \frac1{2 + \sqrt2} = 0.293 = 1 - \frac1{\sqrt2}$$
+
+In general it is 1 minus the overlap of the two states. In 71% of the cases you must stay silent.
+@marks
+- 2 The chance for one state
+- 2 The result
+@plain
+You can be nearly always right, or never wrong, but not both. Secret codes made of single photons rest on this: a spy who must not make mistakes has to stay silent most of the time, and that is noticed.

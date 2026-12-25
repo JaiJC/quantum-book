@@ -196,4 +196,208 @@ Divide by $h$: 29.2 GHz.
 @plain
 It is too big by a factor 8/3. Spectroscopists knew the right value, so Schrödinger put the equation away and published the slower, non-relativistic one that now bears his name.
 
-@sources O. Klein, Z. Phys. 37, 895 (1926). W. Pauli and V. Weisskopf, Helv. Phys. Acta 7, 709 (1934). H. Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935). Pion mass: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hydrogen for a particle without spin | 50
+A pion can take the place of the electron in an atom. It has no spin, so the Klein–Gordon equation should be right for it. Solve it exactly. ($\hbar = c = 1$, nuclear charge $Z$)
+@part 5 The hidden hydrogen
+From Derivation 4, with $Z\alpha$ for $\alpha$, the only change is $l(l+1)\to l(l+1) - Z^2\alpha^2$. Write this as $l'(l'+1)$ and find $l'$.
+@work
+$$l'(l'+1) + \tfrac14 = \left(l' + \tfrac12\right)^2 = \left(l + \tfrac12\right)^2 - Z^2\alpha^2$$
+
+$$l' = -\tfrac12 + \sqrt{\left(l+\tfrac12\right)^2 - Z^2\alpha^2}$$
+
+So $l$ is lowered by $\delta = l + \tfrac12 - \sqrt{(l+\frac12)^2 - Z^2\alpha^2}$.
+@marks
+- 3 Completing the square
+- 2 $\delta$
+@part 5 The exact energies
+Show that $E = \dfrac m{\sqrt{1 + \dfrac{Z^2\alpha^2}{(n-\delta)^2}}}$.
+@work
+The old formula, with $m\alpha\to EZ\alpha$ and $n\to n-\delta$:
+
+$$E^2 - m^2 = -\frac{E^2Z^2\alpha^2}{(n-\delta)^2}$$
+
+Collect $E^2$:
+
+$$E^2\left[1 + \frac{Z^2\alpha^2}{(n-\delta)^2}\right] = m^2$$
+@marks
+- 2 Taking over the hydrogen formula
+- 3 Solving for $E$
+@part 5 Pionic hydrogen
+A negative pion circles a proton. The reduced mass is 121.5 MeV. What is the binding energy of the lowest state, in keV? (The leading term is enough.)
+@answer binding | 3.235 | 0.02 | keV
+@verify 121.496e3/(2*137.036**2)
+@work
+$$\tfrac12m_r\alpha^2 = \frac{121.5\times10^6\ \text{eV}}{2\times137.04^2} = 3235\ \text{eV}$$
+
+The atom is about 240 times smaller than hydrogen, some 220 fm. The next correction is of the relative size $\alpha^2$. Measurements differ from the formula by some 7 eV, because the pion also feels the *strong* force when it touches the proton. That is just what they are made for.
+@marks
+- 2 The number
+- 1 The size
+- 2 What a difference would tell us
+@part 5 Where it breaks
+For which $Z$ does the lowest state ($l = 0$) stop making sense? What is the physical reason?
+@answer $Z =$ | 68.5 | 0.3 |
+@verify 137.036/2
+@work
+For $l = 0$ the root is $\sqrt{\tfrac14 - Z^2\alpha^2}$. It becomes imaginary for $Z\alpha>\tfrac12$, so $Z>68.5$.
+
+Near the centre the term $-Z^2\alpha^2/r^2$ pulls like $1/r^2$. If it is too strong, the cost of being squeezed (which also goes as $1/r^2$) can no longer hold the particle off, and it falls into the point. Real nuclei are not points: at the edge of the nucleus the pull stops growing, and the problem is cured.
+@marks
+- 2 The condition
+- 2 The fall into the centre
+- 1 A real nucleus has a size
+@plain
+Schrödinger's first equation was right all the time. It was only waiting for a particle without spin. And by missing the prediction by a little, a pionic atom measures a force the equation knows nothing about.
+
+@long A step that reflects too much | 50
+Send a spinless particle of charge $q$ and energy $E$ against a step where its potential energy jumps from 0 to $V$. ($\hbar = c = 1$) For very large $V$ something odd happens.
+@part 5 Three regions
+Beyond the step $k'^2 = (E - V)^2 - m^2$. For which $V$ is there a travelling wave?
+@work
+$k'^2>0$ needs $|E - V|>m$. So
+
+- $V<E - m$: the wave goes on. The step is low.
+- $E - m<V<E + m$: the wave dies out. Total reflection.
+- $V>E + m$: the wave travels *again*, inside a barrier that ought to be hopeless.
+@marks
+- 2 The condition
+- 3 The three cases
+@part 4 Which way does it go?
+In the last case find the group velocity $dE/dk'$. Which sign must $k'$ have for a wave that moves away from the step?
+@work
+Differentiate $(E-V)^2 = k'^2 + m^2$: $(E-V)\,dE = k'dk'$, so
+
+$$v = \frac{k'}{E - V}$$
+
+$E - V$ is negative. To move to the right, $k'$ must be *negative*.
+@marks
+- 2 The velocity
+- 2 The sign
+@part 6 The reflection
+Match $\phi$ and $\phi'$ at the step. Find $R$ for $m = 1$, $E = 2$, $V = 3.5$.
+@answer $R =$ | 21.5 | 0.4 |
+@verify ((sqrt(3)+sqrt(1.25))/(sqrt(3)-sqrt(1.25)))**2
+@work
+$1 + r = t$ and $k(1 - r) = k't$ give $r = \dfrac{k - k'}{k + k'}$. With $k' = -|k'|$:
+
+$$R = \left(\frac{k + |k'|}{k - |k'|}\right)^2$$
+
+$k = \sqrt{4-1} = 1.732$ and $|k'| = \sqrt{2.25 - 1} = 1.118$:
+
+$$R = \left(\frac{2.850}{0.614}\right)^2 = 21.5$$
+
+More than 21 times as much comes back as was sent in!
+@marks
+- 2 Matching
+- 2 The formula with the right sign
+- 2 The number
+@part 5 Make sense of it
+Use the charge density $\rho = 2(E - V)|\phi|^2$ to explain.
+@work
+Beyond the step $E - V<0$, so the charge there has the *opposite* sign: antiparticles run to the right. The charge that flows is conserved: $1 = R + T$ with $T = -20.5$. The extra particles that come back and the antiparticles that go on are *pairs*, made at the step. For $V>2m$ the step has enough energy for them.
+
+The equation counts charge, not particles. Read as a tale of one particle it is nonsense; read as a tale of a field it is right.
+@marks
+- 2 The sign of the charge
+- 2 Pairs
+- 1 One particle is not enough
+@plain
+Oskar Klein found such a paradox in 1929, for Dirac's equation. It looked like a bug. It was a message: a strong field does not reflect particles, it makes them.
+
+@long Finding Schrödinger again | 40
+The new equation must contain the old one. Show how, and find the first correction. ($\hbar = c = 1$)
+@part 6 Take out the fast part
+Put $\phi = \dfrac1{\sqrt{2m}}\,e^{-imt}\psi$ into $\ddot\phi - \nabla^2\phi + m^2\phi = 0$. Find the equation for $\psi$.
+@work
+$$\ddot\phi\to\left(\ddot\psi - 2im\dot\psi - m^2\psi\right)\frac{e^{-imt}}{\sqrt{2m}}$$
+
+The mass terms cancel:
+
+$$\ddot\psi - 2im\dot\psi - \nabla^2\psi = 0 \;\Rightarrow\; i\dot\psi = -\frac{\nabla^2\psi}{2m} + \frac{\ddot\psi}{2m}$$
+
+Without the last term it is Schrödinger's equation.
+@marks
+- 3 The second derivative
+- 1 The mass cancels
+- 2 The result
+@part 4 When may it go?
+$\psi$ has the energy $\varepsilon = E - m$. Compare the size of the two terms on the right.
+@work
+$\dfrac{\ddot\psi}{2m}\sim\dfrac{\varepsilon^2}{2m}\psi$, compared with $\varepsilon\psi$. The ratio is $\varepsilon/2m$. In hydrogen that is $13.6/10^6$, about $10^{-5}$.
+@marks
+- 2 The sizes
+- 2 The ratio
+@part 5 The first correction
+Use the lowest result, $\varepsilon\approx p^2/2m$, in the small term. Show that $\varepsilon = \dfrac{p^2}{2m} - \dfrac{p^4}{8m^3}$, and test it for $p = 0.1m$ against the exact energy. Give the exact $\varepsilon/m$.
+@answer $\varepsilon/m =$ | 0.0049876 | 0.0000005 |
+@verify sqrt(1.01)-1
+@work
+$\ddot\psi = -\varepsilon^2\psi$, so $\varepsilon = \dfrac{p^2}{2m} - \dfrac{\varepsilon^2}{2m}\approx\dfrac{p^2}{2m} - \dfrac{p^4}{8m^3}$.
+
+Formula: $0.005 - 0.0000125 = 0.0049875$. Exact: $\sqrt{1.01} - 1 = 0.0049876$.
+@marks
+- 3 The correction
+- 2 The test
+@part 5 The density
+Show that $\rho = i(\phi^*\dot\phi - \phi\dot\phi^*)$ becomes $|\psi|^2$. Why did probability work so well for so long?
+@work
+$\dot\phi\approx-im\phi$ for slow motion, so $\rho\approx2m|\phi|^2 = |\psi|^2$.
+
+For slow particles the positive part is all there is, and charge density is just a fixed charge times the chance. The minus signs show up only when there is enough energy, or enough squeezing, to bring in the antiparticles.
+@marks
+- 3 The density
+- 2 When it works
+@plain
+Schrödinger's equation is what is left of a relativistic wave when you stop looking at its fast inner beat, $e^{-imt}$. Old theories do not become wrong. They become the slow part of a better one.
+
+@long How a magnet floats on a massive photon | 45
+Inside a superconductor the photon behaves as if it had a mass. Derive it from the Klein–Gordon current, and find out why magnets float.
+@part 5 The current
+All pairs share one wave $\psi = \sqrt{n}\,e^{i\theta}$, with charge $q$ and mass $M$. In a field the current is $\mathbf j = \dfrac qM\,\text{Re}\left[\psi^*(-i\hbar\nabla - q\mathbf A)\psi\right]$. Find it for constant $n$ and $\theta$.
+@work
+Then $\nabla\psi = 0$, and only the second term is left:
+
+$$\mathbf j = -\frac{nq^2}M\,\mathbf A$$
+
+In a normal metal a current needs a push that goes on. Here the field itself *is* the current.
+@marks
+- 3 The current
+- 2 What is unusual about it
+@part 6 A mass for the photon
+Combine it with $\nabla\times\mathbf B = \mu_0\mathbf j$ to show that $\nabla^2\mathbf B = \mathbf B/\lambda^2$. What is $\lambda$?
+@work
+Take the curl once more. Since $\nabla\cdot\mathbf B = 0$, $\nabla\times(\nabla\times\mathbf B) = -\nabla^2\mathbf B$. On the right $\nabla\times\mathbf A = \mathbf B$:
+
+$$\nabla^2\mathbf B = \frac{\mu_0nq^2}M\mathbf B, \qquad \lambda = \sqrt{\frac M{\mu_0nq^2}}$$
+
+Compare with the still Klein–Gordon field, $\nabla^2\phi = m^2\phi$: the photon has the mass $m = 1/\lambda$ (or $\hbar/\lambda c$ in ordinary units).
+@marks
+- 3 The curl
+- 1 $\lambda$
+- 2 The comparison
+@part 5 Numbers
+Take $10^{28}$ electrons per m³ (counted singly: with pairs, $n/2$, $2e$ and $2m_e$ give the same $\lambda$). Find $\lambda$ in nm, and the photon's mass as an energy.
+@answer $\lambda =$ | 53.1 | 0.6 | nm
+@verify sqrt(me/(1.25663706e-6*1e28*1.602176634e-19**2))*1e9
+@work
+$$\lambda = \sqrt{\frac{9.11\times10^{-31}}{1.257\times10^{-6}\times10^{28}\times2.57\times10^{-38}}} = 5.3\times10^{-8}\ \text{m}$$
+
+$$\frac{\hbar c}\lambda = \frac{197.3\ \text{eV nm}}{53.1\ \text{nm}} = 3.7\ \text{eV}$$
+@marks
+- 3 $\lambda$
+- 2 The mass
+@part 4 The magnet floats
+Solve $B'' = B/\lambda^2$ inside a thick piece. What does it do to a magnet above it?
+@work
+$B = B_0e^{-x/\lambda}$: after a few hundred nanometres the field is gone. Currents in this thin skin make a field that exactly cancels the magnet's inside. Outside, they act like a second magnet that is a mirror image of the first, and the two repel. If the repulsion beats the weight, the magnet floats.
+@marks
+- 2 The solution
+- 2 Skin currents and repulsion
+@plain
+A field that is the same everywhere gives a massless messenger a mass, and so a short range. That happens in a lump of lead at 7 K. The same idea, with another field that fills all of space, gives the W and Z bosons their mass.
+
+@sources O. Klein, Z. Phys. 37, 895 (1926). W. Pauli and V. Weisskopf, Helv. Phys. Acta 7, 709 (1934). H. Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935). Pion mass: Particle Data Group. O. Klein, Z. Phys. 53, 157 (1929). O. Klein, Z. Phys. 53, 157 (1929). Shift of 7.1 eV in pionic hydrogen: arXiv:hep-ex/0305012 (2003).

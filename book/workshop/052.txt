@@ -148,4 +148,199 @@ With "+" the system is back in $\tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)$, fully
 @plain
 Coherence was never destroyed. It was shared. With one particle you can win it back. With billions flying off in all directions, you never will.
 
-@sources E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985), whose 10³⁶ per cm² per second is 10⁴⁰ in the units used here. C. J. Myatt et al., Nature 403, 269 (2000).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Knowing the way and seeing the stripes | 45
+A particle goes through two slits. Something in the surroundings ends in the state $|E_0\rangle$ or $|E_1\rangle$, depending on the way. How much can one know, and how much is left to see?
+@part 5 The stripes
+The state is $\tfrac1{\sqrt2}\left(|0\rangle|E_0\rangle + |1\rangle|E_1\rangle\right)$. Show that the stripes have the contrast $\mathcal V = |\langle E_1|E_0\rangle|$.
+@work
+At a point of the screen the two ways arrive with a phase difference $\varphi$. The intensity is the length squared of $|E_0\rangle + e^{i\varphi}|E_1\rangle$ (up to a factor):
+
+$$2 + 2\,\text{Re}\left(e^{-i\varphi}\langle E_1|E_0\rangle\right)$$
+
+It goes up and down between $2\pm2|\langle E_1|E_0\rangle|$. The contrast is (max − min)/(max + min) $= |\langle E_1|E_0\rangle|$.
+@marks
+- 2 The intensity
+- 2 Largest and smallest value
+- 1 The contrast
+@part 5 The knowledge
+You may measure the surroundings as cleverly as you like to guess the way. The best chance to be right is $\tfrac12(1 + \mathcal D)$ with $\mathcal D = \tfrac12|\mathbf r_0 - \mathbf r_1|$, half the distance of the Bloch arrows (Chapter 49). Show that $\mathcal D = \sqrt{1 - \mathcal V^2}$.
+@work
+Let $\theta$ be the angle between the arrows. The overlap of the states is $\cos\tfrac\theta2 = \mathcal V$. The distance between the tips of two arrows of length 1 is $2\sin\tfrac\theta2$. So
+
+$$\mathcal D = \sin\tfrac\theta2 = \sqrt{1 - \mathcal V^2}$$
+@marks
+- 2 The overlap
+- 2 The distance
+- 1 The result
+@part 5 The bargain
+So $\mathcal V^2 + \mathcal D^2 = 1$. In an experiment the stripes have a contrast of 0.60. How often could you guess the way correctly?
+@answer chance | 0.90 | 0.005 |
+@verify 0.5*(1+sqrt(1-0.36))
+@work
+$\mathcal D = \sqrt{1 - 0.36} = 0.80$, and the chance is $\tfrac12(1 + 0.80) = 0.90$. Note how generous the bargain is: you know the way nine times out of ten, and still see clear stripes.
+@marks
+- 2 $\mathcal D$
+- 2 The chance
+- 1 A comment that makes sense
+@part 5 If the surroundings are noisy
+Usually the surroundings are themselves in a mixed state at the start. Then $\mathcal V^2 + \mathcal D^2\le1$. Give an example in which both are zero.
+@work
+Let the surroundings be a qubit that is completely random at the start, and let the way "1" flip its phase, as $\sigma_z$ does. In half of the cases, sorted by $|0\rangle$ and $|1\rangle$, the stripes are shifted by nothing, in the other half by half a stripe. Together they vanish: $\mathcal V = 0$. But a random qubit looks just as random after $\sigma_z$. So it holds no knowledge of the way: $\mathcal D = 0$.
+
+The knowledge is not in the qubit alone. It is shared between it and whatever made it random.
+@marks
+- 2 An example
+- 2 Both are zero
+- 1 Where the knowledge is
+@plain
+Seeing stripes and knowing the way are paid from one purse. You can split the money as you like, and noise can steal some of it. But you can never spend more than there is.
+
+@long Why friction and forgetting go together | 50
+Air molecules hit a speck of dust. They slow it down, they make it jiggle and they destroy its superpositions. All three come from the same collisions. Find out how they are linked.
+@part 6 Forgetting makes it jiggle
+Suppose the collisions multiply the density matrix by $e^{-\Lambda(x-x')^2t}$. Show that $\langle p^2\rangle$ grows by $2\hbar^2\Lambda t$.
+@work
+$\langle p^2\rangle$ is $-\hbar^2\int\dfrac{\partial^2\rho(x,x')}{\partial x^2}$ taken at $x' = x$. Differentiate the product twice. At $x = x'$ the factor is 1, its first derivative is 0 and its second is $-2\Lambda t$. So
+
+$$\langle p^2\rangle_t = \langle p^2\rangle_0 + 2\hbar^2\Lambda t$$
+
+Losing coherence between places is the same thing as getting random kicks.
+@marks
+- 2 $\langle p^2\rangle$ from $\rho$
+- 3 The derivatives
+- 1 The result
+@part 5 Balance with friction
+Friction makes $p$ shrink as $\dot p = -\gamma p$. In the end $\langle p^2\rangle = mk_BT$. Show that $\Lambda = \dfrac{m\gamma k_BT}{\hbar^2}$.
+@work
+Friction alone gives $\dfrac{d\langle p^2\rangle}{dt} = -2\gamma\langle p^2\rangle$. Together with the kicks:
+
+$$-2\gamma\,mk_BT + 2\hbar^2\Lambda = 0$$
+
+Solve for $\Lambda$. (This holds for distances that are small compared with the wavelength of the molecules.)
+@marks
+- 2 Friction doubles for the square
+- 2 The balance
+- 1 $\Lambda$
+@part 5 Compare the times
+Let $\tau_R = 1/\gamma$ be the time to slow down and $\tau_D = 1/\Lambda\Delta x^2$ the time to lose a superposition over $\Delta x$. Find their ratio.
+@work
+$$\frac{\tau_D}{\tau_R} = \frac\gamma{\Lambda\,\Delta x^2} = \frac{\hbar^2}{mk_BT\,\Delta x^2}$$
+
+It is the square of (quantum wavelength / separation). The friction itself has dropped out.
+@marks
+- 3 The ratio
+- 2 Its meaning
+@part 4 A gram, a centimetre
+Find the ratio for $m = 1$ g, $\Delta x = 1$ cm and $T = 300$ K, in units of $10^{-41}$. What does it mean?
+@answer ratio | 2.7 | 0.05 | × 10⁻⁴¹
+@verify hbar**2/(1e-3*kB*300*1e-4)*1e41
+@work
+$$\frac{(1.05\times10^{-34})^2}{10^{-3}\times4.14\times10^{-21}\times10^{-4}} = 2.7\times10^{-41}$$
+
+Even if friction needed the age of the universe ($4\times10^{17}$ s) to slow the object down, the superposition would be gone in $10^{-23}$ s. (At such a large distance the simple law with $\Delta x^2$ no longer holds exactly, but the conclusion does not change.)
+@marks
+- 2 The number
+- 2 What it means
+@plain
+A pendulum in thin air can swing for hours. Its motion hardly notices the air. But its quantum side is destroyed at once. That is why large things obey Newton so well, although they are made of atoms that do not.
+
+@long A cat made of light | 45
+Between two mirrors, a light wave can be put into a superposition of "swinging one way" and "swinging the other way", $|\alpha\rangle + |{-\alpha}\rangle$ (Chapter 36). Mirrors leak. How long does the cat live?
+@part 5 How different are the two?
+Show that $\langle-\alpha|\alpha\rangle = e^{-2|\alpha|^2}$, using $|\alpha\rangle = e^{-|\alpha|^2/2}\sum\dfrac{\alpha^n}{\sqrt{n!}}|n\rangle$.
+@work
+$$\langle-\alpha|\alpha\rangle = e^{-|\alpha|^2}\sum_n\frac{(-|\alpha|^2)^n}{n!} = e^{-|\alpha|^2}\cdot e^{-|\alpha|^2}$$
+
+With 4 photons on average it is $e^{-8} = 0.0003$. The two are very different states.
+@marks
+- 2 The sum
+- 2 The result
+- 1 They are nearly orthogonal
+@part 6 What leaks out
+After a time $t$ a fraction $\epsilon$ of the light has leaked. The light outside is then $|{\pm\sqrt\epsilon\,\alpha}\rangle$, depending on the branch. By what factor has the coherence shrunk?
+@work
+The outside is the "spy" of Derivation 1. The coherence is multiplied by the overlap of its two states:
+
+$$\langle-\sqrt\epsilon\,\alpha|\sqrt\epsilon\,\alpha\rangle = e^{-2\epsilon|\alpha|^2} = e^{-2\epsilon\bar n}$$
+
+$\epsilon\bar n$ is the average number of photons that have leaked. So as soon as about *one* photon is out, the cat is gone.
+@marks
+- 2 The outside as a spy
+- 2 The overlap
+- 2 One photon is enough
+@part 5 The lifetime
+The energy between the mirrors decays as $e^{-t/T_c}$. Show that for short times the coherence decays with $T_D = T_c/2\bar n$. Evaluate it for $T_c = 130$ ms and $\bar n = 4$, in ms.
+@answer $T_D =$ | 16.3 | 0.2 | ms
+@verify 130/8
+@work
+$\epsilon = 1 - e^{-t/T_c}\approx t/T_c$, so the factor is $e^{-2\bar nt/T_c}$ and
+
+$$T_D = \frac{T_c}{2\bar n} = \frac{130}8 = 16\ \text{ms}$$
+@marks
+- 2 $\epsilon$ for short times
+- 2 The formula
+- 1 The number
+@part 4 Fatter cats
+What does the formula say about a cat with $\bar n = 10^{20}$? What did experiments check?
+@work
+With the same mirrors $T_D$ would be $6\times10^{-22}$ s. The larger the cat, the shorter its life, in proportion to its size.
+
+In Paris, Serge Haroche's group filmed the death of small cats, with a few photons, in such a box. The coherence faded much faster than the energy, as the formula says.
+@marks
+- 2 The number, or the proportion
+- 2 The experiment
+@plain
+To kill the cat, nobody needs to look, and the light hardly has to fade. One photon that escapes carries the answer "this way" or "that way" out into the world, and that is enough.
+
+@long Why molecules have hands | 45
+Some molecules come in a left-handed and a right-handed form, like gloves. Quantum mechanics says they should swing from one to the other. Why are they sold in bottles as "left" for years?
+@part 5 The free molecule
+Left and right are linked by tunnelling. With $z = +1$ for left and $-1$ for right, the equations are $\dot z = \delta\,y$ and $\dot y = -\delta z$. Start on the left. What happens? What are the true lowest states?
+@work
+$\ddot z = -\delta^2z$, so $z = \cos\delta t$: it swings between left and right. The true states of lowest energy are (left ± right)/√2, neither of which is a hand. So a molecule left alone should not have a hand at all.
+@marks
+- 2 The equation for $z$
+- 1 The swing
+- 2 The true states
+@part 5 Molecules that watch
+Collisions tell left from right. They leave $z$ alone, but destroy the coherence $y$ at the rate $\Gamma$: $\dot y = -\delta z - \Gamma y$. Find the equation for $z$.
+@work
+Differentiate $\dot z = \delta y$ and put in $\dot y$:
+
+$$\ddot z + \Gamma\dot z + \delta^2z = 0$$
+
+It is a spring with friction, and the friction is the watching.
+@marks
+- 3 The equation
+- 2 Recognizing the damped spring
+@part 6 Heavily watched
+Show that for $\Gamma\gg\delta$ the hand is lost only at the slow rate $\delta^2/\Gamma$.
+@work
+Try $z = e^{-st}$: $s^2 - \Gamma s + \delta^2 = 0$, so
+
+$$s = \tfrac12\left(\Gamma\pm\sqrt{\Gamma^2 - 4\delta^2}\right)$$
+
+For $\Gamma\gg\delta$ expand the root as $\Gamma - 2\delta^2/\Gamma$. The slow solution has $s\approx\delta^2/\Gamma$. The *more* it is watched, the *slower* it changes.
+@marks
+- 2 The equation for $s$
+- 2 Expanding the root
+- 2 More watching, slower change
+@part 4 Numbers
+Let $\delta = 100$ per second and $\Gamma = 10^6$ per second. How long does the molecule keep its hand, in seconds? Compare it with the free swing.
+@answer time | 100 | 1 | s
+@verify 1e6/1e4
+@work
+$$\frac\Gamma{\delta^2} = \frac{10^6}{10^4} = 100\ \text{s}$$
+
+Free, it would change over in $\pi/\delta = 31$ ms. The collisions hold it some 3000 times longer. In sugar $\delta$ is so tiny in the first place that the hand lasts practically for ever.
+@marks
+- 2 The time
+- 2 The comparison
+@plain
+A watched pot never boils. The air keeps asking the molecule "left or right?", and so it has to stay one or the other. The world we see is made of the states that survive being asked.
+
+@sources E. Joos and H. D. Zeh, Z. Phys. B 59, 223 (1985), whose 10³⁶ per cm² per second is 10⁴⁰ in the units used here. C. J. Myatt et al., Nature 403, 269 (2000). B.-G. Englert, Phys. Rev. Lett. 77, 2154 (1996). S. Deléglise et al., Nature 455, 510 (2008).

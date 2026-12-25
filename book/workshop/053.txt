@@ -164,4 +164,218 @@ As $T\to0$ the coth goes to 1, which leaves $\tfrac12\hbar\omega$, the ground st
 @plain
 Look at paths for a long imaginary time and only the ground state is left. Lattice physicists find the mass of the proton in this way.
 
-@sources R. Colella, A. W. Overhauser and S. A. Werner, Phys. Rev. Lett. 34, 1472 (1975).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The spring, by paths | 50
+For a spring the sum over paths can be done exactly, and all the energy levels are hidden in it. Take a path from $x_a$ to $x_b$ in the time $T$.
+@part 6 The classical path
+Show that the action of the classical path is
+
+$$S = \frac{m\omega}{2\sin\omega T}\left[(x_a^2 + x_b^2)\cos\omega T - 2x_ax_b\right]$$
+@work
+Integrate the kinetic part by parts: $\int\tfrac12m\dot x^2dt = \tfrac12m\left[x\dot x\right] - \int\tfrac12mx\ddot x\,dt$. On the classical path $\ddot x = -\omega^2x$, so the last term cancels the potential part, and
+
+$$S = \tfrac12m\left(x_b\dot x_b - x_a\dot x_a\right)$$
+
+The path is $x = x_a\cos\omega t + B\sin\omega t$ with $B = \dfrac{x_b - x_a\cos\omega T}{\sin\omega T}$. Its speeds are $\dot x_a = \omega B$ and $\dot x_b = \omega(B\cos\omega T - x_a\sin\omega T)$. Put them in and tidy up.
+@marks
+- 2 Only the ends count
+- 2 The path
+- 2 The result
+@part 4 Only this path is needed
+For a spring the propagator is exactly $K = \sqrt{\dfrac{m\omega}{2\pi i\hbar\sin\omega T}}\;e^{iS/\hbar}$. Why do the other paths change only the factor in front?
+@work
+Write each path as classical path plus a bend $y(t)$ that is zero at both ends. The action has only squares in it, so $S[x + y] = S[x] + S[y]$: there is no mixed term, since the classical path has no first-order change. The sum over all $y$ does not know $x_a$ and $x_b$. It is a function of $T$ alone.
+@marks
+- 2 Classical path plus bend
+- 2 No mixed term
+@part 6 Back to the start
+Set $x_a = x_b = x$ and integrate over $x$. Show that the result is $\dfrac1{2i\sin(\omega T/2)}$.
+@work
+For equal ends
+
+$$S = -m\omega x^2\,\frac{1 - \cos\omega T}{\sin\omega T} = -m\omega x^2\tan\frac{\omega T}2$$
+
+The bell-curve integral gives $\sqrt{\dfrac{\pi\hbar}{im\omega\tan(\omega T/2)}}$. Times the factor in front:
+
+$$\sqrt{\frac1{2i\cdot i\,\sin\omega T\tan(\omega T/2)}} = \sqrt{\frac1{-4\sin^2(\omega T/2)}}$$
+
+because $\sin\omega T\tan\tfrac{\omega T}2 = 2\sin^2\tfrac{\omega T}2$. The root is $1/(2i\sin\tfrac{\omega T}2)$ (for a short time $T$).
+@marks
+- 2 The action for equal ends
+- 2 The integral
+- 2 The half-angle formula
+@part 4 Read the levels
+The same integral must be $\sum_ne^{-iE_nT/\hbar}$. Why? Expand and find all $E_n$.
+@work
+$\int\langle x|e^{-iHT/\hbar}|x\rangle dx$ is the trace, and in the energy states it is that sum. On the other side
+
+$$\frac1{e^{i\omega T/2} - e^{-i\omega T/2}} = \frac{e^{-i\omega T/2}}{1 - e^{-i\omega T}} = \sum_ne^{-i\left(n+\frac12\right)\omega T}$$
+
+So $E_n = \hbar\omega(n + \tfrac12)$. No wave equation was solved.
+@marks
+- 1 The trace
+- 3 The expansion
+@plain
+Let the particle start anywhere, wander along every path and come home. The arrows of all these trips add up to a kind of chord, and the notes in the chord are the energy levels.
+
+@long Weighing gravity with falling atoms | 45
+An atom interferometer sends each atom along two paths at once and lets gravity decide the phase. Work out the signal. Three light pulses come at the times $0, T, 2T$. Each pulse can give the atom a kick $\hbar k$ upwards or take it back.
+@part 5 Two paths
+Without gravity, sketch the two paths. How far apart are they at the middle pulse?
+@work
+The first pulse splits the wave: one part gets the kick and moves with the extra speed $\hbar k/m$, the other does not. After $T$ they are $\hbar kT/m$ apart. The second pulse swaps their roles, and at $2T$ they meet. The third pulse mixes them. Together the paths form a parallelogram in the picture of height against time.
+@marks
+- 2 The splitting
+- 2 The distance
+- 1 Why they meet again
+@part 6 What each pulse writes
+At each kick the light writes its own phase $kz$ on the atom, at the place $z$ where the atom is. Upwards counts plus, downwards minus. Show that the phase between the paths is
+
+$$\Phi = k\left[z_1 - (z_2 + z_2') + z_3\right]$$
+
+where $z_1$, $z_3$ are the places at the first and last pulse and $z_2$, $z_2'$ those of the two paths at the middle one.
+@work
+Path A is kicked up at $z_1$ and down at $z_2$: phase $k(z_1 - z_2)$. Path B is kicked up at $z_2'$. To come out in the same direction as A, it must be kicked down at $z_3$: phase $k(z_2' - z_3)$. The difference A − B is
+
+$$k\left(z_1 - z_2 - z_2' + z_3\right)$$
+
+(For a steady fall, the phases from the motion between the pulses turn out to be equal for both paths and cancel.)
+@marks
+- 2 Path A
+- 2 Path B
+- 2 The difference
+@part 5 Put in the fall
+Let the atoms fall with $g$. Show that $|\Phi| = kgT^2$.
+@work
+The kicks add equal and opposite pieces that cancel in the sum. So use $z = v_0t - \tfrac12gt^2$ for all, with $z_2 = z_2'$ apart from those pieces:
+
+$$z_1 - 2z_2 + z_3 = 0 + gT^2 - \tfrac12g(2T)^2 = -gT^2$$
+
+The speed $v_0$ drops out. The mass of the atom does too.
+@marks
+- 2 The fall
+- 2 The sum
+- 1 What drops out
+@part 4 How sensitive?
+For rubidium $k = 1.61\times10^7$ per metre, and $T = 0.1$ s. How large is $\Phi$, in millions of radians? What change of $g$ shifts it by a thousandth of a radian?
+@answer $\Phi =$ | 1.58 | 0.02 | million rad
+@verify 4*PI/780.24e-9*9.81*0.01/1e6
+@work
+$$\Phi = 1.61\times10^7\times9.81\times0.01 = 1.58\times10^6$$
+
+$$\frac{10^{-3}}{1.58\times10^6} = 6\times10^{-10}$$
+
+So one can see changes of $g$ of less than one part in a thousand million. That is the change from lifting the device by 2 mm.
+@marks
+- 2 The phase
+- 2 The sensitivity
+@plain
+The light is a very fine ruler, and the atoms are the pointer that falls past it. Three looks at the ruler give the acceleration, and nothing else matters.
+
+@long Through the barrier in imaginary time | 50
+A particle sits in one of two valleys, $V = \lambda(x^2 - a^2)^2$. No classical path leads across with too little energy. In imaginary time, $t = -i\tau$, there is one.
+@part 4 The hill turns over
+Show that in imaginary time $e^{iS/\hbar}$ becomes $e^{-S_E/\hbar}$ with $S_E = \int\left(\tfrac12m\dot x^2 + V\right)d\tau$. What kind of motion makes $S_E$ smallest?
+@work
+$dt = -i\,d\tau$ and $\left(\dfrac{dx}{dt}\right)^2 = -\left(\dfrac{dx}{d\tau}\right)^2$. So
+
+$$iS = i\int(-i\,d\tau)\left(-\tfrac12m\dot x^2 - V\right) = -\int\left(\tfrac12m\dot x^2 + V\right)d\tau$$
+
+This is the action of a particle in the potential $-V$. The two valleys have become two *hills*, and rolling from one to the other is an ordinary motion.
+@marks
+- 3 The change of sign
+- 1 The upside-down potential
+@part 6 The path
+It starts at rest on one hill and ends at rest on the other. Show that its action is $S_0 = \int_{-a}^a\sqrt{2mV}\,dx$, and calculate it.
+@work
+The energy in the turned-over potential is $\tfrac12m\dot x^2 - V = 0$. So $\tfrac12m\dot x^2 = V$, and
+
+$$S_0 = \int m\dot x^2d\tau = \int m\dot x\,dx = \int\sqrt{2mV}\,dx$$
+
+With our $V$ this is
+
+$$\sqrt{2m\lambda}\int_{-a}^a(a^2 - x^2)dx = \tfrac43\sqrt{2m\lambda}\;a^3$$
+@marks
+- 2 Zero energy
+- 2 From $d\tau$ to $dx$
+- 2 The integral
+@part 5 In terms you can measure
+Let $V_0 = \lambda a^4$ be the height of the barrier and $\omega$ the frequency at the bottom of a valley. Show that $S_0 = \dfrac{16V_0}{3\omega}$. What is $e^{-S_0/\hbar}$ for $V_0 = 2\hbar\omega$, in units of $10^{-5}$?
+@answer factor | 2.33 | 0.05 | × 10⁻⁵
+@verify exp(-32/3)*1e5
+@work
+Near $x = a$: $V\approx4\lambda a^2(x-a)^2$, so $\tfrac12m\omega^2 = 4\lambda a^2$ and $\omega = a\sqrt{8\lambda/m}$. Then
+
+$$\frac{16\lambda a^4}{3a\sqrt{8\lambda/m}} = \frac{16}{3\sqrt8}\sqrt{m\lambda}\,a^3 = \tfrac43\sqrt{2m\lambda}\,a^3$$
+
+$S_0/\hbar = 32/3 = 10.7$ and $e^{-10.7} = 2.3\times10^{-5}$.
+@marks
+- 2 $\omega$
+- 1 The formula
+- 2 The number
+@part 5 Many crossings
+In a long time $\tau$ the particle may cross any number of times, each crossing giving a factor $K e^{-S_0/\hbar}d\tau$. Add up all numbers of crossings that end where they began, and read off the two lowest levels.
+@work
+$n$ crossings can happen at any times in order, which gives $\tau^n/n!$. To end on the same side, $n$ must be even. With $q = Ke^{-S_0/\hbar}$:
+
+$$\sum_{n\text{ even}}\frac{(q\tau)^n}{n!} = \cosh q\tau = \tfrac12\left(e^{q\tau} + e^{-q\tau}\right)$$
+
+Compare with $e^{-E\tau/\hbar}$: two levels, at $\tfrac12\hbar\omega\mp\hbar q$. The splitting is $2\hbar Ke^{-S_0/\hbar}$, with the same exponential as in Chapter 47.
+@marks
+- 2 $\tau^n/n!$
+- 1 Only even numbers
+- 2 The two levels
+@plain
+Tunnelling looks like magic in real time. In imaginary time it is a ball rolling from hill to hill. Such paths are called instantons. The same idea is used for the empty space of the strong force.
+
+@long Fuzzy atoms in a warm gas | 45
+At a high temperature atoms are nearly points. What is the first sign of quantum physics as it gets colder? Use closed paths in imaginary time. A path runs through $\tau$ from 0 to $\beta\hbar$, with $\beta = 1/k_BT$.
+@part 5 How far does it wander?
+Write a closed path as its average place plus waves, $x = \bar x + \sum_n\left(a_n\cos\nu_n\tau + b_n\sin\nu_n\tau\right)$ with $\nu_n = 2\pi n/\beta\hbar$. Its weight is $e^{-S_E/\hbar}$. For a free particle show that $\langle a_n^2\rangle = \dfrac2{\beta m\nu_n^2}$.
+@work
+The average of $\cos^2$ is $\tfrac12$, so the kinetic action of one wave is
+
+$$\frac{S_E}\hbar = \frac1\hbar\cdot\tfrac12m\nu_n^2a_n^2\cdot\frac{\beta\hbar}2 = \tfrac14\beta m\nu_n^2a_n^2$$
+
+A bell curve $e^{-a^2/2\sigma^2}$ has $\langle a^2\rangle = \sigma^2$. Here $\dfrac1{2\sigma^2} = \tfrac14\beta m\nu_n^2$.
+@marks
+- 2 The action of one wave
+- 3 Reading off the width
+@part 5 Add up all waves
+Show that $\langle(x - \bar x)^2\rangle = \dfrac{\beta\hbar^2}{12m}$. You may use $\sum1/n^2 = \pi^2/6$.
+@work
+Each $n$ gives $\tfrac12\langle a_n^2\rangle + \tfrac12\langle b_n^2\rangle = \dfrac2{\beta m\nu_n^2}$. So
+
+$$\sum_n\frac2{\beta m}\cdot\frac{\beta^2\hbar^2}{4\pi^2n^2} = \frac{\beta\hbar^2}{2\pi^2m}\cdot\frac{\pi^2}6 = \frac{\beta\hbar^2}{12m}$$
+@marks
+- 2 One term
+- 2 The sum
+- 1 The result
+@part 4 Hydrogen at room temperature
+How large is this fuzziness for a hydrogen atom ($1.67\times10^{-27}$ kg) at 300 K, in nm?
+@answer size | 0.0116 | 0.0002 | nm
+@verify hbar/sqrt(12*1.6735e-27*kB*300)*1e9
+@work
+$$\frac\hbar{\sqrt{12mk_BT}} = \frac{1.055\times10^{-34}}{\sqrt{12\times1.67\times10^{-27}\times4.14\times10^{-21}}}$$
+
+That is $1.16\times10^{-11}$ m. A bond is about 0.1 nm long, so a hydrogen atom is fuzzy by a tenth of a bond. For carbon it is 3.5 times less.
+@marks
+- 2 The number
+- 2 A comparison
+@part 6 A blurred landscape
+The atom feels the potential averaged over its fuzz: $V\to V + \tfrac12V''\langle(x-\bar x)^2\rangle$. Test this for a spring: show that it gives $Z\approx\dfrac1u\left(1 - \dfrac{u^2}{24}\right)$ with $u = \beta\hbar\omega$, and compare with the exact $Z = \dfrac1{2\sinh(u/2)}$.
+@work
+$V'' = m\omega^2$, so the potential is raised by the constant $\dfrac{\beta\hbar^2\omega^2}{24}$. The classical $Z$ of a spring is $1/u$. The constant multiplies it by $e^{-\beta\cdot\beta\hbar^2\omega^2/24} = e^{-u^2/24}\approx1 - \dfrac{u^2}{24}$.
+
+Exact: $2\sinh\tfrac u2 = u\left(1 + \dfrac{u^2}{24} + \cdots\right)$, and one over this is $\dfrac1u\left(1 - \dfrac{u^2}{24}\right)$. They agree.
+@marks
+- 2 The shift
+- 2 $Z$ from the blurred potential
+- 2 The expansion of the exact result
+@plain
+Quantum physics first shows itself as a slight blur. Light atoms are blurred more. They feel the valleys as less deep and the hills as less high. This is why heavy hydrogen reacts a little differently from ordinary hydrogen.
+
+@sources R. Colella, A. W. Overhauser and S. A. Werner, Phys. Rev. Lett. 34, 1472 (1975). M. Kasevich and S. Chu, Phys. Rev. Lett. 67, 181 (1991).
