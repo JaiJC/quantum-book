@@ -48,7 +48,7 @@ $$\sigma' = \sigma\sqrt{1-q}\approx\sigma\left(1-\frac q2\right)$$
 
 ### Turn it round
 
-If the drug makes a chemical bond to its target or holds a metal, the electronic part can be 3 kcal/mol. Then it is almost the only error, and exactly here a better quantum method pays.
+If the drug makes a chemical bond to its target or holds a metal, the electronic part can be much larger. With 3 kcal/mol it would be almost the only error, and exactly here a better quantum method pays.
 
 > A leaking roof, an open door and a keyhole. Whoever wants to get warm does not begin with the keyhole.
 
@@ -149,6 +149,6 @@ $\sigma = 2\times1.17$, and $\sigma^2 = 1.17^2+\sigma_e^2$.
 @solution
 $\sigma_e = 1.17\sqrt{4-1} = 2.03$.
 @plain
-For ordinary drugs it is far below that. For metals and for drugs that form a bond, 2 kcal/mol and more is common. So the question "does a quantum computer help?" has a clear answer: first tell me which drug.
+For ordinary drugs it is far below that. For metals and for drugs that form a bond, it can be that large. So the question "does a quantum computer help?" has a clear answer: first tell me which drug.
 
 @sources L. Wang et al., J. Am. Chem. Soc. 137, 2695 (2015). R. Santagati et al., Nat. Phys. 20, 549 (2024). N. S. Blunt et al., J. Chem. Theory Comput. 18, 7001 (2022). The four error sizes are the chapter's example, not measured values.

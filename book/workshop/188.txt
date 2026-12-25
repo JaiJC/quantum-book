@@ -8,7 +8,7 @@ You need rotations in a plane and phase estimation (Chapter 113).
 
 ### Hide the Hamiltonian in a larger matrix
 
-$H$ is not a gate, because it is not unitary. But with one more qubit you can build a gate that contains $H/\lambda$ in one corner (Chapter 119). Here $\lambda = \sum|c_\ell|$ makes sure that nothing exceeds 1.
+$H$ is not a gate, because it is not unitary. But with a few more qubits you can build a gate that contains $H/\lambda$ in one corner (Chapter 119). Here $\lambda = \sum|c_\ell|$ makes sure that nothing exceeds 1.
 
 ### Look at one energy
 
@@ -70,7 +70,7 @@ $$r = \frac{\ln0.01}{\ln(1-p)}$$
 
 If each of $n$ parts is right with the overlap $\gamma_1$, the whole has $\gamma_1^n$. That falls without mercy.
 
-? How do you know that you saw the *ground* state? || You do not know it for sure. You take the lowest value and argue that nothing lies below. If the start has almost no share of the true ground state, all your runs agree on a wrong energy. The start is the scientific part. The machine does the rest.
+? How do you know that you saw the *ground* state? || You do not know it for sure. You take the lowest value and argue that nothing lies below. If the start has almost no share of the true ground state, all your runs may miss it, and they can even agree on a wrong energy. The start is the scientific part. The machine does the rest.
 
 ## Problems
 
@@ -94,7 +94,7 @@ Square it.
 @solution
 $0.81$.
 @plain
-For many ordinary molecules the simple Hartree–Fock state is at least that good. The trouble starts with the metals, and just there one wants the machine.
+For many small, ordinary molecules the simple Hartree–Fock state is at least that good. The trouble starts with the metals, and just there one wants the machine.
 
 @problem core How many steps?
 $\lambda = 300$ hartree and $\varepsilon = 1.6$ mHa. How many steps of the walk, in thousands?
@@ -116,7 +116,7 @@ The steps are proportional to $\lambda$.
 @solution
 Two thirds of 294.5.
 @plain
-The same molecule, the same machine, the same answer, and two thirds of the time saved with paper and pencil. This is how most of the progress since 2017 was made.
+The same molecule, the same machine, the same answer, and two thirds of the time saved with paper and pencil. This is how much of the progress since 2017 was made.
 
 @problem core Twenty parts
 Each of 20 parts has the overlap 0.95. What is the chance to see the ground state, in percent?

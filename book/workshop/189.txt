@@ -68,7 +68,7 @@ For $p = 10^{-3}$ ($g = 1$) it is 2. For $p = 10^{-4}$ ($g = 2$) it is 1.
 
 So better *algorithms* save mostly time, and better *qubits* save mostly space.
 
-? Then why do published numbers fall so quickly? || Because all three work at once, and because new codes pack more into a patch. Between 2017 and 2021 the gates fell by a factor of 19,000. So a resource estimate is a photo with a date, not a property of the molecule.
+? Then why do published numbers fall so quickly? || Mostly because the algorithms get better, and later because new codes pack more into a patch. The assumed hardware often stayed the same: errors of 0.1% and cycles of 1 µs. Between 2017 and 2021 the gates fell by a factor of 19,000. So a resource estimate is a photo with a date, not a property of the molecule.
 
 ## Problems
 
@@ -92,7 +92,7 @@ A day has 86,400 seconds.
 @solution
 $164{,}300/86{,}400 = 1.90$.
 @plain
-Two days for *one* energy. A mechanism needs dozens. That is a month of machine time, and it would be well spent if the answer is new.
+Two days for *one* energy. A mechanism needs dozens. That is two months of machine time or more, and it would be well spent if the answer is new.
 
 @problem core Test the smaller patch
 For $d = 29$ and $p = 10^{-3}$: $p_L = 10^{-16}$. The number of chances is $2142\times5.3\times10^9\times29$. What is the chance of failure, in percent?
@@ -125,7 +125,7 @@ A year has $3.156\times10^7$ seconds.
 @solution
 $3.9\times10^9/3.156\times10^7 = 123.6$.
 @plain
-From 124 years to two days, on the same imagined machine, by thinking alone. (The 2017 paper assumed much faster gates and so found shorter times.)
+From 124 years to two days, on the same imagined machine, by thinking alone. (The 2017 paper assumed a gate every 10 ns and so found 12 days.)
 
 @problem core How the size reacts
 For $p = 2\times10^{-3}$, $g = \log_{10}5 = 0.699$. By how much does $d$ grow for ten times more gates?

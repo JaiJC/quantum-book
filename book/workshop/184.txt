@@ -28,7 +28,7 @@ Set the slope of the sum to zero:
 
 $$\tfrac32 = \sqrt{\frac2{\pi a}}\quad\Rightarrow\quad a = \frac8{9\pi} = 0.283$$
 
-The energy is $-\dfrac4{3\pi} = -0.424$. The truth is $-0.5$. One bell curve misses 15%. Three of them, added with fixed weights, miss only 1%. This is the basis "STO-3G" of the chapter.
+The energy is $-\dfrac4{3\pi} = -0.424$. The truth is $-0.5$. One bell curve misses 15%. Three of them, added with fixed weights, miss only 1%. This is the idea of the basis "STO-3G" of the chapter. (For molecules one uses the same three curves, made a little tighter.)
 
 > You have to rebuild a pointed church tower from round hats. One hat is a poor tower. Three of different widths, on top of each other, are not bad.
 
@@ -115,7 +115,7 @@ $\sqrt{0.25465} = 0.50463$.
 @solution
 $0.600-1.0093 = -0.409$.
 @plain
-The width is off by 40%, the energy by just 4%. That is the gift of a minimum: the ground is flat there.
+The number $a$ is off by 40%, the energy by just 4%. That is the gift of a minimum: the ground is flat there.
 
 @problem core The orbital energy
 Use $h_{11} = -1.1204$, $h_{12} = -0.9584$ and $S = 0.6593$. What is $h_{uu} = \dfrac{h_{11}-h_{12}}{1-S}$ for the upper orbital?

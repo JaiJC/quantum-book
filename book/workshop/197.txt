@@ -65,7 +65,7 @@ $$\frac{F_{n+1}}{F_n} = \frac S{n+1}$$
 
 Its portion, 0.18 eV, is seven times $k_BT$. A classical spring would be at rest and would have to be *pushed* over the hill by heat. The quantum spring can take up portions without any heat.
 
-? Does a biologist need this? || Yes, for reactions with a large push. After light has separated the charges in a leaf, the way back is far beyond the top. With Marcus alone one would find this loss too small. The stairway makes it faster, and the plant has to live with it.
+? Does a biologist need this? || Yes, for reactions with a large push. In the light-catching centres of bacteria, the way back of one electron was measured for different pushes. Beyond the top the rate did not fall as Marcus says. It levelled off, and a model with stiff vibrations fits that.
 
 ## Problems
 
@@ -146,4 +146,4 @@ $1/7$: it becomes 7 times smaller.
 @plain
 A factor of 7 per 0.18 eV. For the classical parabola it would be a factor of a hundred and more, and growing. This rule, "the gap law", is also the reason why red dyes often shine weakly: their gap is small, few portions are needed, and the energy slips away as heat.
 
-@sources J. Jortner, J. Chem. Phys. 64, 4860 (1976). R. A. Marcus, Rev. Mod. Phys. 65, 599 (1993). V. So et al., Sci. Adv. 10, eads8011 (2024).
+@sources J. Jortner, J. Chem. Phys. 64, 4860 (1976). R. A. Marcus, Rev. Mod. Phys. 65, 599 (1993). J. M. Ortega et al., Biochemistry 35, 3354 (1996). V. So et al., Sci. Adv. 10, eads8011 (2024).

@@ -66,7 +66,7 @@ $$s = -w\ln w-(1-w)\ln(1-w)$$
 
 The whole molecule is in one definite state. That a part of it looks uncertain is a sign of entanglement (Chapter 50). At $s = 0$ the orbital minds its own business. The largest value here is $\ln2 = 0.69$. (An orbital with all four contents equally likely would have $\ln4$.)
 
-? Does a cheap method not make the very mistake that you want to repair? || Yes, and that is the weak spot. One starts with a cheap calculation in a large space, chooses, does it better and checks whether the choice still holds. For nitrogenase the first choice, 54 orbitals, later turned out to lack important ones.
+? Does a cheap method not make the very mistake that you want to repair? || Yes, and that is the weak spot. One starts with a cheap calculation in a large space, chooses, does it better and checks whether the choice still holds. For nitrogenase the first choice, 54 orbitals, later turned out to miss the main feature: the many electrons that sit alone in their orbitals.
 
 ## Problems
 
@@ -112,7 +112,7 @@ $n_g = 1+\dfrac{4t}{\sqrt{16t^2+U^2}}$.
 @solution
 $1+4/4.1231 = 1.970$.
 @plain
-For H₂ at its usual distance it is 1.975. Here the simple picture is fine, and a quantum computer would be a waste.
+For H₂ at its usual distance, in the small basis of Chapter 184, it is 1.975. Here the simple picture is fine, and a quantum computer would be a waste.
 
 @problem core A torn bond
 Now $U = 12$ and $t = 1$. What is $n_g$?
@@ -145,6 +145,6 @@ $0.8536\times0.1583+0.1464\times1.9214$.
 @solution
 $0.1351+0.2813 = 0.416$.
 @plain
-60% of the largest value, although the occupations 1.71 and 0.29 still look tame. The entropy sounds the alarm earlier. That is why people now use it for the choice.
+60% of the largest value, although the occupations 1.71 and 0.29 still look tame. The entropy reacts more strongly. That is one reason why many people use it for the choice.
 
 @sources P.-O. Löwdin, Phys. Rev. 97, 1474 (1955). C. J. Stein and M. Reiher, J. Chem. Theory Comput. 12, 1760 (2016). M. Reiher et al., Proc. Natl Acad. Sci. USA 114, 7555 (2017). Z. Li et al., J. Chem. Phys. 150, 024302 (2019).

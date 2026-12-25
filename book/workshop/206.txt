@@ -14,11 +14,11 @@ $$\frac{604{,}800}{31\times10^{-6}} = 2.0\times10^{10}$$
 
 ### Compare with the wish
 
-The small nitrogenase model needs $5.3\times10^9$ gates. The time is enough. But the standard algorithm needs 2,142 logical qubits. You have 1,000.
+With the algorithm of 2021, the small nitrogenase model needs $5.3\times10^9$ gates. The time is enough. But that algorithm also needs 2,142 logical qubits. You have 1,000.
 
 ### See the trade
 
-Often one can do with fewer qubits and more steps. If the product stays the same, half of the qubits cost twice the time: $1.1\times10^{10}$. That would still fit. Whether an algorithm really allows this trade must be shown for each one.
+Often one can do with fewer qubits and more steps. If the product stays the same, half of the qubits cost twice the time: $1.1\times10^{10}$. That would still fit. Whether an algorithm really allows this trade must be shown for each one. For this model it went even better: a design of 2025 needs 1,137 logical qubits and *fewer* gates.
 
 > A small kitchen and a long evening: you can cook a great menu, if you wash the pots in between.
 
@@ -135,4 +135,4 @@ $1-0.5220 = 0.478$.
 @plain
 More than 40%. (If the four really are independent. If they all wait for the same machine, they fail together.) The page that the chapter asks you to write should name this common risk.
 
-@sources R. Santagati et al., Nat. Phys. 20, 549 (2024). S. Lee et al., Nat. Commun. 14, 1952 (2023). J. Lee et al., PRX Quantum 2, 030305 (2021). All marks, chances and growth rates are invented.
+@sources R. Santagati et al., Nat. Phys. 20, 549 (2024). S. Lee et al., Nat. Commun. 14, 1952 (2023). J. Lee et al., PRX Quantum 2, 030305 (2021). G. H. Low et al., Phys. Rev. X 15, 041016 (2025). All marks, chances and growth rates are invented.

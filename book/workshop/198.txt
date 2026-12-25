@@ -127,7 +127,7 @@ $0.015625-0.005 = 0.010625$.
 @solution
 $0.010625/0.0075 = 1.417$.
 @plain
-$T_2$ changed by a fifth, and your "protein" is suddenly 42% warmer. If the result of yesterday fitted the experiment, what about today?
+$T_2$ changed by a fifth, and your "protein" is suddenly 42% noisier. If the result of yesterday fitted the experiment, what about today?
 
 @problem core The good bad qubit
 $T_1 = 200$ µs and $T_2 = 10$ µs. How much unwanted decay per wanted shaking, $\dfrac{1/T_1}{\gamma_\varphi}$?

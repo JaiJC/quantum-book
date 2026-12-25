@@ -58,7 +58,7 @@ The same protein exists in thousands of species, with small changes. Write the s
 
 ### Look at two columns
 
-Suppose places 12 and 57 touch. If 12 becomes larger, 57 must become smaller, or the protein does not fold and the animal dies. So the two columns change *together*.
+Suppose places 12 and 57 touch. If 12 becomes larger, 57 must become smaller, or the protein does not fold, and such a version disappears. So the two columns change *together*.
 
 ### Measure it
 
@@ -103,7 +103,7 @@ Multiply.
 @solution
 $1.18\times2.72 = 3.21$, times $1.010\times10^8$ gives $3.24\times10^8$.
 @plain
-Seconds or minutes for a laptop. Each further bead costs a factor of 2.6. Somewhere above 50 beads, trying out everything ends.
+Seconds or minutes for a laptop. Each further bead costs a factor of 2.6. Somewhere around 40 beads, trying out everything ends.
 
 @problem core The limit for a sequence
 The chain is HPHPPHHPHH. H sits at the places 1, 3, 6, 7, 9 and 10. How many H are at even places?
