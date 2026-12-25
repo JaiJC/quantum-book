@@ -161,3 +161,239 @@ $$E^{3/4} = \frac{15.708}{4.9442} = 3.177 \;\Rightarrow\; E = 3.177^{4/3} = 4.67
 That is 0.5% low. For $n = 0$ the error is 18%, and it falls quickly as $n$ grows.
 @plain
 The higher the level, the more waves fit, and the better the method. It bridges the quantum world and the classical one.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long How the levels are spaced | 40
+Why are the levels of a box further and further apart, those of a spring equally spaced, and those of hydrogen closer and closer? One rule answers it.
+@part 6 A bowl of any shape
+Let $V = C|x|^k$. Show that WKB gives $E_n\propto\left(n + \tfrac12\right)^{2k/(k+2)}$.
+@work
+In $\oint p\,dx$ put $x = (E/C)^{1/k}y$. The edges are then at $y = \pm1$, and
+
+$$p = \sqrt{2mE}\,\sqrt{1 - |y|^k}$$
+
+So $\oint p\,dx = \text{number}\times E^{1/2}\cdot E^{1/k}$. The rule says
+
+$$E^{(k+2)/2k}\propto n + \tfrac12$$
+
+Take the power $2k/(k+2)$ on both sides.
+@marks
+- 2 The substitution
+- 2 The power of $E$
+- 2 Solving for $E$
+@part 5 Read it
+What does it give for $k = 1$, $k = 2$ and very large $k$? For which $k$ do the levels get closer?
+@work
+- $k = 1$: power $\tfrac23$. Levels get closer.
+- $k = 2$: power 1. Equally spaced.
+- $k\to\infty$: power 2, a box with hard walls (where $n + \tfrac12$ becomes $n + 1$).
+
+The power is below 1 when $2k<k + 2$, so for $k<2$. A bowl steeper than a spring spreads its levels, a flatter one packs them.
+@marks
+- 3 The three cases
+- 2 The border at $k = 2$
+@part 4 A number
+For $V\propto x^4$, what is $E_{20}/E_{10}$ in this approximation?
+@answer ratio | 2.440 | 0.015 |
+@verify (20.5/10.5)**(4/3)
+@work
+$k = 4$ gives the power $\tfrac43$:
+
+$$\left(\frac{20.5}{10.5}\right)^{4/3} = 1.952^{4/3} = 2.440$$
+@marks
+- 2 The power
+- 2 The number
+@part 5 Levels and clocks
+Show that for large $n$ the gap between neighbours is $\Delta E = h/\mathcal T$, where $\mathcal T$ is the time of one classical trip there and back.
+@work
+Increase $E$ by a little. $\partial p/\partial E = m/p = 1/v$, so
+
+$$\frac d{dE}\oint p\,dx = \oint\frac{dx}v = \mathcal T$$
+
+(The edges move too, but $p = 0$ there, so they add nothing.) One step in $n$ changes $\oint p\,dx$ by $h$. So $\mathcal T\,\Delta E = h$.
+@marks
+- 2 $\partial p/\partial E = 1/v$
+- 2 The time of a trip
+- 1 One step is $h$
+@plain
+The distance between levels is the rhythm of the classical motion. A spring swings equally fast at every height, so its rungs are equal. In a box a faster ball returns sooner, so the rungs spread. A planet far out takes longer, so the levels of hydrogen crowd together.
+
+@long From a microsecond to the age of the universe | 50
+Alpha particles leave polonium-212 with 8.95 MeV, and half of the atoms are gone after 0.3 µs. Thorium-232 gives them 4.08 MeV, only half as much. Its half-life is 14 billion years. Explain a factor of $10^{24}$ with one formula, as George Gamow did in 1928.
+@part 6 The integral
+Outside the nucleus the repulsion is $V = \dfrac{2Ze^2}{4\pi\varepsilon_0r}$, where $Z$ is the charge of what remains. It equals $E$ at $r = b$. Let $R$ be the edge of the nucleus and $x = R/b$. Show that
+
+$$2\int_R^b\kappa\,dr = \frac{2\sqrt{2\mu E}}\hbar\,b\left[\arccos\sqrt x - \sqrt{x(1-x)}\right]$$
+@work
+Since $V/E = b/r$, $\kappa = \dfrac{\sqrt{2\mu E}}\hbar\sqrt{\dfrac br - 1}$. Put $r = b\cos^2w$. The root becomes $\tan w$ and $dr = -2b\cos w\sin w\,dw$:
+
+$$\int_R^b\sqrt{\frac br - 1}\,dr = 2b\int_0^{w_0}\sin^2w\,dw = b\left(w_0 - \sin w_0\cos w_0\right)$$
+
+with $\cos w_0 = \sqrt x$ and $\sin w_0 = \sqrt{1-x}$.
+@marks
+- 2 $\kappa$ in terms of $b/r$
+- 2 The substitution
+- 2 The integral and its limits
+@part 5 The exponent for polonium
+Here $Z = 82$, $\mu c^2 = 3657$ MeV and $R = 9$ fm. With $e^2/4\pi\varepsilon_0 = 1.44$ MeV fm, find the exponent $G$ in $T = e^{-G}$.
+@answer $G =$ | 32.3 | 0.4 |
+@verify (b=>2*sqrt(2*3657.2*8.954)/hbarc*b*(acos(sqrt(9/b))-sqrt(9/b*(1-9/b))))(2*82*1.43996/8.954)
+@work
+$$b = \frac{2\times82\times1.44}{8.95} = 26.4\ \text{fm}, \qquad x = \frac9{26.4} = 0.341$$
+
+The bracket: $\arccos0.584 = 0.947$, minus $\sqrt{0.341\times0.659} = 0.474$, is 0.473.
+
+$$\frac{2\sqrt{2\times3657\times8.95}}{197.3} = 2.594\ \text{fm}^{-1}$$
+
+$$G = 2.594\times26.4\times0.473 = 32.3$$
+@marks
+- 1 $b$
+- 2 The bracket
+- 2 $G$
+@part 5 The half-life
+The particle bounces inside with the speed $v = \sqrt{2E/\mu}$ and meets the wall every $2R/v$. For thorium the same calculation gives $G = 90.1$. Estimate both half-lives. Give $\log_{10}$ of thorium's in seconds.
+@answer $\log_{10}t =$ | 18.1 | 0.3 |
+@verify log10(log(2)*18e-15/(sqrt(2*4.082/3667)*2.998e8))+90.118/log(10)
+@work
+Polonium: $v = 0.070c = 2.1\times10^7$ m/s, so one trip takes $8.6\times10^{-22}$ s.
+
+$$t = \ln2\times8.6\times10^{-22}\ \text{s}\times e^{32.3}\approx7\times10^{-8}\ \text{s}$$
+
+Thorium: a trip takes $1.3\times10^{-21}$ s, and
+
+$$\log_{10}t = -21.05 + \frac{90.1}{2.303} = 18.1$$
+
+Measured: $3\times10^{-7}$ s and $10^{17.6}$ s.
+@marks
+- 2 The time of a trip
+- 2 Both half-lives
+- 1 The comparison
+@part 4 Judge the result
+How good is this? Where does the difference come from?
+@work
+Each estimate is off by a factor of 3 to 5, while the half-lives differ by 24 powers of ten. The exponent explains nearly everything.
+
+We assumed a sharp edge at 9 fm, a flat floor inside, and that an alpha particle is always ready-made. A change of $R$ by only 0.5 fm changes the result several times. So agreement within a factor of ten is all one can ask.
+@marks
+- 2 Small error compared with the range
+- 2 Two or more weak points of the model
+@plain
+The energy is only halved. But the wall gets both higher above the particle and twice as thick, and the chance depends on that in an exponent. This is why some atoms vanish at once while others are older than the Earth.
+
+@long A double well and the ammonia clock | 50
+Two equal bowls are separated by a barrier. In Chapter 33 each level split into a close pair. WKB tells you by how much.
+@part 6 The condition
+Let $\varphi = \dfrac1\hbar\int p\,dx$ across one bowl and $\theta = \int\kappa\,dx$ across the whole barrier. Joining the waves at the edge of the barrier gives, inside it, $\tfrac12\sin\varphi\,e^{-s} + \cos\varphi\,e^{s}$, where $s = \int\kappa\,dx$ is counted from that edge. Show that $\cot\varphi = \pm\tfrac12e^{-\theta}$.
+@work
+The two bowls are mirror images, so every state is even or odd about the middle, where $s = \tfrac12\theta$.
+
+For an even wave the falling and the rising part are equal there:
+
+$$\tfrac12\sin\varphi\,e^{-\theta/2} = \cos\varphi\,e^{\theta/2} \;\Rightarrow\; \cot\varphi = \tfrac12e^{-\theta}$$
+
+For an odd wave they are equal and opposite, which gives the minus sign.
+@marks
+- 2 Even and odd
+- 3 The condition in the middle
+- 1 Both signs
+@part 5 The splitting
+For a thick barrier show that the two levels differ by $\delta = \dfrac{\hbar\omega}\pi\,e^{-\theta}$, where $\hbar\omega$ is the distance between neighbouring levels in one bowl.
+@work
+$\cot\varphi$ is almost zero, so $\varphi$ is close to $(n + \tfrac12)\pi$. Near there $\cot\varphi\approx-(\varphi - (n+\tfrac12)\pi)$, so
+
+$$\varphi = \left(n+\tfrac12\right)\pi\mp\tfrac12e^{-\theta}$$
+
+The two values differ by $e^{-\theta}$. In one bowl $\varphi$ grows by $\pi$ when the energy grows by $\hbar\omega$. So a difference of $e^{-\theta}$ in $\varphi$ is $\dfrac{\hbar\omega}\pi e^{-\theta}$ in energy. The even one is lower.
+@marks
+- 2 The two values of $\varphi$
+- 2 From phase to energy
+- 1 Which one is lower
+@part 5 Ammonia
+In ammonia the nitrogen atom can sit on either side of the plane of the hydrogens. It vibrates at 950 cm⁻¹, which is 28 480 GHz, and the lowest level is split by 23.8 GHz. What is $\theta$?
+@answer $\theta =$ | 5.94 | 0.04 |
+@verify log(28480/(PI*23.79))
+@work
+$$e^{-\theta} = \frac{\pi\times23.8}{28\,480} = 0.00263 \;\Rightarrow\; \theta = 5.94$$
+
+The amplitude shrinks by about 380 on the way through the barrier.
+@marks
+- 2 Solving for $e^{-\theta}$
+- 2 $\theta$
+- 1 What it means
+@part 4 The amplitude, not the chance
+A tunnelling *rate* contains $e^{-2\theta}$. Here we have $e^{-\theta}$. Why? What does a molecule do that starts on one side?
+@work
+It goes back and forth in step, as a mixture of the even and the odd state. Between equal wells nothing is lost, so the *amplitudes* of many tries add up in step. A rate describes escape into the open, where tries do not add up and only the chances count.
+
+The molecule turns itself inside out and back 23.8 thousand million times a second. The first atomic clock, in 1949, ran on this rhythm.
+@marks
+- 2 Amplitudes add between equal wells
+- 2 Back and forth at $\delta/h$
+@plain
+Ammonia is like an umbrella that keeps turning inside out. Classically it has far too little energy. Put in heavier hydrogen and $\theta$ grows by a couple of units; the beat becomes some fifteen times slower.
+
+@long Hydrogen from a single integral | 45
+WKB is an approximation. For hydrogen it gives the exact answer, if you treat the centre with care. In atomic units the momentum along $r$ is
+
+$$p_r = \sqrt{2E + \frac2r - \frac{\Lambda}{r^2}}$$
+
+Between the zeros of the root you may use
+
+$$\int\sqrt{-A + \frac{2B}r - \frac C{r^2}}\,dr = \pi\left(\frac B{\sqrt A} - \sqrt C\right)$$
+@part 5 The levels
+Use $\int p_r\,dr = (n_r + \tfrac12)\pi$ and find $E$ for a given $\Lambda$.
+@work
+Here $A = -2E$, $B = 1$, $C = \Lambda$. So
+
+$$\frac1{\sqrt{-2E}} = n_r + \tfrac12 + \sqrt\Lambda \;\Rightarrow\; E = -\frac1{2\left(n_r + \tfrac12 + \sqrt\Lambda\right)^2}$$
+@marks
+- 2 Reading off $A$, $B$, $C$
+- 3 Solving for $E$
+@part 5 The obvious choice is a little wrong
+Put in $\Lambda = \ell(\ell+1)$. What do you get for 2p ($n_r = 0$, $\ell = 1$), in eV? The exact value is $-3.40$ eV.
+@answer $E =$ | -3.71 | 0.03 | eV
+@verify -Ry/(0.5+sqrt(2))**2
+@work
+$$\tfrac12 + \sqrt2 = 1.914, \qquad E = -\frac{13.606}{1.914^2} = -3.71\ \text{eV}$$
+
+9% too deep. WKB wants slow changes, and near $r = 0$ nothing is slow.
+@marks
+- 2 The effective number 1.914
+- 2 The energy
+- 1 Why it is off
+@part 6 Stretch the centre
+Put $r = e^x$ and $u = e^{x/2}w$ in $u'' = -p_r^2u$. Show that $\ell(\ell+1)$ is replaced by $(\ell+\tfrac12)^2$. Then find the levels.
+@work
+With $\dfrac d{dr} = e^{-x}\dfrac d{dx}$:
+
+$$u'' = e^{-x}\frac d{dx}\left[e^{-x}\frac d{dx}\left(e^{x/2}w\right)\right] = e^{-3x/2}\left(w'' - \tfrac14w\right)$$
+
+So $w'' = -\left[r^2p_r^2 - \tfrac14\right]w$. The $-\tfrac14$ joins $-\ell(\ell+1)$, and $\ell(\ell+1) + \tfrac14 = (\ell+\tfrac12)^2$. In $x$ the wave runs smoothly to $-\infty$, so WKB is now at home. Then
+
+$$n_r + \tfrac12 + \ell + \tfrac12 = n_r + \ell + 1 = n$$
+
+and $E = -\dfrac1{2n^2}$, exactly.
+@marks
+- 3 The change of variable
+- 1 $(\ell + \tfrac12)^2$
+- 2 The exact levels
+@part 4 Sodium
+In sodium the outer electron sees a stronger pull when it dips inside the core. This adds a fixed amount to the phase, $\pi\delta$. Show that $E = -\dfrac{13.6\ \text{eV}}{(n-\delta)^2}$ and find $\delta$ for the 3s electron, which is bound by 5.139 eV.
+@answer $\delta =$ | 1.37 | 0.01 |
+@verify 3-sqrt(Ry/5.1391)
+@work
+The outer part must supply less phase: $\int p_r\,dr = (n_r + \tfrac12 - \delta)\pi$. So $n$ is replaced by $n - \delta$ everywhere.
+
+$$n - \delta = \sqrt{\frac{13.606}{5.139}} = 1.627, \qquad \delta = 1.37$$
+
+This one number describes the whole series 3s, 4s, 5s, … quite well.
+@marks
+- 2 $n\to n - \delta$
+- 2 The number
+@plain
+The right variable can turn a poor approximation into an exact one. And a single number, the shift in phase from the core, sums up everything the ten inner electrons do to the outer one. In Chapter 48 the same idea is called a phase shift.
+
+@sources G. Gamow, Z. Phys. 51, 204 (1928).

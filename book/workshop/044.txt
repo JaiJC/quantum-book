@@ -169,4 +169,244 @@ The bracket is $\tfrac54$ for $j = \tfrac12$ and $\tfrac14$ for $j = \tfrac32$.
 @plain
 This splits the red hydrogen line by one part in about 40,000. Michelson and Morley saw in 1887 that the line is double, a quarter of a century before Bohr's atom.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hydrogen in an electric field | 45
+The four states with $n = 2$ all have the same energy: 2s, 2p₀, 2p₊ and 2p₋. A field along $z$ adds $V = e\mathcal Ez$. The usual formula would divide by zero. Do it properly.
+@part 5 Which couplings are zero?
+Look at $\langle a|z|b\rangle$ for the four states. Show that only 2s and 2p₀ are linked.
+@work
+$z = r\cos\theta$ has two properties. It does not contain $\phi$, so it only links states with the same $m$. That leaves 2p₊ and 2p₋ alone. And it changes sign when all directions are reversed. Every state here is even (2s) or odd (2p), so its own average $\langle a|z|a\rangle$ is zero.
+
+What is left is one number, $\langle2s|z|2p_0\rangle$. In the block of these two states the matrix is
+
+$$\begin{pmatrix}0&W\\W&0\end{pmatrix}, \qquad W = e\mathcal E\,\langle2s|z|2p_0\rangle$$
+@marks
+- 2 The same $m$
+- 2 Even and odd
+- 1 The 2×2 matrix
+@part 6 The one integral
+In Bohr radii the radial parts are $R_{2s} = \tfrac1{\sqrt2}\left(1 - \tfrac r2\right)e^{-r/2}$ and $R_{2p} = \tfrac1{\sqrt{24}}\,re^{-r/2}$. The angles contribute $1/\sqrt3$. Find $\langle2s|z|2p_0\rangle$ in units of $a_0$.
+@answer integral | -3 | 0.03 | a₀
+@verify (24-60)/sqrt(48)/sqrt(3)
+@work
+With $r^2$ from the volume and one $r$ from $z$:
+
+$$\frac1{\sqrt{48}}\int_0^\infty\left(r^4 - \tfrac12r^5\right)e^{-r}dr = \frac{24 - 60}{\sqrt{48}} = -\frac{36}{4\sqrt3}$$
+
+That is $-3\sqrt3$. Times $1/\sqrt3$ it is $-3$.
+@marks
+- 2 Setting up the integral with $r^2$ and $z$
+- 2 $4!$ and $5!$
+- 2 The result
+@part 5 Solve the small matrix first
+Find the shifts and the states.
+@work
+The eigenvalues of the matrix are $\pm W$, so the shifts are $\pm3ea_0\mathcal E$. The states are
+
+$$\tfrac1{\sqrt2}\left(|2s\rangle\pm|2p_0\rangle\right)$$
+
+2p₊ and 2p₋ do not move. So the level splits in three: up, down, and two in the middle. The shift grows as $\mathcal E$ itself, not as $\mathcal E^2$.
+@marks
+- 2 The shifts
+- 2 The states
+- 1 Three levels, with two states in the middle
+@part 4 How strong must the field be?
+The four states are not quite equal in energy; fine structure separates them by 45.3 µeV. At what field does $3ea_0\mathcal E$ reach this value, in kV/cm?
+@answer $\mathcal E =$ | 2.85 | 0.03 | kV/cm
+@verify 45.283e-6/(3*a0)/1e5
+@work
+$$\mathcal E = \frac{45.3\times10^{-6}\ \text{V}}{3\times5.29\times10^{-11}\ \text{m}} = 2.85\times10^5\ \text{V/m}$$
+
+That is 2.85 kV/cm. In much weaker fields the levels are not "equal" any more, and the shift goes as $\mathcal E^2$ after all.
+@marks
+- 2 The field
+- 2 What changes below it
+@plain
+In one of the mixed states the electron sits more on one side of the atom, in the other on the other side. The atom has become a small electric arrow, with or against the field. It costs nothing to make this arrow, because the two states had the same energy to start with.
+
+@long The fine structure of hydrogen | 50
+The levels $E_n = -13.6\ \text{eV}/n^2$ are not quite right. Two small corrections come from relativity. Work out both, and watch something surprising happen when you add them. Take $\ell\ge1$. The pull of the nucleus is $V = -K/r$ with $K = e^2/4\pi\varepsilon_0$.
+@part 6 The electron gets heavier
+The kinetic energy is really $\dfrac{p^2}{2m} - \dfrac{p^4}{8m^3c^2}$. Show that the average of the second term is
+
+$$\Delta_1 = -\frac{\langle(E_n - V)^2\rangle}{2mc^2}$$
+
+and evaluate it with $\left\langle\dfrac1r\right\rangle = \dfrac1{n^2a_0}$ and $\left\langle\dfrac1{r^2}\right\rangle = \dfrac1{n^3(\ell+\frac12)a_0^2}$.
+@work
+In the state itself $\dfrac{p^2}{2m}\psi = (E_n - V)\psi$. So $p^4/4m^2$ averages to $\langle(E_n - V)^2\rangle$, and dividing by $2mc^2$ gives the claim.
+
+In these terms $K/a_0 = 2n^2|E_n|$. Then
+
+$$\langle V\rangle = 2E_n, \qquad \langle V^2\rangle = \frac{4nE_n^2}{\ell+\frac12}$$
+
+$$\Delta_1 = -\frac{E_n^2}{2mc^2}\left(\frac{4n}{\ell+\frac12} - 3\right)$$
+
+since $E_n^2 - 2E_n\cdot2E_n = -3E_n^2$.
+@marks
+- 2 Replacing $p^2$ by $E_n - V$
+- 2 $\langle V\rangle$ and $\langle V^2\rangle$
+- 2 The result
+@part 5 The spin feels the orbit
+The second correction is $\dfrac K{2m^2c^2}\left\langle\dfrac1{r^3}\right\rangle\langle\mathbf L\cdot\mathbf S\rangle$ with $\left\langle\dfrac1{r^3}\right\rangle = \dfrac1{n^3\ell(\ell+\frac12)(\ell+1)a_0^3}$. Show that
+
+$$\Delta_2 = \frac{E_n^2}{mc^2}\cdot\frac{n\left[j(j+1) - \ell(\ell+1) - \frac34\right]}{\ell(\ell+\frac12)(\ell+1)}$$
+@work
+$\langle\mathbf L\cdot\mathbf S\rangle = \tfrac12\hbar^2[\dots]$ from Chapter 41. The constants are
+
+$$\frac K{2m^2c^2}\cdot\frac{\hbar^2}{2n^3a_0^3} = \frac1{mc^2}\cdot\frac K{a_0}\cdot\frac{\hbar^2}{ma_0^2}\cdot\frac1{4n^3}$$
+
+Both $K/a_0$ and $\hbar^2/ma_0^2$ equal $2n^2|E_n|$. The product is $4n^4E_n^2$, and divided by $4n^3$ it leaves $nE_n^2/mc^2$.
+@marks
+- 2 $\mathbf L\cdot\mathbf S$ by squares
+- 3 The constants
+@part 5 Add them
+For $j = \ell + \tfrac12$ show that the sum depends only on $n$ and $j$:
+
+$$\Delta_1 + \Delta_2 = \frac{E_n^2}{2mc^2}\left(3 - \frac{4n}{j+\frac12}\right)$$
+@work
+For $j = \ell+\tfrac12$ the square bracket in $\Delta_2$ is $\ell$. So
+
+$$\Delta_2 = \frac{E_n^2}{2mc^2}\cdot\frac{2n}{(\ell+\frac12)(\ell+1)}$$
+
+Add the $\ell$ part of $\Delta_1$:
+
+$$-\frac{4n}{\ell+\frac12} + \frac{2n}{(\ell+\frac12)(\ell+1)} = -\frac{4n(\ell+1) - 2n}{(\ell+\frac12)(\ell+1)} = -\frac{4n}{\ell+1}$$
+
+And $\ell + 1 = j + \tfrac12$. For $j = \ell - \tfrac12$ the bracket is $-(\ell+1)$, and the same formula comes out.
+@marks
+- 2 The bracket is $\ell$
+- 2 Adding the fractions
+- 1 Writing it with $j$
+@part 4 Numbers for n = 2
+How far apart are $2p_{3/2}$ and $2p_{1/2}$, in µeV? ($mc^2 = 511$ keV)
+@answer gap | 45.3 | 0.4 | µeV
+@verify (Ry/4)**2/(2*510998.95)*1e6*4
+@work
+$$\frac{E_2^2}{2mc^2} = \frac{3.401^2}{1.022\times10^6}\ \text{eV} = 11.32\ \mu\text{eV}$$
+
+For $j = \tfrac32$: $3 - 4 = -1$, so $-11.3$ µeV. For $j = \tfrac12$: $3 - 8 = -5$, so $-56.6$ µeV. The gap is 45.3 µeV.
+@marks
+- 2 The size of the unit
+- 2 Both factors and the gap
+@plain
+Two corrections that look quite different add up to something simple. That is a hint that both are pieces of one deeper equation. Paul Dirac found it in 1928. A still smaller effect, which even his equation misses, was found in 1947 and led to the quantum theory of light and matter.
+
+@long Why atoms attract each other | 40
+Two neutral atoms have no charge to spare, and yet a gecko can hang from the ceiling. Model each atom as an electron on a spring of frequency $\omega$. At the distance $r$ the two springs are linked by
+
+$$V = \kappa m\omega^2x_1x_2, \qquad \kappa = \frac{2e^2}{4\pi\varepsilon_0m\omega^2r^3}$$
+
+(the sign of $\kappa$ does not matter).
+@part 6 Solve it exactly
+Use $x_\pm = (x_1\pm x_2)/\sqrt2$ and show that the frequencies become $\omega\sqrt{1\pm\kappa}$.
+@work
+$$x_1x_2 = \tfrac12\left(x_+^2 - x_-^2\right), \qquad x_1^2 + x_2^2 = x_+^2 + x_-^2$$
+
+The momenta keep their form, since this is just a rotation by 45°. So the potential energy is
+
+$$\tfrac12m\omega^2\left[(1+\kappa)x_+^2 + (1-\kappa)x_-^2\right]$$
+
+These are two separate springs.
+@marks
+- 2 The new coordinates
+- 2 The kinetic energy is unchanged
+- 2 The two frequencies
+@part 5 The energy of rest
+Find the shift of the ground state and expand it for small $\kappa$.
+@work
+$$\Delta E = \tfrac12\hbar\omega\left(\sqrt{1+\kappa} + \sqrt{1-\kappa} - 2\right)$$
+
+With $\sqrt{1\pm\kappa}\approx1\pm\tfrac12\kappa - \tfrac18\kappa^2$ the terms with $\kappa$ cancel:
+
+$$\Delta E\approx-\tfrac18\kappa^2\hbar\omega$$
+
+It is negative: the atoms attract. And since $\kappa\propto1/r^3$, it goes as $1/r^6$.
+@marks
+- 1 The exact shift
+- 2 The expansion to second order
+- 2 Attraction, as $1/r^6$
+@part 5 The same from the formula
+Get this result from second-order perturbation theory.
+@work
+$x_1x_2$ acts on both springs at once. From the ground state it reaches only the state in which each has one quantum, with
+
+$$\langle1,1|V|0,0\rangle = \kappa m\omega^2\cdot\frac\hbar{2m\omega} = \tfrac12\kappa\hbar\omega$$
+
+This state lies $2\hbar\omega$ higher. The first order is zero, and
+
+$$E^{(2)} = -\frac{(\tfrac12\kappa\hbar\omega)^2}{2\hbar\omega} = -\tfrac18\kappa^2\hbar\omega$$
+@marks
+- 1 No first order
+- 2 The one coupling
+- 2 The result agrees
+@part 4 How good is it?
+Compare the exact shift with the formula for $\kappa = 0.2$. Give the exact one in units of $\hbar\omega$.
+@answer $\Delta E =$ | -0.00506 | 0.00003 | ħω
+@verify 0.5*(sqrt(1.2)+sqrt(0.8))-1
+@work
+Exact: $\tfrac12(1.09545 + 0.89443) = 0.99494$, so the shift is $-0.00506$. The formula: $-0.04/8 = -0.00500$. It is 1.3% off, although $\kappa$ is not very small. The next term is of the order $\kappa^4$.
+@marks
+- 2 The exact value
+- 2 The comparison
+@plain
+Neither atom ever has a lasting arrow of charge. But the tiny, restless motion of both electrons falls slightly into step, and that lowers the energy. This holds liquid helium together and lets a gecko walk on glass.
+
+@long Gaps on a ring | 45
+A particle moves freely on a ring, with the states $e^{im\phi}/\sqrt{2\pi}$ and energies $m^2$ (in units of $\hbar^2/2MR^2$). States $m$ and $-m$ have the same energy. Now add a gentle wave with two hills, $V = V_0\cos2\phi$.
+@part 4 The couplings
+Which states does $V$ link, and how strongly?
+@work
+$\cos2\phi = \tfrac12(e^{2i\phi} + e^{-2i\phi})$. Each half moves $m$ by $\pm2$:
+
+$$\langle m\pm2|V|m\rangle = \tfrac12V_0$$
+
+Everything else is zero. In particular the average of $V$ in every state is zero.
+@marks
+- 2 Moves $m$ by two
+- 2 The strength $\tfrac12V_0$
+@part 5 The pair at m = 1
+Find the first-order splitting of $m = \pm1$, and the two states.
+@work
+$V$ links $1$ and $-1$ directly. The small matrix has zeros on the diagonal and $\tfrac12V_0$ off it. So the shifts are $\pm\tfrac12V_0$ and the gap is $V_0$.
+
+The states are $\cos\phi$ (up) and $\sin\phi$ (down). One sits on the hills of $V$ and the other in the valleys: $\cos^2\phi$ is large at $\phi = 0$, where $V$ is highest.
+@marks
+- 2 The small matrix
+- 1 The gap
+- 2 The states, on hills and in valleys
+@part 7 The pair at m = 2
+Here the first order is zero. The two states are linked through $m = 0$, and each also feels a neighbour at $m = \pm4$. In second order the effective matrix elements are
+
+$$W_{ab} = \sum_k\frac{\langle a|V|k\rangle\langle k|V|b\rangle}{E - E_k}$$
+
+with $k$ outside the pair. Find both shifts.
+@work
+$E = 4$. For the diagonal of $m = 2$, $k = 0$ and $k = 4$:
+
+$$W_{22} = \frac{V_0^2}4\left(\frac1{4-0} + \frac1{4-16}\right) = \frac{V_0^2}{16} - \frac{V_0^2}{48} = \frac{V_0^2}{24}$$
+
+Off the diagonal only $k = 0$ helps:
+
+$$W_{2,-2} = \frac{V_0^2}4\cdot\frac14 = \frac{V_0^2}{16}$$
+
+The shifts are $\dfrac{V_0^2}{24}\pm\dfrac{V_0^2}{16}$, which is $+\dfrac5{48}V_0^2$ and $-\dfrac1{48}V_0^2$.
+@marks
+- 3 The diagonal, with both neighbours
+- 2 Off the diagonal
+- 2 Both shifts
+@part 4 How large?
+For $V_0 = 0.1$, how large is the gap at $m = 2$, in the same units? Compare it with the gap at $m = 1$.
+@answer gap | 0.00125 | 0.00002 |
+@verify 2*0.01/16
+@work
+$2\times\dfrac{V_0^2}{16} = \dfrac{V_0^2}8 = 0.00125$. The gap at $m = 1$ is 0.1, which is 80 times larger. Each further pair needs one more step, so its gap is smaller by another power of $V_0$.
+@marks
+- 2 The gap
+- 2 One more step, one more power
+@plain
+A crystal does the same to its electrons. Its regular hills and valleys link two waves that run in opposite directions, and a gap opens in the energy. Such gaps decide whether a solid is a metal or an insulator.
+
 @sources A. A. Michelson and E. W. Morley, On a method for making the wave-length of sodium light the actual and practical standard of length (1887). J. Stark, Nature 92, 401 (1913).

@@ -164,4 +164,236 @@ Where the condition comes from: at the edge, the wave outside is $\sin(kr + \del
 @plain
 The well pulls in exactly enough extra wave that the outside looks untouched. The same idea lies behind argon gas letting slow electrons through.
 
-@sources H. Geiger and E. Marsden (1913). High-energy electron scattering from carbon-12 and oxygen-16, Phys. Rev. 113, 666 (1959), and Phys. Rev. 188, 1590 (1969), which gives a root-mean-square radius of 2.7 fm.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The shadow must be paid for | 45
+A target scatters waves in all directions. The particles must come from somewhere: from the beam straight ahead. Turn this into an equation.
+@part 5 All partial waves
+The amplitude is
+
+$$f = \frac1k\sum(2\ell+1)\,e^{i\delta_\ell}\sin\delta_\ell\;P_\ell(\cos\theta)$$
+
+Use $\int P_\ell P_{\ell'}\,d\Omega = \dfrac{4\pi}{2\ell+1}$ for $\ell = \ell'$ (else 0) to find the total cross section.
+@work
+In $\int|f|^2d\Omega$ all products with $\ell\ne\ell'$ vanish. What is left is
+
+$$\sigma = \frac1{k^2}\sum(2\ell+1)^2\sin^2\delta_\ell\cdot\frac{4\pi}{2\ell+1}$$
+
+$$\sigma = \frac{4\pi}{k^2}\sum(2\ell+1)\sin^2\delta_\ell$$
+@marks
+- 2 No mixed terms in the total
+- 2 The factors
+- 1 The result
+@part 5 The optical theorem
+Show that $\sigma = \dfrac{4\pi}k\,\text{Im}\,f(0)$.
+@work
+Straight ahead every $P_\ell(1) = 1$. The imaginary part of $e^{i\delta}\sin\delta$ is $\sin^2\delta$. So
+
+$$\text{Im}\,f(0) = \frac1k\sum(2\ell+1)\sin^2\delta_\ell = \frac{k\sigma}{4\pi}$$
+
+The wave scattered straight ahead dims the beam. Its imaginary part must match everything that has gone elsewhere.
+@marks
+- 1 $P_\ell(1) = 1$
+- 2 The imaginary part
+- 2 The meaning
+@part 6 Forwards and backwards
+Only two waves matter, with $\delta_0 = 60°$ and $\delta_1 = 20°$. How many times more particles go straight ahead than straight back?
+@answer ratio | 7.17 | 0.08 |
+@verify ((a,b)=>(sin(a)**2+9*sin(b)**2+6*sin(a)*sin(b)*cos(a-b))/(sin(a)**2+9*sin(b)**2-6*sin(a)*sin(b)*cos(a-b)))(PI/3,PI/9)
+@work
+$k^2|f|^2$ at $\cos\theta = \pm1$ is
+
+$$\sin^2\delta_0 + 9\sin^2\delta_1\pm6\sin\delta_0\sin\delta_1\cos(\delta_0 - \delta_1)$$
+
+- $\sin^260° = 0.750$
+- $9\sin^220° = 1.053$
+- mixed term: $6\times0.2269 = 1.361$
+
+Ahead: 3.164. Back: 0.441. The ratio is 7.17.
+@marks
+- 3 The formula with the mixed term
+- 2 The three numbers
+- 1 The ratio
+@part 4 What the pattern tells
+The mixed term does not appear in the total $\sigma$, but it does in the pattern. What can an experimenter learn from it?
+@work
+The total gives only $\sin^2\delta_0 + 3\sin^2\delta_1$, one number for two unknowns, and it hides the signs. The difference between ahead and back is proportional to $\cos(\delta_0 - \delta_1)$ with the sign of $\sin\delta_0\sin\delta_1$. So it shows how the phase shifts lie *relative to each other*: whether the target holds one wave back while it hurries the other.
+@marks
+- 2 The total hides signs
+- 2 The pattern shows relative phases
+@plain
+Every obstacle throws a shadow, and a shadow is itself a wave, sent forward to cancel the beam. The size of this wave straight ahead tells you the whole of what was scattered, without looking anywhere else.
+
+@long What slow neutrons say about protons | 50
+In Chapter 37 you found the well that holds the deuteron: depth 33.7 MeV, radius 2.1 fm. Now use the *same* well to predict what happens when free neutrons meet protons, and find out where it goes wrong.
+@part 6 The scattering length
+At very low energy the wave outside is nearly a straight line, $u\propto r - a_s$. Inside it is $\sin Kr$. Match height and slope at the edge $a$ and show that
+
+$$a_s = a\left(1 - \frac{\tan Ka}{Ka}\right)$$
+@work
+Outside with no energy and no force $u'' = 0$, which is a straight line. It crosses zero at $r = a_s$. Slope over height at $r = a$:
+
+$$\frac1{a - a_s} = \frac{K\cos Ka}{\sin Ka} \;\Rightarrow\; a - a_s = \frac{\tan Ka}K$$
+
+From the workshop $u = \sin(kr + \delta_0)\approx k\,r + \delta_0$, so $\delta_0 = -ka_s$ and $\sigma = 4\pi a_s^2$.
+@marks
+- 2 A straight line outside
+- 2 Matching
+- 2 The link with $\delta_0$ and $\sigma$
+@part 5 Predict it
+Find $a_s$ for the deuteron's well, in fm. ($\hbar^2/2\mu = 41.47$ MeV fm²)
+@answer $a_s =$ | 5.41 | 0.05 | fm
+@verify (z=>2.1*(1-tan(z)/z))(sqrt(33.73/41.471)*2.1)
+@work
+$$Ka = \sqrt{\frac{33.73}{41.47}}\times2.1 = 0.9019\times2.1 = 1.894$$
+
+$$\tan1.894 = -2.99, \qquad a_s = 2.1\left(1 + \frac{2.99}{1.894}\right) = 5.41\ \text{fm}$$
+
+(Remember to use radians.) It is much larger than the well itself, because the well holds a barely bound state.
+@marks
+- 2 $Ka$
+- 2 $a_s$
+- 1 Larger than the well
+@part 5 The surprise
+With one such length the cross section would be $4\pi a_s^2 = 3.7$ barns. The measured one is 20.4 barns. A free neutron and proton have parallel spins (as in the deuteron) three times out of four. What must the cross section be for the other quarter, in barns? (1 barn = 100 fm²)
+@answer $\sigma_0 =$ | 70.6 | 1 | barns
+@verify (20.4-0.75*4*PI*5.411**2/100)/0.25
+@work
+$$20.4 = \tfrac34\times3.68 + \tfrac14\sigma_0$$
+
+$$\sigma_0 = 4\times(20.4 - 2.76) = 70.6\ \text{barns}$$
+
+So $|a_0| = \sqrt{7060/4\pi} = 23.7$ fm. That is more than ten times the size of the well.
+@marks
+- 2 Three to one
+- 2 $\sigma_0$
+- 1 The length
+@part 4 Read the sign
+Other experiments show that this second length is *negative*, $-23.7$ fm. What does this say about the pair with opposite spins?
+@work
+Look at the formula. As the well gets deeper from nothing, $Ka$ rises towards $\pi/2$ and $a_s\to-\infty$. Just past it, a bound state appears and $a_s$ comes back from $+\infty$. A large negative length means a well that is *almost* deep enough.
+
+So neutron and proton with opposite spins just fail to stick together. The force between them depends on the spins.
+@marks
+- 2 The behaviour near $\pi/2$
+- 1 Almost bound
+- 1 The force depends on spin
+@plain
+One well, fitted to the weight of a nucleus, predicts correctly how neutrons bounce, if the spins are parallel. The mismatch for the rest was a discovery: nuclear forces care about spin.
+
+@long Reading a size from the edge of a pattern | 40
+Electrons scatter from a cloud of charge with the density $\varrho(r)$ (total 1). The Born approximation multiplies the result for a point by $F(q)^2$, where $F(q) = \int e^{-i\mathbf q\cdot\mathbf r}\varrho\,d^3r$ is the form factor.
+@part 5 Small angles
+Show that for small $q$ any round cloud gives $F\approx1 - \tfrac16q^2\langle r^2\rangle$.
+@work
+For a round cloud the directions give $\dfrac{\sin qr}{qr}\approx1 - \dfrac{q^2r^2}6$. So
+
+$$F = \int\varrho\left(1 - \frac{q^2r^2}6\right)d^3r = 1 - \tfrac16q^2\langle r^2\rangle$$
+
+Large objects show themselves at small angles already.
+@marks
+- 2 The average over directions
+- 2 The expansion
+- 1 The average of $r^2$
+@part 5 The cloud of hydrogen
+For the electron in hydrogen $\varrho = e^{-2r/a_0}/\pi a_0^3$. Show that $F = \dfrac1{\left(1 + q^2a_0^2/4\right)^2}$. You may use $\int_0^\infty r\sin(qr)e^{-br}dr = \dfrac{2bq}{(b^2+q^2)^2}$.
+@work
+$$F = \frac{4\pi}q\cdot\frac1{\pi a_0^3}\int_0^\infty r\sin(qr)\,e^{-2r/a_0}dr = \frac4{qa_0^3}\cdot\frac{2bq}{(b^2+q^2)^2}$$
+
+with $b = 2/a_0$. That is $\dfrac{16/a_0^4}{(4/a_0^2 + q^2)^2}$. Divide above and below by $16/a_0^4$.
+@marks
+- 2 Setting up the integral
+- 2 Putting in $b$
+- 1 The final form
+@part 5 Check one against the other
+Use both results to find $\langle r^2\rangle$ for hydrogen.
+@answer $\langle r^2\rangle =$ | 3 | 0.03 | a₀²
+@verify 6*2/4
+@work
+$$F\approx1 - 2\cdot\frac{q^2a_0^2}4 = 1 - \tfrac12q^2a_0^2$$
+
+Compare with $1 - \tfrac16q^2\langle r^2\rangle$: $\langle r^2\rangle = 3a_0^2$. Directly: $\dfrac4{a_0^3}\int r^4e^{-2r/a_0}dr = 4\cdot\dfrac{24}{32}a_0^2 = 3a_0^2$. They agree.
+@marks
+- 2 The expansion
+- 2 $3a_0^2$
+- 1 A direct check
+@part 5 The size of a proton
+Suppose electrons at $q^2 = 0.10\ \text{fm}^{-2}$ scatter from protons 0.9766 times as strongly as from points. (These are invented numbers of a realistic size.) How large is the proton, as $\sqrt{\langle r^2\rangle}$ in fm?
+@answer radius | 0.84 | 0.01 | fm
+@verify sqrt(6*(1-sqrt(0.9766))/0.1)
+@work
+The *rate* is $F^2$, so $F = \sqrt{0.9766} = 0.98823$.
+
+$$\langle r^2\rangle = \frac{6\times0.01177}{0.10} = 0.706\ \text{fm}^2, \qquad \sqrt{0.706} = 0.84\ \text{fm}$$
+
+The effect is only 2%, so the rate must be known to a fraction of a per cent. That is why there was a long argument over whether the radius is 0.84 or 0.88 fm.
+@marks
+- 2 The root of the rate
+- 2 The radius
+- 1 Why it is hard
+@plain
+You do not need to see the whole pattern to know the size of a thing. The way it starts to fade at small angles is enough. The same trick, with X-rays, gives the size of proteins in water.
+
+@long A wave that stays for a while | 45
+At some energies a target holds the wave for a time before letting it go. The cross section then has a sharp peak, a resonance. The Δ particle was found this way.
+@part 5 The shape of the peak
+A resonance is where $\delta$ rises through 90°. Near it write $\cot\delta = \dfrac{2(E_0 - E)}\Gamma$. Show that
+
+$$\sin^2\delta = \frac{\Gamma^2/4}{(E - E_0)^2 + \Gamma^2/4}$$
+
+What is the meaning of $\Gamma$?
+@work
+$\sin^2\delta = \dfrac1{1 + \cot^2\delta}$. Put in the cotangent and multiply above and below by $\Gamma^2/4$.
+
+At $E - E_0 = \pm\Gamma/2$ it is one half. So $\Gamma$ is the full width of the peak at half its height.
+@marks
+- 2 $\sin^2$ from $\cot$
+- 2 The formula
+- 1 The width
+@part 5 The delay
+Take $\delta(E)$ and show that the wave is held up by $2\hbar\dfrac{d\delta}{dE}$, which is $\dfrac{4\hbar}\Gamma$ at the peak. (A packet of waves $e^{i(kr - Et/\hbar + 2\delta)}$ is where the phase does not change with $E$.)
+@work
+Differentiate the phase by $E$ and set it to zero. Without $\delta$ this gives $r = vt$. With it,
+
+$$r = v\left(t - 2\hbar\frac{d\delta}{dE}\right)$$
+
+so the packet is late by $2\hbar\,d\delta/dE$. At the peak $\cot\delta$ has the slope $-2/\Gamma$, and $d(\cot\delta)/d\delta = -1/\sin^2\delta = -1$ there. So $d\delta/dE = 2/\Gamma$.
+@marks
+- 2 The phase does not change with $E$
+- 1 The delay
+- 2 $4\hbar/\Gamma$
+@part 4 How long does a Δ live?
+The peak in pion–proton scattering is 117 MeV wide. A state that decays with the mean life $\hbar/\Gamma$ has this width. Find it in units of $10^{-24}$ s. ($\hbar = 6.58\times10^{-22}$ MeV s)
+@answer lifetime | 5.63 | 0.06 | × 10⁻²⁴ s
+@verify 658.2119569/117
+@work
+$$\frac{6.58\times10^{-22}}{117} = 5.6\times10^{-24}\ \text{s}$$
+
+In this time light crosses 1.7 fm, about the size of a proton. A Δ hardly exists before it is gone. Nobody can see its track, only the peak.
+@marks
+- 2 The time
+- 2 A comparison that makes sense of it
+@part 6 How high is the peak?
+A pion has spin 0, the proton ½, and the Δ has $J = \tfrac32$. On average over the proton's spin the largest cross section is
+
+$$\sigma_\text{max} = \frac{2J+1}2\cdot\frac{4\pi}{k^2}$$
+
+At the peak $\hbar ck = 227$ MeV. Find $\sigma_\text{max}$ in millibarns (1 fm² = 10 mb).
+@answer $\sigma =$ | 190 | 2 | mb
+@verify 2*4*PI/(227/hbarc)**2*10
+@work
+$k = 227/197.3 = 1.150\ \text{fm}^{-1}$. The spin factor is $\tfrac42 = 2$:
+
+$$\sigma = \frac{8\pi}{1.150^2} = 19.0\ \text{fm}^2 = 190\ \text{mb}$$
+
+The measured peak for $\pi^+p$ is about 200 mb. With $J = \tfrac12$ it could be at most 95 mb. So the *height* of the peak proves the spin $\tfrac32$.
+@marks
+- 2 $k$
+- 2 The cross section
+- 2 The height fixes the spin
+@plain
+A resonance has three facts written on it: where it is (the mass), how wide it is (the lifetime) and how high it is (the spin). Most known particles have never been seen in any other way.
+
+@sources H. Geiger and E. Marsden (1913). High-energy electron scattering from carbon-12 and oxygen-16, Phys. Rev. 113, 666 (1959), and Phys. Rev. 188, 1590 (1969), which gives a root-mean-square radius of 2.7 fm. Neutron–proton scattering lengths: H. A. Bethe, Phys. Rev. 76, 38 (1949).

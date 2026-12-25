@@ -160,4 +160,237 @@ A caesium clock ticks at 9,192,631,770 Hz, so this fringe is already one part in
 @plain
 The longer you wait, the sharper the clock. Fountains toss atoms upwards to win half a second, and that is how the second is kept.
 
-@sources NIST papers on the NIST-F1 caesium fountain, which list a drift time of about half a second.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A magnet in any direction | 40
+A magnet points along the direction $\mathbf n$, with the angle $\theta$ to the vertical and the azimuth $\phi$. What does it do to a spin?
+@part 5 The matrix of a direction
+Write $\sigma_n = n_x\sigma_x + n_y\sigma_y + n_z\sigma_z$ as a matrix, and show that $\sigma_n^2 = 1$. Which results can the magnet give?
+@work
+$$\sigma_n = \begin{pmatrix}\cos\theta&\sin\theta\,e^{-i\phi}\\\sin\theta\,e^{i\phi}&-\cos\theta\end{pmatrix}$$
+
+Multiply it by itself. On the diagonal stands $\cos^2\theta + \sin^2\theta = 1$. Off the diagonal the two terms cancel. So $\sigma_n^2 = 1$, and an eigenvalue can only be $+1$ or $-1$. In every direction the spin is found "along" or "against", and never between.
+@marks
+- 2 The matrix
+- 2 The square
+- 1 Only two results
+@part 5 The state "along"
+Show that $\left(\cos\tfrac\theta2,\ e^{i\phi}\sin\tfrac\theta2\right)$ has $\sigma_n = +1$.
+@work
+The first entry of $\sigma_n$ acting on it is
+
+$$\cos\theta\cos\tfrac\theta2 + \sin\theta\sin\tfrac\theta2 = \cos\left(\theta - \tfrac\theta2\right) = \cos\tfrac\theta2$$
+
+The second is $e^{i\phi}$ times
+
+$$\sin\theta\cos\tfrac\theta2 - \cos\theta\sin\tfrac\theta2 = \sin\tfrac\theta2$$
+
+ Both entries come back unchanged.
+@marks
+- 2 The first entry
+- 2 The second entry
+- 1 The angle formulas
+@part 4 Two magnets
+A spin leaves one magnet "along". The next one is turned by the angle $\theta$. What is the chance of "along" again?
+@work
+Call the first direction $z$. The state is $(1, 0)$, and the overlap with "along $\mathbf n$" is $\cos\tfrac\theta2$. So
+
+$$P = \cos^2\frac\theta2 = \frac{1 + \cos\theta}2$$
+
+At 90° it is one half, at 180° it is zero.
+@marks
+- 2 The overlap
+- 2 The chance, with a check at one angle
+@part 6 Turning by looking
+You want to turn a spin by 90°. Use $N$ magnets, each turned by $90°/N$ from the last, and keep only the spins that come out "along" each time. What fraction survives for $N = 10$? What happens for very large $N$?
+@answer fraction | 0.940 | 0.004 |
+@verify cos(PI/40)**20
+@work
+Each step has the chance $\cos^2(45°/N)$, so after $N$ steps
+
+$$P = \cos^{2N}\left(\frac{45°}N\right)$$
+
+- $N = 1$: 0.50
+- $N = 10$: $\cos^{20}(4.5°) = 0.940$
+
+For large $N$ use $\cos x\approx1 - x^2/2$. The loss is about $N(\pi/4N)^2 = 0.62/N$, which goes to zero. Many gentle looks turn the spin and lose nothing.
+@marks
+- 2 The formula
+- 2 The number
+- 2 The limit
+@plain
+Measuring is not only looking. A row of slightly turned measurements drags the state along with it. If all magnets point the same way, frequent looking holds the state still instead. That is the quantum Zeno effect.
+
+@long Building an atomic clock | 45
+The second is defined by a caesium jump of exactly 9 192 631 770 Hz. The clock compares an oscillator with this jump, by two short pulses and a wait. Derive how, and how well, it works.
+@part 6 Two pulses
+A tuned π/2 pulse is $P = \dfrac1{\sqrt2}\begin{pmatrix}1&-i\\-i&1\end{pmatrix}$. During the wait $T$ the two states gain a phase difference $\varphi = \Delta T$: $Z = \begin{pmatrix}e^{-i\varphi/2}&0\\0&e^{i\varphi/2}\end{pmatrix}$. Start with "up" and show that $P_\downarrow = \cos^2(\varphi/2)$.
+@work
+After the first pulse the state is $\tfrac1{\sqrt2}(1, -i)$. After the wait it is
+
+$$\tfrac1{\sqrt2}\left(e^{-i\varphi/2},\ -ie^{i\varphi/2}\right)$$
+
+The lower entry after the second pulse is
+
+$$\tfrac12\left(-ie^{-i\varphi/2} - ie^{i\varphi/2}\right) = -i\cos\frac\varphi2$$
+
+Its square is $\cos^2(\varphi/2)$. When the oscillator is exactly right, all atoms end "down".
+@marks
+- 2 After the first pulse
+- 2 After the wait
+- 2 The result
+@part 4 How narrow is the peak?
+How far apart are the two points where $P_\downarrow = \tfrac12$ on either side of the peak, in Hz, for $T = 0.5$ s?
+@answer width | 1 | 0.01 | Hz
+@verify 1/(2*0.5)
+@work
+$\cos^2(\varphi/2) = \tfrac12$ at $\varphi = \pm\pi/2$. With $\varphi = 2\pi\,\delta f\,T$ this is $\delta f = \pm1/4T$. The full width is
+
+$$\frac1{2T} = 1\ \text{Hz}$$
+
+The width depends only on the waiting time, not on the pulses. Hence the wish for slow atoms.
+@marks
+- 2 The phase at half height
+- 1 The width
+- 1 It depends only on $T$
+@part 6 The noise of coin tosses
+Sit at the half-way point and count $N$ atoms. Each is a coin toss. Show that the frequency is then uncertain by
+
+$$\delta f = \frac1{2\pi T\sqrt N}$$
+@work
+For $N$ tosses with $P = \tfrac12$ the measured share varies by $\sqrt{P(1-P)/N} = \dfrac1{2\sqrt N}$.
+
+The slope there is
+
+$$\left|\frac{dP}{d\varphi}\right| = \tfrac12\sin\varphi = \tfrac12$$
+
+So the phase is uncertain by $\dfrac{1/2\sqrt N}{1/2} = \dfrac1{\sqrt N}$, and $\delta f = \delta\varphi/2\pi T$.
+@marks
+- 2 The noise of the count
+- 2 The slope
+- 2 Turning phase into frequency
+@part 4 How good is one shot?
+Take $N = 10^6$ and $T = 0.5$ s. What is $\delta f$ divided by the caesium frequency, in units of $10^{-14}$?
+@answer relative error | 3.46 | 0.04 | × 10⁻¹⁴
+@verify 1/(2*PI*0.5*1000)/9192631770/1e-14
+@work
+$$\delta f = \frac1{2\pi\times0.5\times10^3} = 3.2\times10^{-4}\ \text{Hz}$$
+
+$$\frac{3.18\times10^{-4}}{9.19\times10^9} = 3.5\times10^{-14}$$
+
+Repeat the shot for a day and the error shrinks with the root of the number of shots, to the region of $10^{-16}$. Then other effects take over.
+@marks
+- 2 $\delta f$
+- 1 The ratio
+- 1 More shots help as a square root
+@plain
+The clock is a race between an oscillator and an atom. A wait of half a second gives the atom time to run ahead by a visible bit. Better clocks wait longer, use more atoms, or use an atom that ticks faster.
+
+@long The spin echo | 40
+A million spins start together on the equator. Each sits in a slightly different field, so they get out of step and the signal dies. Erwin Hahn found in 1950 that it can be brought back.
+@part 5 The signal dies
+Spin number $k$ turns by $\Delta_kt$. The signal is the average of $\cos\Delta_kt$. For a bell-shaped spread of $\Delta$ with the width $\sigma$, the average is $e^{-\sigma^2t^2/2}$. After how many ms has it fallen to $1/e$, if $\sigma = 2\pi\times10$ Hz?
+@answer $t =$ | 22.5 | 0.2 | ms
+@verify 1000*sqrt(2)/(2*PI*10)
+@work
+$$\frac{\sigma^2t^2}2 = 1 \;\Rightarrow\; t = \frac{\sqrt2}\sigma = \frac{1.414}{62.8\ \text{s}^{-1}} = 22.5\ \text{ms}$$
+
+No single spin has lost anything. They only point in different directions.
+@marks
+- 2 The condition
+- 2 The time
+- 1 Nothing is lost, only out of step
+@part 6 Half a turn
+After the time $T$ apply a tuned π pulse, $R = \begin{pmatrix}0&-i\\-i&0\end{pmatrix}$. What does it do to the longitude $\varphi$ of a spin on the equator?
+@work
+On the equator the state is $\tfrac1{\sqrt2}(1, e^{i\varphi})$. The pulse swaps the entries:
+
+$$\tfrac1{\sqrt2}\left(-ie^{i\varphi},\ -i\right) = -ie^{i\varphi}\cdot\tfrac1{\sqrt2}\left(1,\ e^{-i\varphi}\right)$$
+
+The factor in front cannot be seen. So $\varphi\to-\varphi$: the spin that was ahead by $\varphi$ is now behind by $\varphi$.
+@marks
+- 3 The state after the pulse
+- 1 The overall phase does not matter
+- 2 $\varphi\to-\varphi$
+@part 5 The echo
+Follow a spin with any $\Delta$ through a second wait of length $T$. What do you find?
+@work
+Before the pulse $\varphi = \Delta T$. After it, $-\Delta T$. The second wait adds $\Delta T$ again:
+
+$$-\Delta T + \Delta T = 0$$
+
+This holds for *every* $\Delta$. At the time $2T$ all spins are back together, and the signal returns by itself.
+@marks
+- 3 The three steps
+- 2 It does not depend on $\Delta$
+@part 4 What an echo cannot mend
+Suppose a molecule moves during the experiment, so that its $\Delta$ is different in the two halves. What is left? Why is this useful to a doctor?
+@work
+The leftover angle is $(\Delta_2 - \Delta_1)T$. It is not zero, and it differs from molecule to molecule. So the echo is weaker where molecules move about.
+
+The loss of the echo therefore measures *motion*. Water that drifts freely gives a weak echo, trapped water a strong one. Scanners use this to see a stroke early, when swollen cells hinder the water.
+@marks
+- 2 The leftover angle
+- 2 The echo tells about motion
+@plain
+Runners start together and spread out. At a signal all turn round and run back at their own speed. They arrive together, the fast and the slow. Only a runner who changes speed on the way is late.
+
+@long A phase that remembers the path | 50
+A spin follows a magnetic field that slowly goes round a cone and returns. The field ends where it began. The state does not quite. Michael Berry explained why in 1984.
+@part 5 Following along
+Let $|n(t)\rangle$ be the state "along the field" with energy $E$. For a slow change try $c(t)\,|n(t)\rangle$. Show that
+
+$$\dot c = -\frac{iE}\hbar\,c - \langle n|\dot n\rangle\,c$$
+@work
+Put it into $i\hbar\dot\psi = H\psi$:
+
+$$i\hbar\left(\dot c\,|n\rangle + c\,|\dot n\rangle\right) = E\,c\,|n\rangle$$
+
+Multiply by $\langle n|$ and use $\langle n|n\rangle = 1$. Divide by $i\hbar$ and sort. The rest of $|\dot n\rangle$, along the other state, is what we neglect. It stays small if the field turns much more slowly than the spin circles.
+@marks
+- 2 Putting it into the equation
+- 2 Multiplying by $\langle n|$
+- 1 What is neglected, and when that is allowed
+@part 6 The extra phase
+The first term gives the usual phase $-Et/\hbar$. The second gives $\gamma = i\oint\langle n|\dot n\rangle\,dt$. Calculate it for a field at the angle $\theta$ that goes once round, $\phi = 0\to2\pi$, with $|n\rangle = \left(\cos\tfrac\theta2,\ e^{i\phi}\sin\tfrac\theta2\right)$.
+@work
+Only $\phi$ changes. The derivative is $\left(0,\ i\dot\phi\,e^{i\phi}\sin\tfrac\theta2\right)$, so
+
+$$\langle n|\dot n\rangle = i\dot\phi\,\sin^2\tfrac\theta2$$
+
+$$\gamma = -\sin^2\frac\theta2\int\dot\phi\,dt = -2\pi\sin^2\frac\theta2 = -\pi(1 - \cos\theta)$$
+
+The speed has dropped out. Only the path counts.
+@marks
+- 2 The derivative
+- 2 The integral
+- 2 It does not depend on the speed
+@part 4 An area on the globe
+The cap of a unit globe down to the angle $\theta$ has the area $2\pi(1 - \cos\theta)$. Express $\gamma$ by this area. How large is $\gamma$ for $\theta = 60°$, in degrees?
+@answer $\gamma =$ | -90 | 0.5 | °
+@verify -180*(1-cos(PI/3))
+@work
+$$\gamma = -\tfrac12\times\text{area}$$
+
+For 60° the area is $2\pi\times\tfrac12 = \pi$, so $\gamma = -\pi/2$, or $-90°$. For $\theta = 90°$ the phase is $-\pi$: the factor $-1$ of a full turn (Chapter 39).
+@marks
+- 2 Half the area
+- 2 The number
+@part 5 Check with an exact solution
+A field that circles steadily at $\omega$ can be solved exactly. In a frame that turns with it, the spin circles at $W = \sqrt{\omega_0^2 - 2\omega_0\omega\cos\theta + \omega^2}$, and going back to our frame gives a factor $-1$ after one round. So the phase of the state "along" is $-\tfrac12WT - \pi$ with $T = 2\pi/\omega$. Show that this gives $\gamma$ when $\omega\ll\omega_0$.
+@work
+For small $\omega$ the root is $W\approx\omega_0 - \omega\cos\theta$. Then
+
+$$-\tfrac12WT - \pi = -\tfrac12\omega_0T + \pi\cos\theta - \pi$$
+
+The first term is the usual phase $-ET/\hbar$ with $E = \tfrac12\hbar\omega_0$. The rest is $-\pi(1 - \cos\theta) = \gamma$.
+@marks
+- 2 Expanding the root
+- 1 Recognizing the usual phase
+- 2 The rest is $\gamma$
+@plain
+Walk from the North Pole to the equator, a quarter of the way round, and back to the pole, always holding a stick in the same direction as you go. At the end the stick has turned, though you never turned it. The globe's shape did it. The spin's extra phase is of this kind. Today such phases explain why some materials carry current only along their edges.
+
+@sources NIST papers on the NIST-F1 caesium fountain, which list a drift time of about half a second. E. L. Hahn, Phys. Rev. 80, 580 (1950). M. V. Berry, Proc. R. Soc. Lond. A 392, 45 (1984).

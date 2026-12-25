@@ -164,3 +164,230 @@ $$\begin{aligned}(1-E)(3-E) - 1 &= 0\\[4pt] E^2 - 4E + 2 &= 0\end{aligned}$$
 $$E = 2 - \sqrt2 = 0.586\ \text{eV}$$
 @plain
 This is how quantum chemistry works, with thousands of states in place of two. Allowing more shapes can only lower the energy.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The bouncing neutron | 45
+A very slow neutron bounces on a polished floor. Its potential is $V = mgx$ for $x>0$, with a hard wall at $x = 0$. Use units in which $\hbar = m = g = 1$, so $H = \tfrac12p^2 + x$. Find the lowest energy by guessing.
+@part 6 First guess
+Try $\psi = Nxe^{-bx}$. Show that $E(b) = \dfrac{b^2}2 + \dfrac3{2b}$. You may use $\int_0^\infty x^ke^{-cx}dx = k!/c^{k+1}$.
+@work
+The guess vanishes at the floor, as it must. $N^2\cdot\dfrac2{(2b)^3} = 1$.
+
+For the kinetic energy use $\tfrac12\int\psi'^2dx$ with $\psi' = N(1 - bx)e^{-bx}$:
+
+$$\tfrac12N^2\left[\frac1{2b} - \frac{2b}{4b^2} + \frac{2b^2}{8b^3}\right] = \tfrac12N^2\cdot\frac1{4b} = \frac{b^2}2$$
+
+with $N^2 = 4b^3$. And
+
+$$\langle x\rangle = 4b^3\cdot\frac{3!}{(2b)^4} = \frac3{2b}$$
+@marks
+- 1 The guess obeys the wall
+- 1 $N$
+- 2 The kinetic energy
+- 2 $\langle x\rangle$
+@part 4 The best b
+Find the lowest value of $E(b)$.
+@answer $E =$ | 1.966 | 0.005 |
+@verify 1.5**(2/3)/2+1.5/1.5**(1/3)
+@work
+$b - \dfrac3{2b^2} = 0$ gives $b^3 = \tfrac32$ and $b = 1.145$. Then
+
+$$E = \frac{1.310}2 + \frac{1.5}{1.145} = 0.655 + 1.310 = 1.966$$
+
+The exact value is 1.856. We are 6% too high.
+@marks
+- 2 $b$
+- 1 The energy
+- 1 It is above the exact value
+@part 6 Second guess
+Try $\psi = Nxe^{-cx^2}$ instead. It gives $E(c) = \tfrac32c + \dfrac2{\sqrt{2\pi c}}$. Find its minimum. Which guess is better, and why?
+@answer $E =$ | 1.861 | 0.004 |
+@verify (c=>1.5*c+2/sqrt(2*PI*c))((2/(3*sqrt(2*PI)))**(2/3))
+@work
+$$\tfrac32 - \frac1{\sqrt{2\pi}\,c^{3/2}} = 0 \;\Rightarrow\; c^{3/2} = \frac2{3\sqrt{2\pi}} = 0.2660$$
+
+So $c = 0.4136$ and $E = 0.620 + 1.241 = 1.861$: only 0.3% too high.
+
+Whichever is *lower* is better, always. The true wave dies faster than $e^{-bx}$, because the slope goes on rising (it falls off like $e^{-kx^{3/2}}$). The second guess comes closer to that.
+@marks
+- 2 The minimum
+- 2 The energy
+- 2 Lower is better, and the reason from the tail
+@part 4 In real units
+The unit of energy is $(\hbar^2mg^2)^{1/3} = 0.758$ peV for a neutron. How high does a neutron with this energy bounce in the classical picture, in µm? ($mg = 0.1025$ peV per µm; use the second guess.)
+@answer height | 13.8 | 0.2 | µm
+@verify 1.8611*0.758/0.1025
+@work
+$E = 1.861\times0.758 = 1.41$ peV, and
+
+$$h = \frac E{mg} = \frac{1.41}{0.1025} = 13.8\ \mu\text{m}$$
+
+An experiment in 2002 let neutrons through a slit above a mirror. Below roughly this height none came through.
+@marks
+- 2 The energy in peV
+- 1 The height
+- 1 What was seen
+@plain
+The two guesses cost ten lines each and miss the truth by 6% and 0.3%. You did not have to solve any equation. And you know which one to trust without ever seeing the exact answer: the lower one.
+
+@long Does every dip hold a particle? | 45
+Take any shallow dip in one dimension: $V(x)\le0$ everywhere, and zero far away. Let $S = \int|V|\,dx$ be its total area.
+@part 5 A very wide guess
+Try $\psi = \sqrt b\,e^{-b|x|}$. Show that $\langle T\rangle = \dfrac{\hbar^2b^2}{2m}$.
+@work
+$$\int\psi^2dx = 2b\int_0^\infty e^{-2bx}dx = 1$$
+
+Use $\langle T\rangle = \dfrac{\hbar^2}{2m}\int\psi'^2dx$. Since $|\psi'| = b\psi$, this is $\dfrac{\hbar^2}{2m}b^2$. (Taking $\psi'^2$ rather than $\psi\psi''$ avoids trouble at the kink.)
+@marks
+- 2 Normalized
+- 2 The kinetic energy
+- 1 The kink is handled properly
+@part 5 Go wide
+What is $\langle V\rangle$ when $b$ is very small? Prove that the total can always be made negative.
+@work
+$$\langle V\rangle = -b\int|V|\,e^{-2b|x|}dx\;\to\;-bS$$
+
+because for small $b$ the exponential is 1 wherever there is a dip. So
+
+$$E(b)\approx\frac{\hbar^2b^2}{2m} - bS$$
+
+For small enough $b$ the term with $b$ beats the term with $b^2$, and $E<0$. The true ground state lies at least as low. So *every* dip in one dimension holds a particle, however shallow.
+@marks
+- 2 The potential energy
+- 2 $b$ beats $b^2$
+- 1 The conclusion about the true state
+@part 5 An estimate
+Find the best $b$ and the energy. Evaluate it for a dip 20 meV deep and 1 nm wide, in meV. ($\hbar^2/2m = 38.1$ meV nm²)
+@answer $E =$ | -2.62 | 0.03 | meV
+@verify 0-20**2/(4*38.09982)
+@work
+$$b = \frac{mS}{\hbar^2}, \qquad E = -\frac{mS^2}{2\hbar^2} = -\frac{S^2}{4(\hbar^2/2m)}$$
+
+With $S = 20$ meV nm this is $-400/152.4 = -2.62$ meV. An exact calculation gives $-2.24$ meV. (Ours is slightly too low. That is allowed here, because we replaced $e^{-2b|x|}$ by 1 and so did not use the exact average.)
+@marks
+- 2 The best $b$
+- 2 The number
+- 1 Why it may lie below the truth
+@part 5 Three dimensions
+In three dimensions a ball-shaped guess $\psi^2\propto b^3e^{-2br}$ again has $\langle T\rangle = \hbar^2b^2/2m$. Why does the proof fail? What does it have to do with the deuteron (Chapter 37)?
+@work
+The chance to be inside the dip now goes as $b^3$, the inverse volume of the cloud. So
+
+$$E(b)\approx\frac{\hbar^2b^2}{2m} - \text{const}\times b^3$$
+
+For small $b$ the *kinetic* term wins, and a wide guess has $E>0$. This does not prove that nothing is bound, but the easy route is closed. In fact a ball-shaped well needs a least depth: for the deuteron some 23 of its 34 MeV were needed just for that.
+@marks
+- 2 The chance goes as $b^3$
+- 2 The kinetic term wins
+- 1 A least depth is needed
+@plain
+A particle on a line can spread out so far that its unrest costs almost nothing, and the dip still catches it, because it must pass by. In space there is too much room to miss.
+
+@long Improving a guess, step by step | 45
+For the quartic bowl $H = \tfrac12p^2 + x^4$ (with $\hbar = m = 1$) the exact ground energy is 0.66799. A bell curve comes close. How do you get closer? Use the states $|n\rangle$ of a *spring* of frequency $w$ as building blocks. $x = X/\sqrt w$ and $p = \sqrt w\,P$.
+@part 5 The best spring
+From Chapter 36, $\langle0|P^2|0\rangle = \tfrac12$ and $\langle0|X^4|0\rangle = \tfrac34$. Find the best $w$ and the energy.
+@answer $E =$ | 0.6814 | 0.001 |
+@verify 3*6**(1/3)/8
+@work
+$$E(w) = \frac w4 + \frac3{4w^2}, \qquad \frac14 - \frac3{2w^3} = 0 \;\Rightarrow\; w^3 = 6$$
+
+Then $\dfrac3{4w^2} = \dfrac{3w}{4w^3} = \dfrac w8$, and $E = \tfrac38w = \tfrac38\times1.817 = 0.6814$. That is 2% too high.
+@marks
+- 2 $E(w)$
+- 2 The best $w$
+- 1 The energy
+@part 6 The next block does not help
+You want to mix in $|2\rangle$. With $\langle2|P^2|0\rangle = -\tfrac{\sqrt2}2$ and $\langle2|X^4|0\rangle = \tfrac{3\sqrt2}2$, show that the coupling $\langle2|H|0\rangle$ is exactly zero at the best $w$. Why must that be so?
+@work
+$$\langle2|H|0\rangle = \frac{\sqrt2}2\left(-\frac w2 + \frac3{w^2}\right)$$
+
+It vanishes for $w^3 = 6$, the same condition.
+
+The reason: changing the width of a bell curve a little *is* mixing in a little of $|2\rangle$. We have already chosen the best width. So a little of $|2\rangle$ cannot make the energy better in first order.
+@marks
+- 3 The coupling
+- 1 It is zero for $w^3 = 6$
+- 2 The reason
+@part 5 The one after that
+Now mix in $|4\rangle$. The matrix of $H$ is
+
+$$\begin{pmatrix}0.6814&0.3709\\0.3709&13.401\end{pmatrix}$$
+
+Find its lower eigenvalue.
+@answer $E =$ | 0.6706 | 0.0006 |
+@verify (0.68142+13.40126)/2-sqrt(((13.40126-0.68142)/2)**2+0.37092**2)
+@work
+$$E = \frac{a + d}2 - \sqrt{\left(\frac{d - a}2\right)^2 + v^2}$$
+
+$$\begin{aligned}&= 7.0413 - \sqrt{6.3599^2 + 0.3709^2}\\[4pt]&= 7.0413 - 6.3707 = 0.6706\end{aligned}$$
+
+The error has gone from 2.0% to 0.4%. (Second order gives nearly the same: $-0.3709^2/12.72 = -0.0108$.)
+@marks
+- 2 The formula for a 2×2 matrix
+- 2 The number
+- 1 How much better it is
+@part 4 Never up
+Prove that adding more blocks can never raise the lowest eigenvalue.
+@work
+The lowest eigenvalue is the smallest average that any mixture of the blocks can have. With a larger set, all the old mixtures are still allowed (put 0 for the new block). The smallest of a larger collection cannot be larger than the smallest of a part of it. And it always stays above the true $E_0$.
+@marks
+- 2 The eigenvalue is a smallest average
+- 2 The old mixtures are still there
+@plain
+This is how computers find the energies of molecules: choose blocks, fill a matrix, find the lowest eigenvalue, add blocks. The number goes down step by step and can never fall below the truth. When it stops moving, you are there.
+
+@long A force that runs out of breath | 45
+The pull between two nucleons fades quickly with distance. Take $V = -\dfrac{e^{-\mu r}}r$ in atomic units ($\hbar = m = 1$). For $\mu = 0$ this is hydrogen. How short may the range be before nothing is bound?
+@part 6 The guess
+Use $\psi = \sqrt{\zeta^3/\pi}\,e^{-\zeta r}$, for which $\langle T\rangle = \tfrac12\zeta^2$. Show that
+
+$$E(\zeta) = \frac{\zeta^2}2 - \frac{4\zeta^3}{(2\zeta + \mu)^2}$$
+@work
+$$\langle V\rangle = -4\pi\cdot\frac{\zeta^3}\pi\int_0^\infty\frac{e^{-\mu r}}r\,e^{-2\zeta r}\,r^2dr$$
+
+The integral is $\int r\,e^{-(2\zeta+\mu)r}dr = \dfrac1{(2\zeta+\mu)^2}$. For $\mu = 0$ we get $\tfrac12\zeta^2 - \zeta$, the known result for hydrogen.
+@marks
+- 2 The volume element
+- 2 The integral
+- 2 The check with $\mu = 0$
+@part 5 A slightly screened atom
+Take $\mu = 0.2$ and simply $\zeta = 1$. What is $E$, in hartree?
+@answer $E =$ | -0.3264 | 0.001 | hartree
+@verify 0.5-4/2.2**2
+@work
+$$\tfrac12 - \frac4{2.2^2} = 0.5 - 0.8264 = -0.3264$$
+
+The exact value is $-0.3268$. Even without choosing the best $\zeta$ we are only 0.1% off. The binding is a third weaker than in hydrogen.
+@marks
+- 2 The number
+- 2 It lies above the exact value
+- 1 The comparison with $-0.5$
+@part 5 When is it still bound?
+For which $\mu$ is there a $\zeta$ with $E<0$?
+@answer $\mu<$ | 1 | 0.01 |
+@verify sqrt(8*0.5)-2*0.5
+@work
+$E<0$ means $(2\zeta + \mu)^2<8\zeta$, or
+
+$$\mu<\sqrt{8\zeta} - 2\zeta$$
+
+The right side is largest where $\sqrt{2/\zeta} = 2$, so $\zeta = \tfrac12$, and there it is $2 - 1 = 1$. So for every $\mu<1$ something is certainly bound.
+@marks
+- 2 The condition
+- 2 The maximum
+- 1 $\mu<1$
+@part 4 What have you proved?
+An exact calculation finds binding up to $\mu = 1.19$. Does that contradict you? And what could you *not* have proved this way?
+@work
+No contradiction. A guess with $E<0$ proves that a state is bound. A guess that gives $E>0$ proves nothing: a better one might do it. So "bound for $\mu<1$" is certain, and between 1 and 1.19 our guess was just not good enough. This method can never prove that nothing is bound.
+@marks
+- 2 No contradiction
+- 2 It works only one way
+@plain
+A force needs both strength and reach. If its range $1/\mu$ is much shorter than the natural size of the atom, the particle's unrest wins. This is why two neutrons, whose attraction is almost strong enough, do not stick together.
+
+@sources V. V. Nesvizhevsky et al., Nature 415, 297 (2002).

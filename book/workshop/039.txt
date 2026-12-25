@@ -175,4 +175,237 @@ To derive the formula, expand $e^{-i\alpha\sigma_x/2}$ in powers and use $\sigma
 @plain
 After eight quarter turns, 720°, the state is truly back. Hold a full mug on your palm and turn it under your arm: your arm is only untwisted after two whole turns.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Spin one from nothing | 40
+All you may use is the step size from Derivation 2. Build the matrices for $j = 1$ and find out what a measurement along $x$ gives.
+@part 5 The matrices
+Order the states as $m = 1, 0, -1$. Find the matrices of $J_+$ and $J_x$.
+@work
+The step size is $\hbar\sqrt{2 - m(m+1)}$. From $-1$ to $0$ and from $0$ to $1$ it is $\sqrt2\,\hbar$ both times:
+
+$$J_+ = \sqrt2\,\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$$
+
+$J_-$ is its mirror image, and $J_x = \tfrac12(J_+ + J_-)$:
+
+$$J_x = \frac\hbar{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$$
+@marks
+- 2 Both step sizes
+- 1 $J_+$ with its entries in the right places
+- 2 $J_x$
+@part 5 What can come out?
+Find the eigenvalues of $J_x$. Could you have known them without any work?
+@work
+Call the number matrix $M$, so $J_x = \hbar M/\sqrt2$. The determinant of $M - \mu$ gives
+
+$$-\mu^3 + 2\mu = 0 \;\Rightarrow\; \mu = 0,\ \pm\sqrt2$$
+
+So $J_x$ has the values $\hbar, 0, -\hbar$. Of course: nothing in nature knows which axis we named $z$, so every axis must give the same three values.
+@marks
+- 2 The determinant
+- 1 The three values
+- 2 The argument that all axes are alike
+@part 6 The states along $x$
+Find the normalized state with $J_x = +\hbar$. A particle has $m = 1$ along $z$. What are the chances of the three results along $x$? Give the chance of the result 0.
+@answer $P(0) =$ | 0.5 | 0.004 |
+@verify 1/2
+@work
+For $\mu = \sqrt2$ the rows say $b = \sqrt2a$ and $b = \sqrt2c$. With length one:
+
+$$|x{+}\rangle = \tfrac12\left(1,\ \sqrt2,\ 1\right)$$
+
+In the same way $|x0\rangle = \tfrac1{\sqrt2}(1, 0, -1)$ and $|x{-}\rangle = \tfrac12(1, -\sqrt2, 1)$.
+
+The state $m = 1$ is $(1, 0, 0)$. Its overlaps are the first entries, so the chances are $\tfrac14, \tfrac12, \tfrac14$. They add to 1.
+@marks
+- 2 The state $|x{+}\rangle$
+- 2 The other two
+- 2 The three chances
+@part 4 Check with averages
+Use the chances to find $\langle J_x\rangle$ and $\langle J_x^2\rangle$. Compare the second one with $J^2 - J_z^2$.
+@work
+$$\langle J_x\rangle = \hbar\left(\tfrac14 - \tfrac14\right) = 0, \qquad \langle J_x^2\rangle = \hbar^2\left(\tfrac14 + \tfrac14\right) = \tfrac12\hbar^2$$
+
+On the other side, $J_x^2 + J_y^2 = J^2 - J_z^2 = 2\hbar^2 - \hbar^2 = \hbar^2$. The $x$ and $y$ directions share it equally, which gives $\tfrac12\hbar^2$ again.
+@marks
+- 2 Both averages
+- 2 The comparison
+@plain
+You put in three commutators and got out a prediction for a real experiment: a beam of spin-1 atoms, sorted along one axis, splits 1 : 2 : 1 along the next. Nobody had to say what "spin" is made of.
+
+@long Turning a spin | 40
+A spin-1 particle is up along $z$. Now turn it by the angle $\beta$ about the $y$ axis. What do you find when you measure $J_z$ again? The turn is $U = e^{-i\beta J_y/\hbar}$. Write $K = J_y/\hbar$.
+@part 5 A matrix that repeats
+Show that $K^3 = K$ for spin 1.
+@work
+$K$ has the eigenvalues $1, 0, -1$, like every component. In the states of $K$ itself it is just these numbers. Each of them equals its own cube: $1^3 = 1$, $0^3 = 0$, $(-1)^3 = -1$. So $K^3 = K$ acting on each of the three states, and so on every state.
+@marks
+- 2 The eigenvalues of $K$
+- 3 Checking the cube on a complete set of states
+@part 6 Sum the series
+Show that
+
+$$U = 1 - i\sin\beta\,K - (1 - \cos\beta)\,K^2$$
+@work
+In the series for $e^{-i\beta K}$ all odd powers of $K$ are $K$, and all even powers from the second on are $K^2$. Collect them:
+
+$$K\left(-i\beta + \frac{i\beta^3}{3!} - \cdots\right) = -i\sin\beta\,K$$
+
+$$K^2\left(-\frac{\beta^2}{2!} + \frac{\beta^4}{4!} - \cdots\right) = (\cos\beta - 1)\,K^2$$
+
+The first term of the series, 1, stands alone.
+@marks
+- 2 Sorting the powers
+- 2 The sine
+- 2 The cosine, with the missing 1
+@part 5 The chances
+With
+
+$$K = \frac1{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}$$
+
+find the first column of $U$ and the three chances.
+@work
+$K$ on $(1,0,0)$ gives $\tfrac1{\sqrt2}(0, i, 0)$. $K$ again gives $\tfrac12(1, 0, -1)$. So the first column of $U$ is
+
+$$\left(\frac{1 + \cos\beta}2,\ \frac{\sin\beta}{\sqrt2},\ \frac{1 - \cos\beta}2\right)$$
+
+The chances are the squares:
+
+$$\left(\frac{1 + \cos\beta}2\right)^2,\quad \frac{\sin^2\beta}2,\quad \left(\frac{1 - \cos\beta}2\right)^2$$
+@marks
+- 2 $K$ and $K^2$ on the state
+- 2 The column
+- 1 The chances
+@part 4 Put in an angle
+What is the chance that a spin turned by 60° is still found with $m = 1$? Check that all three chances add to 1.
+@answer $P =$ | 0.5625 | 0.004 |
+@verify ((1+cos(PI/3))/2)**2
+@work
+With $\cos60° = \tfrac12$ the chances are
+
+- $m = 1$: $0.75^2 = 0.5625$
+- $m = 0$: $\tfrac12\times0.75 = 0.375$
+- $m = -1$: $0.25^2 = 0.0625$
+
+The sum is 1. And the average of $m$ is $0.5625 - 0.0625 = 0.5 = \cos60°$, just as for an ordinary arrow.
+@marks
+- 2 The chance for $m = 1$
+- 1 The sum
+- 1 The average is $\cos\beta$
+@plain
+Single results jump between three values. The average turns smoothly, like the arrow of a compass. That is how the everyday world hides inside the quantum one.
+
+@long Angular momentum out of two springs | 45
+Take two independent springs with ladder operators $a$ and $b$ (Chapter 36). They have nothing to do with turning. Define
+
+$$J_+ = \hbar\,a^\dagger b, \qquad J_- = \hbar\,b^\dagger a$$
+
+$$J_z = \tfrac12\hbar\left(a^\dagger a - b^\dagger b\right)$$
+@part 6 It is angular momentum
+Show that $[J_+, J_-] = 2\hbar J_z$ and $[J_z, J_+] = \hbar J_+$.
+@work
+$$\frac1{\hbar^2}[J_+,J_-] = a^\dagger b\,b^\dagger a - b^\dagger a\,a^\dagger b$$
+
+Use $bb^\dagger = b^\dagger b + 1$ and $aa^\dagger = a^\dagger a + 1$:
+
+$$= a^\dagger a\,(N_b + 1) - N_b\,(N_a + 1) = N_a - N_b$$
+
+That is $2J_z/\hbar$. For the second, $a^\dagger b$ makes one more $a$ and one fewer $b$. So $\tfrac12(N_a - N_b)$ goes up by exactly 1, which is what $[J_z, J_+] = \hbar J_+$ says.
+@marks
+- 2 Writing out the product
+- 2 Using the commutators of the springs
+- 2 The second relation
+@part 5 The size of the arrow
+Use $J^2 = \tfrac12(J_+J_- + J_-J_+) + J_z^2$ to show that $J^2 = \hbar^2j(j+1)$ with $j = \tfrac12(n_a + n_b)$.
+@work
+On a state with $n_a$ and $n_b$ quanta:
+
+$$\frac{J_+J_- + J_-J_+}{2\hbar^2} = \frac{n_a(n_b+1) + n_b(n_a+1)}2$$
+
+This is $n_an_b + \tfrac12(n_a + n_b)$. Add $\tfrac14(n_a - n_b)^2$:
+
+$$\tfrac14(n_a + n_b)^2 + \tfrac12(n_a + n_b) = j^2 + j$$
+@marks
+- 2 The two products
+- 2 Completing the square
+- 1 $j = \tfrac12(n_a + n_b)$
+@part 5 Every ladder is here
+Which $j$ and $m$ belong to $(n_a, n_b)$? With 5 quanta in all, how many states are there, and which $j$ is it?
+@answer states | 6 | 0.1 |
+@verify 5+1
+@work
+$$j = \tfrac12(n_a + n_b), \qquad m = \tfrac12(n_a - n_b)$$
+
+or the other way round, $n_a = j + m$ and $n_b = j - m$. With 5 quanta $j = \tfrac52$. $n_a$ can be 0 to 5, so there are $6 = 2j + 1$ states. Half-whole $j$ comes from an odd number of quanta.
+@marks
+- 2 $j$ and $m$
+- 2 The 6 states
+- 1 Odd numbers give halves
+@part 4 The step size for free
+Find the number in $J_+|j,m\rangle = c\,|j,m+1\rangle$ from the rules for springs.
+@work
+$b$ gives $\sqrt{n_b}$ and $a^\dagger$ gives $\sqrt{n_a + 1}$:
+
+$$c = \hbar\sqrt{n_b(n_a + 1)} = \hbar\sqrt{(j - m)(j + m + 1)}$$
+
+Multiplied out, the root is $j(j+1) - m(m+1)$, the same as in Derivation 2.
+@marks
+- 2 The two roots
+- 2 Comparison with Derivation 2
+@plain
+A spin of $j$ behaves like $2j$ small spins of one half, each of them either "a" or "b". Julian Schwinger found this trick. It is also the mathematics of a photon that can go either of two ways through an interferometer.
+
+@long How well can an arrow point? | 40
+No arrow points straight up. How close can it come? And why do we never see this with a spinning top?
+@part 5 The sideways parts
+For the state $|j,m\rangle$ show that $\langle J_x\rangle = 0$ and $\langle J_x^2\rangle = \tfrac12\hbar^2[j(j+1) - m^2]$.
+@work
+$J_x$ is half of $J_+ + J_-$. Each changes $m$, and states with different $m$ do not overlap. So $\langle J_x\rangle = 0$, and the same for $J_y$.
+
+In $J_x^2$ and $J_y^2$ the terms $J_+^2$ and $J_-^2$ also average to zero, so $\langle J_x^2\rangle = \langle J_y^2\rangle$. Together they are $J^2 - J_z^2 = \hbar^2[j(j+1) - m^2]$. Each gets half.
+@marks
+- 2 $\langle J_x\rangle = 0$, with a reason
+- 1 $x$ and $y$ are alike
+- 2 The share
+@part 5 Test the uncertainty principle
+Show that $\Delta J_x\,\Delta J_y\ge\tfrac12\hbar|\langle J_z\rangle|$ holds for every $m$. For which is it an equality?
+@work
+The left side is $\tfrac12\hbar^2[j(j+1) - m^2]$ and the right side is $\tfrac12\hbar^2|m|$. The difference is
+
+$$j(j+1) - |m|(|m| + 1)\ge0$$
+
+because $|m|\le j$. It is zero only for $m = \pm j$. The two end states are as sharp as nature allows.
+@marks
+- 2 Both sides
+- 2 The inequality
+- 1 Equality at the ends
+@part 6 The opening of the cone
+Show that for $m = j$ the angle between arrow and axis obeys $\tan\theta = 1/\sqrt j$. What is it for $j = 100$, in degrees?
+@answer $\theta =$ | 5.71 | 0.04 | °
+@verify atan(1/sqrt(100))*180/PI
+@work
+The arrow has the length $\hbar\sqrt{j(j+1)}$ and the height $\hbar j$. Sideways it has $\hbar\sqrt{j(j+1) - j^2} = \hbar\sqrt j$. So
+
+$$\tan\theta = \frac{\sqrt j}j = \frac1{\sqrt j}$$
+
+For $j = 100$: $\tan\theta = 0.1$ and $\theta = 5.71°$. For $j = \tfrac12$ it is 54.7°.
+@marks
+- 2 Length and height
+- 2 The tangent
+- 2 The angle
+@part 4 A real top
+A toy top has the angular momentum $10^{-4}$ J s. Estimate its $j$ and the angle. What does this say about the quantum world?
+@work
+$j\approx10^{-4}/10^{-34} = 10^{30}$. The angle is $1/\sqrt j\approx10^{-15}$ radians. At the distance of the Moon (about $4\times10^8$ m) this would be less than a thousandth of a millimetre.
+
+The cone never closes, but for large $j$ it becomes too thin to matter. No new rule is needed for large things.
+@marks
+- 1 $j$
+- 2 The angle
+- 1 What it means
+@plain
+A single electron spin that is "up" is really 55° away from up. A toy top is off by less than anyone can measure. The same formula says both.
+
 @sources H. Rauch et al., Phys. Lett. A 54, 425 (1975). S. A. Werner et al., Phys. Rev. Lett. 35, 1053 (1975).
