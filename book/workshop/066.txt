@@ -178,7 +178,7 @@ That is about the weight of a tenth of a microgram. In 1997 Steve Lamoreaux meas
 These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
 
 @long The atom in a mirrored room | 50
-How fast an excited atom gives off light is not a property of the atom alone. It also depends on the room. Show this with the quantized field.
+How fast an excited atom gives off light is not a property of the atom alone. It also depends on the room. Show this with the quantized field. The first two parts repeat the glow of hydrogen from Chapter 45 in a shorter way. You need the result as a yardstick.
 @part 6 In free space
 An atom couples to the field with $-d\,\mathcal E$. One photon wave in a volume $V$ has the strength $\mathcal E_1^2 = \dfrac{\hbar\omega}{2\varepsilon_0V}$. There are $\dfrac{V\omega^2}{\pi^2c^3}$ waves per unit of $\omega$. With the golden rule show that
 

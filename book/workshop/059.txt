@@ -331,53 +331,63 @@ For a swinging field the averages of $\tfrac12\dot\phi^2$ and $V$ are equal, as 
 @plain
 The same field can act as light, as dust or as something that drives space apart. It depends only on whether it ripples, swings or rests.
 
-@long The symmetry between proton and neutron | 50
-The strong force hardly notices whether a nucleon is a proton or a neutron. So nature has a symmetry that turns one into the other. It is called isospin, and its mathematics is that of spin ½. From it you can predict ratios of cross sections without knowing the force at all.
-@part 4 The bookkeeping
-The nucleons have isospin ½: $p$ is "up", $n$ is "down". The pions have isospin 1: $\pi^+, \pi^0, \pi^-$ with $T_3 = 1, 0, -1$. What is conserved, and why? What total isospins can a pion and a nucleon have?
+@long The ellipse that does not turn | 50
+A planet's orbit is an ellipse that always points the same way. Energy and angular momentum alone do not explain this. There is one more conserved thing, and it comes from a hidden symmetry of the force $-K\hat{\mathbf r}/r^2$, with $K = GMm$.
+@part 6 One more conserved vector
+Show that $\mathbf A = \mathbf p\times\mathbf L - mK\,\hat{\mathbf r}$ does not change with time. You may use $\dfrac{d\hat{\mathbf r}}{dt} = \dfrac{\mathbf L\times\hat{\mathbf r}}{mr^2}$.
 @work
-If the Lagrangian does not change under the turns of isospin, Noether's theorem gives three conserved charges, as for angular momentum. So the total isospin $T$ and $T_3$ are conserved. The rules of Chapter 41 for adding 1 and ½ give $T = \tfrac32$ or $\tfrac12$.
+$\mathbf L$ is constant, and $\dot{\mathbf p} = -\dfrac K{r^2}\hat{\mathbf r}$. So
+
+$$\begin{aligned}\dot{\mathbf A} &= -\frac K{r^2}\,\hat{\mathbf r}\times\mathbf L - \frac K{r^2}\,\mathbf L\times\hat{\mathbf r}\\[4pt] &= 0\end{aligned}$$
+
+since the two cross products are opposite. With any other power of $r$ in the force they would not cancel.
 @marks
-- 2 Noether
-- 2 $\tfrac32$ or $\tfrac12$
-@part 6 Take the states apart
-$|\tfrac32,\tfrac32\rangle = |\pi^+p\rangle$. Use the lowering operator to find $|\tfrac32,\tfrac12\rangle$.
+- 2 $\dot{\mathbf p}$
+- 2 $\dot{\hat{\mathbf r}}$
+- 2 They cancel
+@part 5 The orbit without calculus
+Multiply $\mathbf A$ by $\mathbf r$ and find the shape of the orbit. Where does $\mathbf A$ point?
 @work
-The lowering operator gives $\sqrt2$ on the first step of isospin 1, and 1 on isospin ½. On the total $T = \tfrac32$ its first step gives $\sqrt3$. So
+$\mathbf r\cdot(\mathbf p\times\mathbf L) = (\mathbf r\times\mathbf p)\cdot\mathbf L = L^2$. With the angle $\theta$ between $\mathbf r$ and $\mathbf A$:
 
-$$\sqrt3\,|\tfrac32,\tfrac12\rangle = \sqrt2\,|\pi^0p\rangle + |\pi^+n\rangle$$
+$$Ar\cos\theta = L^2 - mKr$$
 
-$$|\tfrac32,\tfrac12\rangle = \sqrt{\tfrac23}\,|\pi^0p\rangle + \sqrt{\tfrac13}\,|\pi^+n\rangle$$
+$$\frac1r = \frac{mK}{L^2}(1 + e\cos\theta), \qquad e = \frac A{mK}$$
 
-In the same way $|\pi^-p\rangle$ contains $|\tfrac32,-\tfrac12\rangle$ with the amplitude $\sqrt{\tfrac13}$ and $|\pi^0n\rangle$ with $\sqrt{\tfrac23}$.
+This is an ellipse for $e<1$. The planet is nearest at $\theta = 0$, so $\mathbf A$ points to the nearest point. As $\mathbf A$ is constant, the ellipse never turns.
 @marks
-- 2 The factors
-- 2 The state
-- 2 The mirror case
-@part 6 Predict
-Near 1232 MeV almost everything goes through one state with $T = \tfrac32$, the $\Delta$. Find the ratio of the rates of (1) $\pi^+p\to\pi^+p$, (2) $\pi^-p\to\pi^0n$, (3) $\pi^-p\to\pi^-p$. How much larger is the total for $\pi^+p$ than for $\pi^-p$?
-@answer ratio of totals | 3 | 0.03 |
-@verify 1/(1/9+2/9)
+- 2 The product
+- 2 The shape
+- 1 The direction
+@part 5 Break the symmetry a little
+General relativity adds a small extra pull $\dfrac{3KL^2}{m^2c^2r^4}$. Now $\dot{\mathbf A} = \mathbf F_\text{extra}\times\mathbf L$. Show that in one round the ellipse turns by $\Delta = \dfrac{6\pi K^2}{c^2L^2}$.
 @work
-Each amplitude is (share of $\tfrac32$ going in) × (share going out) × a common number.
+$\mathbf F_\text{extra}\times\mathbf L$ lies in the plane, at right angles to $\mathbf r$. Its part at right angles to $\mathbf A$ is $F L\cos\theta$. With $dt = \dfrac{mr^2}Ld\theta$:
 
-- (1): $1\times1$, squared 1.
-- (2): $\sqrt{\tfrac13}\sqrt{\tfrac23} = \tfrac{\sqrt2}3$, squared $\tfrac29$.
-- (3): $\tfrac13$, squared $\tfrac19$.
+$$\Delta A = \frac{3KL^2}{mc^2}\int_0^{2\pi}\frac{\cos\theta}{r^2}\,d\theta$$
 
-So 9 : 2 : 1, and the totals are 9 : 3. Measured at the peak: about 200 mb and about 70 mb.
+Put in $1/r$. Only $2e\cos^2\theta$ survives and gives $2\pi e$. So
+
+$$\Delta A = \frac{6\pi e\,mK^3}{c^2L^2}$$
+
+Divide by $A = mKe$.
 @marks
-- 3 The three amplitudes
-- 1 9 : 2 : 1
-- 2 The totals, and the comparison
-@part 4 How good is the symmetry?
-Neutron and proton differ in mass by 1.29 MeV out of 939. The charged and the neutral pion differ by 4.6 MeV out of 138. Where do such differences come from, and how far would you trust a prediction from isospin?
+- 2 The part that turns $\mathbf A$
+- 2 The integral
+- 1 Dividing by $A$
+@part 4 Mercury
+With $L^2 = m^2GMa(1-e^2)$ this is $\dfrac{6\pi GM}{c^2a(1-e^2)}$. Mercury has $a = 5.79\times10^{10}$ m, $e = 0.206$ and 415 rounds per century. $GM/c^2 = 1477$ m. How far does its ellipse turn in a century, in seconds of arc?
+@answer angle | 43.0 | 0.3 | ″
+@verify 6*PI*1476.6/(5.791e10*(1-0.2056**2))*206264.8*415.2
 @work
-Two things break it: the electric force, which sees the charge, and the slightly different masses of the up and the down quark. The differences are 0.1% and 3%. So predictions should be right to a few per cent, and they are.
+$$\frac{6\pi\times1477}{5.79\times10^{10}\times0.958} = 5.02\times10^{-7}\ \text{rad} = 0.1035''$$
+
+Times 415: 43″. The other planets turn it by about 530″ more. The leftover 43″ had been known since the 19th century. Einstein explained it in 1915.
 @marks
-- 2 The two causes
-- 2 A few per cent
+- 2 One round
+- 1 A century
+- 1 What it meant
 @plain
-You do not need to know how a lock works to know that two copies of the same key will open it equally well. Symmetry gives you ratios. The force itself gives only one overall number.
+In hydrogen the same hidden symmetry gives 2s and 2p the same energy. There too relativity breaks it a little, and the levels split. Mercury's turning ellipse and the fine structure of hydrogen are the same story on two scales.
 
 @sources E. Noether, Nachr. Ges. Wiss. Göttingen, 235 (1918); English translation by M. A. Tavel, Transport Theory Stat. Phys. 1, 186 (1971).

@@ -220,7 +220,7 @@ The four states are not quite equal in energy; fine structure separates them by 
 @work
 $$\mathcal E = \frac{45.3\times10^{-6}\ \text{V}}{3\times5.29\times10^{-11}\ \text{m}} = 2.85\times10^5\ \text{V/m}$$
 
-That is 2.85 kV/cm. In much weaker fields the levels are not "equal" any more, and the shift goes as $\mathcal E^2$ after all.
+That is 2.85 kV/cm. In weaker fields $2p_{3/2}$ no longer takes part, but $2s_{1/2}$ and $2p_{1/2}$ still lie almost together, only 4.4 µeV apart (the Lamb shift). So the shift stays proportional to $\mathcal E$, with a smaller factor. Only well below about 0.5 kV/cm does it go as $\mathcal E^2$.
 @marks
 - 2 The field
 - 2 What changes below it

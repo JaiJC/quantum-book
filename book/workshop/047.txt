@@ -222,7 +222,7 @@ $$\frac d{dE}\oint p\,dx = \oint\frac{dx}v = \mathcal T$$
 The distance between levels is the rhythm of the classical motion. A spring swings equally fast at every height, so its rungs are equal. In a box a faster ball returns sooner, so the rungs spread. A planet far out takes longer, so the levels of hydrogen crowd together.
 
 @long From a microsecond to the age of the universe | 50
-Alpha particles leave polonium-212 with 8.95 MeV, and half of the atoms are gone after 0.3 µs. Thorium-232 gives them 4.08 MeV, only half as much. Its half-life is 14 billion years. Explain a factor of $10^{24}$ with one formula, as George Gamow did in 1928.
+When polonium-212 sends out an alpha particle, 8.95 MeV are set free, and half of the atoms are gone after 0.3 µs. For thorium-232 it is 4.08 MeV, less than half as much. (The alpha particle gets nearly all of it. The rest is the recoil of the nucleus.) Its half-life is 14 billion years. Explain a factor of $10^{24}$ with one formula, as George Gamow did in 1928.
 @part 6 The integral
 Outside the nucleus the repulsion is $V = \dfrac{2Ze^2}{4\pi\varepsilon_0r}$, where $Z$ is the charge of what remains. It equals $E$ at $r = b$. Let $R$ be the edge of the nucleus and $x = R/b$. Show that
 
@@ -281,7 +281,7 @@ We assumed a sharp edge at 9 fm, a flat floor inside, and that an alpha particle
 - 2 Small error compared with the range
 - 2 Two or more weak points of the model
 @plain
-The energy is only halved. But the wall gets both higher above the particle and twice as thick, and the chance depends on that in an exponent. This is why some atoms vanish at once while others are older than the Earth.
+The energy is only halved. But the wall gets both higher above the particle and three times as thick (53 fm instead of 17 fm), and the chance depends on that in an exponent. This is why some atoms vanish at once while others are older than the Earth.
 
 @long A double well and the ammonia clock | 50
 Two equal bowls are separated by a barrier. In Chapter 33 each level split into a close pair. WKB tells you by how much.

@@ -233,7 +233,7 @@ A negative pion circles a proton. The reduced mass is 121.5 MeV. What is the bin
 @work
 $$\tfrac12m_r\alpha^2 = \frac{121.5\times10^6\ \text{eV}}{2\times137.04^2} = 3235\ \text{eV}$$
 
-The atom is about 240 times smaller than hydrogen, some 220 fm. The next correction is of the relative size $\alpha^2$. Measurements differ from the formula by some 7 eV, because the pion also feels the *strong* force when it touches the proton. That is just what they are made for.
+The atom is about 240 times smaller than hydrogen, some 220 fm. The next correction is of the relative size $\alpha^2$. Pairs in the vacuum add about 3 eV. When all such electric effects are counted, the measured binding is still some 7 eV larger, because the pion also feels the *strong* force when it touches the proton. That is just what they are made for.
 @marks
 - 2 The number
 - 1 The size
@@ -400,4 +400,4 @@ $B = B_0e^{-x/\lambda}$: after a few hundred nanometres the field is gone. Curre
 @plain
 A field that is the same everywhere gives a massless messenger a mass, and so a short range. That happens in a lump of lead at 7 K. The same idea, with another field that fills all of space, gives the W and Z bosons their mass.
 
-@sources O. Klein, Z. Phys. 37, 895 (1926). W. Pauli and V. Weisskopf, Helv. Phys. Acta 7, 709 (1934). H. Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935). Pion mass: Particle Data Group. O. Klein, Z. Phys. 53, 157 (1929). O. Klein, Z. Phys. 53, 157 (1929). Shift of 7.1 eV in pionic hydrogen: arXiv:hep-ex/0305012 (2003).
+@sources O. Klein, Z. Phys. 37, 895 (1926). W. Pauli and V. Weisskopf, Helv. Phys. Acta 7, 709 (1934). H. Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935). Pion mass: Particle Data Group. O. Klein, Z. Phys. 53, 157 (1929). Pionic hydrogen: M. Hennebach et al., Eur. Phys. J. A 50, 190 (2014), with erratum 55, 24 (2019).
