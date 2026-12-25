@@ -1,0 +1,154 @@
+# When two medicines meet in the liver
+
+Two harmless pills, taken together, can be dangerous. The reason often sits in one enzyme, which clears both of them away. In this workshop you calculate how high the level of a drug climbs when its way out is blocked. Then you see why the iron in this enzyme is so hard to compute.
+
+You need blocked enzymes (Chapter 157) and the Boltzmann factor.
+
+## Derivation 1: a bathtub with two drains
+
+### Set up the balance
+
+You take the same dose every day. In the long run just as much leaves the body as comes in:
+
+$$\text{dose rate} = CL\cdot\bar c$$
+
+$\bar c$ is the average level, and $CL$ is the clearance: how much blood is cleaned per hour.
+
+### Split the way out
+
+A share $f$ of the clearance goes through our enzyme. The rest, $1-f$, takes other ways (other enzymes, the kidneys).
+
+### Block one drain
+
+A second drug sits in the enzyme with the concentration $I$ and the binding constant $K_i$. If the first drug itself is thin, this part becomes slower by the factor $1+\dfrac I{K_i}$ (Chapter 157).
+
+### Find the new level
+
+The same dose, a smaller clearance:
+
+$$R = \frac{\bar c_\text{new}}{\bar c_\text{old}} = \frac1{\dfrac f{1+I/K_i}+(1-f)}$$
+
+### Find the worst case
+
+With a complete block: $R_\text{max} = \dfrac1{1-f}$. So everything depends on whether there is a second way out.
+
+@viz drain191 The level of a drug when a second drug blocks its enzyme. Give the drug another way out, and see how the danger shrinks.
+
+> A theatre with one large and one small door. Lock the large one. If 90% used it, the crowd inside grows tenfold until the small door lets out as many as come in.
+
+## Derivation 2: two roads for one reaction
+
+### Meet the iron
+
+The working form of the enzyme holds an oxygen atom at its iron. Three electrons sit there alone. Two are at the iron and point the same way. The third is on the ring around it. It can point along with them (quartet) or against them (doublet). The two states have nearly the same energy.
+
+### Share the enzyme among both
+
+If the two forms change into each other quickly, their shares follow from the Boltzmann factor and the number of directions (4 and 2). With the energy gap $\delta$ of the quartet above the doublet:
+
+$$\frac{P_4}{P_2} = 2\,e^{-\delta/RT}$$
+
+### Add the two roads
+
+Each form has its own hill. The total rate is the sum:
+
+$$k = P_2k_2+P_4k_4$$
+
+### See the trouble
+
+The gap $\delta$ and both hills are small differences of huge energies. If a method is wrong by 3 kcal/mol, the shares are wrong by a factor of more than a hundred, and possibly it chooses the wrong road.
+
+## Derivation 3: how sure is the crossing?
+
+### Repeat the crossing point
+
+The classical time grows like $10^{\alpha n}$ with the number $n$ of orbitals. The quantum time is about $10^\beta$. They meet at
+
+$$n^* = \frac\beta\alpha$$
+
+### Let $\alpha$ be a little wrong
+
+If $\alpha$ is 20% smaller, $n^*$ is 25% larger. And if the molecule has exactly $n^*$ orbitals, the classical method is now no longer equally fast but $10^{0.2\beta}$ times faster. For $\beta = 5$ that is a factor of 10.
+
+? So is this enzyme a good goal for a quantum computer? || It is a good *test*, because experiments and good classical calculations exist for comparison. Whether it helps patients is another question. For them it matters above all which drugs block the enzyme, and one can measure that in a test tube.
+
+## Problems
+
+@problem warm The worst case
+95% of a drug leaves through one enzyme. By which factor can its level grow at most, if this enzyme is blocked?
+@answer factor | 20 | 0.2 |
+@verify 1/0.05
+@hint
+$\dfrac1{1-f}$.
+@solution
+$1/0.05 = 20$.
+@plain
+The body does not notice that it cleans badly. The next pill comes on time, and the level climbs for days.
+
+@problem warm A drug with two ways
+Only half of another drug goes this way. What is the factor at most?
+@answer factor | 2 | 0.02 |
+@verify 1/0.5
+@hint
+$1-f = 0.5$.
+@solution
+$1/0.5 = 2$.
+@plain
+From 20 to 2 by a second way out. Those who design drugs therefore like to have more than one drain.
+
+@problem core A strong blocker
+$f = 0.90$ and $\dfrac I{K_i} = 10$. By which factor does the level grow?
+@answer $R =$ | 5.5 | 0.05 |
+@verify 1/(0.9/11+0.1)
+@hint
+$\dfrac{0.9}{11} = 0.0818$.
+@solution
+$1/0.1818 = 5.5$.
+@plain
+Real cases are stronger still. When volunteers took a drug against fungi together with the sleeping drug midazolam, its amount in the blood rose 10 to 15 times. Doctors were told to avoid the pair.
+
+@problem core How large is $f$?
+The level of a drug rises 12-fold, and the block is practically complete. How large was the share $f$, in percent?
+@answer $f =$ | 91.7 | 0.2 | %
+@verify 100*(1-1/12)
+@hint
+$1-f = \dfrac1{12}$.
+@solution
+$1-0.0833 = 0.917$.
+@plain
+So one can turn it round: a strong blocker measures how important an enzyme is for a drug. New drugs are tested in this way.
+
+@problem core The two spins
+The quartet lies 0.5 kcal/mol above the doublet, and $RT = 0.616$ kcal/mol at body temperature. What is $\dfrac{P_4}{P_2}$?
+@answer ratio | 0.888 | 0.005 |
+@verify 2*exp(-0.5/0.616)
+@hint
+$e^{-0.8117} = 0.4441$.
+@solution
+$2\times0.4441 = 0.888$.
+@plain
+Nearly half and half. With an error of just 1 kcal/mol you would find 0.18 or 4.5. So no one can say from such a calculation which form does the work.
+
+@problem core Wrong by three
+By which factor is a rate wrong at body temperature, if its hill is wrong by 3 kcal/mol?
+@answer factor | 130 | 1 |
+@verify exp(3/0.616)
+@hint
+$e^{4.870}$.
+@solution
+$130$.
+@plain
+An hour becomes five days. And 3 kcal/mol is a good result for a quick method on iron. That is why one asks for better ones.
+
+@problem stretch The frontier moves
+$\beta = 5$ and $\alpha = 0.125$. The crossing lies at $n^* = 40$. By how many orbitals does it move if a new method lowers $\alpha$ to 0.10?
+@answer shift | 10 | 0.1 | orbitals
+@verify 5/0.10-5/0.125
+@hint
+$\dfrac5{0.10} = 50$.
+@solution
+$50-40 = 10$.
+@plain
+And the 40-orbital molecule now takes 10⁴ seconds instead of 10⁵. A frontier between two moving armies is drawn in pencil.
+
+@sources M. Rowland and S. B. Matin, J. Pharmacokinet. Biopharm. 1, 553 (1973). K. T. Olkkola et al., Clin. Pharmacol. Ther. 55, 481 (1994). S. Shaik et al., Chem. Rev. 110, 949 (2010). J. J. Goings et al., Proc. Natl Acad. Sci. USA 119, e2203533119 (2022). This is a teaching model, not medical advice.

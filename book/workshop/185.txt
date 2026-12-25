@@ -1,0 +1,150 @@
+# Choosing the electrons that matter
+
+You cannot give every electron of a big molecule to the quantum computer. You must choose. But how do you see which electrons are "difficult"? In this workshop you count the terms of the Hamiltonian, and then you find a number that tells you for each orbital how torn it is.
+
+You need creation operators (Chapter 61) and a 2 × 2 matrix.
+
+## Derivation 1: count the terms
+
+### Look at one term
+
+$a_p^\dagger a_r^\dagger a_s a_q$ takes away two electrons and puts back two.
+
+### Use the Pauli principle
+
+Two electrons cannot leave from the same place: $a_sa_s = 0$. And $a_sa_q = -a_qa_s$, so the order gives nothing new. For $N$ spin orbitals there are
+
+$$P = \frac{N(N-1)}2$$
+
+pairs to take away, and as many to put back.
+
+### Use the mirror
+
+The Hamiltonian is Hermitian: "from pair 1 to pair 2" and the way back have the same number (for real orbitals). So
+
+$$\text{terms} = \frac{P(P+1)}2\approx\frac{N^4}8$$
+
+> A dance with pairs. The question is only which pair leaves the floor and which one comes. Who of the two stepped first does not matter.
+
+## Derivation 2: how torn is an orbital?
+
+### Take the smallest torn molecule
+
+Two atoms, two electrons. A hop with the strength $t$ links the atoms, and two electrons at one atom cost $U$. Use the orbitals $g$ (plus) and $u$ (minus). By symmetry only two arrangements mix: both electrons in $g$, or both in $u$. Their energies differ by $4t$, and $\tfrac U2$ links them:
+
+$$\begin{pmatrix}-2t&\tfrac U2\\\tfrac U2&2t\end{pmatrix}+\tfrac U2$$
+
+### Read off the shares
+
+As in Chapter 158, the ground state has $g^2$ with the weight
+
+$$w = \tfrac12\left(1+\frac{4t}{\sqrt{16t^2+U^2}}\right)$$
+
+### Count the electrons
+
+Each arrangement brings two electrons. So the *occupations* are
+
+$$n_g = 2w,\qquad n_u = 2(1-w)$$
+
+For $U = 0$: 2 and 0, a normal bond. For $U\gg t$: 1 and 1. The two electrons no longer know the orbital $g$. They sit at one atom each.
+
+@viz occ185 The occupations of the two orbitals. Near 2 and 0, simple methods work. Near 1 and 1, they fail.
+
+### Turn it into a rule
+
+Calculate the occupations with a cheap method. Orbitals near 2 or near 0 stay outside. Those in between go into the *active space*, and only they get the expensive treatment.
+
+## Derivation 3: how much does an orbital know about the rest?
+
+### Look at $g$ alone
+
+It is full with the chance $w$ and empty with $1-w$. If you know only $g$, you are unsure by
+
+$$s = -w\ln w-(1-w)\ln(1-w)$$
+
+### Read it
+
+The whole molecule is in one definite state. That a part of it looks uncertain is a sign of entanglement (Chapter 50). At $s = 0$ the orbital minds its own business. The largest value here is $\ln2 = 0.69$. (An orbital with all four contents equally likely would have $\ln4$.)
+
+? Does a cheap method not make the very mistake that you want to repair? || Yes, and that is the weak spot. One starts with a cheap calculation in a large space, chooses, does it better and checks whether the choice still holds. For nitrogenase the first choice, 54 orbitals, later turned out to lack important ones.
+
+## Problems
+
+@problem warm Pairs
+How many pairs can you form from 20 spin orbitals?
+@answer pairs | 190 | 0.5 |
+@verify 20*19/2
+@hint
+$\dfrac{N(N-1)}2$.
+@solution
+$20\times19/2 = 190$.
+@plain
+Like the handshakes at a party with 20 guests.
+
+@problem warm All terms
+With these 190 pairs, how many different two-electron terms are there?
+@answer terms | 18145 | 20 |
+@verify 190*191/2
+@hint
+$\dfrac{P(P+1)}2$.
+@solution
+$190\times191/2 = 18{,}145$.
+@plain
+The rule of thumb $N^4/8$ says 20,000. Good enough. Each of these terms has to be loaded, or measured.
+
+@problem core The spin saves work
+The repulsion does not turn a spin. From 10 up- and 10 down-orbitals there are 45 pairs up–up, 45 down–down and 100 mixed, and each kind stays among itself. How many terms are left?
+@answer terms | 7120 | 10 |
+@verify 2*45*46/2+100*101/2
+@hint
+$2\times\dfrac{45\cdot46}2+\dfrac{100\cdot101}2$.
+@solution
+$2070+5050 = 7120$.
+@plain
+Less than half. Whoever knows the symmetries of the problem does not calculate zeros.
+
+@problem core A normal bond
+$U = 1$ and $t = 1$. What is the occupation of $g$?
+@answer $n_g =$ | 1.970 | 0.003 |
+@verify 1+4/sqrt(17)
+@hint
+$n_g = 1+\dfrac{4t}{\sqrt{16t^2+U^2}}$.
+@solution
+$1+4/4.1231 = 1.970$.
+@plain
+For H₂ at its usual distance it is 1.975. Here the simple picture is fine, and a quantum computer would be a waste.
+
+@problem core A torn bond
+Now $U = 12$ and $t = 1$. What is $n_g$?
+@answer $n_g =$ | 1.316 | 0.003 |
+@verify 1+4/sqrt(160)
+@hint
+$\sqrt{16+144} = 12.649$.
+@solution
+$1+0.3162 = 1.316$.
+@plain
+And $n_u = 0.68$. The "empty" orbital holds more than half an electron. If you leave it out, you are solving another problem, very precisely.
+
+@problem core The price of the choice
+You take 10 orbitals more into the active space. By how many qubits does the quantum computer grow, with two per orbital?
+@answer qubits | 20 | 0.1 |
+@verify 10*2
+@hint
+Spin up and spin down.
+@solution
+$2\times10 = 20$.
+@plain
+For the classical list it would be a factor of a million (Chapter 183). Here you see the real strength of the quantum computer: it is generous with orbitals. The bill comes with the number of *steps*.
+
+@problem stretch How much does it know?
+For $U = 4$ and $t = 1$ the share is $w = 0.8536$. What is the uncertainty $s$?
+@answer $s =$ | 0.416 | 0.003 |
+@verify -(0.8536*log(0.8536)+0.1464*log(0.1464))
+@hint
+$0.8536\times0.1583+0.1464\times1.9214$.
+@solution
+$0.1351+0.2813 = 0.416$.
+@plain
+60% of the largest value, although the occupations 1.71 and 0.29 still look tame. The entropy sounds the alarm earlier. That is why people now use it for the choice.
+
+@sources P.-O. Löwdin, Phys. Rev. 97, 1474 (1955). C. J. Stein and M. Reiher, J. Chem. Theory Comput. 12, 1760 (2016). M. Reiher et al., Proc. Natl Acad. Sci. USA 114, 7555 (2017). Z. Li et al., J. Chem. Phys. 150, 024302 (2019).

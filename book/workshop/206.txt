@@ -1,0 +1,138 @@
+# What would you calculate first?
+
+Imagine: 2032, a machine with 1,000 good qubits, and it is yours for a week. What do you do? In this workshop you find out what fits into a week, when a change of taste turns a ranking round, and why the goal moves while you are walking.
+
+You need lines and exponentials.
+
+## Derivation 1: what fits into a week?
+
+### Count the seconds
+
+A week has 604,800 s. If each Toffoli gate takes 31 µs (Chapter 189), you get
+
+$$\frac{604{,}800}{31\times10^{-6}} = 2.0\times10^{10}$$
+
+### Compare with the wish
+
+The small nitrogenase model needs $5.3\times10^9$ gates. The time is enough. But the standard algorithm needs 2,142 logical qubits. You have 1,000.
+
+### See the trade
+
+Often one can do with fewer qubits and more steps. If the product stays the same, half of the qubits cost twice the time: $1.1\times10^{10}$. That would still fit. Whether an algorithm really allows this trade must be shown for each one.
+
+> A small kitchen and a long evening: you can cook a great menu, if you wash the pots in between.
+
+## Derivation 2: when does a ranking turn?
+
+### Give marks
+
+Project A has the marks $f_A$ (feasible) and $v_A$ (valuable), project B $f_B$ and $v_B$. The weight $w$ goes to the value, $1-w$ to the feasibility:
+
+$$s = (1-w)f+wv$$
+
+### Find the crossing
+
+$s_A = s_B$ gives
+
+$$w^* = \frac{f_A-f_B}{(f_A-f_B)+(v_B-v_A)}$$
+
+### Use it
+
+If $w^*$ is close to the weight you have chosen, your ranking is a matter of taste. If it is far away, the ranking is firm. Always say which.
+
+@viz agenda206 Three projects. The upper line wins. Move the weight, and see where the winner changes.
+
+## Derivation 3: the goal moves
+
+### Let both sides grow
+
+The classical methods can today treat problems of the size $C_0$ and grow each year by the factor $a$. The quantum machines start at $Q_0<C_0$ and grow by $b>a$:
+
+$$Q_0b^t = C_0a^t\quad\Rightarrow\quad t = \frac{\ln(C_0/Q_0)}{\ln(b/a)}$$
+
+### Look at the denominator
+
+Only the *ratio* $\dfrac ba$ counts. If both grow equally fast, they never meet. If you forget that the rival grows, your forecast is too early, always in the same direction.
+
+? How do I choose a goal in spite of that? || Look for a question where a *sure* answer is worth something, even if an unsure one exists. And choose a case in which one can check the answer in the laboratory. Then the work is not lost, whoever wins the race.
+
+## Problems
+
+@problem warm A faster machine
+Each Toffoli takes 10 µs instead of 31. How many fit into a week, in billions?
+@answer gates | 60.5 | 0.3 | billion
+@verify 604800/10e-6/1e9
+@hint
+Divide.
+@solution
+$6.05\times10^{10}$.
+@plain
+Enough for the large nitrogenase model with $3.2\times10^{10}$, if there were enough qubits. A machine has two sizes: width and patience.
+
+@problem warm Marks
+Feasible 2, valuable 5, weight of the value 0.6. What is $s$?
+@answer $s =$ | 3.8 | 0.02 |
+@verify 0.4*2+0.6*5
+@hint
+$0.4\times2+0.6\times5$.
+@solution
+$0.8+3.0 = 3.8$.
+@plain
+The number looks exact, and yet it is a feeling with a decimal point. It is useful for all that: now one can quarrel about the parts.
+
+@problem core Where does it turn?
+A: feasible 4, valuable 3. B: feasible 2, valuable 5. At which weight $w$ are both equal?
+@answer $w^* =$ | 0.5 | 0.005 |
+@verify (4-2)/((4-2)+(5-3))
+@hint
+$\dfrac{4-2}{(4-2)+(5-3)}$.
+@solution
+$2/4 = 0.5$.
+@plain
+Exactly in the middle. The careful ones choose A, the dreamers B. Both are reasonable, and no formula decides between them.
+
+@problem core Chance times value
+Project A succeeds with 80% and is worth 3. Project B succeeds with 25% and is worth 20. What is B worth on average, compared with A (as a ratio)?
+@answer ratio | 2.08 | 0.02 |
+@verify (0.25*20)/(0.8*3)
+@hint
+$5.0$ against $2.4$.
+@solution
+$5.0/2.4 = 2.08$.
+@plain
+On average B is better, and it fails three times out of four. A country with a hundred projects should do many Bs. A doctoral student with *one* project may think differently.
+
+@problem core Catch up
+Classical methods treat 80 orbitals and grow by 5% per year. The quantum machine manages 10 and grows by 40%. After how many years do they meet?
+@answer time | 7.23 | 0.05 | years
+@verify log(8)/log(1.4/1.05)
+@hint
+$\dfrac{\ln8}{\ln1.3333}$.
+@solution
+$2.0794/0.28768 = 7.23$.
+@plain
+If you forget the 5%, you get 6.2 years. Each of these numbers is a guess, and small changes in them move the answer by years.
+
+@problem core A slower machine
+The same, but the machine grows by 20%. After how many years?
+@answer time | 15.6 | 0.1 | years
+@verify log(8)/log(1.2/1.05)
+@hint
+$\ln1.142857 = 0.13353$.
+@solution
+$2.0794/0.13353 = 15.6$.
+@plain
+Half of the growth, twice the time. Do not trust anyone who gives you a year without giving you the growth rate.
+
+@problem stretch Do not put everything on one card
+You can support either one project with a chance of 40%, or four smaller ones with 15% each, independent of each other. How likely is at least one success among the four, in percent?
+@answer chance | 47.8 | 0.3 | %
+@verify 100*(1-0.85**4)
+@hint
+$1-0.85^4$.
+@solution
+$1-0.5220 = 0.478$.
+@plain
+More than 40%. (If the four really are independent. If they all wait for the same machine, they fail together.) The page that the chapter asks you to write should name this common risk.
+
+@sources R. Santagati et al., Nat. Phys. 20, 549 (2024). S. Lee et al., Nat. Commun. 14, 1952 (2023). J. Lee et al., PRX Quantum 2, 030305 (2021). All marks, chances and growth rates are invented.

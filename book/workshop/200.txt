@@ -1,0 +1,147 @@
+# Two out of fifteen
+
+Fifteen molecules were made, and two of them worked. A quantum circuit had helped to choose them. Did the quantum part help? In this workshop you find out how little 15 tries can tell. Then you design the test that would answer the question, and you see why loading the data is the narrow door.
+
+You need the binomial distribution.
+
+## Derivation 1: what does 2 of 15 tell you?
+
+### Suppose the true rate is $p$
+
+The chance for exactly $k$ hits in $n$ tries is
+
+$$P(k) = \binom nk p^k(1-p)^{n-k}$$
+
+### Turn the question round
+
+You know $k$ and ask for $p$. Take every $p$ for which the result is not too odd. "Too odd" means: such a result, or one still further off, has a chance below 2.5%.
+
+### Do it for 2 of 15
+
+- With $p = 1.7\%$, two or more hits come up in 2.5% of all cases.
+- With $p = 40.5\%$, two or fewer hits come up in 2.5% of all cases.
+
+So all rates from 1.7% to 40% fit the result. This is the range of Clopper and Pearson.
+
+@viz range200 How well each true rate fits the result. The amber stretch is what you cannot rule out.
+
+> You taste two spoons of a soup and are asked how many peas are in the pot. "Some" is an honest answer.
+
+## Derivation 2: how many would be enough?
+
+### Compare two arms
+
+Arm A has the rate $p_1$, arm B $p_2$, with $n$ molecules each. The measured difference scatters with
+
+$$\sigma = \sqrt{\frac{p_1(1-p_1)+p_2(1-p_2)}n}$$
+
+### Ask for a clear answer
+
+The difference should stand out in 80% of such studies. As in Chapter 180 this needs $|p_1-p_2| = 2.8\,\sigma$. So
+
+$$n = \frac{7.85\left[p_1(1-p_1)+p_2(1-p_2)\right]}{(p_1-p_2)^2}$$
+
+### Put in 10% and 15%
+
+$n = 683$ per arm. Such a study would be very dear. So one looks for cheaper questions first, such as a test of the *choice* on a computer.
+
+### Say what must be equal
+
+The other arm must have the same data, the same filters, the same chemists, and a classical part *of the same size* in place of the quantum part. This is called an ablation: you take out one piece and see what is missing.
+
+## Derivation 3: the narrow door
+
+### Load the data
+
+$N$ numbers fit into the amplitudes of only $\log_2N$ qubits. That sounds like magic. But the $N$ numbers are free of each other, and each gate has only a few knobs. So to set them all you need about $N$ gates.
+
+### Compare
+
+A classical computer has already touched every number once after $N$ steps. So the quantum computer cannot win on data that it must first load, unless it then does something that takes much *more* than $N$ steps.
+
+### Turn it into a rule
+
+Few data and hard calculation: possible. Much data and easy calculation: hopeless. Pictures and genes are of the second kind.
+
+? So was the study worthless? || No. It found molecules that act against a difficult target, and that counts, whoever chose them. Only the sentence "thanks to the quantum computer" is not shown.
+
+## Problems
+
+@problem warm The simple rate
+2 of 15. What is the rate, in percent?
+@answer rate | 13.3 | 0.1 | %
+@verify 100*2/15
+@hint
+Divide.
+@solution
+$2/15 = 0.133$.
+@plain
+A single further hit, and it would be 20%. If one molecule changes the headline, the headline is too early.
+
+@problem warm Nothing at all
+A method has a true rate of 10%. How often do you find *nothing* in 15 tries, in percent?
+@answer chance | 20.6 | 0.2 | %
+@verify 100*0.9**15
+@hint
+$0.9^{15}$.
+@solution
+$0.2059$.
+@plain
+One in five good studies ends with empty hands. Such studies are seldom published. The happy ones are.
+
+@problem core Exactly two
+The true rate is 10%. How often do you get exactly 2 hits in 15, in percent? ($0.9^{13} = 0.2542$)
+@answer chance | 26.7 | 0.2 | %
+@verify 100*105*0.01*0.9**13
+@hint
+$\binom{15}2 = 105$.
+@solution
+$105\times0.01\times0.2542 = 0.267$.
+@plain
+So with 10% just as with 13% or 20%, two hits are the most normal thing in the world.
+
+@problem core Three times better?
+One arm really has 10%, the other 30%. How many molecules per arm do you need?
+@answer $n =$ | 58.9 | 0.4 |
+@verify 7.85*(0.09+0.21)/0.04
+@hint
+$\dfrac{7.85\times(0.09+0.21)}{0.04}$.
+@solution
+$58.9$, so 59.
+@plain
+Even to prove a factor of *three*, 15 are far too few. A study with 15 cannot answer this question, however carefully it is done.
+
+@problem core Load a picture
+A picture has 1,048,576 points. In how many qubits does it fit, as amplitudes?
+@answer qubits | 20 | 0.05 |
+@verify log(1048576)/log(2)
+@hint
+$2^{20}$.
+@solution
+$\log_2 1{,}048{,}576 = 20$.
+@plain
+Twenty qubits, and about a million gates to fill them. The suitcase is tiny, but packing takes just as long as before.
+
+@problem core What comes out
+Two random states of 20 qubits have an overlap (squared) of about $2^{-20}$. How many shots do you need, in millions, to see one such hit on average?
+@answer shots | 1.05 | 0.01 | million
+@verify 2**20/1e6
+@hint
+$\dfrac1{2^{-20}}$.
+@solution
+$2^{20} = 1{,}048{,}576$.
+@plain
+In this huge space everything is equally far from everything. A method that compares by overlaps then sees only zeros. More room is not more insight.
+
+@problem stretch Many try, one wins
+Ten groups try ten useless ideas. Each tests whether its idea is better, with a 5% chance of a false alarm. How likely is at least one false success, in percent?
+@answer chance | 40.1 | 0.3 | %
+@verify 100*(1-0.95**10)
+@hint
+$1-0.95^{10}$.
+@solution
+$1-0.5987 = 0.401$.
+@plain
+And you will read about just this one. So the first question to a success is: how many others have tried?
+
+@sources C. J. Clopper and E. S. Pearson, Biometrika 26, 404 (1934). M. Ghazi Vakili et al., Nat. Biotechnol. 43, 1954 (2025). M. Cerezo et al., Nat. Commun. 16, 7907 (2025). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024).

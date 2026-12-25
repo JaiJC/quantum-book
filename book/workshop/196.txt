@@ -1,0 +1,150 @@
+# Twenty tiny magnets around one electron
+
+The compass molecule of the birds has two free electrons and about twenty nuclei that act on them like small magnets. In principle, one must follow all of them together. In this workshop you count what that costs. Then you find two ways around it: a dice trick and a picture with arrows that needs no computer at all.
+
+You need spin and the radical pair (Chapter 168).
+
+## Derivation 1: count the space
+
+### Multiply
+
+Each electron has 2 states, each hydrogen nucleus 2, each nitrogen-14 nucleus 3 (spin 1). For $a$ hydrogens and $b$ nitrogens:
+
+$$D = 4\cdot2^a\cdot3^b$$
+
+### Compare state and matrix
+
+One state has $D$ numbers. But the nuclei start in complete disorder, and disorder seems to need the density matrix with $D^2$ numbers. For $D = 4$ million that is $1.8\times10^{13}$.
+
+## Derivation 2: the dice trick
+
+### Say what is wanted
+
+Average over all starts of the nuclei. There are $Z = 2^a3^b$ of them, all equally likely. That is a trace: $\dfrac1Z\sum_k\langle k|A|k\rangle$.
+
+### Take one random state instead
+
+Roll a random state $|r\rangle$ of the nuclei, a mixture of all $k$ with random amplitudes. The cross terms have random signs and cancel on average:
+
+$$\overline{\langle r|A|r\rangle} = \frac1Z\sum_k\langle k|A|k\rangle$$
+
+### See how large the scatter is
+
+For values of the size 1, one single random state misses the average by only about $\dfrac1{\sqrt Z}$. The *larger* the space, the better a single try.
+
+> You want to know how salty the soup is. You need not count all grains. One spoon is enough, if you have stirred well. And the larger the pot, the more grains there are in the spoon.
+
+### Read the gain
+
+Instead of $D^2$ numbers you need $D$, with a few runs. The exponential remains, but its exponent is halved. This is the first thing that a quantum computer must beat.
+
+## Derivation 3: a picture with arrows
+
+### Replace the crowd by one field
+
+Many weak nuclei together act on the electron like *one* field $\vec B$. Each component is a sum of many small random pieces, so it is bell-shaped, with the spread $\sigma$ (as a turning rate). While the electron turns, this field hardly changes.
+
+### Let the electron turn
+
+It turns around $\vec B$ with the rate $\omega = |\vec B|$. A third of its direction lies along $\vec B$, on average, and stays. Two thirds turn round. So the average memory of the start is
+
+$$G(t) = \tfrac13+\tfrac23\,\langle\cos\omega t\rangle$$
+
+### Average over the bell curve
+
+$$G(t) = \tfrac13+\tfrac23\left(1-\sigma^2t^2\right)e^{-\sigma^2t^2/2}$$
+
+This is the formula of Kubo and Toyabe. It falls, has a dip, and then rises again to $\tfrac13$.
+
+### Put two electrons together
+
+Without an outer field, two electrons with separate nuclei stay a singlet with
+
+$$P_S = \tfrac14+\tfrac34\,G_1G_2$$
+
+At the end $P_S = \tfrac14+\tfrac34\cdot\tfrac19 = \tfrac13$.
+
+@viz arrows196 The chance to be a singlet, with many nuclei as two random fields. The dashed line is the end value 1/3.
+
+? If the picture is so good, what is there left to simulate? || Its weak spots. In real cryptochrome a few nuclei are strong and pull in one direction only. Just they make the compass (Chapter 168). And after a long time the nuclei turn as well. There the picture with arrows fails, and exact calculations are needed as a check.
+
+## Problems
+
+@problem warm With nitrogen
+An electron pair with 12 hydrogens and 4 nitrogens. What is $D$, in millions?
+@answer $D =$ | 1.327 | 0.005 | million
+@verify 4*2**12*3**4/1e6
+@hint
+$4\times4096\times81$.
+@solution
+$1{,}327{,}104$.
+@plain
+As one state, 21 megabytes. A telephone photo is not much smaller.
+
+@problem warm The matrix
+At 16 bytes per number, how many terabytes does the matrix with $D^2$ numbers need, for $D = 1.327\times10^6$?
+@answer memory | 28.2 | 0.2 | TB
+@verify (1.327104e6)**2*16/1e12
+@hint
+$D^2 = 1.761\times10^{12}$.
+@solution
+$2.82\times10^{13}$ bytes.
+@plain
+The same physics, 21 megabytes or 28 terabytes. It depends only on whether you know the trick with the spoon.
+
+@problem core How good is one spoon?
+For $Z = 2^{16}$ nuclear states: how large is the typical error of one random state, $\dfrac1{\sqrt Z}$, in percent?
+@answer error | 0.391 | 0.004 | %
+@verify 100/sqrt(2**16)
+@hint
+$\sqrt{2^{16}} = 256$.
+@solution
+$1/256 = 0.0039$.
+@plain
+One single run gives the answer to four parts in a thousand. With ten runs it is about one part in a thousand.
+
+@problem core The deepest point
+$G$ is lowest at $\sigma t = \sqrt3$. What is it there?
+@answer $G =$ | 0.0358 | 0.0005 |
+@verify 1/3-4/3*exp(-1.5)
+@hint
+$1-3 = -2$, and $e^{-1.5} = 0.22313$.
+@solution
+$\tfrac13-\tfrac43\times0.22313 = 0.0358$.
+@plain
+For a moment the electron has almost forgotten its start. Then a part of the memory comes back, because the field is still the same. Forgetting looks different.
+
+@problem core When is that?
+$\sigma = 2\pi\times10$ MHz. After how many ns does the dip come?
+@answer time | 27.6 | 0.2 | ns
+@verify sqrt(3)/(2*PI*10e6)*1e9
+@hint
+$t = \dfrac{\sqrt3}\sigma$.
+@solution
+$\dfrac{1.732}{6.283\times10^7} = 2.76\times10^{-8}$ s.
+@plain
+The compass must keep its electrons apart for about a microsecond: 36 times longer. So the bird's signal comes from the late, flat part and not from the first dip.
+
+@problem core The end value
+One of the electrons has *no* nuclei at all, so $G_2 = 1$. What is $P_S$ at late times?
+@answer $P_S =$ | 0.5 | 0.003 |
+@verify 0.25+0.75/3
+@hint
+$\tfrac14+\tfrac34\cdot\tfrac13$.
+@solution
+$0.25+0.25 = 0.5$.
+@plain
+Two disturbed electrons end at one third, with only one disturbed it is one half. The earlier hope for an especially sharp compass was based on such lopsided pairs.
+
+@problem stretch What must a quantum computer beat?
+A classical computer with 1 TB can hold a state with $D = 6.25\times10^{10}$ numbers. How many spin-½ nuclei can it treat with the dice trick?
+@answer nuclei | 33.9 | 0.2 |
+@verify log(6.25e10/4)/log(2)
+@hint
+$4\cdot2^N = 6.25\times10^{10}$.
+@solution
+$\log_2(1.5625\times10^{10}) = 33.9$.
+@plain
+33 nuclei in memory. (The time to move them is another matter.) The bird has about 20. So a quantum computer would have to offer something else: movement, noise, collisions, all at once.
+
+@sources K. Schulten and P. G. Wolynes, J. Chem. Phys. 68, 3292 (1978). R. S. Hayano et al., Phys. Rev. B 20, 850 (1979). A. Weiße et al., Rev. Mod. Phys. 78, 275 (2006). P. J. Hore and H. Mouritsen, Annu. Rev. Biophys. 45, 299 (2016).

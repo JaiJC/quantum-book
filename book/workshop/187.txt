@@ -1,0 +1,152 @@
+# The lowest of many noisy numbers
+
+A VQE run (Chapter 122) reports an energy *below* the exact one. A miracle? No, a well-known trap. In this workshop you find the exact answer for hydrogen from three measurements, then you see how noise turns "take the lowest" into a systematic lie, and at the end you count what an honest digit costs.
+
+You need sines and the bell curve.
+
+## Derivation 1: three measurements are enough
+
+### Write the energy
+
+With one knob, the state is $\cos\theta|g^2\rangle+\sin\theta|u^2\rangle$. With the energies $E_1$ and $E_2$ of the two arrangements and the link $K$:
+
+$$E(\theta) = E_1\cos^2\theta+E_2\sin^2\theta+2K\sin\theta\cos\theta$$
+
+### Use the double angle
+
+With $M = \tfrac12(E_1+E_2)$ and $\Delta = \tfrac12(E_2-E_1)$:
+
+$$E(\theta) = M-\Delta\cos2\theta+K\sin2\theta$$
+
+### Read it
+
+That is one single wave. It has a height, a swing and a shift: three unknowns. Measure at three angles, and you know the whole curve and its lowest point:
+
+$$E_\text{min} = M-\sqrt{\Delta^2+K^2}$$
+
+No search is needed. For circuits with many knobs, one can go round and do this for one knob at a time.
+
+> You want to know the lowest tide. Nobody waits at the beach all day. Whoever knows the rhythm needs three looks.
+
+## Derivation 2: the curse of the winner
+
+### Take many equal candidates
+
+Suppose you compare $m$ settings that are in truth equally good. Each measured value has an error with the spread $\sigma$. You report the lowest.
+
+### Find its average
+
+For two values $x_1$ and $x_2$: the smaller one is $\tfrac12(x_1+x_2)-\tfrac12|x_1-x_2|$. The difference has the spread $\sqrt2\sigma$, and the average size of a bell-shaped number is $\sqrt{2/\pi}$ times its spread. So
+
+$$\langle\min\rangle = -\tfrac12\sqrt{\tfrac2\pi}\,\sqrt2\,\sigma = -\frac\sigma{\sqrt\pi}$$
+
+### Go on to many
+
+For ten values it is $-1.54\,\sigma$, for a hundred $-2.51\,\sigma$. For very many it grows like $-\sigma\sqrt{2\ln m}$: slowly, but without end.
+
+@viz curse187 White: the error of one measurement. Amber: the error of the lowest out of m. The true value is 0.
+
+### Cure it
+
+Choose the best setting with one set of measurements. Then measure the energy *anew* at this setting. The new value has no preference for low.
+
+> Ask a hundred people to guess the weight of a cow, and believe the lowest guess. You will not think that the cow is that light. In a table of energies it is easier to overlook.
+
+## Derivation 3: what does a digit cost?
+
+### Add up the terms
+
+$H = \sum_ic_iP_i$, and each $P_i$ gives $\pm1$. Its spread per shot is at most 1.
+
+### Share the shots well
+
+Give more shots to larger terms, in proportion to $|c_i|$. Then the error with $N$ shots in all is at most
+
+$$\varepsilon = \frac{\sum_i|c_i|}{\sqrt N}\quad\Rightarrow\quad N = \left(\frac{\sum_i|c_i|}\varepsilon\right)^2$$
+
+### Read it
+
+One more digit costs a hundred times more shots. And $\sum|c_i|$ grows with the molecule.
+
+? Can one not simply measure better? || One can measure several terms at once and rewrite $H$ so that the sum gets smaller. That saves factors of ten or more. The square stays, as long as you repeat and average. Only phase estimation removes it (Chapter 188), and it needs long, clean circuits.
+
+## Problems
+
+@problem warm The lowest point
+$M = -0.3280$, $\Delta = 0.7887$ and $K = 0.1812$ hartree. What is $E_\text{min}$?
+@answer $E_\text{min} =$ | -1.1373 | 0.0006 | hartree
+@verify -0.3280-sqrt(0.7887**2+0.1812**2)
+@hint
+$\sqrt{0.62205+0.03283} = 0.80925$.
+@solution
+$-0.3280-0.8093 = -1.1373$.
+@plain
+This is the exact energy for this small basis. Every VQE demonstration with H₂ aims at this one number.
+
+@problem warm Lowest of two
+You have two equally good settings and $\sigma = 10$ mHa. How far below the truth is the lower value, on average, in mHa?
+@answer too low by | 5.64 | 0.03 | mHa
+@verify 10/sqrt(PI)
+@hint
+$\dfrac\sigma{\sqrt\pi}$.
+@solution
+$10/1.7725 = 5.64$.
+@plain
+More than three times the accuracy that chemists want, with just two tries, and without anyone having cheated.
+
+@problem core Lowest of a hundred
+Now 100 settings: the factor is 2.51. How small must $\sigma$ be if the lie is to stay below 1.6 mHa? In mHa.
+@answer $\sigma =$ | 0.637 | 0.005 | mHa
+@verify 1.6/2.51
+@hint
+$2.51\,\sigma = 1.6$.
+@solution
+$1.6/2.51 = 0.637$.
+@plain
+That costs $2.51^2 = 6.3$ times more shots than an honest second measurement with $\sigma = 1.6$. The cure is cheaper than the prevention.
+
+@problem core The best angle
+At the lowest point $\tan2\theta = -\dfrac K\Delta$. What is the size of $\theta$ in degrees, for $K = 0.1812$ and $\Delta = 0.7887$?
+@answer size of $\theta$ | 6.47 | 0.03 | °
+@verify atan(0.1812/0.7887)*180/PI/2
+@hint
+$\arctan0.2297 = 12.94°$.
+@solution
+$12.94°/2 = 6.47°$.
+@plain
+A tiny turn away from the simple picture. It brings 20.6 mHa, about 13 times chemical accuracy.
+
+@problem core Shots for a larger molecule
+$\sum|c_i| = 40$ hartree and $\varepsilon = 1.6$ mHa. How many shots, in millions?
+@answer shots | 625 | 3 | million
+@verify (40/0.0016)**2/1e6
+@hint
+$40/0.0016 = 25{,}000$.
+@solution
+$25{,}000^2 = 6.25\times10^8$.
+@plain
+At 10,000 shots per second, that is 17 hours, for *one* point on the way to the minimum.
+
+@problem core A thousand points
+Gonthier and colleagues estimated 1.9 days for one accurate energy of methane. How many years do 1,000 steps take?
+@answer time | 5.20 | 0.03 | years
+@verify 1.9*1000/365.25
+@hint
+1,900 days.
+@solution
+$1900/365.25 = 5.2$.
+@plain
+For methane, which a laptop solves in a short time. For ethanol it was 71 days per energy. This is why few people still hope to beat classical chemistry with this method alone.
+
+@problem stretch A second look
+You use 10⁶ shots in all. A part of 90% finds the setting, the rest measures it anew. With $\sum|c_i| = 1$ hartree, what is the error of the final value, in mHa?
+@answer $\varepsilon =$ | 3.16 | 0.02 | mHa
+@verify 1000/sqrt(1e5)
+@hint
+$10^5$ shots are left for the final value.
+@solution
+$1/\sqrt{10^5} = 0.00316$.
+@plain
+If you share half and half, it is 1.4 mHa. Many published energies come without a word about this second look. Now you know what to ask.
+
+@sources A. Peruzzo et al., Nat. Commun. 5, 4213 (2014). K. M. Nakanishi, K. Fujii and S. Todo, Phys. Rev. Research 2, 043158 (2020). J. F. Gonthier et al., Phys. Rev. Research 4, 033154 (2022).

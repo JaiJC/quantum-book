@@ -1,0 +1,146 @@
+# Rules as punishments
+
+Choose one of twenty building blocks for each place in a protein, so that all fit together. A quantum annealer knows only bits that like or dislike each other. How do you explain to it "exactly one per place"? With a punishment. In this workshop you find how large it must be, how to escape from a bad valley, and what the rule costs in qubits.
+
+You need the Boltzmann factor and annealing (Chapter 125).
+
+## Derivation 1: a rule becomes an energy
+
+### Use one bit per choice
+
+$x_a = 1$ means: block $a$ is chosen. The rule is $\sum_ax_a = 1$.
+
+### Punish each violation
+
+$$P\left(\sum_ax_a-1\right)^2$$
+
+It is 0 if the rule holds, and $P$ or more if not.
+
+### Multiply out
+
+Because $x^2 = x$ for a bit:
+
+$$P\left(1-\sum_ax_a+2\sum_{a<b}x_ax_b\right)$$
+
+Only single bits and pairs. That is just what the machine understands.
+
+## Derivation 2: how hard must the punishment be?
+
+### Too soft
+
+Suppose each block brings an energy $E_a<0$. Without a rule, the machine takes *all* of them. If you add a second block $b$ to a valid choice, you gain $|E_b|$ and pay $P$. So you need
+
+$$P>\max_b|E_b|$$
+
+(with links between places: the largest gain that one more block can bring).
+
+### Too hard
+
+The machine has a limited range and small errors in each number. If $P$ fills the range, the differences between the blocks drown in the errors.
+
+@viz rule199 All eight ways to set three bits. Amber: exactly one is chosen. Red: against the rule. If red is lowest, the punishment is too soft.
+
+> If the fine for parking is less than the fee, the clever ones pay the fine. If it is a million, nobody dares to drive into the city.
+
+## Derivation 3: how do you leave a bad valley?
+
+### Accept a step up, now and then
+
+Simulated annealing tries a small change. If the energy falls, take it. If it rises by $\delta$, take it with the chance
+
+$$e^{-\delta/T}$$
+
+### Check that this is right
+
+In balance as many must go up as down: $p_\text{low}\,e^{-\delta/T} = p_\text{high}\cdot1$. This is exactly the Boltzmann distribution. If $T$ falls slowly enough, only the lowest valley is left.
+
+### Better: start again
+
+Slowly enough can mean "for ever". So take many quick runs. If one of them hits the best valley with the chance $p$, then $r$ runs all miss it with $(1-p)^r$. For 99% certainty:
+
+$$r = \frac{\ln0.01}{\ln(1-p)}$$
+
+Such a number, times the length of a run, is the fair way to compare machines.
+
+? And the quantum annealer? || It goes through thin, high walls instead of over them. That helps in landscapes built for it. For the design of proteins nobody has shown yet that it beats good classical programs.
+
+## Problems
+
+@problem warm Check the rule
+$P = 5$. Two of the three bits are 1. How large is the punishment?
+@answer punishment | 5 | 0.05 |
+@verify 5*(2-1)**2
+@hint
+$(2-1)^2$.
+@solution
+$5\times1 = 5$.
+@plain
+With all three it would be $5\times4 = 20$, and with none again 5. The further from the rule, the dearer.
+
+@problem warm Bits for a protein
+40 places with 20 blocks each. How many bits does this way of writing need?
+@answer bits | 800 | 1 |
+@verify 40*20
+@hint
+One bit per choice.
+@solution
+$40\times20 = 800$.
+@plain
+In truth 173 bits would be enough for $20^{40}$ sequences. The rest is spent to make the rules simple. Most settings of the 800 bits are forbidden.
+
+@problem core Too soft?
+Blocks with $E = -3$, $-7$ and $-4$, and $P = 5$. What is the energy if both the second and the third are chosen?
+@answer energy | -6 | 0.05 |
+@verify -7-4+5
+@hint
+$-7-4+P$.
+@solution
+$-11+5 = -6$.
+@plain
+The best valid choice has $-7$. So the rule holds here, although $P$ is smaller than 7: what counts is what a *second* block brings, and that is 4 at most.
+
+@problem core How many links?
+Within one place, each of the 20 bits must know all others. How many pairs are that?
+@answer pairs | 190 | 0.5 |
+@verify 20*19/2
+@hint
+$\dfrac{20\times19}2$.
+@solution
+$190$.
+@plain
+On the chip each qubit has only a few neighbours. So several qubits must be chained together to play one bit. The rule eats up the machine.
+
+@problem core A chance in three
+One run hits the best answer with $p = \tfrac13$. How many runs do you need for 99%?
+@answer runs | 11.4 | 0.1 |
+@verify log(0.01)/log(2/3)
+@hint
+$\dfrac{-4.605}{-0.4055}$.
+@solution
+$11.36$, so 12.
+@plain
+Twelve short runs instead of one perfect one. With $p = 1\%$ it would be 458, still quick for a computer.
+
+@problem core Slow or often?
+Method A takes 1 s and hits with 1%. Method B takes 20 s and hits with 30%. How many times longer does B need for 99% certainty? (A: 458.2 runs, B: 12.91 runs)
+@answer $\dfrac{t_B}{t_A} =$ | 0.564 | 0.004 |
+@verify (20*log(0.01)/log(0.7))/(log(0.01)/log(0.99))
+@hint
+$20\times12.91$ s against 458.2 s.
+@solution
+$258.2/458.2 = 0.564$.
+@plain
+Less than 1: B is faster. "30% success" alone says nothing, and "1 second" alone neither. Many comparisons in the news forget one of the two.
+
+@problem stretch The last degree of cold
+Two valleys differ by $\delta = 0.5$. How cold must it be so that the lower one is occupied with 99% (of the two)? Give $T$ in the unit of the energy.
+@answer $T =$ | 0.109 | 0.001 |
+@verify 0.5/log(99)
+@hint
+$e^{\delta/T} = 99$.
+@solution
+$0.5/4.595 = 0.109$.
+@plain
+At this cold, a hill of the height 3 is climbed once in a trillion tries. So the last choice must be made while it is still warm. There lies the art of cooling, for steel as well as for bits.
+
+@sources S. Kirkpatrick, C. D. Gelatt and M. P. Vecchi, Science 220, 671 (1983). V. Choi, Quantum Inf. Process. 7, 193 (2008). T. Albash and D. A. Lidar, Rev. Mod. Phys. 90, 015002 (2018).

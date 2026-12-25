@@ -1,0 +1,154 @@
+# Can a bad qubit play the part of a warm protein?
+
+Noise is the enemy of every quantum computer. A protein is full of noise. Why not use the one as a model of the other? In this workshop you measure the noise of a qubit with two numbers, match it to a protein, and find out why the match is so fragile.
+
+You need the density matrix and the times $T_1$ and $T_2$ (Chapter 135).
+
+## Derivation 1: two times, one hidden third
+
+### Let the upper state decay
+
+The population of $|1\rangle$ falls like $e^{-t/T_1}$. The amplitude is the root of that. So the coherence falls by $e^{-t/2T_1}$, even if nothing else happens.
+
+### Add pure shaking
+
+If the energy of the qubit trembles, the phase gets lost as well, at the rate $\gamma_\varphi$. Both factors multiply:
+
+$$e^{-t/T_2} = e^{-t/2T_1}\,e^{-\gamma_\varphi t}$$
+
+### Solve for the hidden part
+
+$$\gamma_\varphi = \frac1{T_2}-\frac1{2T_1}$$
+
+It cannot be negative. So always $T_2\le2T_1$.
+
+> A clock can be useless in two ways: someone takes it away, or it stays and shows the wrong time.
+
+## Derivation 2: match the protein
+
+### Say what the protein does
+
+In one unit of its own time, the coherence should shrink by $e^{-g}$ through shaking.
+
+### Let the qubit wait
+
+The device must idle for the time
+
+$$t_w = \frac g{\gamma_\varphi}$$
+
+With $T_1 = 100$ µs, $T_2 = 80$ µs and $g = 0.5$ it is 67 µs.
+
+### Look at the clock
+
+In the same 67 µs the excitation itself decays: $e^{-67/100} = 0.51$. The protein does not do that. Half of your signal is gone, for a reason that has nothing to do with the protein.
+
+### Find the ratio
+
+Per unit of wanted shaking you get
+
+$$\frac{1/T_1}{\gamma_\varphi}$$
+
+of unwanted decay. It is small only if $T_2\ll T_1$. So of all things a *bad* $T_2$ and a good $T_1$ are needed.
+
+@viz bath198 White: the protein you want. Amber: what the device gives. Dashed: with the decay as well. Let T₂ drift, and look again.
+
+## Derivation 3: why the match is fragile
+
+### Let $T_2$ drift a little
+
+$\gamma_\varphi$ is a *difference* of two numbers. So a small change of the first becomes a larger one of the result:
+
+$$\frac{\delta\gamma_\varphi}{\gamma_\varphi} = -\frac{1/T_2}{\gamma_\varphi}\cdot\frac{\delta T_2}{T_2}$$
+
+### Put in the numbers
+
+$\dfrac{1/80}{0.0075} = 1.67$. If $T_2$ is 10% shorter, the noise is some 18% stronger. These times drift within hours. So one must measure them again and again.
+
+> The difference of two large bank accounts. A small error in one of them, and the difference is quite wrong.
+
+### Meet the deeper problem
+
+One number can always be matched. But noise has also a rhythm: slow or fast, with or without memory. A protein trembles in many ways at once, from femtoseconds on. A qubit has the rhythm of its own faults. If you match one number, you have not matched the rest.
+
+? What would be an honest use? || Turn it round. Use a *good* qubit, and add the noise that you want, from a random generator (Chapter 195). Then you know what you have put in. If you use the native noise, calibrate it, and show that the result fails when you change it.
+
+## Problems
+
+@problem warm The hidden shaking
+$T_1 = 50$ µs and $T_2 = 60$ µs. What is $\gamma_\varphi$, in 1/ms?
+@answer $\gamma_\varphi =$ | 6.67 | 0.03 | 1/ms
+@verify 1000*(1/60-1/100)
+@hint
+$\dfrac1{60}-\dfrac1{100}$ per µs.
+@solution
+$0.016667-0.010000 = 0.006667$ per µs.
+@plain
+$T_2$ is larger than $T_1$ here. That surprises many people, but it is allowed up to twice $T_1$.
+
+@problem warm The limit
+A qubit has $T_1 = 120$ µs. What is the largest possible $T_2$, in µs?
+@answer $T_2 =$ | 240 | 1 | µs
+@verify 2*120
+@hint
+$\gamma_\varphi = 0$.
+@solution
+$2T_1 = 240$.
+@plain
+If someone reports more, a measurement is wrong. It is good to know such limits, because they find errors for nothing.
+
+@problem core How long must it wait?
+$T_1 = 100$ µs, $T_2 = 80$ µs, and you want $g = 0.3$. What is $t_w$, in µs?
+@answer $t_w =$ | 40 | 0.2 | µs
+@verify 0.3/(1/80-1/200)
+@hint
+$\gamma_\varphi = 0.0075$ per µs.
+@solution
+$0.3/0.0075 = 40$.
+@plain
+In 40 µs one could do hundreds of gates. You let the expensive machine do nothing, so that it may do it wrongly.
+
+@problem core The unwanted part
+In these 40 µs, how much of the excitation is lost by decay ($T_1 = 100$ µs), in percent?
+@answer loss | 33.0 | 0.3 | %
+@verify 100*(1-exp(-0.4))
+@hint
+$1-e^{-0.4}$.
+@solution
+$1-0.6703 = 0.330$.
+@plain
+One can correct for that by keeping only the runs in which the excitation is still there. This works for one excitation, and it throws away a third of the work.
+
+@problem core A drifting device
+Overnight $T_2$ falls from 80 to 64 µs, and $T_1$ stays at 100 µs. By how many percent does $\gamma_\varphi$ grow?
+@answer growth | 41.7 | 0.3 | %
+@verify 100*((1/64-1/200)/(1/80-1/200)-1)
+@hint
+$0.015625-0.005 = 0.010625$.
+@solution
+$0.010625/0.0075 = 1.417$.
+@plain
+$T_2$ changed by a fifth, and your "protein" is suddenly 42% warmer. If the result of yesterday fitted the experiment, what about today?
+
+@problem core The good bad qubit
+$T_1 = 200$ µs and $T_2 = 10$ µs. How much unwanted decay per wanted shaking, $\dfrac{1/T_1}{\gamma_\varphi}$?
+@answer ratio | 0.0513 | 0.0005 |
+@verify (1/200)/(1/10-1/400)
+@hint
+$\gamma_\varphi = 0.1-0.0025 = 0.0975$.
+@solution
+$0.005/0.0975 = 0.0513$.
+@plain
+Only 5%. Nobody wants to sell such a qubit, and for this purpose it would be the best.
+
+@problem stretch Two kinds of forgetting
+Fast shaking gives $e^{-\gamma t}$, slow shaking $e^{-(\Gamma t)^2}$. Both fall to $e^{-1}$ at 10 µs. What is the ratio of slow to fast at 5 µs?
+@answer ratio | 1.284 | 0.005 |
+@verify exp(-0.25)/exp(-0.5)
+@hint
+$e^{-0.25}$ and $e^{-0.5}$.
+@solution
+$0.7788/0.6065 = 1.284$.
+@plain
+The same number "10 µs", and yet 28% difference on the way. Who matches only one number has not matched the film, only its last picture.
+
+@sources P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (OUP, 2002).

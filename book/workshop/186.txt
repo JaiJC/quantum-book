@@ -1,0 +1,163 @@
+# Teaching qubits to be electrons
+
+Swap two electrons, and the state changes its sign. Swap the work on two qubits, and nothing happens. So qubits are bad actors for the role of electrons. In this workshop you find the trick that Jordan and Wigner found in 1928, see what it costs, and make it cheaper.
+
+You need the Pauli matrices and their rule $XZ = -ZX$.
+
+## Derivation 1: the missing sign
+
+### Try it the naive way
+
+Let qubit $j$ say whether orbital $j$ is full: $|1\rangle$ is full. The operator
+
+$$\sigma^+ = |1\rangle\langle0| = \tfrac12(X-iY)$$
+
+fills it. On two different qubits, $\sigma_0^+$ and $\sigma_1^+$ commute. But electrons need $a_0^\dagger a_1^\dagger = -a_1^\dagger a_0^\dagger$.
+
+### Repair it
+
+Put a $Z$ on qubit 0 whenever you work on qubit 1:
+
+$$a_0^\dagger = \sigma_0^+,\qquad a_1^\dagger = Z_0\,\sigma_1^+$$
+
+### Test it
+
+$Z$ gives $+1$ for empty and $-1$ for full. In $a_1^\dagger a_0^\dagger$ orbital 0 is filled first, so $Z_0$ then gives $-1$. In $a_0^\dagger a_1^\dagger$ the $Z_0$ acts while orbital 0 is still empty: $+1$. The signs differ, as they must.
+
+### Go on to many orbitals
+
+$$a_j^\dagger = Z_0Z_1\cdots Z_{j-1}\,\sigma_j^+$$
+
+The chain of $Z$ asks: is the number of electrons to the left even or odd?
+
+> In a theatre row, you want to reach seat 7. You must pass all people on seats 0 to 6, and each of them stands up once. The sign counts how many stood up.
+
+## Derivation 2: what does a hop cost?
+
+### Neighbours
+
+In $a_j^\dagger a_{j+1}$ nearly all $Z$ cancel, because $Z^2 = 1$. What is left, together with the way back, is
+
+$$\tfrac12\left(X_jX_{j+1}+Y_jY_{j+1}\right)$$
+
+Two qubits, no chain. Very cheap.
+
+### Distant places
+
+Between $i$ and $j$ the $Z$ do not cancel:
+
+$$\tfrac12\left(X_iZ\cdots ZX_j+Y_iZ\cdots ZY_j\right)$$
+
+This touches $j-i+1$ qubits.
+
+@viz hop186 Twelve orbitals in a row. An electron hops from one to another. Red: the qubits in between that must be asked.
+
+### Draw the consequence
+
+A chain of atoms is cheap. In a flat sheet or in a real molecule, neighbours in space are often far apart in the row.
+
+## Derivation 3: a cleverer notebook
+
+### Two extremes
+
+- Store each occupation. Then *writing* is cheap (one qubit), and *asking for the sign* is dear (all before it).
+- Store the running total: qubit $j$ knows whether the number up to $j$ is odd. Now asking is cheap, and writing is dear: all later totals change.
+
+### Take the middle
+
+Store some totals over blocks: blocks of 1, 2, 4, 8 … Then each question needs about $\log_2n$ blocks, and each change touches about $\log_2n$ blocks. This is the way of Bravyi and Kitaev.
+
+> A shop writes down each sale. To know the total for the year, you add 10,000 slips. If it writes only the running total, every correction in January changes all later pages. Sums per day, month and year are the sensible middle.
+
+## Derivation 4: throw out qubits
+
+### Find a question that never changes
+
+A molecule keeps its number of up-electrons. So the operator "is this number odd?" commutes with $H$. In the running-total notebook, that is the $Z$ of *one* qubit.
+
+### Remove it
+
+If $Z$ of this qubit commutes with $H$, then only 1 and $Z$ of it appear in $H$. We know the value of $Z$. Write it in, and the qubit is gone. The same holds for the down-electrons.
+
+? Does this make the result less exact? || No. You only leave out the part of the space that has the wrong number of electrons. For H₂ four qubits become two, and with the mirror symmetry of the molecule just one.
+
+## Problems
+
+@problem warm How long is the chain?
+In a row of 50 orbitals (0 to 49) you fill number 30. On how many qubits does the operator act?
+@answer qubits | 31 | 0.1 |
+@verify 30+1
+@hint
+The $Z$ on 0 to 29, and then the place itself.
+@solution
+$30+1 = 31$.
+@plain
+For *one* electron in *one* place. The price for forcing something without order into a row.
+
+@problem warm A hop
+An electron hops between orbital 3 and orbital 11. How many qubits does each of the two products touch?
+@answer qubits | 9 | 0.1 |
+@verify 11-3+1
+@hint
+$j-i+1$.
+@solution
+$11-3+1 = 9$.
+@plain
+Two $X$ (or two $Y$) at the ends and seven $Z$ in between.
+
+@problem core A sheet in a row
+The orbitals form a square of 8 × 8. You number them like the lines of a book, always from left to right. Two places directly above each other: how many qubits does a hop touch?
+@answer qubits | 9 | 0.1 |
+@verify 8+1
+@hint
+The numbers differ by 8.
+@solution
+$8+1 = 9$.
+@plain
+For 100 × 100 it would be 101, for a hop to the next place. In three dimensions it gets worse. Much clever work goes into better numberings and swaps.
+
+@problem core The blocks
+About how many qubits does the block method touch for 1,000 orbitals? Take $\log_2n$.
+@answer qubits | 9.97 | 0.05 |
+@verify log(1000)/log(2)
+@hint
+$\log_{10}1000/\log_{10}2$.
+@solution
+$3/0.30103 = 9.97$.
+@plain
+About ten instead of up to a thousand. For small molecules the gain is small, and many people stay with the simple method of 1928.
+
+@problem core The cost of a chain
+A term on $w$ qubits needs $2(w-1)$ CNOT gates for one small time step. How many for $w = 9$?
+@answer gates | 16 | 0.1 |
+@verify 2*(9-1)
+@hint
+Collect the sign in one qubit, turn it, undo the collecting.
+@solution
+$2\times8 = 16$.
+@plain
+If each gate fails with 0.5%, already 8% is lost: for one term of thousands, in one step of hundreds.
+
+@problem core The use of symmetry
+A molecule needs 14 qubits. The two electron numbers and two mirrors each remove one. By which factor does the list of amplitudes shrink?
+@answer factor | 16 | 0.1 |
+@verify 2**4
+@hint
+Four qubits less.
+@solution
+$2^4 = 16$.
+@plain
+From 16,384 numbers to 1,024. And all the thrown-out ones would have been zero anyway.
+
+@problem stretch The sign by hand
+Three orbitals. The state is $|1,1,0\rangle$: 0 and 1 are full. You apply $a_2^\dagger$. Which sign appears?
+@answer sign | 1 | 0.1 |
+@verify (-1)*(-1)
+@hint
+$Z_0$ gives $-1$, and $Z_1$ gives $-1$.
+@solution
+$(-1)(-1) = +1$.
+@plain
+Two electrons were passed, an even number. With only one of them there it would be $-1$. All the magic of the electrons, the shells of the atoms and the hardness of the table, sits in this small rule of even and odd.
+
+@sources P. Jordan and E. Wigner, Z. Phys. 47, 631 (1928). S. B. Bravyi and A. Yu. Kitaev, Ann. Phys. 298, 210 (2002). J. T. Seeley, M. J. Richard and P. J. Love, J. Chem. Phys. 137, 224109 (2012). S. Bravyi et al., arXiv:1701.08213 (2017).

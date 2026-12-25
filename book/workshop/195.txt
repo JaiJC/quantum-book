@@ -1,0 +1,154 @@
+# Build a leaf out of ions
+
+In 2019 ten ions in a vacuum chamber played the role of a leaf. An excitation hopped from ion to ion, and noise was added on purpose, like a spice. How can an ion chain say anything about chlorophyll? In this workshop you find out what must be equal, and how one makes noise to order.
+
+You need two-level systems and helpful noise (Chapter 161).
+
+## Derivation 1: two worlds, one equation
+
+### Write the motion
+
+The excitation follows $i\hbar\,\dfrac{d\psi}{dt} = H\psi$, with links $J$, energy differences $\Delta$ and noise $\gamma$.
+
+### Measure all with $J$
+
+Use the time $\tau = \dfrac{Jt}\hbar$. Then only the ratios are left:
+
+$$\frac\Delta J,\qquad\frac{\hbar\gamma}J$$
+
+### Draw the conclusion
+
+If two systems have the same ratios, they do *exactly* the same. Only the clock runs differently. The time stretches by
+
+$$s = \frac{J_\text{leaf}}{J_\text{ions}}$$
+
+> A model of a ship in a tank. If the right ratios fit, its waves look like those of the great ship, only smaller and faster. Here the model is not faster but hundreds of thousands of times *slower*. That is a gift: one can watch.
+
+## Derivation 2: noise to order
+
+### Kick the phase
+
+After each short time $\delta t$, turn the phase of a site by a random angle $\varphi$. The angles are bell-shaped, with the spread $\sigma$.
+
+### Average over many runs
+
+One run stays perfectly quantum. But the average of many shows
+
+$$\langle e^{i\varphi}\rangle = e^{-\sigma^2/2}$$
+
+per kick. (The bell curve has this property: Chapter 161 used it too.)
+
+### Collect many kicks
+
+After $m = \dfrac t{\delta t}$ kicks: $e^{-m\sigma^2/2} = e^{-\gamma t}$ with
+
+$$\gamma = \frac{\sigma^2}{2\,\delta t}$$
+
+So the knob $\sigma$ sets the noise as you like.
+
+@viz kicks195 Each faint line is one run with random kicks. White: the average of the runs. Amber: the formula.
+
+> One tipsy walker still walks. A hundred of them, started together, are spread all over the square. Nobody has vanished, only the order is lost.
+
+### See what one learns about the leaf
+
+The noise of the experiment is made by a random generator. Nothing "really" loses its quantum nature, and yet the average behaves like a molecule in warm water. The average is all that this kind of measurement sees.
+
+## Derivation 3: how good is the harvest?
+
+### Let two ways compete
+
+At each place the energy can go on with the rate $k$ or be lost with the rate $\ell$. It goes on with the chance $\dfrac k{k+\ell}$.
+
+### Go down a chain
+
+For $N$ steps, always forward:
+
+$$\eta = \left(\frac k{k+\ell}\right)^N\approx e^{-N\ell/k}$$
+
+### Connect it with the noise
+
+The rate $k$ depends on the noise as in Chapter 161: $k\propto\dfrac\gamma{\gamma^2+\Delta^2/\hbar^2}$. So $\eta$ is best where the noise fits the energy difference.
+
+? What did the experiments teach us about leaves? || Little that was new, and their authors did not claim it. They show that one can control such a system and that the theory of helpful noise is right in clean conditions. To learn something new, one would need a network that no classical computer can handle.
+
+## Problems
+
+@problem warm How slow is the model?
+In a leaf $J$ corresponds to $3.0\times10^{12}$ Hz (100 cm⁻¹). In a circuit it is 5 MHz. By which factor does the circuit run slower, in thousands?
+@answer factor | 600 | 3 | thousand
+@verify 3e12/5e6/1000
+@hint
+Divide.
+@solution
+$3.0\times10^{12}/5\times10^6 = 6\times10^5$.
+@plain
+What takes 1 ps in the leaf takes 0.6 µs here. Ordinary electronics can follow that, step by step.
+
+@problem warm One kick
+Each kick has the spread $\sigma = 0.4$ rad. By which factor does the average shrink per kick?
+@answer factor | 0.923 | 0.002 |
+@verify exp(-0.08)
+@hint
+$e^{-\sigma^2/2}$.
+@solution
+$e^{-0.08} = 0.923$.
+@plain
+0.4 rad are 23 degrees, quite a push. And yet only 8% are lost, because kicks to the left and right mostly cancel.
+
+@problem core Noise to order
+You want $\gamma = 2.0$ per microsecond and kick every 0.05 µs. Which spread $\sigma$ do you need, in rad?
+@answer $\sigma =$ | 0.447 | 0.003 | rad
+@verify sqrt(2*2*0.05)
+@hint
+$\sigma = \sqrt{2\gamma\,\delta t}$.
+@solution
+$\sqrt{0.2} = 0.447$.
+@plain
+If you kick twice as often, each kick must be weaker by $\sqrt2$, not by 2. Random steps add up with the root.
+
+@problem core How many runs?
+The average of $R$ runs fluctuates by about $\dfrac1{\sqrt{2R}}$ when all order is lost. How many runs do you need for 0.01?
+@answer runs | 5000 | 20 |
+@verify 1/(2*0.01**2)
+@hint
+$2R = 10^4$.
+@solution
+$R = 5{,}000$.
+@plain
+A leaf does all runs at the same time, with its billions of molecules. The experiment has to do them one after the other.
+
+@problem core Down the chain
+Six steps, each with $k = 1.0$ and $\ell = 0.02$ per ps. How much arrives, in percent?
+@answer $\eta =$ | 88.8 | 0.3 | %
+@verify 100*(1/1.02)**6
+@hint
+$\left(\dfrac1{1.02}\right)^6$.
+@solution
+$0.8880$.
+@plain
+To lose little, each step must be much faster than the loss. Nature reaches this with short distances, not with magic.
+
+@problem core Out of tune
+$\dfrac\Delta\hbar = 3$ and $\gamma = 0.3$, in the same unit. How much faster does $k$ get if you raise $\gamma$ to the best value 3?
+@answer factor | 5.05 | 0.03 |
+@verify (3/18)/(0.3/9.09)
+@hint
+$k\propto\dfrac\gamma{\gamma^2+9}$.
+@solution
+$\dfrac{0.16667}{0.033003} = 5.05$.
+@plain
+Ten times more noise, five times faster. With another ten times you would lose it all again: 5 times slower.
+
+@problem stretch A classical computer keeps up
+A network of $N$ sites with one excitation needs only an $N\times N$ matrix. How many complex numbers are that for 100 sites?
+@answer numbers | 10000 | 10 |
+@verify 100**2
+@hint
+$N^2$.
+@solution
+$100^2 = 10{,}000$.
+@plain
+Not $2^{100}$. As long as only one packet of light is on its way and the noise has no memory, a pocket computer is enough. Whoever wants an advantage needs many excitations or surroundings with a memory.
+
+@sources A. Potočnik et al., Nat. Commun. 9, 904 (2018). C. Maier et al., Phys. Rev. Lett. 122, 050501 (2019). M. B. Plenio and S. F. Huelga, New J. Phys. 10, 113019 (2008).

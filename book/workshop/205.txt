@@ -1,0 +1,144 @@
+# Between too easy and too noisy
+
+"Demonstrated on a quantum computer" can mean two very different things. Was it something that no other computer can do? Or something that a laptop does in a second? In this workshop you draw the map: where classical computers are still ahead, where noise eats the result, and how narrow the land between is.
+
+You need powers of two and the bell curve's cousin, the exponential.
+
+## Derivation 1: the border of "too easy"
+
+### Store the state
+
+$n$ qubits need $2^n$ complex numbers of 16 bytes:
+
+$$\text{memory} = 16\cdot2^n\text{ bytes}$$
+
+### Find the border
+
+For $n = 30$: 17 gigabytes, a laptop. For $n = 50$: 18 petabytes, the largest machines. So everything below about 50 qubits can simply be calculated, whatever the circuit does.
+
+### Do not trust the other side
+
+More than 50 qubits does *not* mean "impossible". If there are few gates or little entanglement, tricks help (Chapter 151). The border is a necessary condition, not a proof.
+
+## Derivation 2: the border of "too noisy"
+
+### Let each gate fail
+
+With the error $p$ per gate, a circuit with $g$ gates runs without any fault with the chance
+
+$$F = (1-p)^g\approx e^{-pg}$$
+
+### Set a limit
+
+If you accept $F = 1\%$ and repeat often, then
+
+$$g_\text{max} = \frac{4.6}p$$
+
+### Put both together
+
+A circuit on $n$ qubits with the depth $d$ has about $\dfrac{nd}2$ two-qubit gates. So for $n = 50$ and $p = 0.1\%$ the depth can be 184 at most.
+
+@viz map205 Each point is a circuit. Left: small enough for a classical computer to store. Upper right: lost in noise. Between them lies the land where something new can happen.
+
+> A tunnel dug from two sides. From one side the hardware gets better, from the other the classical programs. The question is who arrives first at the interesting place.
+
+### Add the third condition
+
+The land in between contains above all circuits that are *random*. A useful problem must be there too. Until now no one has shown one from biology.
+
+## Derivation 3: how to read a trend
+
+### Take two points
+
+2021: 4 million qubits for the nitrogenase model. 2026: 89,000 with another code and a longer run. That is a factor of 45, or 5.5 halvings, in 5 years. So one halving takes some 11 months.
+
+### Do not draw the line on
+
+If this went on, one would need a single qubit in about 20 years after 2021. That is nonsense. Each such fall ends at a floor: the number of logical qubits itself, here some 2,000.
+
+### Ask what was compared
+
+The two numbers have different run times and different assumptions. A trend from unlike things is not a trend.
+
+? What is a good entry for such a list? || Five things: what was measured, how large it was, what the best classical method gives, who has repeated it, and the date. If one of them is missing, the entry is an advert.
+
+## Problems
+
+@problem warm Memory for 40 qubits
+How many terabytes does the state of 40 qubits need? ($1$ TB $= 10^{12}$ bytes)
+@answer memory | 17.6 | 0.1 | TB
+@verify 16*2**40/1e12
+@hint
+$2^{40} = 1.0995\times10^{12}$.
+@solution
+$16\times1.0995 = 17.6$.
+@plain
+One well-equipped computer room. Ten qubits less, and your laptop is enough. Many results in the ledger have fewer than 20.
+
+@problem warm Survivors
+500 gates, each with an error of 0.5%. How often is the whole run without a fault, in percent?
+@answer $F =$ | 8.16 | 0.08 | %
+@verify 100*0.995**500
+@hint
+$0.995^{500}$.
+@solution
+$e^{-2.506} = 0.0816$.
+@plain
+Eleven of twelve runs are spoilt. One can calculate back what a clean machine would have shown (Chapter 152), but each step back costs more runs.
+
+@problem core How deep?
+$p = 0.3\%$ and $n = 60$. Up to which depth $d$ does $F$ stay above 1%? Use $\dfrac{nd}2 = \dfrac{4.605}p$.
+@answer $d =$ | 51.2 | 0.3 |
+@verify 2*log(100)/(0.003*60)
+@hint
+$\dfrac{4.605}{0.003} = 1535$ gates.
+@solution
+$2\times1535/60 = 51.2$.
+@plain
+Phase estimation for a real molecule needs a depth of billions. That gap is why one builds error correction, and why the present machines are a rehearsal.
+
+@problem core The price of one more
+By how many qubits does the classical border move, if the memory of all computers becomes 8 times larger?
+@answer qubits | 3 | 0.02 |
+@verify log(8)/log(2)
+@hint
+$2^3 = 8$.
+@solution
+$\log_28 = 3$.
+@plain
+So brute force does not follow the quantum computer. What does follow it are better *ideas*, and they have moved the border more than once.
+
+@problem core Halving time
+From 20 million to 1 million qubits in 6 years: how long does one halving take, in years?
+@answer time | 1.39 | 0.01 | years
+@verify 6*log(2)/log(20)
+@hint
+$\log_220 = 4.32$ halvings.
+@solution
+$6/4.32 = 1.39$.
+@plain
+This is roughly the story of breaking RSA, from 2019 to 2025. A nice number for a talk. But nobody knows whether the next halving comes.
+
+@problem core Nothing found
+In 60 tested claims of a certain kind, not one held. With 95% confidence, how large can the true rate still be at most, in percent? Solve $(1-q)^{60} = 0.05$.
+@answer $q =$ | 4.87 | 0.05 | %
+@verify 100*(1-0.05**(1/60))
+@hint
+$0.05^{1/60} = e^{-0.04993}$.
+@solution
+$1-0.9513 = 0.0487$.
+@plain
+A handy rule: "none in $n$" means at most about $\dfrac3n$. Zero successes are no proof of "never". They are a proof of "not often".
+
+@problem stretch A fair repetition
+A noisy machine has $F = 1\%$. To see the signal as clearly as with a clean one, you need $\dfrac1{F^2}$ times more shots. How many hours do 1,000 clean shots become, at 10,000 shots per second?
+@answer time | 0.278 | 0.002 | hours
+@verify 1000/0.01**2/10000/3600
+@hint
+$10^7$ shots.
+@solution
+$10^7/10^4 = 1000$ s $= 0.278$ hours.
+@plain
+A quarter of an hour: fine. With twice as many gates $F$ is 0.01%, and it is 2,800 hours. The wall is not at a certain place. It just gets very steep very quickly.
+
+@sources A. M. Dalzell et al., Quantum Algorithms (CUP, 2025). J. Lee et al., PRX Quantum 2, 030305 (2021). C. Gidney and M. Ekerå, Quantum 5, 433 (2021). C. Gidney, arXiv:2505.15917 (2025). The 89,000 is from the preprint arXiv:2605.30455 (2026).

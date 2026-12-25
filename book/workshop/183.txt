@@ -1,0 +1,150 @@
+# How high is the wall, and who gets over it?
+
+A cluster of eight metal atoms has more arrangements of its electrons than you could ever store. Yet in 2026 its energy was calculated on ordinary computers. Both are true. In this workshop you count the arrangements, find out how fast they grow, and see why "too many to store" is not the same as "too hard".
+
+You need binomial coefficients and entanglement across a cut (Chapter 151).
+
+## Derivation 1: count
+
+### Place the electrons
+
+There are $M$ orbitals. Each can hold one electron with spin up and one with spin down. Place $a$ up-electrons: that gives $\binom Ma$ choices. The down-electrons do not care about that. So
+
+$$D = \binom M{N_\uparrow}\binom M{N_\downarrow}$$
+
+### Find the growth
+
+For half filling you need $\binom M{M/2}$. Stirling's formula says
+
+$$\binom M{M/2}\approx\frac{2^M}{\sqrt{\pi M/2}}$$
+
+### Square it
+
+$$D\approx\frac{2\cdot4^M}{\pi M}$$
+
+Each further orbital makes the list about four times longer.
+
+@viz wall183 Amber: the numbers in the full list. White: the numbers in a compressed form with the bond size χ. Lines: what a laptop and what a very large computer can hold.
+
+> Each orbital is a box with four possible contents: empty, up, down, both. One more box, four times more ways to pack.
+
+## Derivation 2: most of the list is dull
+
+### Cut the molecule in two
+
+Put the orbitals in a row and cut it. Any state can be written as (Chapter 151)
+
+$$|\psi\rangle = \sum_{k=1}^{\chi} s_k\,|k\rangle_\text{left}|k\rangle_\text{right}$$
+
+The $s_k$ get smaller and smaller. If they fall quickly, a few hundred or thousand of them are enough.
+
+### Count the numbers you must keep
+
+At each of the $M$ places you store one table: $\chi$ on the left, $\chi$ on the right, 4 for the contents.
+
+$$\text{numbers} = 4M\chi^2$$
+
+That grows only in proportion to $M$. The wall is gone, if $\chi$ stays small.
+
+### Ask what makes $\chi$ large
+
+If all $s_k$ are equal, the halves share $S = \log_2\chi$ bits of entanglement. So $\chi = 2^S$. The real wall is not the number of electrons. It is the entanglement across the cuts.
+
+> A novel has more possible letter strings than there are atoms in the world. But it is *one* string with much order, and it fits in your pocket.
+
+## Derivation 3: the catch in the quantum way
+
+### Remember what the quantum computer needs
+
+It needs a start that already resembles the answer (Chapter 188). If the overlap is $|\gamma|^2$, you need about $1/|\gamma|^2$ runs.
+
+### Ask where such a start comes from
+
+It comes from a classical calculation. So there are three cases.
+
+- The classical method finds a very good state. Then you often have the energy already.
+- It finds a fair one. Then the quantum computer can bring the last digits. This is the interesting window.
+- It finds nothing useful. Then the quantum computer has no start either.
+
+? How wide is the window? || Nobody knows. Lee and colleagues looked for examples in 2023 and found no sign of an *exponential* gain across chemistry in general. That is no proof against a useful gain for certain molecules.
+
+## Problems
+
+@problem warm One box more
+By which factor does the list grow, roughly, for ten further orbitals?
+@answer factor (in millions) | 1.05 | 0.02 | million
+@verify 4**10/1e6
+@hint
+$4^{10}$.
+@solution
+$4^{10} = 1{,}048{,}576$.
+@plain
+Ten orbitals are not much: that is two atoms of iron with their $d$ shells. A computer a million times larger gets you just these two atoms.
+
+@problem warm A small full list
+How many arrangements do 16 electrons have in 16 orbitals, in millions? $\binom{16}8 = 12{,}870$.
+@answer $D =$ | 165.6 | 0.5 | million
+@verify 12870**2/1e6
+@hint
+Square it.
+@solution
+$12{,}870^2 = 1.656\times10^8$.
+@plain
+At 8 bytes each, that is 1.3 gigabytes: a phone can hold it. This size is routine.
+
+@problem core Test the rule of thumb
+For $M = 20$ the exact number is $184{,}756^2 = 3.41\times10^{10}$. What does $\dfrac{2\cdot4^M}{\pi M}$ give, in units of $10^{10}$? ($4^{20} = 1.0995\times10^{12}$)
+@answer $D\approx$ | 3.50 | 0.02 | $\times10^{10}$
+@verify 2*4**20/(PI*20)/1e10
+@hint
+$\dfrac{2.199\times10^{12}}{62.83}$.
+@solution
+$3.50\times10^{10}$.
+@plain
+2.5% too much. For an estimate over 30 powers of ten that is excellent.
+
+@problem core The memory for the cofactor
+The full list for the large nitrogenase model has $4.17\times10^{35}$ numbers. At 8 bytes each, how many terabytes is that, as a power of ten? ($1$ TB $= 10^{12}$ bytes)
+@answer $\log_{10} =$ | 24.5 | 0.1 |
+@verify log(4.17e35*8/1e12)/log(10)
+@hint
+$4.17\times10^{35}\times8 = 3.34\times10^{36}$.
+@solution
+$3.34\times10^{24}$ TB, and $\log_{10}$ of that is 24.5.
+@plain
+If every human being had a hundred million disks of one terabyte, that would still be too little by a factor of several million. Nobody will ever store this list. Fortunately, nobody has to.
+
+@problem core The compressed form
+76 orbitals, $\chi = 4{,}000$. How many billions of numbers are that?
+@answer numbers | 4.86 | 0.03 | billion
+@verify 4*76*4000**2/1e9
+@hint
+$4\times76\times1.6\times10^7$.
+@solution
+$304\times1.6\times10^7 = 4.86\times10^9$.
+@plain
+About 39 gigabytes, a single good computer. This is the size of the trick: from $10^{35}$ to $10^{10}$. The price is a small error, and one must show that it is small.
+
+@problem core The price of entanglement
+The halves share 12 bits, all equally strong. How large must $\chi$ be?
+@answer $\chi =$ | 4096 | 1 |
+@verify 2**12
+@hint
+$\chi = 2^S$.
+@solution
+$2^{12} = 4096$.
+@plain
+With 13 bits it is twice as much, and the work, which grows like $\chi^3$, is eight times as much. Here is the true wall, and it stands wherever entanglement grows with the size.
+
+@problem stretch How far does money carry you?
+Suppose the full list limits you. Your new computer has 1,000 times the memory. How many further orbitals can you treat? Use the factor 4.
+@answer orbitals | 4.98 | 0.03 |
+@verify log(1000)/log(4)
+@hint
+$4^m = 1000$.
+@solution
+$m = 3/\log_{10}4 = 3/0.60206 = 4.98$.
+@plain
+A thousand times the memory gives five orbitals: the $d$ shell of a single metal atom. That is why chemists have stopped building higher ladders and look for gates in the wall.
+
+@sources U. Schollwöck, Ann. Phys. 326, 96 (2011). S. Lee et al., Nat. Commun. 14, 1952 (2023). Z. Li et al., J. Chem. Phys. 150, 024302 (2019). H. Zhai et al., arXiv:2601.04621 (2026).

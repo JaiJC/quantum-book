@@ -1,0 +1,149 @@
+# Where does the extra energy go?
+
+If you push an electron transfer harder and harder, it should finally get slower. So says Marcus (Chapter 163). Real molecules often hardly slow down. They have a hidden stairway: a stiff vibration that takes the extra energy in whole portions. In this workshop you build this stairway and see how it opens the way.
+
+You need Marcus theory and coherent states (Chapter 36).
+
+## Derivation 1: a shifted spring
+
+### Look at one stiff bond
+
+Before the transfer the bond has the length $x_0$. After it the best length is different, by $d$. The electron jumps so quickly that the bond does not move meanwhile. So it wakes up in the *old* shape on the *new* spring.
+
+### Recognise the state
+
+A ground state shifted by $d$ is a coherent state (Chapter 36). Its portions follow the Poisson rule:
+
+$$F_n = e^{-S}\,\frac{S^n}{n!}$$
+
+### Name the number $S$
+
+$S$ is the average number of portions:
+
+$$S = \frac{\tfrac12m\omega^2d^2}{\hbar\omega}$$
+
+the energy of the stretch, counted in portions of the vibration.
+
+> You sit on a swing, and someone moves its frame half a metre. Although you have done nothing, you now swing. The further the frame moved, the stronger.
+
+## Derivation 2: many doors
+
+### Give each end state its own door
+
+The electron can arrive with $n$ portions in the bond. Then $n\hbar\omega$ of the energy is already used up. For the slow surroundings (with $\lambda_s$) the push is only $\Delta G+n\hbar\omega$.
+
+### Add up all doors
+
+$$k\propto\sum_nF_n\,\exp\left[-\frac{(\Delta G+\lambda_s+n\hbar\omega)^2}{4\lambda_sk_BT}\right]$$
+
+### Look for the open door
+
+The exponent is zero if
+
+$$n^*\hbar\omega = -\Delta G-\lambda_s$$
+
+So with a large push there is always one door that is nearly free of a hill. Its price is only $F_n$.
+
+@viz doors197 The doors for 0, 1, 2 … portions. White: how well the bond likes each door. Amber: what really passes.
+
+## Derivation 3: how steep is the fall now?
+
+### Look far beyond the top
+
+There the best door is $n\approx\dfrac{|\Delta G|-\lambda_s}{\hbar\omega}$. For each further portion of push you must go one door on:
+
+$$\frac{F_{n+1}}{F_n} = \frac S{n+1}$$
+
+### Compare
+
+- Marcus: the logarithm of the rate falls like a *parabola*.
+- With the stairway: it falls almost like a straight *line*, by the factor $\dfrac S{n+1}$ per portion.
+
+> A cliff has become a staircase. One still gets down slower than on the flat, but one gets down.
+
+### Why must the bond be quantum?
+
+Its portion, 0.18 eV, is seven times $k_BT$. A classical spring would be at rest and would have to be *pushed* over the hill by heat. The quantum spring can take up portions without any heat.
+
+? Does a biologist need this? || Yes, for reactions with a large push. After light has separated the charges in a leaf, the way back is far beyond the top. With Marcus alone one would find this loss too small. The stairway makes it faster, and the plant has to live with it.
+
+## Problems
+
+@problem warm The first door
+$S = 1.0$. How much weight does the door with no portion have, in percent?
+@answer $F_0 =$ | 36.8 | 0.2 | %
+@verify 100*exp(-1)
+@hint
+$e^{-S}$.
+@solution
+$e^{-1} = 0.368$.
+@plain
+Only in a good third of the cases does the bond stay quiet. $F_1$ has just the same size.
+
+@problem warm The average
+$S = 1.0$ and $\hbar\omega = 0.18$ eV. How much energy does the bond get on average, in eV?
+@answer energy | 0.18 | 0.002 | eV
+@verify 1.0*0.18
+@hint
+$S\hbar\omega$.
+@solution
+$0.18$ eV.
+@plain
+In Marcus's picture one would simply add this 0.18 to $\lambda$. The average is right, but the portions are lost, and with them the stairway.
+
+@problem core The open door
+$\Delta G = -1.12$ eV, $\lambda_s = 0.40$ eV and $\hbar\omega = 0.18$ eV. Which door has no hill?
+@answer $n^* =$ | 4 | 0.03 |
+@verify (1.12-0.40)/0.18
+@hint
+$\dfrac{1.12-0.40}{0.18}$.
+@solution
+$0.72/0.18 = 4$.
+@plain
+The electron arrives, and the bond swings with four portions. A few picoseconds later they are heat.
+
+@problem core Its price
+What is $F_4$ for $S = 1.0$, in percent?
+@answer $F_4 =$ | 1.53 | 0.02 | %
+@verify 100*exp(-1)/24
+@hint
+$\dfrac{e^{-1}}{24}$.
+@solution
+$0.3679/24 = 0.01533$.
+@plain
+65 times slower than a perfect transfer. That sounds bad, until you see the next number.
+
+@problem core Without the stairway
+Classical Marcus with $\lambda = 0.58$ eV and the same push of 1.12 eV: what is the exponent $\dfrac{(\Delta G+\lambda)^2}{4\lambda k_BT}$ at 298 K ($k_BT = 0.02568$ eV)?
+@answer exponent | 4.89 | 0.03 |
+@verify 0.54**2/(4*0.58*0.02568)
+@hint
+$\dfrac{0.2916}{0.05958}$.
+@solution
+$4.89$, so $e^{-4.89} = 0.0075$.
+@plain
+Here the two are still close: 0.0075 against some 0.05 from all doors together. Now go a bit further.
+
+@problem core Further out
+The same with a push of 1.60 eV. What is $e^{-\ldots}$ for classical Marcus with $\lambda = 0.58$, as a power of ten?
+@answer $\log_{10} =$ | -7.58 | 0.05 |
+@verify -(1.02**2/(4*0.58*0.02568))/log(10)
+@hint
+The exponent is $17.46$.
+@solution
+$-17.46/2.3026 = -7.58$.
+@plain
+The sum over the doors gives $8\times10^{-4}$, that is 30,000 times more. If a measurement shows a gentle slope instead of a cliff, you see the portions of a molecular bond at work.
+
+@problem stretch One portion further
+Far out, at $n = 6$ and $S = 1.0$, you push harder by one portion. By which factor does the rate fall?
+@answer factor | 7 | 0.05 |
+@verify (6+1)/1.0
+@hint
+$\dfrac{F_7}{F_6} = \dfrac S7$.
+@solution
+$1/7$: it becomes 7 times smaller.
+@plain
+A factor of 7 per 0.18 eV. For the classical parabola it would be a factor of a hundred and more, and growing. This rule, "the gap law", is also the reason why red dyes often shine weakly: their gap is small, few portions are needed, and the energy slips away as heat.
+
+@sources J. Jortner, J. Chem. Phys. 64, 4860 (1976). R. A. Marcus, Rev. Mod. Phys. 65, 599 (1993). V. So et al., Sci. Adv. 10, eads8011 (2024).

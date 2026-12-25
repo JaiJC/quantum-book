@@ -1,0 +1,153 @@
+# A particle on sixteen points
+
+A quantum computer has qubits, not particles. How do you put a tunnelling proton into it? You give it a ruler with a few marks and write the number of the mark in binary. In this workshop you do this with four qubits, count the gates, and find out what a tiny slope does to the tunnelling.
+
+You need the Fourier transform and spin in a field (Chapter 40).
+
+## Derivation 1: how fine must the ruler be?
+
+### Mark the points
+
+$n$ qubits give $2^n$ points. On a stretch of the length $L$, their distance is
+
+$$\Delta x = \frac L{2^n}$$
+
+### Ask how fast a wave can be on it
+
+A wave needs at least two points per wavelength. So the largest momentum that fits is
+
+$$p_\text{max} = \frac{\pi\hbar}{\Delta x}$$
+
+### Choose
+
+The particle must have room ($L$ large enough) and be allowed to be fast ($\Delta x$ small enough). One more qubit halves $\Delta x$ and doubles $p_\text{max}$. That is the generous side of qubits: a thousand times finer costs only ten more.
+
+> Music on a CD: 44,100 numbers per second are enough for all tones up to 22,050 hertz. Higher ones cannot even be written down.
+
+## Derivation 2: how do you turn a phase with $x^2$?
+
+### Write the number in binary
+
+$x = \sum_k2^kb_k$ with bits $b_k = 0$ or 1.
+
+### Square it
+
+$$x^2 = \sum_k4^kb_k+2\sum_{j<k}2^{j+k}b_jb_k$$
+
+(because $b^2 = b$).
+
+### Read off the gates
+
+- One bit alone: a phase gate on one qubit. There are $n$ of them.
+- Two bits together: a phase gate that acts only if both are 1. There are $\dfrac{n(n-1)}2$.
+
+So $e^{-icx^2}$ costs $\dfrac{n(n+1)}2$ gates, for $2^n$ points. The motion is $p^2$, so it takes the same after a Fourier transform. A hill with $x^4$ needs also three and four bits together.
+
+> To raise all prices in a shop by a rule, you do not visit each article. You change the rule at the cash desk.
+
+## Derivation 3: tunnelling between two valleys
+
+### Keep the two lowest states
+
+"Left" and "right" are linked by tunnelling with the strength $\tfrac\Delta2$. Let the right valley be higher by $\varepsilon$:
+
+$$H = \tfrac12\begin{pmatrix}-\varepsilon&-\Delta\\-\Delta&\varepsilon\end{pmatrix}$$
+
+### Use the result for two levels
+
+Start on the left. This is a spin that turns around a tilted field (Chapter 40):
+
+$$P_\text{right}(t) = \frac{\Delta^2}{\Delta^2+\varepsilon^2}\,\sin^2\left(\frac{\sqrt{\Delta^2+\varepsilon^2}\,t}{2\hbar}\right)$$
+
+### Read it
+
+For $\varepsilon = 0$ the particle goes over completely, after $t = \dfrac{\pi\hbar}\Delta$. For $\varepsilon = 3\Delta$ at most 10% go over. The tunnelling is not weaker, but it is out of tune.
+
+@viz wells194 The chance to be in the right valley. Tilt the valleys a little, and the crossing dies.
+
+### Meet the practical trouble
+
+$\Delta$ is tiny, because it falls exponentially with the hill. So a very small error of the potential, much smaller than the hill, is already larger than $\Delta$ and stops everything. A simulation must be exact to better than $\Delta$, not just to a few percent of the hill.
+
+? Is that also true in an enzyme? || Yes, and there the tilt changes all the time, because the protein moves. The proton crosses in the short moments when both sides are equal (Chapter 164). So the hard part of the simulation is not the proton but its neighbourhood.
+
+## Problems
+
+@problem warm How fine?
+A stretch of 2.0 Å with 6 qubits. What is the distance of the points, in Å?
+@answer $\Delta x =$ | 0.03125 | 0.0002 | Å
+@verify 2/2**6
+@hint
+$2^6 = 64$ points.
+@solution
+$2/64 = 0.03125$.
+@plain
+Six qubits for a ruler that is finer than any proton needs. The memory is not the problem here.
+
+@problem warm How many gates?
+How many phase gates does $e^{-icx^2}$ need with 6 qubits?
+@answer gates | 21 | 0.1 |
+@verify 6*7/2
+@hint
+$\dfrac{n(n+1)}2$.
+@solution
+$6\times7/2 = 21$.
+@plain
+For 64 points. With 10 qubits it is 55 gates for 1,024 points. A classical computer must touch every point.
+
+@problem core Square a number in bits
+$x = 13$ is 1101 in binary: $b_0 = 1$, $b_1 = 0$, $b_2 = 1$ and $b_3 = 1$. What does the first sum, $\sum4^kb_k$, give?
+@answer sum | 81 | 0.5 |
+@verify 1+16+64
+@hint
+$4^0+4^2+4^3$.
+@solution
+$1+16+64 = 81$.
+@plain
+The pairs bring $2(2^{0+2}+2^{0+3}+2^{2+3})$, that is $2(4+8+32) = 88$. Together $169 = 13^2$. The computer squares without knowing it.
+
+@problem core The time to cross
+The splitting is $\Delta = 0.10$ cm⁻¹. How long does a complete crossing take, in ps? ($\dfrac{\pi\hbar}\Delta = \dfrac1{2c\tilde\nu}$, with $c = 2.998\times10^{10}$ cm/s)
+@answer time | 167 | 1 | ps
+@verify 1/(2*2.998e10*0.1)*1e12
+@hint
+$\dfrac1{5.996\times10^9}$ s.
+@solution
+$1.67\times10^{-10}$ s.
+@plain
+In that time a C–H bond swings 14,000 times. If you follow each swing in small steps, you need very many steps for one crossing. That is where the cost lies.
+
+@problem core A small tilt
+$\varepsilon = 3\Delta$. How much goes over at most, in percent?
+@answer share | 10 | 0.1 | %
+@verify 100/(1+9)
+@hint
+$\dfrac1{1+9}$.
+@solution
+$0.10$.
+@plain
+If $\Delta$ is 0.1 cm⁻¹ and the hill 2,000 cm⁻¹, an error of 0.015% of the hill is enough for that. Tunnelling asks for a very quiet hand.
+
+@problem core One more dimension
+You describe 12 coupled motions, each with 6 qubits. How many qubits do you need?
+@answer qubits | 72 | 0.2 |
+@verify 12*6
+@hint
+They add.
+@solution
+$12\times6 = 72$.
+@plain
+The classical grid would have $2^{72} = 5\times10^{21}$ points. Here is the real strength. But clever classical methods do not use the full grid either, and they treat tens of such motions.
+
+@problem stretch How often in tune?
+The tilt of the valleys jumps about like a bell curve with the spread $\sigma = 500$ cm⁻¹ around 0. How often is it between $-1$ and $+1$ cm⁻¹? Give the share in percent. The height of the bell at 0 is $\dfrac1{\sqrt{2\pi}\,\sigma}$.
+@answer share | 0.160 | 0.002 | %
+@verify 100*2/(sqrt(2*PI)*500)
+@hint
+Width 2 times the height.
+@solution
+$\dfrac2{2.5066\times500} = 0.0016$.
+@plain
+For 1.6 parts in a thousand of the time the two sides match. Then the proton has its chance. A simulation of the proton alone, on whatever machine, misses this whole story.
+
+@sources S. Wiesner, arXiv:quant-ph/9603028 (1996). C. Zalka, Proc. R. Soc. A 454, 313 (1998). M. D. Feit, J. A. Fleck and A. Steiger, J. Comput. Phys. 47, 412 (1982). H.-D. Meyer, U. Manthe and L. S. Cederbaum, Chem. Phys. Lett. 165, 73 (1990).
