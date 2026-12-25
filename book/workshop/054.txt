@@ -231,7 +231,7 @@ $$2\langle\xi_1|\xi_2\rangle = \langle1|{-}\rangle + \langle0|{+}\rangle = -\tfr
 @part 6 The contradiction
 Finish the proof. Which views are hit, and which are not?
 @work
-Take a pair in the "fits everything" case. The measurement must give one of the four results. But each result is forbidden for one of the preparations. Since the real state does not tell how it was prepared, a forbidden result would sometimes occur. Quantum mechanics says never. So $q = 0$: different wavefunctions always belong to different real states.
+Take a pair in the "fits everything" case. The measurement must give one of the four results. But each result is forbidden for one of the preparations. Since the real state does not tell how it was prepared, a forbidden result would sometimes occur. Quantum mechanics says never. So $q = 0$: $|0\rangle$ and $|+\rangle$ never belong to the same real state. The paper shows the same for any two different wavefunctions, by using more particles at once.
 
 This hits views in which there *is* a real state and the wavefunction only describes our partial knowledge of it. It does not hit QBism or Copenhagen, which deny that there is such a hidden real state behind the wavefunction. And it needs the assumption of independent preparation.
 @marks

@@ -23,10 +23,11 @@ ck('sail balance g/m2',2*S0/c/(G*Ms/AU**2)*1e3,1.53,2e-3)
 s=solve_ivp(lambda t,y:[y[1],2*2/y[0]**3],(0,1),[1,0],rtol=1e-11,atol=1e-12); ck('1/x2 potential',s.y[0,-1],sqrt(5),1e-8)
 ck('w',(.1-1)/(.1+1),-.818,1e-3)
 sp=np.array([[0,1],[0,0.]]); 
-ck('delta 9:2:1',1/(1/3)**2,9); ck('charge exch',(sqrt(2)/3)**2*9,2); ck('totals',1/((1/9)+(2/9)),3)
-# isospin: T=1 x T=1/2 built explicitly
-Tp=np.array([[0,sqrt(2),0],[0,0,sqrt(2)],[0,0,0]]);Tz=np.diag([1.,0,-1]);tz=np.diag([.5,-.5])
-Jm=np.kron(Tp.T,np.eye(2))+np.kron(np.eye(3),sp.T); u=np.zeros(6);u[0]=1; u=Jm@u;u/=np.linalg.norm(u); ck('pi+ n share',u[1]**2,1/3); ck('pi0 p share',u[2]**2,2/3)
+def merc(b,y): # Kepler K=m=1 with extra pull 3 b L^2/r^4, b=1/c^2
+    x,z,u,w=y; r=np.hypot(x,z); L=x*w-z*u; f=-1/r**3-3*b*L*L/r**5; return [u,w,f*x,f*z]
+ec=.2; L2=1-ec**2; b_=1e-5; s=solve_ivp(lambda t,y:merc(b_,y),(0,2*pi*1.2),[1-ec,0,0,sqrt((1+ec)/(1-ec))],rtol=1e-12,atol=1e-13,events=lambda t,y:y[0]*y[2]+y[1]*y[3]); y=s.y_events[0][-1]
+ck('ellipse turns',np.arctan2(y[1],y[0]),6*pi*b_/L2,2e-3)
+ck('mercury',6*pi*1476.6/(5.791e10*(1-.2056**2))*206264.8*415.2,43.0,2e-3)
 # 60
 ck('phi_R',quad(lambda k:k*exp(-k*k)/4/pi**2,0,20)[0],1/8/pi**2); ck('0.1125',1/sqrt(8*pi**2),.1125,1e-3)
 R=30.; ck('massive',quad(lambda k:4*pi*k*k/(2*pi)**3*exp(-k*k*R*R)/2/sqrt(k*k+1),0,1)[0],1/(16*pi**1.5*R**3),2e-3)
@@ -47,8 +48,8 @@ ck('pulse nbar',2*pi*exp(-1),2.311,1e-3); ck('P0',exp(-2*pi*exp(-1)),.0991,1e-3)
 N=60; a=np.diag(sqrt(np.arange(1,N)),1).astype(complex); y=np.zeros(N,complex); y[0]=1
 s=solve_ivp(lambda t,y:-1j*(np.arange(N)*y+exp(-t*t/2)*((a+a.T)@y)),(-9,9),y,rtol=1e-9,atol=1e-11,method='DOP853'); ck('pulse sim',abs(s.y[0,-1])**2,exp(-2*pi*exp(-1)),1e-5)
 GF=1.1663788e-5; ck('fermi limit GeV',sqrt(sqrt(2)*pi/GF),617,1e-3)
-hc=197.3269804; m1,m2,W=938.272,139.570,1232.; k=sqrt((W**2-(m1+m2)**2)*(W**2-(m1-m2)**2))/2/W; ck('k',k,227.2,1e-3); ck('Delta peak mb',8*pi*(hc/k)**2*10,190,3e-3)
-ck('delay',4*hb/(117e6*q)*1e23,2.25,2e-3)
+hc=197.3269804; m1=938.272
+g_=.3; ig=lambda w:(1/(1-w*w-1j*g_*w)).imag; ck('causality',2/pi*quad(lambda w:ig(w)/w,1e-9,np.inf,limit=500)[0],1,1e-6); ck('H mean eV',27.2114/sqrt(4.5),12.83,1e-3)
 pp=100.;E=sqrt(139.57**2+pp**2)+sqrt(1875.613**2+pp**2); ck('pion spin ratio',2/3*((E/2)**2-m1**2)/pp**2,11.35,1e-3)
 # 63
 df=lambda n:1 if n<1 else n*df(n-2)
@@ -86,4 +87,5 @@ ck('pions',quad(lambda z:(1-z*z)/8*2*pi,-1,1)[0],pi/3); ck('soft n',2*al/pi*(log
 ck('t>1 nb',4*pi*al**2*3.8938e5,260.6,1e-3); ck('para ns',2*hb/(al**5*me*c*c)*1e9,.1245,1e-3)
 ck('ortho ns',9*pi*hb/(2*(pi**2-9)*al**6*me*c*c)*1e9,138.7,2e-3)
 ck('0 deg ratio',(1+1/5)**2/(1+1/25),1.38,5e-3); ck('water ly',1/(6.69e22*1.8e-41)/9.46e17,.88,5e-3); ck('three terms',1-.2/8+35/384*.04-Z,.000731,2e-3)
+ck('stark lamb kV/cm',4.372e-6/(sqrt(3)*5.29177e-11)/1e5,.477,1e-2)
 print(bad,'failed')

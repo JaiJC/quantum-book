@@ -279,57 +279,57 @@ The W has a mass of 80 GeV, well below 617 GeV. So something new did have to com
 @plain
 A good theory with a dimension in its coupling carries its own date of expiry. It does not tell you what comes next. But it tells you how far you have to look.
 
-@long A particle that hardly exists | 45
-Some particles live so briefly that they show up only as a bump in a cross section. The $\Delta$, found by Fermi's group in 1952, is the classic case. Read its life from the bump.
-@part 5 The shape
-If only one outcome is possible, $S = e^{2i\delta}$. Near a resonance $\tan\delta = \dfrac{\Gamma/2}{E_0 - E}$. Show that $|T|^2 = |S - 1|^2 = \dfrac{\Gamma^2}{(E - E_0)^2 + \Gamma^2/4}$.
+@long No answer before the question | 50
+A thing cannot respond before it is pushed. This sounds too obvious to be useful. But it links what a material absorbs to how it bends light, and what scatters to what passes. Let a push $F$ give the response $x(t) = \int G(t - t')F(t')\,dt'$, with $G(t) = 0$ for $t<0$.
+@part 5 Causality in the complex plane
+Show that $G(\omega) = \displaystyle\int_0^\infty G(t)\,e^{i\omega t}dt$ has no trouble anywhere in the upper half of the complex plane of $\omega$.
 @work
-$|e^{2i\delta} - 1|^2 = 4\sin^2\delta$, and
+With $\omega = a + ib$ the integrand gets the factor $e^{-bt}$. For $b>0$ it dies away, because only $t>0$ occurs. So the integral converges even better than on the real line, and $G(\omega)$ is smooth there: no poles.
 
-$$\sin^2\delta = \frac{\tan^2\delta}{1 + \tan^2\delta} = \frac{\Gamma^2/4}{(E-E_0)^2 + \Gamma^2/4}$$
-
-At the peak it is 4, the most that is possible. Half the height is reached at $E_0\pm\Gamma/2$, so $\Gamma$ is the full width.
+If the response could come before the push, negative $t$ would occur too, and $e^{-bt}$ would blow up.
 @marks
-- 2 $4\sin^2\delta$
+- 3 The factor $e^{-bt}$
+- 2 The role of $t>0$
+@part 6 One half knows the other
+Take the path along the real line, with a small half circle above the point $\omega' = 0$, and close it far above. Show that
+
+$$\text{Re}\,G(0) = \frac2\pi\int_0^\infty\frac{\text{Im}\,G(\omega)}\omega\,d\omega$$
+
+(Assume that $G$ vanishes for large $\omega$. For a real response $\text{Im}\,G(-\omega) = -\text{Im}\,G(\omega)$.)
+@work
+There is no pole inside, so the integral of $G(\omega')/\omega'$ round the closed path is 0. The far half circle gives nothing. The small one, passed clockwise, gives $-i\pi G(0)$. So
+
+$$\int\frac{G(\omega')}{\omega'}\,d\omega' = i\pi\,G(0)$$
+
+where the point 0 is left out evenly on both sides. Compare the imaginary parts: $\int\text{Im}\,G/\omega'\,d\omega' = \pi\,\text{Re}\,G(0)$. The two halves of the line give the same.
+@marks
+- 2 Nothing inside
+- 2 The small half circle
+- 2 Imaginary parts
+@part 4 Test it
+A spring of unit mass with hardly any friction has $\text{Im}\,G = \dfrac\pi{2\omega_0}\delta(\omega - \omega_0)$ for $\omega>0$. What does the formula give for a steady push? Check it with Hooke's law.
+@work
+$$\text{Re}\,G(0) = \frac2\pi\cdot\frac\pi{2\omega_0}\cdot\frac1{\omega_0} = \frac1{\omega_0^2}$$
+
+A steady force $F$ on a spring of stiffness $\omega_0^2$ gives $x = F/\omega_0^2$. The same.
+
+So from *absorbed* light alone, at all frequencies, you can say how far a thing bends under a steady field.
+@marks
 - 2 The formula
-- 1 The width
-@part 5 How long does it stay?
-A wave packet comes out later by $2\hbar\,d\delta/dE$. Find the delay at the peak for $\Gamma = 117$ MeV, in units of $10^{-23}$ s.
-@answer delay | 2.25 | 0.02 | × 10⁻²³ s
-@verify 4*hbar/(117e6*1.602176634e-19)*1e23
+- 2 Hooke
+@part 5 Use it on hydrogen
+For an atom with one electron all its absorption together counts as one spring. If it were all at one frequency $\bar\omega$, a steady field would give the polarizability $e^2/m\bar\omega^2$. In atomic units this is $1/\bar\omega^2$, and the exact value for hydrogen is 4.5. What is $\hbar\bar\omega$, in eV? (1 atomic unit is 27.21 eV.) Does it make sense?
+@answer $\hbar\bar\omega =$ | 12.8 | 0.1 | eV
+@verify 27.2114/sqrt(4.5)
 @work
-At the peak $d\delta/dE = 2/\Gamma$. The delay is
+$\bar\omega = 1/\sqrt{4.5} = 0.471$, which is 12.8 eV.
 
-$$\frac{4\hbar}\Gamma = \frac{4\times6.58\times10^{-22}\ \text{MeV s}}{117\ \text{MeV}} = 2.25\times10^{-23}\ \text{s}$$
-
-four times the average lifetime $\hbar/\Gamma$. Light crosses a proton in about $6\times10^{-24}$ s. So pion and proton circle each other for a few such times. (The factor 4 holds at the exact peak. Averaged over a broad packet it is less.)
+Hydrogen absorbs from 10.2 eV upwards: some lines up to 13.6 eV, and beyond that the electron is torn off. A mean of 12.8 eV lies where it should.
 @marks
-- 2 The slope of $\delta$
-- 2 The number
-- 1 A comparison
-@part 6 How high is the bump?
-The $\Delta$ has spin $\tfrac32$. A pion has spin 0 and a proton ½. The largest cross section is $\dfrac{4\pi}{k^2}\cdot\dfrac{2J+1}{2\cdot1}$. At the peak $\hbar k = 227$ MeV/$c$. What is it in millibarn? (1 fm² = 10 mb)
-@answer $\sigma =$ | 190 | 2 | mb
-@verify 8*PI*(197.327/227.17)**2*10
-@work
-$\dfrac{2J+1}2 = 2$: four spin states of the $\Delta$, shared out over two of the proton.
-
-$$\sigma = 8\pi\left(\frac{197.3}{227.2}\right)^2 = 18.96\ \text{fm}^2 = 190\ \text{mb}$$
-
-Measured: about 200 mb. So the height tells the spin. With $J = \tfrac12$ it could be only 95 mb.
-@marks
-- 2 The spin factor
-- 2 The number
-- 2 What the height proves
-@part 4 Is it a particle?
-Nobody will ever see the track of a $\Delta$. Would you call it a particle?
-@work
-It has a definite average mass, spin and charge, and it shows up the same way whether it is made by pions, photons or electrons. In these respects it is as good a particle as the neutron. It is only less patient. "Particle" here means a fixed bump at a definite place in the S-matrix.
-@marks
-- 2 What is the same in all processes
-- 2 A reasoned opinion
+- 3 The number
+- 2 The comparison
 @plain
-You recognize a bell by its ring. A long ring has a pure pitch and a short one is more like a thud. The $\Delta$ is a thud, but it is always the same thud.
+Together with the optical theorem this is a strong tool. The shadow tells you how much is lost at each energy. Causality then gives the part of the amplitude that no shadow shows. For the strong force, physicists tested causality in this way with pions and protons, without knowing the force.
 
 @long Counting spin with a movie run backwards | 45
 Has the pion a spin? In 1951 two groups found out by comparing one reaction with the same reaction run backwards.
@@ -375,4 +375,4 @@ We did not need the strong force, nor the size of $\mathcal M$, nor how a deuter
 @plain
 Count the doors into a room and the doors out of it. If you know that the traffic is fair, you can learn the number of doors from the traffic alone, without ever seeing the house.
 
-@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. Spin of the pion: R. Durbin, H. Loar and J. Steinberger, Phys. Rev. 83, 646 (1951). Properties of the Δ: Particle Data Group.
+@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. Spin of the pion: R. Durbin, H. Loar and J. Steinberger, Phys. Rev. 83, 646 (1951).

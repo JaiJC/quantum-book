@@ -358,7 +358,7 @@ $$u\to\frac AB\cdot\frac{k_BT}{hf} \;\Rightarrow\; \frac AB = \frac{8\pi hf^3}{c
 
 $$u = \frac{8\pi hf^3}{c^3}\,\frac1{e^{hf/k_BT} - 1}$$
 
-That is Planck's law, from counting jumps alone. (That $A/B$ is the same at every frequency range follows because neither depends on $T$.)
+That is Planck's law, from counting jumps alone. (We found $A/B$ in very hot light. It holds at every temperature, because neither $A$ nor $B$ depends on $T$.)
 @marks
 - 2 The limit
 - 2 $A/B$

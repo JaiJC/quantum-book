@@ -352,7 +352,7 @@ But $D$ depends only on the *size* of $s$. If nature always subtracts the way ba
 - 2 The subtraction gives zero
 - 1 The masses must be equal
 @plain
-Relativity and quantum theory together force every particle to have a partner of exactly the same mass. Nobody had to look for antimatter to know this. The two theories simply cannot be married without it.
+Relativity and quantum theory together force every particle to have a partner of exactly the same mass. (A particle without any charge, such as the photon, can be its own partner.) Nobody had to look for antimatter to know this. The two theories simply cannot be married without it.
 
 @long Tearing pairs out of nothing | 45
 A strong electric field $\mathcal E$ can pull an electron and a positron out of empty space. Treat it as tunnelling. ($\hbar = c = 1$)
