@@ -216,3 +216,266 @@ $$\frac{T_1}{T_2} = \left(\frac{\cosh6}{\cosh3}\right)^2 = \left(\frac{201.7}{10
 The rule of thumb gives $e^{6} = 403$.
 @plain
 Doubling the thickness does not halve the chance. Here it divides it by 400. Exponentials are unforgiving, and that is why radioactive lifetimes range from microseconds to billions of years.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hitting a spike | 35
+A wave $e^{ikx}$ meets the thinnest of all obstacles, $V = \alpha\,\delta(x)$. Here $\alpha$ may be positive (a wall) or negative (a pit). Write $\beta = m\alpha/\hbar^2$. At the spike the slope jumps by $2\beta\psi(0)$.
+@part 5 Solve it
+On the left $\psi = e^{ikx} + re^{-ikx}$, on the right $\psi = te^{ikx}$. Find $t$ and $r$.
+@work
+The heights agree at $x = 0$: $1 + r = t$.
+
+The slope is $ik(1 - r)$ on the left and $ikt$ on the right. The jump is
+
+$$ikt - ik(1 - r) = 2\beta t$$
+
+Put in $r = t - 1$. The left side becomes $ik(2t - 2)$, so $ik(t - 1) = \beta t$ and
+
+$$t = \frac{ik}{ik - \beta} = \frac1{1 + i\beta/k}, \qquad r = t - 1 = \frac{-i\beta/k}{1 + i\beta/k}$$
+@marks
+- 2 Both matching conditions
+- 2 $t$
+- 1 $r$
+@part 4 The chances
+Find $T$ and $R$ in terms of the energy, and check that they add up to one.
+@work
+Take the size squared. The size squared of $1 + i\beta/k$ is $1 + \beta^2/k^2$:
+
+$$T = \frac1{1 + \beta^2/k^2}, \qquad R = \frac{\beta^2/k^2}{1 + \beta^2/k^2}$$
+
+They add up to 1. With $k^2 = 2mE/\hbar^2$,
+
+$$\frac{\beta^2}{k^2} = \frac{m\alpha^2}{2\hbar^2E} \;\Rightarrow\; T = \left[1 + \frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$$
+@marks
+- 2 $T$ and $R$ from the sizes squared
+- 1 $T + R = 1$
+- 1 The form with $E$
+@part 5 Wall or pit?
+What changes if $\alpha$ becomes $-\alpha$? Then find $T$ for an electron of 1 eV and $\alpha = -0.5$ eV nm.
+@answer $T =$ | 0.379 | 0.003 |
+@verify 1/(1+(0.5*kap/2)**2)
+@work
+$T$ contains $\alpha^2$, so nothing changes. A pit turns the particle back exactly as often as a wall of the same strength.
+
+With $K = 5.123\ \text{nm}^{-1}$ we have $k = K$ at 1 eV, and $|\beta| = \tfrac12\times0.5\times K^2$. So $|\beta|/k = 0.25\times5.123 = 1.281$ and
+
+$$T = \frac1{1 + 1.281^2} = 0.379$$
+
+A classical ball would cross a pit every time. Here nearly two electrons in three turn round.
+@marks
+- 2 $\alpha^2$: the sign does not matter
+- 1 The contrast with a classical ball
+- 2 The number
+@part 6 The bound state was hiding in the answer
+Let $k$ be an imaginary number, $k = i\kappa$. For which $\kappa$ does $t$ become infinite? What does that mean, and what happens for a wall?
+@work
+The bottom of $t$ is zero when $1 + i\beta/k = 0$, so $k = -i\beta$. With $k = i\kappa$ this is $\kappa = -\beta$.
+
+An infinite $t$ means that waves can go out with nothing coming in. The outgoing wave is $e^{ikx} = e^{-\kappa x}$ on the right, and $e^{-ikx} = e^{\kappa x}$ on the left. If $\kappa>0$, that is a wave which dies away on both sides: a bound state.
+
+For a pit $\beta<0$, so $\kappa = |\beta|>0$ and
+
+$$E = -\frac{\hbar^2\kappa^2}{2m} = -\frac{m\alpha^2}{2\hbar^2}$$
+
+the same energy as in the long problem of the workshop for Chapter 33. For a wall $\kappa$ is negative. The "outgoing" waves then grow without limit, and there is no bound state.
+@marks
+- 2 $k = -i\beta$
+- 2 Outgoing waves without an incoming one, dying away on both sides
+- 1 The energy
+- 1 The wall: growing waves, no state
+@plain
+Shoot particles at something and you learn what it can hold, even though none of your particles is ever caught. In nuclear and particle physics, bound states and short-lived particles are found this way: as places where the scattering formula blows up.
+
+@long A step, and how long a bounce takes | 40
+A particle comes from the left to a step of height $V_0$ at $x = 0$. Let $k_1 = k = \sqrt{2mE}/\hbar$ on the left.
+@part 5 Above the step
+Let $E>V_0$, with $k_2$ on the right. Derivation 3 gives $r = \dfrac{k_1 - k_2}{k_1 + k_2}$. Find the height $t$ of the wave on the right. Then show that $|r|^2 + |t|^2\ne1$, and repair the sum.
+@work
+The heights agree at the step, so
+
+$$t = 1 + r = \frac{2k_1}{k_1 + k_2}$$
+
+For $k_2<k_1$ this is greater than 1, so $|t|^2$ alone cannot be a chance. What is conserved is the *flow*: density times speed. The speed is $\hbar k/m$, so
+
+$$T = \frac{k_2}{k_1}|t|^2 = \frac{4k_1k_2}{(k_1 + k_2)^2}$$
+
+$$R + T = \frac{(k_1 - k_2)^2 + 4k_1k_2}{(k_1 + k_2)^2} = 1$$
+@marks
+- 1 $t$
+- 2 Flow is density times speed
+- 2 $T$, and the sum
+@part 5 Below the step
+Now let $E<V_0$, with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. Find $r$, and show that everything is reflected.
+@work
+On the right $\psi = Ce^{-\kappa x}$. The conditions are $1 + r = C$ and $ik(1 - r) = -\kappa C$. Solve them:
+
+$$r = \frac{k - i\kappa}{k + i\kappa}$$
+
+The top and bottom are mirror images (complex conjugates), so they have the same size and $|r|^2 = 1$. Yet $C$ is not zero. The wave reaches into the step to a depth of about $1/\kappa$ and comes back.
+@marks
+- 2 The two conditions, with a decaying wave
+- 2 $r$
+- 1 $|r| = 1$
+@part 6 The late echo
+Write $r = e^{-i\varphi}$ with $\varphi = 2\arctan(\kappa/k)$. A packet is made of many energies. Its peak is where the phase of the reflected wave, $-kx - \varphi - Et/\hbar$, does not change with $E$. Show that the peak comes back late by
+
+$$\tau = \frac{\hbar}{\sqrt{E(V_0 - E)}}$$
+@work
+Set the derivative of the phase by $E$ to zero:
+
+$$-x\frac{dk}{dE} - \frac{d\varphi}{dE} - \frac t\hbar = 0$$
+
+Since $dk/dE = 1/\hbar v$, with $v = \hbar k/m$, the peak is where $x = -v(t - \tau)$, with $\tau = -\hbar\,d\varphi/dE$. Without $\varphi$ it would leave the step at $t = 0$, so $\tau$ is the delay.
+
+Let $q = \kappa/k = \sqrt{V_0/E - 1}$. Then $1 + q^2 = V_0/E$, and from $q^2 = V_0/E - 1$ we get $2q\,\dfrac{dq}{dE} = -\dfrac{V_0}{E^2}$. So
+
+$$\frac{d\varphi}{dE} = \frac{2}{1 + q^2}\cdot\frac{dq}{dE} = \frac{2E}{V_0}\cdot\left(-\frac{V_0}{2qE^2}\right) = -\frac1{qE}$$
+
+And $qE = \sqrt{E(V_0 - E)}$, which gives the result.
+@marks
+- 2 Peak where the phase stands still
+- 1 $\tau = -\hbar\,d\varphi/dE$
+- 3 The derivative
+@part 4 Read the delay
+Show that $\tau = \dfrac{2/\kappa}{v}$, and explain it in one sentence. Then find $\tau$ for $E = 1$ eV and $V_0 = 2$ eV. Use $\hbar = 0.6582$ eV fs.
+@answer $\tau =$ | 0.658 | 0.004 | fs
+@verify hbar/e*1e15/sqrt(1*(2-1))
+@work
+$$\frac{2}{\kappa v} = \frac{2m}{\hbar k\kappa} = \frac{2m}{\hbar}\cdot\frac{\hbar^2}{2m\sqrt{E(V_0-E)}} = \tau$$
+
+It is the time to go a distance $1/\kappa$ into the step and back at the speed $v$. For the numbers, $\sqrt{1\times1} = 1$ eV, so $\tau = 0.658$ fs.
+@marks
+- 2 The rewriting
+- 1 In and out by $1/\kappa$
+- 1 The number
+@plain
+Even a bounce that never fails takes a little time, as if the particle had gone a short way in and come back. The picture of "in and out" is a help for memory. What is truly measured is the late arrival of the packet.
+
+@long Two walls let through what one stops | 40
+Two equal thin barriers stand a distance $d$ apart. Each lets a wave through with amplitude $t_1$ and reflects it with amplitude $r_1$. So $T_1 = |t_1|^2$, $R_1 = |r_1|^2$ and $T_1 + R_1 = 1$. Between the barriers the wave can bounce.
+@part 5 Add up all the bounces
+Each crossing of the gap multiplies the wave by $e^{ikd}$. Add the ways to get through (no round trip, one, two …) and show that
+
+$$t = \frac{t_1^2\,e^{ikd}}{1 - r_1^2\,e^{2ikd}}$$
+@work
+Straight through: $t_1\cdot e^{ikd}\cdot t_1$. One round trip adds two reflections and two more crossings, a factor $r_1^2e^{2ikd}$. Each further round trip gives the same factor again:
+
+$$t = t_1^2e^{ikd}\left[1 + r_1^2e^{2ikd} + \left(r_1^2e^{2ikd}\right)^2 + \cdots\right]$$
+
+This is a geometric series with a factor smaller than 1 in size. Its sum is one over one minus the factor.
+@marks
+- 2 The direct path and the factor for a round trip
+- 2 Adding amplitudes, not chances
+- 1 Summing the series
+@part 6 The chance
+Let $\theta$ be the total phase of one round trip, so that $r_1^2e^{2ikd} = R_1e^{i\theta}$. Show that
+
+$$T = \frac1{1 + F\sin^2(\theta/2)}, \qquad F = \frac{4R_1}{T_1^2}$$
+@work
+$$T = \frac{T_1^2}{\left|1 - R_1e^{i\theta}\right|^2}$$
+
+Work out the bottom, with $\cos\theta = 1 - 2\sin^2(\theta/2)$:
+
+$$\begin{aligned}\left|1 - R_1e^{i\theta}\right|^2 &= 1 - 2R_1\cos\theta + R_1^2\\[4pt]&= (1 - R_1)^2 + 4R_1\sin^2\tfrac\theta2\end{aligned}$$
+
+Since $1 - R_1 = T_1$, dividing top and bottom by $T_1^2$ gives the formula.
+@marks
+- 2 The size squared of the bottom
+- 2 The half-angle step
+- 2 The final form
+@part 5 Best and worst
+What is the largest $T$, and when does it occur? What is the smallest? Find the smallest for $T_1 = 0.01$.
+@answer $T_\text{min} =$ | 2.53 | 0.02 | × 10⁻⁵
+@verify (0.01/1.99)**2*1e5
+@work
+If $\theta$ is a whole number of full turns, the sine is zero and $T = 1$, *however small* $T_1$ is. The worst case is $\sin^2 = 1$:
+
+$$T_\text{min} = \frac1{1 + F} = \frac{T_1^2}{T_1^2 + 4(1 - T_1)} = \left(\frac{T_1}{2 - T_1}\right)^2$$
+
+For $T_1 = 0.01$ this is $(0.01/1.99)^2 = 2.53\times10^{-5}$.
+@marks
+- 2 $T = 1$ for full turns, for any $T_1$
+- 2 The smallest $T$
+- 1 The number
+@part 4 What is special about those energies?
+Compare the condition for $T = 1$ with the levels of a box. How sharp is the peak when $T_1$ is small?
+@work
+A round trip that fits a whole number of full turns is just the condition for a standing wave. For walls that reflect with a flip of sign, $\theta = 2kd + 2\pi$, and so $kd = n\pi$: the levels of a box of width $d$. The particle passes easily when its energy matches a level *between* the walls.
+
+$T$ falls to one half when $F\sin^2(\theta/2) = 1$. For large $F$ this is $\theta = \pm2/\sqrt F$, so the full width is
+
+$$\Delta\theta = \frac4{\sqrt F} = \frac{2T_1}{\sqrt{R_1}}\approx2T_1$$
+
+The thicker the walls, the sharper the peak.
+@marks
+- 2 Standing wave: the levels of the box between
+- 2 A width of about $2T_1$
+@plain
+One wall stops 99 of 100 electrons. Put a second one behind it, and at the right energy all of them get through. The little waves that leak back cancel each other exactly. Resonant tunnelling diodes work this way, and so do the mirrors around a laser.
+
+@long The leaky box: where half-lives come from | 45
+A particle sits between a hard wall at $x = 0$ and a barrier that starts at $x = a$. The barrier has height $V_0$ and thickness $L$, and beyond it the particle is free. So the particle will leave one day. When?
+@part 5 A law without a memory
+Let the chance to escape in a short time $dt$ be $\Gamma\,dt$, always the same. Find the chance $P(t)$ that the particle is still inside. How are the half-life and the average lifetime connected?
+@work
+In $dt$ the chance falls by $\Gamma\,dt$ times what is left:
+
+$$\frac{dP}{dt} = -\Gamma P \;\Rightarrow\; P = e^{-\Gamma t}$$
+
+The average lifetime is
+
+$$\tau = \int_0^\infty t\,\Gamma e^{-\Gamma t}dt = \frac1\Gamma$$
+
+Half are left when $e^{-\Gamma t} = \tfrac12$, so $t_{1/2} = \tau\ln2 = 0.693\,\tau$.
+@marks
+- 2 The equation and its solution
+- 2 The average lifetime
+- 1 The half-life
+@part 5 How often does it knock?
+Inside, the particle runs back and forth at the speed $v = \sqrt{2E/m}$. A bounce off the barrier costs an extra time $2/(\kappa v)$ (see the problem on the step). Show that $\Gamma = \dfrac{v\,T}{2(a + 1/\kappa)}$, where $T$ is the chance per knock.
+@work
+One round trip covers $2a$ and takes $2a/v$. Add the delay at the barrier:
+
+$$t_\text{trip} = \frac{2a}v + \frac2{\kappa v} = \frac{2(a + 1/\kappa)}v$$
+
+The chance per unit of time is the chance per knock divided by the time between knocks: $\Gamma = T/t_\text{trip}$. This assumes that $T$ is tiny, so the particle makes many trips before it leaves.
+@marks
+- 2 The round trip with its delay
+- 2 Chance per knock over time per trip
+- 1 The assumption that $T$ is small
+@part 6 Numbers
+An electron has $E = 0.29$ eV in a box with $a = 1$ nm. The barrier has $V_0 = 2$ eV and $L = 1$ nm. Use $T\approx\dfrac{16E(V_0 - E)}{V_0^2}e^{-2\kappa L}$ and $v = 3.19\times10^5$ m/s. Find the average lifetime.
+@answer $\tau =$ | 2.39 | 0.05 | ns
+@verify 2*(1+1/(kap*sqrt(1.71)))*1e-9/sqrt(2*0.29*e/me)/(16*0.29*1.71/4*exp(-2*kap*sqrt(1.71)))*1e9
+@work
+$$\kappa = 5.123\sqrt{1.71} = 6.70\ \text{nm}^{-1}$$
+
+$$\begin{aligned}T &= \frac{16\times0.29\times1.71}{4}\,e^{-13.40}\\[4pt]&= 1.98\times1.52\times10^{-6} = 3.01\times10^{-6}\end{aligned}$$
+
+$$t_\text{trip} = \frac{2\times(1 + 0.149)\times10^{-9}}{3.19\times10^5} = 7.20\times10^{-15}\ \text{s}$$
+
+$$\tau = \frac{t_\text{trip}}T = 2.39\times10^{-9}\ \text{s}$$
+
+The electron knocks about 330,000 times before it gets out.
+@marks
+- 1 $\kappa$
+- 2 $T$
+- 2 The time for a trip
+- 1 The lifetime
+@part 4 How good is this, and what does it teach?
+A full solution of the Schrödinger equation for this barrier gives 2.42 ns. What does the lifetime become if the barrier is 2 nm thick instead of 1 nm?
+@answer lifetime | 1.57 | 0.05 | ms
+@verify 2.39e-9*exp(2*kap*sqrt(1.71))*1e3
+@work
+The rough picture is right to about 1%. Only $e^{-2\kappa L}$ changes. One more nanometre multiplies the lifetime by $e^{2\kappa\times1\,\text{nm}} = e^{13.40} = 6.6\times10^5$:
+
+$$2.39\ \text{ns}\times6.6\times10^5 = 1.6\ \text{ms}$$
+@marks
+- 1 Only the exponential matters
+- 2 The factor
+- 1 The new lifetime
+@plain
+Nothing inside the box gets old. Each knock is a fresh throw of the dice, and that is why radioactive atoms have a half-life but no age. The lifetime depends on the barrier through an exponential, so a small change in the wall turns nanoseconds into milliseconds, or years into billions of years.

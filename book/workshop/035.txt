@@ -174,4 +174,264 @@ The real molecule has levels only up to $n = 14$. The formula is an approximatio
 @plain
 A perfect spring has endless rungs. A real bond has about fifteen, and then you have two separate atoms.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A level by hand, and why levels do not mix | 40
+Use natural units, $y = x/x_0$. The equation is $\psi'' = (y^2 - \varepsilon)\psi$ and $\psi = h(y)e^{-y^2/2}$, with $a_{k+2} = \dfrac{2k + 1 - \varepsilon}{(k+2)(k+1)}a_k$.
+@part 5 Build $n = 3$
+Find $h_3$, starting from $a_1 = 1$. Where are the nodes? Give the positive one.
+@answer $y =$ | 1.225 | 0.006 |
+@verify sqrt(1.5)
+@work
+$n = 3$ means $\varepsilon = 7$. Only odd powers appear.
+
+$$a_3 = \frac{3 - 7}{3\cdot2}a_1 = -\tfrac23, \qquad a_5 = \frac{7 - 7}{5\cdot4}a_3 = 0$$
+
+The series stops: $h_3 = y - \tfrac23y^3$. It is zero at $y = 0$ and where $y^2 = \tfrac32$, so $y = \pm1.225$. Three nodes for the third level above the lowest, as it should be.
+@marks
+- 1 $\varepsilon = 7$
+- 2 The coefficients, and why the series stops
+- 2 The three nodes
+@part 5 Normalize it
+Use $\int y^2e^{-y^2} = \tfrac12\sqrt\pi$, $\int y^4e^{-y^2} = \tfrac34\sqrt\pi$ and $\int y^6e^{-y^2} = \tfrac{15}8\sqrt\pi$ (over the whole line). Find $\int h_3^2e^{-y^2}dy$ in units of $\sqrt\pi$.
+@answer integral | 0.3333 | 0.002 | √π
+@verify 1/2-4/3*3/4+4/9*15/8
+@work
+$$h_3^2 = y^2 - \tfrac43y^4 + \tfrac49y^6$$
+
+$$\frac1{\sqrt\pi}\int h_3^2e^{-y^2}dy = \tfrac12 - \tfrac43\cdot\tfrac34 + \tfrac49\cdot\tfrac{15}8 = \tfrac12 - 1 + \tfrac56 = \tfrac13$$
+
+So the normalized state is $\psi_3 = \sqrt{3}\,\pi^{-1/4}\left(y - \tfrac23y^3\right)e^{-y^2/2}$.
+@marks
+- 2 The square, with the cross term
+- 2 The three integrals
+- 1 The normalized state
+@part 6 Two levels never overlap
+Prove that $\int\psi_m\psi_n\,dy = 0$ if $\varepsilon_m\ne\varepsilon_n$, *without* using the formulas for the waves. Begin with $\psi_m\psi_n'' - \psi_n\psi_m''$.
+@work
+Use the equation for each second derivative. The $y^2$ terms cancel:
+
+$$\psi_m\psi_n'' - \psi_n\psi_m'' = (\varepsilon_m - \varepsilon_n)\,\psi_m\psi_n$$
+
+The left side is a complete derivative:
+
+$$\frac{d}{dy}\left(\psi_m\psi_n' - \psi_n\psi_m'\right) = \psi_m\psi_n'' - \psi_n\psi_m''$$
+
+because the terms $\psi_m'\psi_n'$ cancel. Integrate from $-\infty$ to $\infty$. The bracket is zero at both ends, because the waves die away. So
+
+$$0 = (\varepsilon_m - \varepsilon_n)\int\psi_m\psi_n\,dy$$
+
+The first factor is not zero, so the integral must be.
+@marks
+- 2 Using the equation twice
+- 2 Seeing the complete derivative
+- 2 The ends vanish, and the conclusion
+@part 4 Did you need the spring?
+Check the result for $n = 1$ and $n = 3$. Then say which property of $V$ the proof used.
+@work
+$h_1 = y$, so
+
+$$\frac1{\sqrt\pi}\int y\left(y - \tfrac23y^3\right)e^{-y^2}dy = \tfrac12 - \tfrac23\cdot\tfrac34 = 0$$
+
+The proof never used $V\propto y^2$. Any real potential cancels in the first step in the same way. It needed only that both waves obey the same equation and die away at the ends (or vanish at walls). So the levels of *every* potential on a line do not overlap.
+@marks
+- 2 The check
+- 2 Any real $V$ will do
+@plain
+Different levels are like directions at right angles. That is why any wave can be split into levels, each with its own share, and why the shares add up to one. You have proved it here for every potential on a line at once.
+
+@long Half a spring | 40
+A hard wall stands at $x = 0$, and for $x>0$ there is the spring $\tfrac12m\omega^2x^2$. Use natural units. The full spring has
+
+$$\phi_0 = \pi^{-1/4}e^{-y^2/2}, \qquad \phi_1 = \sqrt2\,y\,\phi_0$$
+@part 4 The levels, almost for free
+Find all the energies without solving a new equation.
+@work
+For $y>0$ the equation is that of the full spring. The wall adds one condition: $\psi(0) = 0$. The odd levels of the full spring are zero at $y = 0$, and the even ones are not. So exactly $n = 1, 3, 5\dots$ survive:
+
+$$E = \tfrac32\hbar\omega,\ \tfrac72\hbar\omega,\ \tfrac{11}2\hbar\omega,\ \dots$$
+
+The spacing is $2\hbar\omega$. No other solutions exist, because any solution with $\psi(0) = 0$ can be continued to the left as an odd one.
+@marks
+- 2 The wall demands $\psi(0) = 0$
+- 1 The odd levels
+- 1 The energies
+@part 5 The lowest state
+Normalize it on the half line and find the average distance $\langle y\rangle$ from the wall. Use $\int_0^\infty y^3e^{-y^2}dy = \tfrac12$.
+@answer $\langle y\rangle =$ | 1.128 | 0.006 |
+@verify 2/sqrt(PI)
+@work
+$\phi_1$ has half of its probability on each side. On half the line it must be made $\sqrt2$ times taller:
+
+$$\psi = \sqrt2\,\phi_1 = 2\pi^{-1/4}\,y\,e^{-y^2/2}$$
+
+$$\langle y\rangle = \frac4{\sqrt\pi}\int_0^\infty y^3e^{-y^2}dy = \frac2{\sqrt\pi} = 1.128$$
+@marks
+- 2 The factor $\sqrt2$, with its reason
+- 3 The average
+@part 6 The wall disappears
+The wall is removed in an instant. What is the chance that the particle is found in the ground state of the full spring?
+@answer $P_0 =$ | 0.318 | 0.003 |
+@verify 1/PI
+@work
+The wave has no time to change. The amplitude is the overlap, and $\psi$ is zero for $y<0$:
+
+$$\int_0^\infty\psi\,\phi_0\,dy = \frac2{\sqrt\pi}\int_0^\infty y\,e^{-y^2}dy = \frac2{\sqrt\pi}\cdot\frac12 = \frac1{\sqrt\pi}$$
+
+$$P_0 = \frac1\pi = 0.318$$
+@marks
+- 2 Sudden change: use the overlap
+- 1 Integrating over the right half only
+- 2 The amplitude
+- 1 Squaring it
+@part 5 The other shares
+Show that $P_1 = \tfrac12$, and that the chance for $n = 3, 5, 7\dots$ is exactly zero. What is the average energy after the wall has gone?
+@answer $\langle E\rangle =$ | 1.5 | 0.01 | ħω
+@verify 3/2
+@work
+$$\int_0^\infty\sqrt2\,\phi_1\,\phi_1\,dy = \sqrt2\cdot\tfrac12 = \frac1{\sqrt2} \;\Rightarrow\; P_1 = \tfrac12$$
+
+For another odd level the integral over the half line is half of the integral over the whole line, because the product of two odd waves is even. The whole integral is zero, because different levels do not overlap. So those shares vanish, and the rest, $1 - 0.5 - 0.318 = 0.182$, is spread over $n = 2, 4, 6\dots$
+
+Taking the wall away costs and gives no energy, since the particle is never found at the wall. So the average stays at $\tfrac32\hbar\omega$.
+@marks
+- 2 $P_1$
+- 2 Why the other odd levels vanish
+- 1 The average energy
+@plain
+A new problem was solved by looking at an old one in a mirror. And the average energy stayed the same although no single measurement gives 1.5 for sure: half of the time you find it, a third of the time you find 0.5, and now and then you find much more.
+
+@long Sharing the energy: the virial theorem | 35
+A spring shares its energy equally between motion and position. Hydrogen does not. One short argument gives the rule for every power law.
+@part 6 The argument
+In a state of definite energy no average changes with time. Apply this to $\hat x\hat p$, using $\dfrac{d}{dt}\langle A\rangle = \dfrac i\hbar\langle[H,A]\rangle$. Show that $2\langle T\rangle = \langle xV'(x)\rangle$.
+@work
+Take $H = \hat p^2/2m + V$. We need two commutators:
+
+$$[H,\hat x] = -\frac{i\hbar}m\hat p, \qquad [H,\hat p] = i\hbar V'$$
+
+The product rule gives
+
+$$[H,\hat x\hat p] = [H,\hat x]\hat p + \hat x[H,\hat p] = -i\hbar\frac{\hat p^2}m + i\hbar\,xV'$$
+
+Multiply by $i/\hbar$ and take the average. It must be zero:
+
+$$\left\langle\frac{\hat p^2}m\right\rangle - \langle xV'\rangle = 0$$
+
+The first term is $2\langle T\rangle$.
+@marks
+- 1 The average cannot change in such a state
+- 2 The two commutators
+- 2 The product rule
+- 1 The result
+@part 4 Power laws
+Let $V = \lambda x^s$ with even $s$. Write $\langle T\rangle$ as a share of $E$. Test it on the spring.
+@work
+$xV' = sV$, so $2\langle T\rangle = s\langle V\rangle$. With $E = \langle T\rangle + \langle V\rangle$,
+
+$$\langle T\rangle = \frac s{s+2}\,E$$
+
+For the spring $s = 2$ and the share is one half, as we know from Chapter 36.
+@marks
+- 2 $xV' = sV$
+- 1 The share
+- 1 The spring
+@part 5 The same thing by stretching
+Take the true state $\psi(x)$ and stretch it by a factor $b$. Then $\langle T\rangle$ is divided by $b^2$ and $\langle V\rangle$ is multiplied by $b^s$. Why must the energy be lowest at $b = 1$ for a ground state? Get the theorem again.
+@work
+No state has less average energy than the ground state. The stretched wave is just another state, so its energy
+
+$$E(b) = \frac{\langle T\rangle}{b^2} + b^s\langle V\rangle$$
+
+has its minimum at $b = 1$. The derivative there must vanish:
+
+$$-2\langle T\rangle + s\langle V\rangle = 0$$
+@marks
+- 2 The ground state is the lowest of all states
+- 1 $E(b)$
+- 2 The derivative at $b = 1$
+@part 5 Two predictions
+(i) For $V = x^4$ with $\hbar = m = 1$ the ground-state energy is 0.6680. What is $\langle T\rangle$? (ii) The theorem also holds in three dimensions, with $r$ in place of $x$. What does it say about hydrogen?
+@answer $\langle T\rangle =$ | 0.445 | 0.003 |
+@verify 0.6680*4/6
+@work
+(i) $s = 4$, so $\langle T\rangle = \tfrac46\times0.6680 = 0.445$. Two thirds of the energy is motion.
+
+(ii) $s = -1$, so $2\langle T\rangle = -\langle V\rangle$ and $E = -\langle T\rangle$. With $E = -13.6$ eV:
+
+$$\langle T\rangle = 13.6\ \text{eV}, \qquad \langle V\rangle = -27.2\ \text{eV}$$
+
+The same numbers took an integral in the workshop for Chapter 38.
+@marks
+- 2 The number
+- 3 Hydrogen: $T = -E$ and $V = 2E$
+@plain
+If you know the energy and the shape of the force, you know how much of the energy is motion, without knowing the wave. Astronomers use the same theorem on whole clusters of galaxies. They measure the speeds and get the mass, and that is how the first signs of dark matter were found.
+
+@long A spring in an electric field | 40
+A charge $q$ of mass $m$ is held by a spring of frequency $\omega$. A steady field $F$ adds $-qFx$ to the energy.
+@part 4 Move the origin
+Find all the energies exactly.
+@work
+Complete the square, with $d = qF/m\omega^2$:
+
+$$\tfrac12m\omega^2x^2 - qFx = \tfrac12m\omega^2(x - d)^2 - \tfrac12m\omega^2d^2$$
+
+This is the same spring with its centre at $d$. Shifting the origin does not change $\hat p$. So
+
+$$E_n = \left(n + \tfrac12\right)\hbar\omega - \frac{q^2F^2}{2m\omega^2}$$
+@marks
+- 2 Completing the square
+- 1 The same spring, moved
+- 1 The energies
+@part 4 What the field sees
+Find the average dipole $q\langle x\rangle$ and write the shift with the polarizability $\alpha_p$, defined by dipole $= \alpha_pF$. Do the colours of the absorbed light change?
+@work
+The centre is at $d$, so $\langle x\rangle = d$ and
+
+$$q\langle x\rangle = \frac{q^2}{m\omega^2}F \;\Rightarrow\; \alpha_p = \frac{q^2}{m\omega^2}$$
+
+The shift is $-\tfrac12\alpha_pF^2$. Every level moves down by the same amount, so all gaps, and with them all colours, stay as they were. (In a real atom the levels do not all move alike, and the lines do shift.)
+@marks
+- 1 $\langle x\rangle = d$
+- 1 $\alpha_p$
+- 2 Equal shifts leave the gaps alone
+@part 7 The field is switched off
+The particle is in the ground state in the field. The field vanishes in an instant. Let $\delta = d/x_0$. Show that the chance to find the ground state of the bare spring is $e^{-\delta^2/2}$. Evaluate it for $\delta = 1$.
+@answer $P =$ | 0.607 | 0.004 |
+@verify exp(-0.5)
+@work
+The old wave is a bell around $\delta$, the new ground state is one around 0. The overlap is
+
+$$c = \frac1{\sqrt\pi}\int e^{-y^2/2}\,e^{-(y-\delta)^2/2}dy$$
+
+Complete the square in the exponent:
+
+$$\tfrac12y^2 + \tfrac12(y - \delta)^2 = \left(y - \tfrac\delta2\right)^2 + \tfrac{\delta^2}4$$
+
+The bell integrates to $\sqrt\pi$, so $c = e^{-\delta^2/4}$ and
+
+$$P = c^2 = e^{-\delta^2/2}, \qquad P(1) = 0.607$$
+@marks
+- 2 The overlap of two shifted bells
+- 3 Completing the square
+- 1 Squaring the amplitude
+- 1 The number
+@part 5 The energy that is left
+Find the average energy just after the field is gone. Compare it with a classical ball that is let go at the distance $d$.
+@work
+The bell still has the width of the ground state, with centre at $\delta$. So $\langle y^2\rangle = \tfrac12 + \delta^2$ and the momentum part is unchanged, $\tfrac12$:
+
+$$\langle E\rangle = \tfrac12\hbar\omega\left(\tfrac12 + \tfrac12 + \delta^2\right) = \tfrac12\hbar\omega + \tfrac12m\omega^2d^2$$
+
+The last step uses $\hbar\omega\delta^2 = m\omega^2d^2$. It is the zero-point energy plus just the energy of a ball let go at $d$. The bell now swings to and fro like that ball.
+@marks
+- 2 $\langle y^2\rangle = \tfrac12 + \delta^2$
+- 1 The momentum part does not change
+- 2 Zero-point energy plus the classical energy
+@plain
+A steady field only pushes the spring to a new resting place. The interesting part is letting go. The same overlap of two shifted bells decides which vibrations start when a molecule absorbs light, and which electron transfers in a protein are fast (Chapter 197).
+
 @sources Vibrational data: HITRAN for HCl; NIST for CO. Highest level of H₂: precision measurement of the last bound states, arXiv:2502.01877 (2025).

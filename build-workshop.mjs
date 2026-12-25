@@ -9,7 +9,8 @@ const K = (t, d) => katex.renderToString(t, { displayMode: d, output: "htmlAndMa
 
 // Constants usable in @verify formulas (CODATA 2022; SI unless the name says otherwise)
 const C = { h: 6.62607015e-34, hbar: 1.054571817e-34, e: 1.602176634e-19, me: 9.1093837139e-31, mp: 1.67262192595e-27, c: 299792458, kB: 1.380649e-23, a0: 5.29177210544e-11,
-  Ry: 13.605693, hc: 1239.84198 /* eV nm */, hbarc: 197.3269804 /* MeV fm */, box: 0.376030 /* h^2/8m_e in eV nm^2 */, kap: 5.12317 /* sqrt(2 m_e x 1 eV)/hbar in 1/nm */ };
+  Ry: 13.605693, hc: 1239.84198 /* eV nm */, hbarc: 197.3269804 /* MeV fm */, box: 0.376030 /* h^2/8m_e in eV nm^2 */, kap: 5.12317 /* sqrt(2 m_e x 1 eV)/hbar in 1/nm */,
+  root(f, a, b) { for (let i = 0, s = Math.sign(f(a)); i < 80; i++) { const m = (a + b) / 2; Math.sign(f(m)) === s ? a = m : b = m; } return a; } /* bisection */ };
 const evaluate = f => new Function(...Object.keys(C), "M", `with(M){return (${f})}`)(...Object.values(C), Math);
 
 function inline(s) {
@@ -31,18 +32,41 @@ function blocks(src) {
   return out;
 }
 
+// "@long Title | minutes", then parts: "@part marks Title", question, optional "@answer" + "@verify", "@work", "@marks" (lines "- 2 what earns them"). Ends with "@plain".
+function longProblem(head, body, n, fail) {
+  const [name, min] = head.slice(6).split("|").map(s => s.trim()), who = `long problem "${name}"`; if (!(+min > 0)) fail(who + " has no time");
+  const [main, plain] = body.split(/^@plain ?/m), ps = main.split(/^(?=@part )/m), intro = ps.shift(); if (!plain || !ps.length) fail(who + " needs @part and @plain");
+  let html = "", total = 0, checked = 0;
+  ps.forEach((p, i) => {
+    const m = /^@part (\d+) (.+)\n/.exec(p); if (!m) fail(who + ": bad part " + p.slice(0, 40)); const f = { q: "" }; let key = "q";
+    for (const l of p.slice(m[0].length).split("\n")) { const k = /^@(answer|verify|work|marks)\b ?(.*)$/.exec(l); if (k) { key = k[1]; f[key] = k[2] + "\n"; } else f[key] += l + "\n"; }
+    for (const k of ["q", "work", "marks"]) if (!f[k] || !f[k].trim()) fail(`${who}, part "${m[2]}" has no ${k}`);
+    if (!f.answer !== !f.verify) fail(`${who}, part "${m[2]}" needs both answer and verify`);
+    const ms = f.marks.trim().split("\n").map(l => { const x = /^- (\d+) (.+)$/.exec(l); if (!x) fail(who + ": bad mark " + l); return [+x[1], x[2]]; }), sum = ms.reduce((a, x) => a + x[0], 0);
+    if (sum !== +m[1]) fail(`${who}, part "${m[2]}": marks add to ${sum}, not ${m[1]}`); total += sum;
+    let calc = "";
+    if (f.answer) { const [label, val, tol, unit = ""] = f.answer.trim().split("|").map(s => s.trim()), got = evaluate(f.verify.trim()); if (!(Math.abs(got - +val) <= +tol / 2)) fail(`${who}, part "${m[2]}": key ${val}, formula gives ${got}`); checked++;
+      calc = `<form class="calc" data-answer="${val}" data-tol="${tol}"><span>${inline(label)}</span><input inputmode="text" autocomplete="off" aria-label="Your answer"><span>${inline(unit)}</span><button type="submit">check</button></form><div class="fb" aria-live="polite"></div>`; }
+    html += `<div class="lp"><h4><span class="ln">(${"abcdefgh"[i]})</span> ${inline(m[2])} <span class="mk">${sum} marks</span></h4>${blocks(f.q)}${calc}
+<details class="sol"><summary>Show the working and mark yours</summary>${blocks(f.work)}<fieldset class="marks"><legend>Give yourself</legend>${ms.map((x, j) => `<label><input type="checkbox" data-k="${n}.${i}.${j}" data-m="${x[0]}"><b>${x[0]}</b><span>${inline(x[1])}</span></label>`).join("")}</fieldset></details></div>`;
+  });
+  if (total !== 20) fail(`${who}: ${total} marks, not 20`);
+  return { checked, html: `<section class="long" data-l="${n}"><div class="ph"><span class="pn">L${n}</span><span class="lv stretch">Long · about ${min} minutes</span><h3>${inline(name)}</h3></div>${blocks(intro)}${html}<p class="tally" aria-live="polite"><b>0</b> of ${total} marks</p><details class="sol"><summary>What it means</summary><div class="plain"><p>${inline(plain.trim().replace(/\n/g, " "))}</p></div></details></section>` };
+}
+
 const LV = { warm: "Warm-up", core: "Core", stretch: "Stretch" };
 export function workshop(file, n) {
   const src = fs.readFileSync(file, "utf8").replace(/\r/g, ""), fail = m => { throw new Error(`${file}: ${m}`); };
   const title = /^# (.+)$/m.exec(src)[1];
-  const parts = src.slice(src.indexOf("\n")).split(/^(?=## |### |@problem |@sources )/m);
-  let html = "", step = 0, np = 0, checked = 0;
+  const parts = src.slice(src.indexOf("\n")).split(/^(?=## |### |@problem |@long |@sources )/m);
+  let html = "", step = 0, np = 0, nl_ = 0, checked = 0;
   html += `<div class="lede">${blocks(parts.shift())}</div>`;
   for (const p of parts) {
     const nl = p.indexOf("\n"), head = p.slice(0, nl), body = p.slice(nl + 1);
     if (head.startsWith("## ")) { step = 0; html += `<h2>${inline(head.slice(3))}</h2>${blocks(body)}`; continue; }
     if (head.startsWith("### ")) { html += `<section class="step"><h3><span class="sn">${++step}</span>${inline(head.slice(4))}</h3>${blocks(body)}</section>`; continue; }
     if (head.startsWith("@sources ")) { html += `<p class="sources">Sources for the history and measured values: ${inline((head.slice(9) + " " + body).trim().replace(/\n/g, " "))}</p>`; continue; }
+    if (head.startsWith("@long ")) { const l = longProblem(head, body, ++nl_, fail); html += l.html; checked += l.checked; continue; }
     const m = /^@problem (\w+) (.+)$/.exec(head); if (!m || !LV[m[1]]) fail("bad problem head: " + head);
     const f = {}; let key = "q"; f.q = "";
     for (const l of body.split("\n")) { const k = /^@(answer|verify|alt|hint|solution|plain)\b ?(.*)$/.exec(l); if (k) { key = k[1]; f[key] = (f[key] ? f[key] + "\n" : "") + k[2] + "\n"; } else f[key] += l + "\n"; }
@@ -58,5 +82,5 @@ export function workshop(file, n) {
 <details class="hintd"><summary>Give me a hint</summary>${blocks(f.hint)}</details>
 <details class="sol"><summary>Show the full solution</summary>${blocks(f.solution)}<div class="plain"><span class="mark">What it means</span><p>${inline(f.plain.trim().replace(/\n/g, " "))}</p></div></details></section>`;
   }
-  return { title, html, problems: np, checked };
+  return { title, html, problems: np, long: nl_, checked };
 }

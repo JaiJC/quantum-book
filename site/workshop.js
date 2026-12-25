@@ -950,14 +950,22 @@
   window.Book.num = num;
   all("form.calc").forEach(function (fm) {
     fm.addEventListener("submit", function (e) {
-      e.preventDefault(); var fb = fm.nextElementSibling, x = num(fm.querySelector("input").value), a = +fm.getAttribute("data-answer"), tol = +fm.getAttribute("data-tol"), p = fm.closest(".prob");
+      e.preventDefault(); var fb = fm.nextElementSibling, x = num(fm.querySelector("input").value), a = +fm.getAttribute("data-answer"), tol = +fm.getAttribute("data-tol"), p = fm.closest(".prob"), lg = !p;
       if (isNaN(x)) { fb.textContent = "Type a number, such as 0.25 or 3e8."; return; }
+      if (lg && Math.abs(x - a) <= tol) { fb.textContent = "Right. Now compare your working, line by line."; return; }
       if (Math.abs(x - a) <= tol) { fb.textContent = "Right. Open the solution anyway and compare your method."; done[p.getAttribute("data-p")] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (_) {} score(); return; }
       var al = (fm.getAttribute("data-alt") || "").split("@@").filter(Boolean); for (var i = 0; i < al.length; i++) { var q = al[i].split("~"); if (Math.abs(x - +q[0]) <= Math.abs(+q[0]) * 0.02 + 1e-12) { fb.textContent = q[1]; return; } }
-      fb.textContent = Math.abs(x + a) <= tol ? "The size is right. Check the sign." : "Not yet. Try the hint, then have another go.";
+      fb.textContent = Math.abs(x + a) <= tol ? "The size is right. Check the sign." : lg ? "Not yet. Look for a slip before you open the working." : "Not yet. Try the hint, then have another go.";
     });
   });
   score();
+  /* long problems: readers mark their own working */
+  var LK = KEY + ".long", got = {}; try { got = JSON.parse(localStorage.getItem(LK) || "{}") || {}; } catch (e) {}
+  function tally(s) { var n = 0; [].forEach.call(s.querySelectorAll(".marks input"), function (i) { if (i.checked) n += +i.getAttribute("data-m"); }); s.querySelector(".tally b").textContent = n; s.classList.toggle("done", n >= 15); }
+  all(".long").forEach(function (s) {
+    [].forEach.call(s.querySelectorAll(".marks input"), function (i) { var k = i.getAttribute("data-k"); i.checked = !!got[k]; i.addEventListener("change", function () { if (i.checked) got[k] = 1; else delete got[k]; try { localStorage.setItem(LK, JSON.stringify(got)); } catch (_) {} tally(s); }); });
+    tally(s);
+  });
   all("details").forEach(function (d) { d.addEventListener("toggle", function () { Book.fitEqs(); }); });
   Book.fitEqs(); addEventListener("resize", function () { Book.fitEqs(); });
   addEventListener("scroll", function () { var m = document.documentElement.scrollHeight - innerHeight; document.getElementById("bar").style.width = (m > 0 ? Math.min(100, scrollY / m * 100) : 0) + "%"; }, { passive: true });

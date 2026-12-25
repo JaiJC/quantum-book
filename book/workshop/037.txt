@@ -154,3 +154,275 @@ $$V_0 = \frac14\times\frac{0.376}{0.04} = 2.35\ \text{eV}$$
 Why $\pi/2$: inside, $u = \sin kr$ starts at zero. To join a wave that dies away outside, it must have turned over, so $ka$ must pass $\pi/2$.
 @plain
 The rule u(0) = 0 makes a ball like half of a line well that is allowed only the odd states. A weak attraction in 3D may hold nothing, which is why two neutrons do not stick together.
+
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Building the p orbitals | 40
+The shapes of all atoms come from a few functions of direction. You can build them with a ladder, without Legendre's equation. You need
+
+$$L_\pm = \hbar e^{\pm i\phi}\left(\pm\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)$$
+
+The step down has the size
+
+$$\begin{aligned}L_-|\ell,m\rangle &= \hbar\,c\,|\ell,m-1\rangle\\[4pt]c^2 &= \ell(\ell+1) - m(m-1)\end{aligned}$$
+@part 5 The top state
+$Y_\ell^\ell = f(\theta)e^{i\ell\phi}$ cannot be raised any further. Find $f$.
+@work
+$L_+Y_\ell^\ell = 0$. The derivative by $\phi$ brings down $i\ell$, and $i\cdot i\ell = -\ell$:
+
+$$f' - \ell\cot\theta\,f = 0$$
+
+Separate: $\dfrac{f'}f = \ell\,\dfrac{\cos\theta}{\sin\theta}$, so $\ln f = \ell\ln\sin\theta + \text{constant}$ and
+
+$$Y_\ell^\ell = N\sin^\ell\theta\;e^{i\ell\phi}$$
+@marks
+- 1 $L_+$ gives zero at the top
+- 2 The equation for $f$
+- 2 Its solution
+@part 5 Normalize $\ell = 1$
+Find $|N|$. Then find the chance that a particle in this state is within 30° of the equator.
+@answer $P =$ | 0.6875 | 0.004 |
+@verify 0.75*(1-1/12)
+@work
+The area element is $\sin\theta\,d\theta\,d\phi$. With $c = \cos\theta$:
+
+$$|N|^2\cdot2\pi\int_{-1}^1(1 - c^2)\,dc = \frac{8\pi}3|N|^2 = 1$$
+
+So $|N| = \sqrt{3/8\pi}$. Within 30° of the equator $|c|<\tfrac12$:
+
+$$P = \tfrac34\int_{-1/2}^{1/2}(1 - c^2)\,dc = \tfrac34\left(1 - \tfrac1{12}\right) = 0.6875$$
+
+This band holds only half of all directions.
+@marks
+- 2 The area element and the integral
+- 1 $|N|$
+- 2 The chance
+@part 6 Step down
+By custom $N = -\sqrt{3/8\pi}$. Apply $L_-$ to get $Y_1^0$, and once more to get $Y_1^{-1}$.
+@work
+$L_-$ acting on $N\sin\theta\,e^{i\phi}$: the first term gives $-\cos\theta$. In the second, $i\cot\theta\cdot i = -\cot\theta$, times $\sin\theta$, gives $-\cos\theta$ again. The phases cancel:
+
+$$L_-Y_1^1 = -2\hbar N\cos\theta$$
+
+The rule says that this is $\hbar\sqrt2\,Y_1^0$, so
+
+$$Y_1^0 = -\sqrt2\,N\cos\theta = \sqrt{\frac3{4\pi}}\cos\theta$$
+
+Once more, with $L_-\cos\theta = \hbar e^{-i\phi}\sin\theta$ and again the factor $\sqrt2$:
+
+$$Y_1^{-1} = \sqrt{\frac3{8\pi}}\sin\theta\;e^{-i\phi}$$
+@marks
+- 2 $L_-$ on the top state
+- 2 $Y_1^0$ with its factor
+- 2 $Y_1^{-1}$
+@part 4 A full shell is round
+Add the three chances per direction. What do you find?
+@work
+$$\begin{aligned}\sum_m|Y_1^m|^2 &= 2\cdot\frac3{8\pi}\sin^2\theta + \frac3{4\pi}\cos^2\theta\\[4pt]&= \frac3{4\pi}\end{aligned}$$
+
+The angle has gone. Three equally filled p states make a perfect ball. The number is $(2\ell + 1)/4\pi$.
+@marks
+- 2 The sum
+- 2 No angle is left: a round cloud
+@plain
+Each p orbital points somewhere, but together they point nowhere. So a filled shell is round, and that is why neon and argon care so little about their neighbours. The mixtures $Y_1^1\pm Y_1^{-1}$ are the dumbbells along $x$ and $y$ of the chemistry books.
+
+@long The deuteron: a nucleus that barely holds | 45
+The simplest nucleus is one proton and one neutron. Model their attraction by a ball-shaped well of radius $a = 2.1$ fm and depth $V_0$, with $\ell = 0$. The binding energy is measured: $B = 2.22$ MeV. For the pair, $\hbar^2/2\mu = 41.5$ MeV fm².
+@part 5 The condition
+Solve for $u(r)$ inside and outside. Show that $k\cot ka = -\kappa$.
+@work
+Inside, $u'' = -k^2u$ with $k^2 = 2\mu(V_0 - B)/\hbar^2$. Since $u(0) = 0$, only the sine is allowed: $u = A\sin kr$.
+
+Outside, $u'' = \kappa^2u$ with $\kappa^2 = 2\mu B/\hbar^2$, and only $u = Ce^{-\kappa r}$ dies away.
+
+At $r = a$ the height and the slope match. Divide the slope by the height:
+
+$$\frac{kA\cos ka}{A\sin ka} = \frac{-\kappa C}{C} \;\Rightarrow\; k\cot ka = -\kappa$$
+@marks
+- 2 Sine inside, because $u(0) = 0$
+- 1 Decaying wave outside
+- 2 Matching height and slope
+@part 6 How deep is the well?
+Find $V_0$ in MeV. The solution for $ka$ lies between 1.8 and 1.9.
+@answer $V_0 =$ | 33.7 | 0.4 | MeV
+@verify 2.2246+41.471*(root(z=>z*cos(z)+2.1*sqrt(2.2246/41.471)*sin(z),1.6,3.1)/2.1)**2
+@work
+$$\kappa = \sqrt{\frac{2.22}{41.5}} = 0.231\ \text{fm}^{-1}, \qquad \kappa a = 0.486$$
+
+With $z = ka$ we need $z\cot z = -0.486$:
+
+- $z = 1.80$ gives $-0.420$
+- $z = 1.85$ gives $-0.530$
+- $z = 1.83$ gives $-0.485$, close enough
+
+$$V_0 = B + \frac{\hbar^2}{2\mu}\cdot\frac{z^2}{a^2} = 2.22 + 41.5\times\frac{3.35}{4.41} = 33.7\ \text{MeV}$$
+@marks
+- 2 $\kappa a$
+- 2 Solving for $z$
+- 2 The depth
+@part 5 Mostly outside
+Show that the chance to find the two particles further apart than $a$ is $\dfrac{\sin^2ka}{1 + \kappa a}$, and evaluate it. Use the condition from part (a) to simplify the integral inside.
+@answer $P =$ | 0.628 | 0.006 |
+@verify (z=>sin(z)**2/(1+2.1*sqrt(2.2246/41.471)))(root(z=>z*cos(z)+2.1*sqrt(2.2246/41.471)*sin(z),1.6,3.1))
+@work
+Outside, with $Ce^{-\kappa a} = A\sin ka$:
+
+$$\int_a^\infty u^2dr = \frac{A^2\sin^2ka}{2\kappa}$$
+
+Inside,
+
+$$\int_0^aA^2\sin^2kr\,dr = \frac{A^2}2\left(a - \frac{\sin ka\cos ka}k\right)$$
+
+The condition gives $\cos ka = -\dfrac\kappa k\sin ka$, so the inside is $\dfrac{A^2}2\left(a + \dfrac{\kappa}{k^2}\sin^2ka\right)$.
+
+It also gives $\sin^2ka = \dfrac{k^2}{k^2 + \kappa^2}$. Add both parts. The sine terms make
+
+$$\sin^2ka\left(\frac1\kappa + \frac\kappa{k^2}\right) = \frac1\kappa$$
+
+So the total is $\dfrac{A^2}2\left(a + \dfrac1\kappa\right)$, and the share outside is
+
+$$P = \frac{\sin^2ka/\kappa}{a + 1/\kappa} = \frac{\sin^2ka}{1 + \kappa a} = \frac{0.934}{1.486} = 0.628$$
+@marks
+- 1 The outside integral
+- 2 The inside integral and the condition
+- 1 The sum
+- 1 The number
+@part 4 Nearly nothing
+How deep must the well be to hold a state at all? How far outside does the wave reach? What do the two numbers tell you?
+@work
+The smallest depth needs $ka = \pi/2$ with $B = 0$:
+
+$$V_\text{min} = 41.5\times\frac{(\pi/2)^2}{4.41} = 23.2\ \text{MeV}$$
+
+Of the 33.7 MeV, some 23 are needed only to make up for the cost of being locked in. The wave outside fades over $1/\kappa = 4.3$ fm, twice the radius of the well. So the deuteron is large and loosely bound, and it has no second state with $\ell = 0$, which would need $ka>3\pi/2$.
+@marks
+- 2 The smallest depth
+- 1 The length $1/\kappa$
+- 1 Loosely bound, with one state
+@plain
+The two particles spend most of their time where there is no force between them. A slightly weaker attraction would not hold them at all. That matters to all of us: the deuteron is the first step when the Sun makes helium out of hydrogen.
+
+@long The round spring and the magic numbers | 40
+Take a spring that pulls towards a centre in three dimensions: $V = \tfrac12m\omega^2r^2$. It can be solved in two ways, and the comparison is worth a lot.
+@part 5 The first way: three springs
+Write the energies using $x$, $y$ and $z$. How many states have the energy $(N + \tfrac32)\hbar\omega$?
+@work
+$r^2 = x^2 + y^2 + z^2$, so the problem falls into three equal springs:
+
+$$E = \left(n_x + n_y + n_z + \tfrac32\right)\hbar\omega$$
+
+Count the ways to write $N = n_x + n_y + n_z$. Choose $n_x$. For the rest there are $N - n_x + 1$ ways. Add them from $n_x = 0$ to $N$:
+
+$$(N+1) + N + \cdots + 1 = \tfrac12(N+1)(N+2)$$
+
+That is 1, 3, 6, 10, …
+@marks
+- 2 Three separate springs
+- 2 The counting
+- 1 The formula or the first few numbers
+@part 6 The second way: outwards and round
+In natural units the radial equation is
+
+$$u'' = \left[y^2 + \frac{\ell(\ell+1)}{y^2} - \varepsilon\right]u, \qquad \varepsilon = \frac{2E}{\hbar\omega}$$
+
+Show that $u = y^{\ell+1}e^{-y^2/2}$ solves it, and find its energy.
+@work
+Take the logarithmic derivative: $\dfrac{u'}u = \dfrac{\ell+1}y - y$. Then
+
+$$\begin{aligned}\frac{u''}u &= \left(\frac{u'}u\right)' + \left(\frac{u'}u\right)^2\\[4pt]&= -\frac{\ell+1}{y^2} - 1 + \frac{(\ell+1)^2}{y^2} - 2(\ell+1) + y^2\\[4pt]&= y^2 + \frac{\ell(\ell+1)}{y^2} - (2\ell+3)\end{aligned}$$
+
+So $\varepsilon = 2\ell + 3$ and $E = (\ell + \tfrac32)\hbar\omega$. This is the lowest state for each $\ell$. It behaves properly at the centre and far away.
+@marks
+- 3 The second derivative
+- 2 Comparing the terms
+- 1 The energy
+@part 5 Put the two together
+Higher states with the same $\ell$ lie $2\hbar\omega$ apart. Which values of $\ell$ are in the shells $N = 2$ and $N = 3$? Check your answer by counting.
+@work
+From part (b), $\ell$ first appears in the shell $N = \ell$, and then in every second one. So
+
+- $N = 2$ holds $\ell = 2$ and $\ell = 0$: $5 + 1 = 6$ states.
+- $N = 3$ holds $\ell = 3$ and $\ell = 1$: $7 + 3 = 10$ states.
+
+Both agree with part (a). In general $\ell = N, N-2, \dots$ down to 1 or 0.
+@marks
+- 3 The values of $\ell$
+- 2 The count agrees
+@part 4 Magic nuclei
+Protons and neutrons each move in the average pull of all the others, and each state holds two of a kind. After how many of a kind are the first four shells full?
+@answer number | 40 | 0.3 |
+@verify 2*(1+3+6+10)
+@work
+The shells hold 2, 6, 12 and 20. They close at 2, 8, 20 and 40.
+
+Nuclei are especially stable with 2, 8, 20, 28, 50, 82 and 126 protons or neutrons. The first three agree. The rest do not. In 1949 Maria Goeppert Mayer, and separately Hans Jensen and colleagues, showed what was missing: a strong link between spin and orbit, which pulls one group of states down into the shell below.
+@marks
+- 2 2, 8, 20, 40
+- 2 The first three are right, then the model fails
+@plain
+Solving one problem in two ways is the best check there is. It also shows something new: states with different $\ell$ have the same energy, as in hydrogen. And a model that is right three times and then wrong shows physicists where to look next.
+
+@long Measuring a molecule with a radio | 40
+A molecule of two atoms can turn like a dumb-bell of fixed length $r$. Its moment of inertia is $I = \mu r^2$, with the reduced mass $\mu$.
+@part 4 The levels
+Find the energies and the number of states for each $\ell$.
+@work
+The kinetic energy of turning is $\hat L^2/2I$, and $\hat L^2$ has the values $\hbar^2\ell(\ell+1)$:
+
+$$E_\ell = B\,\ell(\ell+1), \qquad B = \frac{\hbar^2}{2I}$$
+
+$m$ runs from $-\ell$ to $\ell$, so each level has $2\ell + 1$ states.
+@marks
+- 2 $\hat L^2/2I$ and its values
+- 1 $B$
+- 1 $2\ell + 1$
+@part 5 A comb of lines
+Light changes $\ell$ by one. Show that the lines are equally spaced.
+@work
+$$E_{\ell+1} - E_\ell = B\left[(\ell+1)(\ell+2) - \ell(\ell+1)\right] = 2B(\ell+1)$$
+
+So the photon energies are $2B, 4B, 6B, \dots$: a comb with the spacing $2B$. The levels themselves are *not* equally spaced; their gaps grow evenly.
+@marks
+- 3 The difference
+- 1 The spacing $2B$
+- 1 Lines versus levels
+@part 6 How long is carbon monoxide?
+The lowest line of CO is at 115.27 GHz. The reduced mass is $1.1385\times10^{-26}$ kg. Find the distance between the atoms in nm.
+@answer $r =$ | 0.1131 | 0.0006 | nm
+@verify sqrt(hbar**2/(h*115.2712e9)/1.1385e-26)*1e9
+@work
+The first line has $h\nu = 2B = \hbar^2/I$, so
+
+$$I = \frac{\hbar^2}{h\nu} = \frac{(1.0546\times10^{-34})^2}{6.626\times10^{-34}\times1.1527\times10^{11}}$$
+
+$$I = 1.456\times10^{-46}\ \text{kg m}^2$$
+
+$$r = \sqrt{\frac I\mu} = \sqrt{1.279\times10^{-20}\ \text{m}^2} = 1.131\times10^{-10}\ \text{m}$$
+@marks
+- 2 $h\nu = 2B$, not $B$
+- 2 $I$
+- 2 $r$
+@part 5 Which level is the fullest?
+In a gas at temperature $T$ the share of level $\ell$ goes as $(2\ell + 1)e^{-B\ell(\ell+1)/k_BT}$. Show that it is largest near $\ell + \tfrac12 = \sqrt{k_BT/2B}$. Which level is it for CO at 300 K? ($k_BT = 4.14\times10^{-21}$ J)
+@answer $\ell =$ | 7 | 0.2 |
+@verify round(sqrt(kB*300/(h*115.2712e9))-0.5)
+@work
+Treat $\ell$ as continuous and set the derivative of the logarithm to zero:
+
+$$\frac2{2\ell+1} = \frac{B(2\ell+1)}{k_BT} \;\Rightarrow\; \left(\ell+\tfrac12\right)^2 = \frac{k_BT}{2B}$$
+
+For CO, $2B = 7.64\times10^{-23}$ J:
+
+$$\ell + \tfrac12 = \sqrt{54.2} = 7.36$$
+
+So $\ell\approx6.9$, and the fullest level is 7. Checking 6 and 8 in the formula confirms it.
+@marks
+- 3 The derivative and the result
+- 2 The number, rounded to a whole level
+@plain
+A radio line gives the length of a molecule to a fraction of a per cent, although nobody can see it. The heights of the lines give the temperature. With this very line of CO, astronomers map the cold clouds in which stars are born.
+
+@sources Magic numbers: M. Goeppert Mayer, Phys. Rev. 75, 1969 (1949); O. Haxel, J. H. D. Jensen and H. E. Suess, Phys. Rev. 75, 1766 (1949). The line of CO: G. Winnewisser et al., J. Mol. Spectrosc. 184, 468 (1997).
