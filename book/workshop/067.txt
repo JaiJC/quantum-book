@@ -178,4 +178,205 @@ $$\sqrt{0.2855}\times1.3572 = 0.5344\times1.3572 = 0.725$$
 @plain
 The root is the speed of the muons: no room, no rate. The bracket partly makes up for it, so the full rate is reached soon after the threshold.
 
-@sources R. P. Feynman, QED: The Strange Theory of Light and Matter (1985). M. E. Peskin and D. V. Schroeder, ch. 5. Photon mass limit, 10⁻¹⁸ eV: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Making particles without spin | 45
+Electrons and positrons can also make pairs of particles with *no* spin, such as pions at low energy. The angle at which they fly tells you their spin. Units: $\hbar = c = 1$.
+@part 5 The current of a pion pair
+A particle without spin has only its momentum to make a current from: $\mathbf j = \mathbf p_3 - \mathbf p_4$. In the centre frame both have momentum $p$. Use $\mathbf j_e = \sqrt s\,(1, i, 0)$ to show that $|\mathcal M| = e^2\beta\sin\theta$, where $\beta$ is the speed of the pions.
+@work
+$\mathbf p_4 = -\mathbf p_3$, so $\mathbf j = 2\mathbf p_3 = 2p(\sin\theta, 0, \cos\theta)$. Then $\mathbf j_e\cdot\mathbf j = 2p\sqrt s\sin\theta$, and
+
+$$|\mathcal M| = \frac{e^2}s\cdot2p\sqrt s\sin\theta = e^2\,\frac{2p}{\sqrt s}\sin\theta$$
+
+Each pion has the energy $\sqrt s/2$, so $2p/\sqrt s = p/E = \beta$.
+@marks
+- 2 The current
+- 2 The product
+- 1 $\beta$
+@part 5 Why not straight ahead?
+Explain $\sin\theta$ without a formula.
+@work
+The photon has one unit of spin along the beam. Two pions have no spin of their own. If they flew along the beam, they could have no turning motion about it either, because their momenta point along the axis. So the spin could not be passed on, and it cannot happen.
+@marks
+- 2 The spin of the photon
+- 3 Nothing can carry it
+@part 6 The total
+Average over the four spin pairs of the beams, of which two act. Use $\dfrac{d\sigma}{d\Omega} = \dfrac{\beta}{64\pi^2s}\overline{|\mathcal M|^2}$ to find $\sigma$. How does it compare with muons at high energy?
+@answer ratio to muons | 0.25 | 0.003 |
+@verify (1/3)/(4/3)
+@work
+$\overline{|\mathcal M|^2} = \tfrac24e^4\beta^2\sin^2\theta$. With $e^2 = 4\pi\alpha$
+
+$$\frac{d\sigma}{d\Omega} = \frac{\alpha^2\beta^3}{8s}\sin^2\theta$$
+
+$\int\sin^2\theta\,d\Omega = \dfrac{8\pi}3$, so $\sigma = \dfrac{\pi\alpha^2\beta^3}{3s}$. For $\beta\to1$ that is a quarter of the $\dfrac{4\pi\alpha^2}{3s}$ for muons.
+@marks
+- 2 The average
+- 2 The integral
+- 2 The ratio
+@part 4 What are quarks?
+At high energy the jets of particles from $e^+e^-$ follow $1 + \cos^2\theta$, not $\sin^2\theta$. What does this say? How would real pions differ from the formula?
+@work
+The things that fly out first have spin ½, like muons. That was one of the first direct signs of the spin of quarks.
+
+A pion is not a point. It is made of quarks, so the formula must be multiplied by the square of a form factor that depends on $s$. It has a huge peak near 0.77 GeV, where the photon turns into a $\rho$ meson on its way.
+@marks
+- 2 Spin ½
+- 2 The size of the pion
+@plain
+Nobody can look at a quark and see it spin. But if you throw enough of them and look where they go, the pattern in the angles tells you.
+
+@long The photons nobody sees | 50
+When a charge is knocked, it radiates. If you ask QED for the chance that it gives off *one* very soft photon, the answer is infinite. Find out what is wrong with the question.
+@part 5 The soft factor
+An electron with momentum $p$ is knocked to $p'$ and gives off a photon with momentum $k$ and polarization $\epsilon$. Before the photon leaves, or after, the electron is slightly off its mass shell. Show that for soft photons the amplitude gets the factor
+
+$$e\left(\frac{p'\cdot\epsilon}{p'\cdot k} - \frac{p\cdot\epsilon}{p\cdot k}\right)$$
+@work
+If the photon leaves after the knock, there is an inside line with momentum $p' + k$:
+
+$$\frac1{(p'+k)^2 - m^2} = \frac1{2p'\cdot k}$$
+
+since $p'^2 = m^2$ and $k^2 = 0$. The coupling of a slow photon to the charge gives $2e\,p'\cdot\epsilon$. If it leaves before, the line has $(p-k)^2 - m^2 = -2p\cdot k$, hence the minus sign.
+@marks
+- 2 The inside line
+- 2 The coupling
+- 1 The minus sign
+@part 5 The trouble
+How does the chance depend on the photon's frequency $\omega$? Show that it is $n\,d\omega/\omega$ with some number $n$. What goes wrong?
+@work
+The factor goes as $1/\omega$, its square as $1/\omega^2$. The photon's states give $\dfrac{d^3k}{2\omega}\propto\omega\,d\omega$. Together $d\omega/\omega$.
+
+The integral of $d\omega/\omega$ is a logarithm, and it grows without limit for $\omega\to0$. The chance comes out larger than 1.
+@marks
+- 3 $d\omega/\omega$
+- 2 The logarithm
+@part 6 The right question
+Soft photons leave independently of each other. So their number follows a Poisson law with the average
+
+$$\bar n = \frac{2\alpha}\pi\left(\ln\frac{|q^2|}{m^2} - 1\right)\ln\frac{\omega_{\max}}{\omega_{\min}}$$
+
+for a hard knock. Take $|q^2| = 100\ \text{GeV}^2$, and photons over six powers of ten in energy. What is the chance that none is given off?
+@answer chance | 0.300 | 0.004 |
+@verify exp(-2/137.036/PI*(log(100/0.00051099895**2)-1)*log(1e6))
+@work
+$\ln\dfrac{100}{2.61\times10^{-7}} = 19.8$ and $\ln10^6 = 13.8$:
+
+$$\bar n = 0.00465\times18.8\times13.8 = 1.20, \qquad e^{-1.20} = 0.30$$
+
+The infinite "chance" was really the *average number*. An average may be as large as you like. For $\omega_{\min}\to0$ the chance of no photon at all goes to zero.
+@marks
+- 2 $\bar n$
+- 2 The chance
+- 2 What the infinity meant
+@part 4 What an experiment sees
+No detector sees photons of every energy. What should one compare with experiment?
+@work
+The chance that the electron scatters *and* gives off any number of photons, each too soft to be seen. In this sum the infinity of the emission cancels that of the loop with a soft virtual photon, order by order. What is left depends on the resolution of the detector, as it should. Felix Bloch and Arnold Nordsieck understood this in 1937.
+@marks
+- 2 The right sum
+- 2 The cancellation
+@plain
+Ask "did it rain exactly one drop?" and the answer is useless. Ask "how much rain fell?" and it makes sense. A knocked electron always shakes off a drizzle of soft light. A "bare" electron without it is only a figure in our calculations.
+
+@long One amplitude, two experiments | 45
+$e^+e^-\to\mu^+\mu^-$ and $e^-\mu^-\to e^-\mu^-$ seem to have nothing in common. In QED they are one and the same picture, seen from two sides. All masses are neglected.
+@part 5 Write it without angles
+From $\overline{|\mathcal M|^2} = e^4(1 + \cos^2\theta)$ show that for the pair creation
+
+$$\overline{|\mathcal M|^2} = 2e^4\,\frac{t^2 + u^2}{s^2}$$
+@work
+$t = -\tfrac s2(1 - \cos\theta)$ and $u = -\tfrac s2(1 + \cos\theta)$, so
+
+$$t^2 + u^2 = \frac{s^2}4\left[(1-\cos\theta)^2 + (1+\cos\theta)^2\right] = \frac{s^2}2(1 + \cos^2\theta)$$
+@marks
+- 3 The squares
+- 2 The result
+@part 5 Turn the picture
+A particle that goes in with momentum $p$ is, for the diagram, the same as an antiparticle that goes out with $-p$. Turn the picture by 90° and find $\overline{|\mathcal M|^2}$ for $e^-\mu^-\to e^-\mu^-$.
+@work
+Now the photon carries $t$ instead of $s$. The two swap their roles, and $u$ stays:
+
+$$\overline{|\mathcal M|^2} = 2e^4\,\frac{s^2 + u^2}{t^2}$$
+
+(The number of spin states of the incoming pair is four in both cases, so the average does not change.)
+@marks
+- 2 Which variable takes which place
+- 3 The result
+@part 6 Rutherford is still there
+For small angles, $|t|\ll s$. With $\dfrac{d\sigma}{d|t|} = \dfrac{\overline{|\mathcal M|^2}}{16\pi s^2}$ show that $\dfrac{d\sigma}{d|t|} = \dfrac{4\pi\alpha^2}{t^2}$. What is the cross section for a momentum transfer with $|t|>1\ \text{GeV}^2$, in nb, at a very high $s$? ($1\ \text{GeV}^{-2} = 3.894\times10^5$ nb)
+@answer $\sigma =$ | 261 | 2 | nb
+@verify 4*PI/137.036**2*3.8938e5
+@work
+$u\approx-s$, so $s^2 + u^2\approx2s^2$ and
+
+$$\frac{4e^4s^2}{t^2\cdot16\pi s^2} = \frac{(4\pi\alpha)^2}{4\pi t^2} = \frac{4\pi\alpha^2}{t^2}$$
+
+The integral from 1 GeV² upwards is $\dfrac{4\pi\alpha^2}{1\ \text{GeV}^2} = 6.69\times10^{-4}\ \text{GeV}^{-2} = 261$ nb.
+
+In terms of the angle this is $1/\sin^4\tfrac\theta2$, Rutherford's law of 1911. (For $|t|$ close to $s$ the formula is only rough, but there it adds almost nothing.)
+@marks
+- 3 The limit
+- 2 The number
+- 1 Rutherford
+@part 4 A look into the proton
+Let $y = |t|/s$. Show that $\dfrac{s^2 + u^2}{s^2} = 1 + (1-y)^2$. In experiments that shoot electrons at protons at high energy, just this shape was found. What does it say?
+@work
+$s + t + u = 0$ gives $u = -s(1 - y)$. The two terms belong to electron and target spinning the opposite way or the same way.
+
+If the electron hits a *point* with spin ½ inside the proton, the shape must be this one. Without spin the pattern would be different. This is how small hard grains with spin ½ were found in the proton at Stanford, around 1970: the quarks.
+@marks
+- 2 The formula
+- 2 What it shows
+@plain
+A single picture, turned, describes how matter is made from light and how matter bounces off matter. Nature needs fewer ideas than we need experiments.
+
+@long The atom that lights up and is gone | 50
+An electron and a positron can bind into an atom, positronium. It lives a very short time and ends as light. With what you know, you can calculate how short.
+@part 5 Two or three?
+Under the swap of particle and antiparticle ("C") a photon gets a minus sign. A pair with total spin $S$ and no orbital motion gets $(-1)^S$. How many photons can the two kinds of positronium turn into?
+@work
+$n$ photons get $(-1)^n$. C is conserved in QED.
+
+- Spins opposite, $S = 0$ ("para"): $+1$, so an even number, at least 2.
+- Spins parallel, $S = 1$ ("ortho"): $-1$, so an odd number. One is impossible, because energy and momentum could not both be conserved. So at least 3.
+@marks
+- 2 Para
+- 3 Ortho
+@part 6 The rate for para
+When a slow pair meets, the cross section times the speed, averaged over spins, is $\sigma v = \dfrac{\pi\alpha^2}{m^2}$ ($\hbar = c = 1$). Only the state with $S = 0$ takes part. In the atom $|\psi(0)|^2 = \dfrac{(\alpha m)^3}{8\pi}$. Show that $\Gamma = \tfrac12\alpha^5m$.
+@work
+The rate is density times $\sigma v$, and the density of the one at the place of the other is $|\psi(0)|^2$. The average over spins runs over four states of which only one acts. So for that one it is four times larger:
+
+$$\Gamma = 4\cdot\frac{\pi\alpha^2}{m^2}\cdot\frac{\alpha^3m^3}{8\pi} = \tfrac12\alpha^5m$$
+
+($|\psi(0)|^2$ is 8 times smaller than in hydrogen, because the atom is twice as large.)
+@marks
+- 2 Rate = density × $\sigma v$
+- 2 The factor 4
+- 2 The result
+@part 5 The lifetimes
+Find the lifetime of para-positronium, in ns. For ortho the calculation gives $\Gamma = \dfrac{2(\pi^2-9)}{9\pi}\,\alpha^6m$. How long does it live?
+@answer para | 0.1245 | 0.001 | ns
+@verify 2*hbar/((1/137.036)**5*me*299792458**2)*1e9
+@work
+$$\tau = \frac{2\hbar}{\alpha^5mc^2} = \frac{2\times6.58\times10^{-16}\ \text{eV s}}{2.07\times10^{-11}\times5.11\times10^5\ \text{eV}} = 0.124\ \text{ns}$$
+
+Ortho: 139 ns, a thousand times longer. The third photon costs a factor $\alpha$, and three photons have to share the energy in a small space.
+@marks
+- 3 Para
+- 2 Ortho
+@part 4 Theory and experiment
+Measured: 0.125 ns and 142 ns. The first matches, the second differs by 2.4%. Is QED in trouble?
+@work
+No. We used only the lowest order. The next one for ortho changes the rate by about $-10.3\,\dfrac\alpha\pi = -2.4\%$, which makes the lifetime 142 ns. Around 1990 some experiments seemed to disagree with the full theory. Better ones, after 2000, found that atoms had not slowed down enough in the older set-ups. Theory and experiment now agree.
+@marks
+- 2 The next order
+- 2 A lesson about measurements
+@plain
+Two dancers who can vanish only in a flash. How they hold hands decides whether they are gone at once or dance on a thousand times longer.
+
+@sources R. P. Feynman, QED: The Strange Theory of Light and Matter (1985). M. E. Peskin and D. V. Schroeder, ch. 5. Photon mass limit, 10⁻¹⁸ eV: Particle Data Group. F. Bloch and A. Nordsieck, Phys. Rev. 52, 54 (1937). Positronium: A. H. Al-Ramadhan and D. W. Gidley, Phys. Rev. Lett. 72, 1632 (1994); Y. Kataoka, S. Asai and T. Kobayashi, Phys. Lett. B 671, 219 (2009).

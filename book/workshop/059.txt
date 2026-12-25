@@ -173,4 +173,211 @@ $$\begin{aligned}\Delta L_z &= -b\,\Delta p_z\\ &= -0.50\times4.0 = -2.0\end{ali
 @plain
 A nut on a thread cannot move along without turning. Neither symmetry survives alone, but their combination does, and so does one conserved quantity.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Einstein's box | 45
+Symmetries under shifts and turns give momentum and angular momentum. What do you get from the symmetry under *changing to a moving frame*? Units are $c = 1$ until the end.
+@part 6 The conserved thing
+Free particles have energies $E_i$, momenta $p_i$ and places $x_i$. Show that $Q = \sum E_ix_i - t\sum p_i$ does not change with time. What does it mean?
+@work
+$E_i$ and $p_i$ are constant, and $\dot x_i = p_i/E_i$. So
+
+$$\dot Q = \sum E_i\,\frac{p_i}{E_i} - \sum p_i = 0$$
+
+Divide by the total energy. The point $X = \sum E_ix_i/\sum E_i$ moves with the steady speed $\sum p_i/\sum E_i$. It is the centre of mass, but weighted with *energy*, not with mass.
+@marks
+- 3 $\dot Q = 0$
+- 3 The centre of energy
+@part 5 A flash in a box
+A closed box of mass $M$ and length $L$ floats at rest. A flash of light with energy $E$ leaves the left wall and is absorbed at the right one. How far does the box move meanwhile? ($E\ll Mc^2$)
+@work
+The flash has the momentum $E/c$, so the box recoils with $v = E/Mc$. The flight takes about $L/c$. The box moves to the left by
+
+$$\Delta x = \frac{EL}{Mc^2}$$
+
+and then stops when the light hits the wall.
+@marks
+- 2 The recoil
+- 2 The time
+- 1 The distance
+@part 5 The puzzle
+Nothing came in from outside, so the centre must stay where it is. But the box has moved. Solve the puzzle.
+@work
+The light must have carried mass from left to right. If it carried $m$ over the distance $L$, the centre stays put when
+
+$$mL = M\,\Delta x = \frac{EL}{c^2} \;\Rightarrow\; m = \frac E{c^2}$$
+
+That is $E = mc^2$, from nothing but the steady motion of the centre. Einstein used this argument in 1906.
+@marks
+- 2 The balance
+- 3 $E = mc^2$
+@part 4 Feel the size
+The flash has the energy that a 100 W lamp uses in one hour. How much mass moved, in units of $10^{-12}$ kg?
+@answer $m =$ | 4.01 | 0.04 | × 10⁻¹² kg
+@verify 360000/299792458**2*1e12
+@work
+$E = 100\times3600 = 3.6\times10^5$ J, and
+
+$$m = \frac{3.6\times10^5}{(3.00\times10^8)^2} = 4.0\times10^{-12}\ \text{kg}$$
+
+That is four billionths of a gram. Nobody could weigh it, but the argument needs it to be there.
+@marks
+- 2 The energy
+- 2 The mass
+@plain
+Sit in a boat and throw a sack from one end to the other. The boat moves. If you see the boat move, something heavy was thrown, even if it was only light.
+
+@long A world without a ruler | 45
+A symmetry of a different kind: zoom. Take a particle in one dimension with $V = g/x^2$ and $m = 1$.
+@part 5 Zoom in, slow down
+Put $x\to sx$ and $t\to s^2t$. Show that the action does not change. Why is $1/x^2$ special?
+@work
+The speed becomes $s/s^2 = 1/s$ times itself, so $\tfrac12\dot x^2$ gets $1/s^2$. $g/x^2$ also gets $1/s^2$. The time element gives $s^2$. Together: no change.
+
+A potential $x^n$ gets $s^n$. Only for $n = -2$ does it match the kinetic energy. There $g$ has the units of $\hbar^2/m$ and gives no length to compare with.
+@marks
+- 3 The powers of $s$
+- 2 Only $n = -2$
+@part 5 The conserved thing
+Show that $D = xp - 2Et$ is conserved.
+@work
+$$\frac d{dt}(xp) = \dot xp + x\dot p = p^2 + x\cdot\frac{2g}{x^3} = 2\left(\tfrac12p^2 + \frac g{x^2}\right) = 2E$$
+
+So $xp$ grows steadily, and $xp - 2Et$ stays the same.
+@marks
+- 2 The force
+- 3 $2E$
+@part 5 Solve the motion
+Find $x(t)^2$ without solving Newton's equation. For $g = 2$ the particle starts at rest at $x = 1$. Where is it at $t = 1$?
+@answer $x(1) =$ | 2.236 | 0.01 |
+@verify sqrt(5)
+@work
+$\dfrac d{dt}x^2 = 2xp = 2D + 4Et$. So
+
+$$x^2 = x_0^2 + 2Dt + 2Et^2$$
+
+Here $D = 0$ and $E = 2$: $x^2 = 1 + 4t^2$. At $t = 1$: $x = \sqrt5$.
+@marks
+- 3 The parabola for $x^2$
+- 2 The number
+@part 5 When the symmetry fails
+For $V = Ax^n$ show that a particle that stays in a bounded region has $2\langle K\rangle = n\langle V\rangle$ on average over a long time. Use it for a spring and for gravity.
+@work
+$\dfrac d{dt}(xp) = 2K - xV' = 2K - nV$. Over a long time the average of the left side is (end − start)/time, which goes to zero because $xp$ stays bounded.
+
+- Spring, $n = 2$: $\langle K\rangle = \langle V\rangle$.
+- Gravity, $n = -1$: $2\langle K\rangle = -\langle V\rangle$. So the total is $-\langle K\rangle$: a satellite that loses energy gets *faster*.
+
+This is the virial theorem. (In three dimensions $xp$ becomes $\mathbf x\cdot\mathbf p$.)
+@marks
+- 2 The rate of $xp$
+- 1 The long average
+- 2 The two cases
+@plain
+A conservation law can be useful even when it is broken. Zoom symmetry is broken by springs and by gravity. But the way in which it is broken tells you how energy is shared out.
+
+@long The pressure of a field | 45
+Noether's theorem for shifts in space and time gives the table $T^{\mu\nu} = \partial^\mu\phi\,\partial^\nu\phi - g^{\mu\nu}\mathcal L$, for a field with $\mathcal L = \tfrac12\dot\phi^2 - \tfrac12(\nabla\phi)^2 - V(\phi)$.
+@part 5 Energy and pressure
+Find $T^{00}$ and $T^{xx}$. What does $T^{xx}$ mean?
+@work
+$$T^{00} = \dot\phi^2 - \mathcal L = \tfrac12\dot\phi^2 + \tfrac12(\nabla\phi)^2 + V$$
+
+$g^{xx} = -1$, so
+
+$$T^{xx} = \phi_x^2 + \mathcal L$$
+
+where $\phi_x$ is the slope along $x$. $T^{xx}$ is the flow of $x$-momentum in the direction $x$: momentum per area and time. That is a pressure.
+@marks
+- 2 $T^{00}$
+- 2 $T^{xx}$
+- 1 The meaning
+@part 5 The same in all directions
+Average over the three directions. Show that $P = \tfrac12\dot\phi^2 - \tfrac16(\nabla\phi)^2 - V$. What is $P/\varrho$ for waves without mass?
+@work
+$\phi_x^2$ averages to $\tfrac13(\nabla\phi)^2$, and $\tfrac13 - \tfrac12 = -\tfrac16$.
+
+For massless waves $V = 0$, and on average $\dot\phi^2 = (\nabla\phi)^2$. So $P = \tfrac13\dot\phi^2$ and $\varrho = \dot\phi^2$:
+
+$$\frac P\varrho = \tfrac13$$
+
+The value for light and for every hot gas of very fast particles.
+@marks
+- 2 The average
+- 3 One third
+@part 5 A field that pushes backwards
+A field is the same everywhere and changes slowly, with $\tfrac12\dot\phi^2 = 0.10\,V$. Find $w = P/\varrho$.
+@answer $w =$ | -0.818 | 0.005 |
+@verify (0.1-1)/(0.1+1)
+@work
+$$w = \frac{0.10 - 1}{0.10 + 1} = -0.82$$
+
+The pressure is *negative*. For a field at complete rest $w = -1$, the value of a cosmological constant.
+@marks
+- 2 The two sums
+- 2 The number
+- 1 The limit
+@part 5 Why it matters for the universe
+In general relativity the expansion speeds up if $\varrho + 3P<0$. For which $w$ is that? What about a field that swings quickly to and fro in $V = \tfrac12m^2\phi^2$?
+@work
+$w<-\tfrac13$. A slow field does it. This is the idea behind inflation, and one idea about dark energy.
+
+For a swinging field the averages of $\tfrac12\dot\phi^2$ and $V$ are equal, as for every spring. So $P = 0$ on average: it behaves like dust, a crowd of particles at rest. Some think that dark matter could be such a field.
+@marks
+- 2 The condition
+- 3 The swinging field
+@plain
+The same field can act as light, as dust or as something that drives space apart. It depends only on whether it ripples, swings or rests.
+
+@long The symmetry between proton and neutron | 50
+The strong force hardly notices whether a nucleon is a proton or a neutron. So nature has a symmetry that turns one into the other. It is called isospin, and its mathematics is that of spin ½. From it you can predict ratios of cross sections without knowing the force at all.
+@part 4 The bookkeeping
+The nucleons have isospin ½: $p$ is "up", $n$ is "down". The pions have isospin 1: $\pi^+, \pi^0, \pi^-$ with $T_3 = 1, 0, -1$. What is conserved, and why? What total isospins can a pion and a nucleon have?
+@work
+If the Lagrangian does not change under the turns of isospin, Noether's theorem gives three conserved charges, as for angular momentum. So the total isospin $T$ and $T_3$ are conserved. The rules of Chapter 41 for adding 1 and ½ give $T = \tfrac32$ or $\tfrac12$.
+@marks
+- 2 Noether
+- 2 $\tfrac32$ or $\tfrac12$
+@part 6 Take the states apart
+$|\tfrac32,\tfrac32\rangle = |\pi^+p\rangle$. Use the lowering operator to find $|\tfrac32,\tfrac12\rangle$.
+@work
+The lowering operator gives $\sqrt2$ on the first step of isospin 1, and 1 on isospin ½. On the total $T = \tfrac32$ its first step gives $\sqrt3$. So
+
+$$\sqrt3\,|\tfrac32,\tfrac12\rangle = \sqrt2\,|\pi^0p\rangle + |\pi^+n\rangle$$
+
+$$|\tfrac32,\tfrac12\rangle = \sqrt{\tfrac23}\,|\pi^0p\rangle + \sqrt{\tfrac13}\,|\pi^+n\rangle$$
+
+In the same way $|\pi^-p\rangle$ contains $|\tfrac32,-\tfrac12\rangle$ with the amplitude $\sqrt{\tfrac13}$ and $|\pi^0n\rangle$ with $\sqrt{\tfrac23}$.
+@marks
+- 2 The factors
+- 2 The state
+- 2 The mirror case
+@part 6 Predict
+Near 1232 MeV almost everything goes through one state with $T = \tfrac32$, the $\Delta$. Find the ratio of the rates of (1) $\pi^+p\to\pi^+p$, (2) $\pi^-p\to\pi^0n$, (3) $\pi^-p\to\pi^-p$. How much larger is the total for $\pi^+p$ than for $\pi^-p$?
+@answer ratio of totals | 3 | 0.03 |
+@verify 1/(1/9+2/9)
+@work
+Each amplitude is (share of $\tfrac32$ going in) × (share going out) × a common number.
+
+- (1): $1\times1$, squared 1.
+- (2): $\sqrt{\tfrac13}\sqrt{\tfrac23} = \tfrac{\sqrt2}3$, squared $\tfrac29$.
+- (3): $\tfrac13$, squared $\tfrac19$.
+
+So 9 : 2 : 1, and the totals are 9 : 3. Measured at the peak: about 200 mb and about 70 mb.
+@marks
+- 3 The three amplitudes
+- 1 9 : 2 : 1
+- 2 The totals, and the comparison
+@part 4 How good is the symmetry?
+Neutron and proton differ in mass by 1.29 MeV out of 939. The charged and the neutral pion differ by 4.6 MeV out of 138. Where do such differences come from, and how far would you trust a prediction from isospin?
+@work
+Two things break it: the electric force, which sees the charge, and the slightly different masses of the up and the down quark. The differences are 0.1% and 3%. So predictions should be right to a few per cent, and they are.
+@marks
+- 2 The two causes
+- 2 A few per cent
+@plain
+You do not need to know how a lock works to know that two copies of the same key will open it equally well. Symmetry gives you ratios. The force itself gives only one overall number.
+
 @sources E. Noether, Nachr. Ges. Wiss. Göttingen, 235 (1918); English translation by M. A. Tavel, Transport Theory Stat. Phys. 1, 186 (1971).

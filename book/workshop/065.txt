@@ -175,4 +175,215 @@ The product is $1.283\times10^{-4}$.
 @plain
 Electrons have far more room, yet they are about eight thousand times rarer. With small corrections from photons, theory says 1.235 and experiments agree. This was early proof that the weak force has a handedness.
 
-@sources Particle Data Group, Review of Particle Physics, for masses, lifetimes, the Z width and its invisible part. M. Thomson, Modern Particle Physics (2013), ch. 3 and 11.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The end of a spectrum | 50
+Tritium decays into helium-3, an electron and an antineutrino. It gives off $Q = 18.6$ keV. How the electrons share it with the neutrino tells whether the neutrino has a mass.
+@part 6 The shape
+The nucleus is so heavy that it takes up momentum but almost no energy. Suppose $|\mathcal M|^2$ is constant. Show that for a massless neutrino the number of electrons with kinetic energy $K$ goes as $p\,E\,(Q - K)^2$.
+@work
+The nucleus balances every momentum, so electron and neutrino fly independently. Count the states:
+
+$$p^2dp\;\cdot\;p_\nu^2\,dp_\nu\;\cdot\;\delta(Q - K - p_\nu)$$
+
+The neutrino has $p_\nu = E_\nu = Q - K$, which gives $(Q-K)^2$. For the electron $p\,dp = E\,dE$, so $p^2dp = pE\,dE$.
+@marks
+- 2 Independent
+- 2 The neutrino
+- 2 The electron
+@part 5 A straight line
+What must you plot to get a straight line? What would a neutrino mass $m_\nu$ do to its end?
+@work
+Plot $\sqrt{\dfrac{N(K)}{pE}}$ against $K$. It is $\propto Q - K$, a straight line that ends at $Q$. (A known factor for the pull of the nucleus is divided out too.)
+
+With a mass, $(Q-K)^2$ becomes $(Q-K)\sqrt{(Q-K)^2 - m_\nu^2}$. The line bends down just before its end and stops at $Q - m_\nu$.
+@marks
+- 2 The plot
+- 3 The mass
+@part 5 How few are there?
+The electrons are slow, so $E$ is nearly constant and $p\propto\sqrt K$. Which share of them lies in the last 1 eV? Use $\int_0^1\sqrt y(1-y)^2dy = \tfrac{16}{105}$. Answer in units of $10^{-13}$.
+@answer share | 3.41 | 0.04 | × 10⁻¹³
+@verify 105/48/18575**3*1e13
+@work
+At the end $\sqrt K\approx\sqrt Q$, and $\int(Q-K)^2dK = \tfrac13\delta^3$. The whole integral is $\tfrac{16}{105}Q^{7/2}$:
+
+$$\frac{105}{48}\left(\frac\delta Q\right)^3 = 2.19\left(\frac1{18575}\right)^3 = 3.4\times10^{-13}$$
+
+The pull of the nucleus, left out here, favours slow electrons and lowers this to about 2 in $10^{13}$.
+@marks
+- 2 The end
+- 1 The whole
+- 2 The number
+@part 4 The experiment
+The KATRIN experiment in Karlsruhe looks at the last few tens of eV and has found no bend. In 2025 it gave an upper limit of 0.45 eV. Why must the source be so strong? Why tritium?
+@work
+Only a few electrons in $10^{13}$ carry the information, so one needs $10^{11}$ decays per second for years.
+
+The share goes as $1/Q^3$, so a small $Q$ is best, and that of tritium is one of the smallest. Its nucleus is also simple, so that the shape can be calculated well.
+@marks
+- 2 Few electrons
+- 2 A small $Q$
+@plain
+To weigh a mouse that nobody can catch, look at what is missing from the larder. Tritium's last electrons are those that leave the neutrino almost nothing. If the neutrino needs a minimum for itself, it shows there.
+
+@long The peak that counted the families | 45
+At the collider LEP electrons and positrons met at the energy of the Z boson. The whole theory of this peak fits into one formula. Derive it.
+@part 6 The height
+A resonance with spin $J$ and mass $M$ has at its peak $\sigma = \dfrac{4\pi}{k^2}\cdot\dfrac{2J+1}{(2s_1+1)(2s_2+1)}\,B_iB_f$, where $B_i$ and $B_f$ are the shares of the decays into the particles that come in and go out. Explain the factors and show that for the Z $\sigma = \dfrac{12\pi}{M^2}B_eB_f$.
+@work
+$4\pi/k^2$ is the most a wave can scatter. The spin factor compares the spin states of the resonance with those of the beams. $B_i$ is the chance to go in, by the same door as going out, and $B_f$ the chance to come out as $f$.
+
+$J = 1$ gives 3, two electrons with spin ½ give 4, and $k = M/2$:
+
+$$\frac{4\pi\cdot4}{M^2}\cdot\frac34 = \frac{12\pi}{M^2}$$
+@marks
+- 3 The factors
+- 3 The result
+@part 5 The number
+$M = 91.19$ GeV, $B_e = 3.363\%$, and 69.9% of the Z decays give quarks. What is the peak for quarks, in nb? ($1\ \text{GeV}^{-2} = 3.894\times10^5$ nb)
+@answer $\sigma =$ | 41.5 | 0.2 | nb
+@verify 12*PI/91.1876**2*0.03363*0.69911*3.8938e5
+@work
+$$\frac{37.70}{8315}\times0.03363\times0.699\times3.894\times10^5 = 41.5\ \text{nb}$$
+
+Measured: 41.5 nb. (Photons that the beams give off lower the peak seen in the raw data to about 30 nb. This is calculated and corrected.)
+@marks
+- 3 The number
+- 2 The comparison
+@part 5 One more family
+Suppose there were a fourth light neutrino. The Z would get 167 MeV more in width, on top of 2495 MeV. By which factor would the peak for quarks change?
+@answer factor | 0.878 | 0.004 |
+@verify (2495/(2495+167.2))**2
+@work
+The rates into electrons and quarks stay the same, but both *shares* get smaller, because the total grows:
+
+$$\left(\frac{2495}{2662}\right)^2 = 0.878$$
+
+The peak would be 12% lower and broader. LEP measured it to about 0.1%. So there are exactly three.
+@marks
+- 3 Both shares shrink
+- 2 The number
+@part 4 What was not counted
+Which kinds of new neutrinos could still exist?
+@work
+Those with a mass above $M_Z/2 = 45.6$ GeV, because the Z cannot decay into them, and those that do not feel the weak force at all ("sterile" neutrinos).
+@marks
+- 2 Heavy ones
+- 2 Sterile ones
+@plain
+You can count the holes in a bucket without seeing them. Measure how fast it empties, subtract the holes you know, and see what is left over.
+
+@long How a collider makes its numbers | 45
+A cross section is an area. A collider turns it into events. Find out how, with the design numbers of the LHC.
+@part 6 Luminosity
+Two bunches with $N$ protons each meet head-on. Both have a bell-shaped profile of width $\sigma$ in $x$ and $y$. Show that a process with cross section $\sigma_p$ happens $\dfrac{N^2\sigma_p}{4\pi\sigma^2}$ times on average per meeting.
+@work
+A proton at $(x,y)$ sees the density per area of the other bunch, $N\varrho(x,y)$ with $\varrho = \dfrac1{2\pi\sigma^2}e^{-r^2/2\sigma^2}$. It hits with the chance $\sigma_pN\varrho$. Sum over all protons of its own bunch:
+
+$$N^2\sigma_p\int\varrho^2\,d^2x = \frac{N^2\sigma_p}{4\pi^2\sigma^4}\int e^{-r^2/\sigma^2}d^2x$$
+
+The last integral is $\pi\sigma^2$.
+@marks
+- 2 The chance for one proton
+- 2 Summing up
+- 2 The integral
+@part 5 The number
+$N = 1.15\times10^{11}$, $\sigma = 16.7$ µm, 2808 bunches, each going round 11,245 times per second. Find the luminosity in units of $10^{34}$ per cm² and second.
+@answer luminosity | 1.19 | 0.02 | × 10³⁴
+@verify 11245*2808*1.15e11**2/(4*PI*(16.7e-4)**2)/1e34
+@work
+There are $2808\times11245 = 3.16\times10^7$ meetings per second at each crossing point.
+
+$$\frac{(1.15\times10^{11})^2\times3.16\times10^7}{4\pi(1.67\times10^{-3}\ \text{cm})^2} = 1.19\times10^{34}$$
+
+The bunches cross at a small angle, which costs some 16%. This leads to the design value of $1.0\times10^{34}$.
+@marks
+- 2 The meetings per second
+- 3 The number
+@part 5 Too much at once
+Protons collide inelastically with about 80 mb. How many such collisions happen in one meeting? Why is that a problem?
+@answer collisions per meeting | 30 | 0.5 |
+@verify 1.15e11**2*8e-26/(4*PI*(16.7e-4)**2)
+@work
+$80\ \text{mb} = 8.0\times10^{-26}$ cm²:
+
+$$\frac{1.32\times10^{22}\times8.0\times10^{-26}}{3.50\times10^{-5}} = 30$$
+
+(About 25 with the crossing angle.) They all lie on top of each other. The detector must trace each track back to its own point, to a fraction of a millimetre.
+@marks
+- 3 The number
+- 2 The problem
+@part 4 Why two beams?
+The LHC reaches 13.6 TeV with two beams. What beam energy would you need against protons at rest?
+@work
+$s = 2m_pE$ for a target at rest, so
+
+$$E = \frac{(13600)^2}{2\times0.938} = 9.9\times10^7\ \text{GeV}$$
+
+That is $10^{17}$ eV, more than ten thousand times the energy of one LHC beam. Against a resting target nearly everything goes into the motion of the debris.
+@marks
+- 2 The formula
+- 2 The number
+@plain
+Two swarms of bees fly through each other. Most pass. To get more hits, take more bees, squeeze the swarms, or let them meet more often. That is all that a collider's engineers do, and it is very hard.
+
+@long Catching a ghost | 50
+A neutron decays into proton, electron and antineutrino. Run the same amplitude another way: an antineutrino hits a proton and makes a neutron and a positron. So the lifetime of the neutron tells how large the target is. Units: $\hbar = c = 1$.
+@part 6 One amplitude, two uses
+The golden rule gives
+
+$$\frac1{\tau_n} = |\mathcal M|^2\,\frac{m_e^5f}{2\pi^3}, \qquad \sigma = \frac{|\mathcal M|^2}\pi\,p_eE_e$$
+
+$f = 1.715$ is a known number for the room that the products have. Derive the second formula, and join the two.
+@work
+Golden rule: rate $= 2\pi|\mathcal M|^2\times$ (final states per energy). The heavy neutron takes up the momentum, so only the positron is counted:
+
+$$2\pi|\mathcal M|^2\cdot\frac{4\pi p_e^2}{(2\pi)^3}\frac{dp_e}{dE_e} = \frac{|\mathcal M|^2}\pi p_eE_e$$
+
+The neutrino comes with speed 1, so rate = cross section. Dividing by the first:
+
+$$\sigma = \frac{2\pi^2}{m_e^5\,f\,\tau_n}\,p_eE_e$$
+@marks
+- 3 The golden rule
+- 3 Joining them
+@part 5 The number
+With $\tau_n = 878$ s the factor in front is $9.6\times10^{-44}$ cm² per MeV². Find $\sigma$ for a neutrino of 15 MeV ($E_e = E_\nu - 1.29$ MeV), in units of $10^{-41}$ cm².
+@answer $\sigma =$ | 1.8 | 0.03 | × 10⁻⁴¹ cm²
+@verify 9.63e-44*13.707*sqrt(13.707**2-0.511**2)*1e41
+@work
+$E_e = 13.7$ MeV and $p_e\approx E_e$:
+
+$$9.6\times10^{-44}\times13.7^2 = 1.8\times10^{-41}\ \text{cm}^2$$
+
+A proton itself is $10^{15}$ times larger than that.
+@marks
+- 3 The number
+- 2 A comparison
+@part 5 Through a wall of water
+Water has $6.7\times10^{22}$ free protons per cm³. How far does such a neutrino get on average, in light years? ($9.46\times10^{17}$ cm)
+@answer distance | 0.88 | 0.02 | light years
+@verify 1/(6.69e22*1.8e-41)/9.46e17
+@work
+$$\ell = \frac1{n\sigma} = \frac1{6.7\times10^{22}\times1.8\times10^{-41}} = 8.3\times10^{17}\ \text{cm}$$
+
+Nearly a light year of water.
+@marks
+- 3 $1/n\sigma$
+- 2 The number
+@part 4 A star explodes
+On 23 February 1987, neutrinos from a supernova came through the Earth: about $7\times10^9$ antineutrinos of this kind per cm². The Kamiokande detector held 2140 tons of water with $1.4\times10^{32}$ free protons. How many hits do you expect?
+@answer hits | 18 | 1 |
+@verify 7e9*1.43e32*1.8e-41
+@work
+$$7\times10^9\times1.4\times10^{32}\times1.8\times10^{-41} = 18$$
+
+They saw 11, all within 13 seconds. Our guess is rough: the number and energy of the neutrinos were assumed, and weak hits get lost. But it is the right size, and it was the first look into the heart of a dying star.
+@marks
+- 2 The number
+- 2 The comparison
+@plain
+Each second some tens of billions of neutrinos from the Sun pass through your thumbnail. To notice even a few from a distant star, you need a lake, a very dark mine and a lot of luck.
+
+@sources Particle Data Group, Review of Particle Physics, for masses, lifetimes, the Z width and its invisible part. M. Thomson, Modern Particle Physics (2013), ch. 3 and 11. KATRIN Collaboration, Science 388, 180 (2025). Precision electroweak measurements on the Z resonance, Phys. Rep. 427, 257 (2006). K. Hirata et al., Phys. Rev. Lett. 58, 1490 (1987).

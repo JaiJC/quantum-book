@@ -184,4 +184,202 @@ $$\begin{aligned}\sum_n ne^{-nu} &= \frac{1}{4\sinh^2(u/2)}\\[4pt] &= \frac1{u^2
 @plain
 The energy goes down as the walls come closer, so they attract. The infinite part was the same with or without walls, and a finite, measurable force was hiding behind it. Chapter 66 does this for real metal plates.
 
-@sources D. Tong, Lectures on Quantum Field Theory, ch. 2. M. E. Peskin and D. V. Schroeder, ch. 2. S. Weinberg, Rev. Mod. Phys. 61, 1 (1989). Dark-energy density from the Planck 2018 results.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Two fields in one: charge | 45
+A complex field $\phi = (\phi_1 + i\phi_2)/\sqrt2$ is two real fields with the same mass $m$. Watch how charge and antiparticles come out of it. Look at one wave with frequency $\omega$ at a time.
+@part 5 Combine the ladders
+The two real fields have the operators $a_1, a_2$. Define $a = (a_1 + ia_2)/\sqrt2$ and $b = (a_1 - ia_2)/\sqrt2$. Show that $a$ and $b$ are two independent ladders.
+@work
+$b^\dagger = (a_1^\dagger + ia_2^\dagger)/\sqrt2$ and $a^\dagger = (a_1^\dagger - ia_2^\dagger)/\sqrt2$. So
+
+$$[a, a^\dagger] = \tfrac12\left(1 + 1\right) = 1, \qquad [b, b^\dagger] = 1$$
+
+$$[a, b^\dagger] = \tfrac12\left(1 + i\cdot i\right) = 0$$
+@marks
+- 2 $[a,a^\dagger]$ and $[b,b^\dagger]$
+- 3 $[a,b^\dagger] = 0$
+@part 5 The energy
+Show that $a_1^\dagger a_1 + a_2^\dagger a_2 = a^\dagger a + b^\dagger b$. What does it say about the two kinds of particle?
+@work
+$$\begin{aligned}a^\dagger a &= \tfrac12\left(N_1 + N_2 + ia_1^\dagger a_2 - ia_2^\dagger a_1\right)\\[4pt]b^\dagger b &= \tfrac12\left(N_1 + N_2 - ia_1^\dagger a_2 + ia_2^\dagger a_1\right)\end{aligned}$$
+
+The mixed terms cancel in the sum. So $H = \omega(a^\dagger a + b^\dagger b + 1)$: both kinds cost the same positive energy, so they have the same mass.
+@marks
+- 3 The two products
+- 2 The same mass
+@part 6 The charge
+The charge of Chapter 59 becomes $Q = i(a_1^\dagger a_2 - a_2^\dagger a_1)$ for this wave. Show that $Q = a^\dagger a - b^\dagger b$. What is $Q$ of the state $(a^\dagger)^3b^\dagger|0\rangle$, and its energy above the vacuum if $\omega = 5$?
+@answer energy | 20 | 0.1 |
+@verify 4*5
+@work
+Subtract the two lines from the last part. The $N$'s cancel and the mixed terms add up to $i(a_1^\dagger a_2 - a_2^\dagger a_1)$.
+
+The state has three particles of charge $+1$ and one of charge $-1$: $Q = 2$, and the energy is $4\times5 = 20$.
+@marks
+- 3 The difference
+- 1 $Q$
+- 2 The energy
+@part 4 What the field does
+In terms of the new ladders $\phi\sim ae^{-i\omega t} + b^\dagger e^{i\omega t}$. By how much does $\phi$ change the charge? Why can a *real* field not have a charge?
+@work
+$a$ removes a charge $+1$, and $b^\dagger$ makes a charge $-1$. Both change $Q$ by $-1$. So $\phi$ always lowers the charge by one, and $\phi^\dagger$ raises it.
+
+A real field has $\phi = \phi^\dagger$. It would have to raise and lower the charge at once, which only works for charge 0. Then $a = b$: the particle is its own antiparticle.
+@marks
+- 2 $-1$ in both cases
+- 2 The real field
+@plain
+Take two equal springs at right angles. Instead of "left–right" and "up–down" you can speak of circling one way and circling the other way. The two ways of circling are the particle and the antiparticle. Charge is how much the field circles.
+
+@long How still is empty space? | 45
+In the vacuum the field at a *point* jitters without limit. But no instrument measures at a point. Take the average of a massless field over a soft ball of size $R$, with the weight $\propto e^{-r^2/2R^2}$.
+@part 5 What a soft probe sees
+Averaging multiplies each wave $e^{i\mathbf k\cdot\mathbf x}$ by $e^{-k^2R^2/2}$. Explain in words why, and show that
+
+$$\langle\phi_R^2\rangle = \int\frac{d^3k}{(2\pi)^3}\,\frac{e^{-k^2R^2}}{2k}$$
+@work
+The average over the ball is the Fourier transform of a bell curve, again a bell curve. Waves much shorter than $R$ go up and down many times inside the ball and cancel.
+
+Without averaging, each wave gives $\dfrac1{2\omega_k}$ per volume, with $\omega_k = k$, and the sum over waves becomes $\int d^3k/(2\pi)^3$. The factor enters twice because $\phi$ is squared.
+@marks
+- 2 Short waves cancel
+- 3 The formula
+@part 5 Do the integral
+Show that $\langle\phi_R^2\rangle = \dfrac1{8\pi^2R^2}$.
+@work
+$d^3k = 4\pi k^2dk$, so
+
+$$\frac{4\pi}{16\pi^3}\int_0^\infty k\,e^{-k^2R^2}dk = \frac1{4\pi^2}\cdot\frac1{2R^2}$$
+@marks
+- 2 The angles
+- 3 The integral
+@part 5 Numbers
+What is the size of the jitter, $\sqrt{\langle\phi_R^2\rangle}$, times $R$? What happens for a smaller ball?
+@answer jitter × R | 0.1125 | 0.001 |
+@verify 1/sqrt(8*PI*PI)
+@work
+$1/\sqrt{8\pi^2} = 0.113$. So the jitter is about $\dfrac{0.11}R$ (times $\hbar c$ in ordinary units for the energy scale). Halve the ball and the jitter doubles. The closer you look, the wilder it gets.
+@marks
+- 3 The number
+- 2 The trend
+@part 5 A field with mass
+Now let the mass be large, $mR\gg1$. Show that $\langle\phi_R^2\rangle\approx\dfrac1{16\pi^{3/2}\,mR^3}$. Is this field quieter than the massless one?
+@work
+Only $k\lesssim1/R\ll m$ count, so $\omega_k\approx m$:
+
+$$\frac1{2m}\int\frac{d^3k}{(2\pi)^3}e^{-k^2R^2} = \frac1{2m}\cdot\frac{\pi^{3/2}}{8\pi^3R^3}$$
+
+The ratio to the massless result is $\dfrac{\sqrt\pi}{2mR}$, much less than 1. So yes: a stiff field is quiet at long distances.
+@marks
+- 2 $\omega\approx m$
+- 2 The integral
+- 1 The comparison
+@plain
+From an aeroplane the sea looks flat. From a small boat it does not. The vacuum is calm on our scale only because we are large.
+
+@long Where did the wavefunction go? | 50
+In field theory places are labels and the operators act on states with any number of particles. Show that Schrödinger's wavefunction is still in there. Take the field at slow speeds:
+
+$$\phi = \frac1{\sqrt{2m}}\left(\Psi\,e^{-imt} + \Psi^\dagger e^{imt}\right)$$
+@part 5 The new operators
+For slow particles $\omega_k\approx m$, so $\Psi(\mathbf x) = \sum_k\tfrac1{\sqrt V}\,a_k\,e^{i\mathbf k\cdot\mathbf x}$. Show that $[\Psi(\mathbf x), \Psi^\dagger(\mathbf y)] = \delta(\mathbf x - \mathbf y)$. What does $\Psi^\dagger(\mathbf x)$ do to the vacuum?
+@work
+$$\frac1V\sum_{k,k'}[a_k, a_{k'}^\dagger]\,e^{i\mathbf k\cdot\mathbf x - i\mathbf k'\cdot\mathbf y} = \frac1V\sum_ke^{i\mathbf k\cdot(\mathbf x - \mathbf y)}$$
+
+This is the delta function. $\Psi^\dagger(\mathbf x)|0\rangle$ is one particle at the place $\mathbf x$.
+@marks
+- 3 The commutator
+- 2 The meaning
+@part 6 One particle
+Let $|f\rangle = \int f(\mathbf x, t)\,\Psi^\dagger(\mathbf x)|0\rangle\,d^3x$ and
+
+$$H = \int\Psi^\dagger\left(-\frac{\nabla^2}{2m} + V\right)\Psi\,d^3x$$
+
+Find the equation that $f$ obeys.
+@work
+$\Psi(\mathbf x)|f\rangle = f(\mathbf x)|0\rangle$, because the commutator picks out one place. So
+
+$$H|f\rangle = \int\Psi^\dagger(\mathbf x)\left(-\frac{\nabla^2}{2m} + V\right)f\,|0\rangle\,d^3x$$
+
+$i\,\partial_t|f\rangle = H|f\rangle$ then says
+
+$$i\dot f = -\frac{\nabla^2f}{2m} + Vf$$
+
+$f$ is the wavefunction, and this is Schrödinger's equation.
+@marks
+- 2 $\Psi|f\rangle$
+- 2 $H|f\rangle$
+- 2 The equation
+@part 5 Two particles
+Now $|f\rangle = \tfrac1{\sqrt2}\int f(\mathbf x,\mathbf y)\Psi^\dagger(\mathbf x)\Psi^\dagger(\mathbf y)|0\rangle$. Show that only the symmetric part of $f$ matters. What would change for fermions?
+@work
+$\Psi^\dagger(\mathbf x)$ and $\Psi^\dagger(\mathbf y)$ commute. Swap the names $\mathbf x$ and $\mathbf y$: the state is the same with $f(\mathbf y,\mathbf x)$. So only $\tfrac12[f(\mathbf x,\mathbf y) + f(\mathbf y,\mathbf x)]$ counts.
+
+If the operators *anti*commute, the swap costs a minus sign and only the antisymmetric part is left. In Chapter 43 this was a rule. Here it comes by itself.
+@marks
+- 3 Symmetry
+- 2 Fermions
+@part 4 Meeting at one place
+Two bosons are in two different waves, $e^{i\mathbf k_1\cdot\mathbf x}$ and $e^{i\mathbf k_2\cdot\mathbf x}$, in a volume $V$. How much more likely are they to be found at the same place than two different particles?
+@answer factor | 2 | 0.02 |
+@verify ((1+1)/sqrt(2))**2
+@work
+The symmetric wave is $\dfrac1{\sqrt2V}\left(e^{i\mathbf k_1\cdot\mathbf x + i\mathbf k_2\cdot\mathbf y} + \text{swapped}\right)$. At $\mathbf x = \mathbf y$ the two terms are equal: $\dfrac2{\sqrt2V}$, squared $\dfrac2{V^2}$. For different particles it is $\dfrac1{V^2}$.
+@marks
+- 2 The wave at one place
+- 2 The factor
+@plain
+The wavefunction did not disappear. It is the list of weights that says how the field was excited. It works as long as the number of particles stays the same, and that is true whenever nothing moves near the speed of light.
+
+@long Particles from a sudden jolt | 50
+A field is at rest in its vacuum. Suddenly its springs become stiffer: a wave that had the frequency $\omega_1$ now has $\omega_2$. This can happen in a universe that expands very fast. Is the vacuum still empty?
+@part 5 The same field, two languages
+One wave has $x$ and $p$ (unit mass, $\hbar = 1$). Before and after the jolt the lowering operators are
+
+$$a_j = \sqrt{\frac{\omega_j}2}\,x + \frac{i\,p}{\sqrt{2\omega_j}}, \qquad j = 1, 2$$
+
+Show that $a_2 = \alpha a_1 + \beta a_1^\dagger$ and find $\alpha$ and $\beta$.
+@work
+$x = \dfrac{a_1 + a_1^\dagger}{\sqrt{2\omega_1}}$ and $p = -i\sqrt{\dfrac{\omega_1}2}(a_1 - a_1^\dagger)$. Put them into $a_2$:
+
+$$\begin{aligned}\alpha &= \tfrac12\left(\sqrt{\omega_2/\omega_1} + \sqrt{\omega_1/\omega_2}\right)\\[4pt]\beta &= \tfrac12\left(\sqrt{\omega_2/\omega_1} - \sqrt{\omega_1/\omega_2}\right)\end{aligned}$$
+@marks
+- 2 $x$ and $p$
+- 3 $\alpha$ and $\beta$
+@part 5 Count the particles
+The state does not have time to change: it is still the old vacuum, $a_1|0\rangle = 0$. Show that it now holds $n = \dfrac{(\omega_2 - \omega_1)^2}{4\omega_1\omega_2}$ particles on average.
+@work
+$$\langle0|a_2^\dagger a_2|0\rangle = \beta^2\langle0|a_1a_1^\dagger|0\rangle = \beta^2$$
+
+and $\beta^2 = \tfrac14\left(\dfrac{\omega_2}{\omega_1} + \dfrac{\omega_1}{\omega_2} - 2\right)$, which is the claim.
+@marks
+- 3 Only $\beta$ counts
+- 2 The result
+@part 5 Numbers, and a check
+What is $n$ for $\omega_2 = 4\omega_1$? Check with the energy: calculate $\langle\tfrac12p^2 + \tfrac12\omega_2^2x^2\rangle$ directly in the old vacuum with $\omega_1 = 1$.
+@answer $n =$ | 0.5625 | 0.004 |
+@verify 9/16
+@work
+$n = \dfrac{9}{16} = 0.5625$.
+
+In the old vacuum $\langle p^2\rangle = \tfrac12$ and $\langle x^2\rangle = \tfrac12$. The energy is $\tfrac14 + \tfrac14\times16 = 4.25$. In the new language it is $\omega_2(n + \tfrac12) = 4\times1.0625 = 4.25$. They agree.
+@marks
+- 2 $n$
+- 3 The energy
+@part 5 Slowly, and in the universe
+What happens if the change is slow? And why do the particles in a jolted universe come in pairs?
+@work
+In a slow change the state follows the lowest level of the moment (Chapter 45), so nothing is made. "Slow" means slow compared with one swing. That is why only waves with periods longer than the time of the change are excited.
+
+Space is the same everywhere, so the total momentum stays zero. A particle with $\mathbf k$ must come with one with $-\mathbf k$. Leonard Parker worked this out in the 1960s. In the theory of inflation, such ripples of the vacuum became the seeds of the galaxies.
+@marks
+- 2 The slow change
+- 2 Pairs
+- 1 The use
+@plain
+Pull a tablecloth quickly and the glasses jump. Pull it slowly and they stay calm. "Empty" means "calm with respect to the springs you have now". Change the springs, and the old calm is no longer calm.
+
+@sources D. Tong, Lectures on Quantum Field Theory, ch. 2. M. E. Peskin and D. V. Schroeder, ch. 2. S. Weinberg, Rev. Mod. Phys. 61, 1 (1989). Dark-energy density from the Planck 2018 results. L. Parker, Phys. Rev. 183, 1057 (1969).

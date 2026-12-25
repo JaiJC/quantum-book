@@ -188,4 +188,205 @@ The $\tfrac18$ is the figure-eight diagram of Chapter 63, and $c$ is the sum of 
 @plain
 Later terms grow faster than any power, so the series never settles down. It is still superb for small $g$ if you stop in time. The series of quantum electrodynamics is believed to behave in the same way.
 
-@sources G. C. Wick, Phys. Rev. 80, 268 (1950). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The series that gets worse | 45
+The series of quantum field theory do not converge. See this in the smallest example, one single bell-shaped integral, and learn why they are still so useful:
+
+$$Z(g) = \int\frac{dx}{\sqrt{2\pi}}\,e^{-x^2/2 - gx^4/24}$$
+@part 5 All the terms
+Show with Wick's count that $Z = \sum_n(-g)^n\dfrac{(4n-1)!!}{24^n\,n!}$. Write out the first three terms.
+@work
+Expand $e^{-gx^4/24}$. Each term needs $\langle x^{4n}\rangle$, the number of pairings of $4n$ points: $(4n-1)!! = (4n-1)(4n-3)\cdots1$.
+
+$$\begin{aligned}Z &= 1 - \frac3{24}g + \frac{105}{1152}g^2 - \cdots\\[4pt] &= 1 - 0.125\,g + 0.0911\,g^2 - \cdots\end{aligned}$$
+@marks
+- 2 The expansion
+- 2 The pairings
+- 1 Three terms
+@part 5 It must blow up
+Find the ratio of one term to the one before for large $n$. For which $g$ does the series converge?
+@work
+From $n$ to $n+1$ the pairings grow by $(4n+1)(4n+3)\approx16n^2$, and the bottom by $24(n+1)$:
+
+$$\left|\frac{c_{n+1}}{c_n}\right|\approx\frac{16n^2}{24n}\,g = \tfrac23\,n\,g$$
+
+For every $g>0$ this passes 1 sooner or later. The series converges for no $g$ except 0.
+
+There is a reason. If $g$ were even slightly negative, the integral would be infinite. A series that converges would have to work on both sides of zero.
+@marks
+- 2 The ratio
+- 1 It never converges
+- 2 The reason
+@part 6 Stop in time
+For which $n$ is the ratio 1 if $g = 0.2$? The exact value is $Z = 0.977915$. How good is the sum of the first three terms (up to $g^2$)?
+@answer error of the sum | 0.00073 | 0.00001 |
+@verify 1-0.025+0.0911458*0.04-0.9779154
+@work
+$\tfrac23n\times0.2 = 1$ gives $n\approx7$ or 8. Up to there each term improves the result.
+
+Three terms: $1 - 0.025 + 0.003646 = 0.978646$, too large by $0.0007$. The best you can do is about 0.00005, near $n = 7$ or 8. After that it gets worse: at $n = 19$ the error is again 0.02.
+@marks
+- 2 The best $n$
+- 2 The sum and its error
+- 2 The best that can be reached
+@part 4 And in QED?
+Dyson argued in 1952 that the series in $\alpha$ must also fail to converge. What would happen in a world with negative $\alpha$? Should we worry?
+@work
+There equal charges would attract. Empty space could lower its energy without limit, by making many pairs and putting all electrons on one side and all positrons on the other. So nothing sensible exists for $\alpha<0$, and the series cannot converge.
+
+We need not worry in practice. The terms should shrink until about order $1/\alpha\approx137$. Nobody will ever calculate that far.
+@marks
+- 2 The world with $\alpha<0$
+- 2 No practical worry
+@plain
+Such a series is like a guide who knows the first part of the way very well and then gets lost. Follow them for a while and thank them in good time.
+
+@long The size of a star from two buckets of light | 50
+In 1956 Robert Hanbury Brown and Richard Twiss measured the size of Sirius with two searchlight mirrors. They did not join the light. They only compared how the two brightnesses *flicker*. Wick's theorem explains it.
+@part 5 Pairs once more
+The light of a star is the sum of very many independent atoms, so the wave $E$ at any place is a bell-curve variable, with $\langle E_1E_2\rangle = 0$ and $\langle E_1^*E_2\rangle = G$. The brightness is $I = |E|^2$. Show that
+
+$$\langle I_1I_2\rangle = \langle I_1\rangle\langle I_2\rangle + |G|^2$$
+@work
+$\langle E_1^*E_1E_2^*E_2\rangle$ has three pairings:
+
+- $(E_1^*E_1)(E_2^*E_2)$ gives $\langle I_1\rangle\langle I_2\rangle$;
+- $(E_1^*E_2)(E_1E_2^*)$ gives $G\,G^* = |G|^2$;
+- $(E_1^*E_2^*)(E_1E_2)$ gives 0.
+@marks
+- 3 The pairings
+- 2 The result
+@part 5 Two points of light
+A double star has two equal points at a small angle $\theta$ from each other. The mirrors are $d$ apart. Show that $\dfrac{|G|^2}{\langle I\rangle^2} = \cos^2\dfrac{\pi d\theta}\lambda$.
+@work
+Light of the first point arrives at both mirrors in step. Light of the second arrives at mirror 2 with the extra phase $\varphi = 2\pi d\theta/\lambda$. The two points are independent, so
+
+$$G = \tfrac12\langle I\rangle\left(1 + e^{i\varphi}\right), \qquad \frac{|G|^2}{\langle I\rangle^2} = \cos^2\frac\varphi2$$
+@marks
+- 2 The phase
+- 2 Adding the points
+- 1 The square
+@part 5 A round star
+For an evenly bright disc of angular size $\theta$ the pattern first vanishes at $d = 1.22\,\lambda/\theta$. Sirius measures 0.0060 seconds of arc. How far apart must the mirrors be for blue light, 440 nm? Answer in metres.
+@answer $d =$ | 18.5 | 0.3 | m
+@verify 1.22*440e-9/(0.0060/3600*PI/180)
+@work
+$0.0060'' = 2.91\times10^{-8}$ rad:
+
+$$d = \frac{1.22\times4.40\times10^{-7}}{2.91\times10^{-8}} = 18.5\ \text{m}$$
+
+They measured at distances up to about 9 m, saw the flicker lose its common part, and got $0.0068\pm0.0005$ seconds of arc, within 15% of the modern value.
+@marks
+- 2 The angle
+- 3 The number
+@part 5 Why this way?
+What is the advantage over joining the light itself? And why did many physicists object?
+@work
+To join the light you must keep the paths equal to a fraction of a wavelength while the air trembles. A flicker is slow compared with that. The electronics is fast to perhaps $10^{-8}$ s, so the paths need to agree only to about a metre, and trembling air does not matter.
+
+The objection: a photon arrives here *or* there, so how can two counters know of each other? The answer is that two photons in the same wave cannot be told apart. The two ways, $1\to1, 2\to2$ and $1\to2, 2\to1$, add as amplitudes. Bosons arrive in bunches.
+@marks
+- 2 The advantage
+- 3 The answer to the objection
+@plain
+From far away a choir sounds like one voice that swells and fades. Two listeners close to each other hear the same swelling. Farther apart they do not. From where it stops being the same, you can tell how wide the choir is.
+
+@long Electrons that arrive too regularly | 45
+An electric current is made of lumps, so it should hiss, like rain. In a very thin wire at low temperature it hisses less than rain. Use Wick's theorem for fermions to see why.
+@part 5 The sign in the dance
+For fermion operators each crossing costs a minus sign. With $n_{ij} = \langle b_i^\dagger b_j\rangle$ show that
+
+$$\langle b_1^\dagger b_2^\dagger b_2b_1\rangle = n_{11}n_{22} - |n_{12}|^2$$
+
+How does it differ from bosons?
+@work
+Pair $b_1^\dagger$ with $b_1$, and $b_2^\dagger$ with $b_2$: the pairs are nested, no crossing, $+n_{11}n_{22}$. Pair $b_1^\dagger$ with $b_2$ and $b_2^\dagger$ with $b_1$: one crossing, $-n_{12}n_{21}$.
+
+For bosons it is a plus. Bosons bunch, fermions avoid each other.
+@marks
+- 2 The first pairing
+- 2 The second, with its sign
+- 1 Bosons
+@part 6 One lane
+In a thin wire at zero temperature the electrons come up in an unbroken row, one after the other, to an obstacle. Each passes with the chance $T$. Show that the number that passes out of $N$ has the average $NT$ and the variance $NT(1-T)$.
+@work
+Each incoming wave is full, with certainty. For one of them the number $n$ behind the obstacle is 0 or 1, so $n^2 = n$ and
+
+$$\langle n^2\rangle - \langle n\rangle^2 = T - T^2$$
+
+Different waves pass independently, so the variances add up. For rain the *arrivals* are random as well, and the variance equals the average, $NT$.
+@marks
+- 2 $n^2 = n$
+- 2 Adding up
+- 2 The comparison with rain
+@part 5 Several lanes
+Compared with rain, the hiss is weaker by $F = \dfrac{\sum T_i(1-T_i)}{\sum T_i}$. Find $F$ for three lanes with $T = 1$, $1$ and $0.3$.
+@answer $F =$ | 0.0913 | 0.001 |
+@verify 0.21/2.3
+@work
+$$F = \frac{0 + 0 + 0.3\times0.7}{2.3} = \frac{0.21}{2.3} = 0.091$$
+
+An open lane does not hiss at all. A lane with $T = \tfrac12$ hisses most. Even that is only half the noise of rain with the same current. This was measured in the 1990s: the noise nearly vanishes whenever a whole number of lanes is open.
+@marks
+- 3 The number
+- 2 Open lanes are silent
+@part 4 What else is noise good for?
+For $T\ll1$ the noise is $2qI$ (per frequency), with $q$ the size of one lump. What can you learn from it?
+@work
+The size of the lump! The average current does not know whether the charge comes in large or small portions, but the noise does. In 1997 two groups measured lumps of $e/3$ in this way, in the fractional quantum Hall effect. In a superconductor one finds $2e$.
+@marks
+- 2 Noise measures the lump
+- 2 An example
+@plain
+Raindrops fall when they like. Electrons in a cold wire come like beads on a string, because no two may share a place. A string of beads makes no patter.
+
+@long Two loops for a stiffer spring | 50
+Take a spring with a bump: $H = \tfrac12p^2 + \tfrac12x^2 + \lambda x^4$, with $\hbar = m = \omega = 1$. Find the energy of the ground state to second order, only by drawing pairs.
+@part 5 The pair in time
+Show that the pair for imaginary times is $G(\tau) = \langle x(\tau)x(0)\rangle = \tfrac12e^{-|\tau|}$, and that the first order is $\tfrac34\lambda$.
+@work
+$x = (a + a^\dagger)/\sqrt2$. Only $aa^\dagger$ counts, and $a$ turns as $e^{-\tau}$. So $G = \tfrac12e^{-|\tau|}$.
+
+$\langle x^4\rangle$ has three pairings, each $G(0)^2 = \tfrac14$: the shift is $3\lambda/4$. As a picture it is one point with two loops, a figure of eight.
+@marks
+- 3 $G$
+- 2 The first order
+@part 6 Join two points
+The second order is $E_2 = -\tfrac12\int_{-\infty}^\infty\langle x^4(\tau)\,x^4(0)\rangle_c\,d\tau$. The $c$ says: count only pairings that connect the two points. Show that they give $72\,G(0)^2G(\tau)^2 + 24\,G(\tau)^4$.
+@work
+- *Two lines between the points.* At each point choose the two legs that close on themselves: 6 ways each. The two open legs on each side join in 2 ways. $6\times6\times2 = 72$.
+- *Four lines.* $4! = 24$ ways.
+
+One or three lines are impossible, since an odd number of legs would be left over. Check: $9 + 72 + 24 = 105$, all pairings of eight points.
+@marks
+- 3 72
+- 1 24
+- 2 The check
+@part 5 Add up
+Do the integrals and find $E_2$ in units of $\lambda^2$.
+@answer $E_2/\lambda^2 =$ | -2.625 | 0.01 |
+@verify -0.5*(72/16+24/16*0.5)
+@work
+$$72\cdot\tfrac14\cdot\tfrac14\int e^{-2|\tau|}d\tau = \tfrac{72}{16}\times1 = 4.5$$
+
+$$24\cdot\tfrac1{16}\int e^{-4|\tau|}d\tau = \tfrac{24}{16}\times\tfrac12 = 0.75$$
+
+$E_2 = -\tfrac12\times5.25 = -\tfrac{21}8$.
+@marks
+- 2 The first integral
+- 2 The second
+- 1 The sum
+@part 4 Test it
+A computer gives $E = 0.5591$ for $\lambda = 0.1$. Compare with the series. What do you conclude?
+@work
+$0.5 + 0.075 - 0.02625 = 0.5488$. The first order gives 0.575, too high by 0.016, and the second gives 0.549, too low by 0.010. It jumps to and fro around the right value. The next terms get larger, not smaller: this series does not converge either. For $\lambda = 0.01$ it would be excellent.
+@marks
+- 2 The numbers
+- 2 The conclusion
+@plain
+A sum over endlessly many excited states has become the counting of a few pictures. That is all that Feynman diagrams are: a well-kept list of who shook hands with whom.
+
+@sources G. C. Wick, Phys. Rev. 80, 268 (1950). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. F. J. Dyson, Phys. Rev. 85, 631 (1952). R. Hanbury Brown and R. Q. Twiss, Nature 178, 1046 (1956). A. Kumar et al., Phys. Rev. Lett. 76, 2778 (1996). C. M. Bender and T. T. Wu, Phys. Rev. 184, 1231 (1969).

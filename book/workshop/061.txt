@@ -188,4 +188,194 @@ The minus sign is required so that the total light is conserved.
 @plain
 With a half-and-half mirror the chance is exactly zero: the photons always leave together. Hong, Ou and Mandel saw this in 1987, and optical quantum computers use it.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The hole around every electron | 50
+Electrons in a metal keep apart even if you forget their charge. Calculate how far. Take a gas of fermions with one spin direction. All waves up to $k_F$ are full.
+@part 5 The question in operators
+The chance of finding electrons at $\mathbf x$ and at $\mathbf y$ goes as $\langle\Psi^\dagger(\mathbf x)\Psi^\dagger(\mathbf y)\Psi(\mathbf y)\Psi(\mathbf x)\rangle$. For a filled sea show that it is $n^2 - |G|^2$, with $G = \dfrac1V\displaystyle\sum_{k<k_F}e^{i\mathbf k\cdot(\mathbf x - \mathbf y)}$.
+@work
+Write $\Psi = \tfrac1{\sqrt V}\sum b_ke^{i\mathbf k\cdot\mathbf x}$. The two operators on the right remove two waves $k$ and $l$. The two on the left must put back the same two, in one of two ways:
+
+- each at the place where it was removed: this gives $n\cdot n$;
+- crossed over: this gives $G\,G^*$, and the swap of two fermion operators costs a minus sign.
+@marks
+- 2 Two ways to put them back
+- 2 The minus sign
+- 1 The result
+@part 6 Do the sum
+With $u = k_Fr$ show that $\dfrac Gn = \dfrac{3(\sin u - u\cos u)}{u^3}$.
+@work
+$$G = \int_{k<k_F}\frac{d^3k}{(2\pi)^3}e^{i\mathbf k\cdot\mathbf r} = \frac1{2\pi^2r}\int_0^{k_F}k\sin kr\,dk$$
+
+The last integral is $\dfrac{\sin u - u\cos u}{r^2}$. The density is $n = \dfrac{k_F^3}{6\pi^2}$. Divide.
+@marks
+- 2 The angles
+- 2 The integral
+- 2 Dividing by $n$
+@part 5 Read it
+$g = 1 - (G/n)^2$ says how the chance compares with that of independent particles. What is $g$ at $r = 0$ and at $k_Fr = 2$?
+@answer $g(2) =$ | 0.573 | 0.004 |
+@verify 1-(3*(sin(2)-2*cos(2))/8)**2
+@work
+For small $u$, $\sin u - u\cos u\approx u^3/3$. So $G/n = 1$ and $g(0) = 0$: two electrons with the same spin are never at the same place.
+
+At $u = 2$: $\dfrac{3(0.909 + 0.832)}8 = 0.653$ and $g = 1 - 0.427 = 0.573$.
+@marks
+- 2 $g(0)$
+- 3 The number
+@part 4 How big is the hole?
+Show that the missing charge adds up to exactly one electron: $\displaystyle\int\frac{|G|^2}n\,d^3r = 1$.
+@work
+In terms of waves (Parseval), $\int|G|^2d^3r = \int_{k<k_F}\dfrac{d^3k}{(2\pi)^3}\cdot1^2 = n$. Divide by $n$.
+
+It has to be so. If one electron is here, only $N - 1$ are left elsewhere.
+@marks
+- 3 The integral
+- 1 Why it must be 1
+@plain
+Each electron walks about in a bubble that others of its spin avoid. Nobody pushes them away. They simply have no wave that would put two of them in one spot. The bubble lowers the electric repulsion. This is one reason why spins like to line up in iron.
+
+@long Light is lumpy and wavy at once | 45
+In 1909 Einstein calculated how the energy of heat radiation jitters. He found two terms. Derive them with Fock space.
+@part 5 The odds
+One mode of light at temperature $T$ has the chances $P_n\propto x^n$, with $x = e^{-\hbar\omega/k_BT}$. Show that $P_n = \dfrac{\bar n^n}{(1+\bar n)^{n+1}}$, where $\bar n$ is the average.
+@work
+The sum $\sum x^n = \dfrac1{1-x}$ gives $P_n = (1-x)x^n$. The average is $\bar n = \dfrac x{1-x}$ (Planck). So $x = \dfrac{\bar n}{1+\bar n}$ and $1 - x = \dfrac1{1+\bar n}$.
+@marks
+- 2 The sum
+- 2 The average
+- 1 The result
+@part 5 The jitter
+Show that $(\Delta n)^2 = \bar n + \bar n^2$.
+@work
+$\sum n(n-1)x^n = \dfrac{2x^2}{(1-x)^3}$, so $\langle n(n-1)\rangle = 2\bar n^2$. Then
+
+$$(\Delta n)^2 = 2\bar n^2 + \bar n - \bar n^2 = \bar n + \bar n^2$$
+@marks
+- 3 $\langle n(n-1)\rangle$
+- 2 The result
+@part 5 Two faces
+Which of the two terms belongs to particles and which to waves? Which one wins for sunlight with $\bar n = 0.01$?
+@work
+- $\bar n$ is the jitter of independent grains, like raindrops on a roof: the spread is the square root of the number.
+- $\bar n^2$ stays even if there are no photons at all. Waves of many atoms add with random phases, and the brightness flickers as strongly as its average.
+
+At $\bar n = 0.01$ the first is a hundred times larger: grains. For radio waves $\bar n$ is huge, and the wave term wins.
+@marks
+- 2 Grains
+- 2 Waves
+- 1 Sunlight
+@part 5 Empty and bunched
+For $\hbar\omega = k_BT$, $\bar n = 0.582$. What is the chance that the mode is empty? By what factor do photons come in pairs more often than independent ones, $\langle n(n-1)\rangle/\bar n^2$? How does laser light compare?
+@answer chance of being empty | 0.632 | 0.004 |
+@verify 1-exp(-1)
+@work
+$P_0 = \dfrac1{1.582} = 0.632$. The factor is 2: photons from a hot source arrive in bunches.
+
+Laser light has a Poisson law, for which $\langle n(n-1)\rangle = \bar n^2$. The factor is 1. This difference, and not the colour or the brightness, is what makes laser light special.
+@marks
+- 2 The chance
+- 1 The factor 2
+- 2 The laser
+@plain
+Neither particles alone nor waves alone give the right jitter. You need the sum of both. Einstein saw this sixteen years before there was a quantum mechanics that could explain it.
+
+@long A liquid that flows without friction | 50
+Put $N$ bosons in a box at very low temperature. Almost all sit in the wave $k = 0$. They repel each other weakly. In 1947 Nikolay Bogoliubov showed what the ripples of this crowd are.
+@part 5 Two that matter
+The strong population $N_0$ of $k = 0$ lets you replace $a_0$ by the number $\sqrt{N_0}$. What is left for the wave $k$ and its partner $-k$ is
+
+$$H = (\varepsilon + gn)\left(a^\dagger a + b^\dagger b\right) + gn\left(a^\dagger b^\dagger + ab\right)$$
+
+with $a = a_k$, $b = a_{-k}$ and $\varepsilon = \hbar^2k^2/2m$. What does the last term describe?
+@work
+Two particles from the crowd at $k = 0$ knock each other out, one to $k$ and one to $-k$. Or two such particles fall back. The crowd is so large that nobody counts what it loses.
+@marks
+- 3 Pairs out of the crowd
+- 2 Why $a_0$ may be a number
+@part 6 The energy of a ripple
+Find the frequency with which $a$ and $b^\dagger$ swing.
+@work
+$$\begin{aligned}{}[a,H] &= (\varepsilon + gn)\,a + gn\,b^\dagger\\[4pt] [b^\dagger,H] &= -(\varepsilon + gn)\,b^\dagger - gn\,a\end{aligned}$$
+
+For a swing with energy $E$ the determinant must vanish:
+
+$$(\varepsilon + gn - E)(-\varepsilon - gn - E) + g^2n^2 = 0$$
+
+$$E = \sqrt{\varepsilon(\varepsilon + 2gn)}$$
+@marks
+- 2 The commutators
+- 2 The determinant
+- 2 $E$
+@part 5 Sound
+For long waves show that $E = \hbar ck$ and find $c$ for rubidium: $gn = 4\pi\hbar^2an/m$, with $a = 5.3$ nm, $n = 10^{20}$ per m³ and $\hbar/m = 7.31\times10^{-10}$ m²/s. Answer in mm/s.
+@answer $c =$ | 1.89 | 0.02 | mm/s
+@verify 7.307e-10*sqrt(4*PI*5.3e-9*1e20)*1000
+@work
+For small $\varepsilon$: $E\approx\sqrt{2gn\,\varepsilon} = \hbar k\sqrt{gn/m}$. So
+
+$$c = \sqrt{\frac{gn}m} = \frac\hbar m\sqrt{4\pi an} = 7.31\times10^{-10}\times2.58\times10^6$$
+
+That is 1.9 mm per second. Such sound has been seen and filmed.
+@marks
+- 2 The long-wave limit
+- 3 The number
+@part 4 No friction
+The crowd flows with speed $v$ along a rough wall. The wall can slow it down only by making a ripple, and that changes the energy by $E - \hbar kv$. Show that there is no friction for $v<c$. Why is this different without repulsion?
+@work
+A ripple can appear only if $E<\hbar kv$. But $E/\hbar k\ge c$ for all $k$, since $E^2 = (\hbar ck)^2 + \varepsilon^2$. So below $c$ nothing can happen.
+
+Without repulsion $E = \varepsilon$, and $\varepsilon/\hbar k = \hbar k/2m$ can be as small as you like. The crowd could be slowed at any speed. So superfluid flow needs not only a crowd but also a repulsion.
+@marks
+- 2 The condition
+- 2 Repulsion is needed
+@plain
+In an ordinary liquid any obstacle can jostle one molecule after the other. Here a single one cannot be jostled. Only the whole crowd can ripple, and a slow obstacle cannot pay for that.
+
+@long A vacuum with exactly no energy | 40
+A boson mode has the zero-point energy $+\tfrac12\omega$. For a fermion mode, the same steps give $-\tfrac12\omega$. What if both always come together?
+@part 4 Bosons and fermions
+Take one boson ladder $a$ and one fermion ladder $b$ with the same frequency. Show that $H = \omega(a^\dagger a + b^\dagger b)$ exactly, with no constant.
+@work
+Boson: $\tfrac12\omega(a^\dagger a + aa^\dagger) = \omega(a^\dagger a + \tfrac12)$. Fermion: $\tfrac12\omega(b^\dagger b - bb^\dagger) = \omega(b^\dagger b - \tfrac12)$. The constants cancel.
+@marks
+- 2 The boson
+- 2 The fermion
+@part 6 An operator that swaps them
+Let $Q = \sqrt\omega\,a^\dagger b$. What does it do? Show that $Q^2 = 0$ and $QQ^\dagger + Q^\dagger Q = H$.
+@work
+$Q$ turns a fermion into a boson. $Q^2$ contains $b^2 = 0$. And
+
+$$\begin{aligned}QQ^\dagger + Q^\dagger Q &= \omega\left(a^\dagger a\,bb^\dagger + aa^\dagger\,b^\dagger b\right)\\ &= \omega\left(a^\dagger a(1 - b^\dagger b) + (a^\dagger a + 1)b^\dagger b\right)\\ &= \omega\left(a^\dagger a + b^\dagger b\right)\end{aligned}$$
+@marks
+- 2 What it does, and $Q^2$
+- 2 Setting up the sum
+- 2 The result
+@part 5 What follows for all energies
+Use only $H = QQ^\dagger + Q^\dagger Q$. Show that no energy is negative and that every level with $E>0$ holds as many boson states as fermion states.
+@work
+$\langle\psi|H|\psi\rangle = \|Q^\dagger\psi\|^2 + \|Q\psi\|^2\ge0$.
+
+$Q$ commutes with $H$, since $HQ = QQ^\dagger Q = QH$. Take a fermion state with $E>0$. $Q$ turns it into a boson state with the *same* energy, and $Q^\dagger$ brings it back, because $Q^\dagger Q = E$ there. So they come in pairs. Only at $E = 0$ can there be a single state.
+@marks
+- 2 Never negative
+- 3 The pairs
+@part 5 And in nature?
+In such a world every particle has a partner. If the symmetry were exact, how heavy would the electron's partner be, in keV? What do we conclude? If boson and fermion frequencies are 5.0 and 4.6, how large is the zero-point energy that is left?
+@answer energy left | 0.2 | 0.002 |
+@verify (5-4.6)/2
+@work
+Exactly 511 keV, a particle without spin. It would have been found long ago. So if this symmetry (it is called *supersymmetry*) exists, it is broken, and the partners are heavy. No partner has been found so far.
+
+With a broken symmetry the zero-point energies no longer cancel: $\tfrac12(5.0 - 4.6) = 0.2$. So the puzzle of the vacuum energy comes back, only smaller.
+@marks
+- 2 The partner
+- 1 No sign so far
+- 2 The energy left
+@plain
+It is a beautiful idea, and beauty is not evidence. But the mathematics of paired levels is useful even without new particles. It solves many ordinary problems of quantum mechanics in a few lines.
+
 @sources W. Pauli, Phys. Rev. 58, 716 (1940). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987).

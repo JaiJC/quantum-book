@@ -196,4 +196,208 @@ $$\omega = \sqrt{1+2} = \sqrt3, \qquad \omega' = \frac{\sin(\pi/2)}{\sqrt3} = 0.
 @plain
 The smooth field would give $k/\omega = 0.84$. At the very top of the curve, $k = \pi$, the packet stands still.
 
-@sources H. Goldstein, C. Poole and J. Safko, Classical Mechanics, ch. 13. D. Tong, Lectures on Quantum Field Theory, ch. 1.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Where the energy flows | 45
+A string has mass per length $\mu$ and tension $T$. Its energy per length is $u = \tfrac12\mu\dot\phi^2 + \tfrac12T\phi'^2$. A field does not only *have* energy. It hands energy on from place to place, and you can say exactly how much.
+@part 5 An energy current
+Show that $\dfrac{\partial u}{\partial t} + \dfrac{\partial S}{\partial x} = 0$ with $S = -T\,\dot\phi\,\phi'$.
+@work
+Differentiate $u$ and use the wave equation $\mu\ddot\phi = T\phi''$:
+
+$$\dot u = \mu\dot\phi\ddot\phi + T\phi'\dot\phi' = T\left(\dot\phi\phi'' + \phi'\dot\phi'\right) = T(\dot\phi\phi')'$$
+
+That is $-S'$. It has a simple meaning: $-T\phi'$ is the sideways force with which the left part pulls the right part, and $\dot\phi$ is the speed. Force times speed is power.
+@marks
+- 2 Differentiating $u$
+- 2 Using the wave equation
+- 1 Force times speed
+@part 4 The power of a wave
+For $\phi = A\cos(kx - \omega t)$ show that the average power is $\tfrac12\mu\omega^2A^2v$.
+@work
+$\dot\phi = \omega A\sin(kx - \omega t)$ and $\phi' = -kA\sin(kx - \omega t)$, so $S = Tk\omega A^2\sin^2(\cdots)$. The average of $\sin^2$ is $\tfrac12$, and $Tk = \mu v^2k = \mu v\omega$.
+@marks
+- 2 $S$
+- 2 The average, with $T = \mu v^2$
+@part 4 A singing string
+Take $\mu = 5.0$ g/m, $T = 80$ N, a frequency of 440 Hz and an amplitude of 2.0 mm. What power, in watts, does a wave carry along the string?
+@answer power | 9.67 | 0.06 | W
+@verify 0.5*0.005*(2*PI*440*0.002)**2*sqrt(16000)
+@work
+$v = \sqrt{80/0.005} = 126$ m/s and $\omega A = 2765\times0.002 = 5.53$ m/s:
+
+$$\tfrac12\times0.005\times5.53^2\times126 = 9.7\ \text{W}$$
+
+A real guitar gives far less sound than that. On a guitar the wave runs to and fro between two fixed ends, and only a little leaks into the body and the air at each visit.
+@marks
+- 3 The number
+- 1 Why a guitar is quieter
+@part 7 A thick string and a thin one
+At $x = 0$ the string is tied to one that is four times as heavy per length. The tension is the same. Find the reflected and the passing amplitude, and check that no energy is lost.
+@answer share of the energy reflected | 0.111 | 0.002 |
+@verify ((0.5-1)/(0.5+1))**2
+@work
+The strings must meet: $1 + r = t$. The sideways forces must balance, so $T\phi'$ is the same on both sides: $k_1(1 - r) = k_2t$. With $k = \omega/v$:
+
+$$r = \frac{v_2 - v_1}{v_2 + v_1}, \qquad t = \frac{2v_2}{v_1 + v_2}$$
+
+Four times heavier means half the speed: $r = -\tfrac13$, $t = \tfrac23$. The minus sign says that the pulse comes back upside down.
+
+Energy: $R = r^2 = \tfrac19$. The power goes as amplitude² over speed (because $\mu v = T/v$), so the passing share is $\tfrac49\times2 = \tfrac89$. Together 1.
+@marks
+- 2 The two conditions
+- 2 $r$ and $t$
+- 1 The upside-down pulse
+- 2 The energy check
+@plain
+These two conditions at a joint are the same as for an electron at a step in Chapter 34. A wave does not know whether it is made of rope, light or probability. It only knows that it must join smoothly.
+
+@long A lump that cannot come undone | 50
+A field in one dimension has the potential energy $V = \tfrac\lambda4(\phi^2 - v^2)^2$. It has two lowest values, $+v$ and $-v$. What if the field is $-v$ far to the left and $+v$ far to the right?
+@part 4 It cannot go away
+The energy is $E = \int\left[\tfrac12\dot\phi^2 + \tfrac12\phi'^2 + V\right]dx$. Why can this field never settle to a state with no energy?
+@work
+It must cross from $-v$ to $+v$ somewhere, and on the way $V$ is not zero. To remove the crossing you would have to lift the whole field on one side, over an infinite length, across the hill at $\phi = 0$. That costs infinite energy.
+
+So the lump may move, but not vanish. It is called a *kink*.
+@marks
+- 2 There must be a crossing
+- 2 Removing it costs too much
+@part 7 The best shape
+Find the energy of the best shape at rest. Hint: write $\tfrac12\phi'^2 + V$ as a square plus a rest.
+@work
+$$\tfrac12\phi'^2 + V = \tfrac12\left(\phi' - \sqrt{2V}\right)^2 + \phi'\sqrt{2V}$$
+
+The last part depends only on the ends:
+
+$$\int\phi'\sqrt{2V}\,dx = \int_{-v}^v\sqrt{2V}\,d\phi = \sqrt{\tfrac\lambda2}\int_{-v}^v(v^2 - \phi^2)\,d\phi$$
+
+The integral is $\tfrac43v^3$. The square is never negative, so the energy is at least
+
+$$E = \frac{2\sqrt2}3\sqrt\lambda\,v^3$$
+
+and it is exactly this if $\phi' = \sqrt{2V}$.
+@marks
+- 3 Completing the square
+- 3 The integral over $\phi$
+- 1 When it is exact
+@part 5 Draw it
+Solve $\phi' = \sqrt{2V}$.
+@work
+$$\frac{d\phi}{v^2 - \phi^2} = \sqrt{\tfrac\lambda2}\,dx \;\Rightarrow\; \phi = v\tanh\frac{mx}2, \qquad m = \sqrt{2\lambda}\,v$$
+
+(Any shifted copy is a solution too.) The field climbs smoothly over a width of about $2/m$. For small ripples about $\pm v$, $V''= 2\lambda v^2 = m^2$. So $m$ is the mass of the ordinary particles of this field.
+@marks
+- 3 The tanh
+- 2 The meaning of $m$
+@part 4 Heavy when the coupling is weak
+Write the energy with $m$ and $\lambda$. How heavy is the kink for $\lambda = 0.10\,m^2$, in units of $m$?
+@answer mass | 3.33 | 0.03 | $m$
+@verify 1/(3*0.1)
+@work
+$v = m/\sqrt{2\lambda}$, so $v^3 = m^3/(2\sqrt2\,\lambda^{3/2})$ and
+
+$$E = \frac{m^3}{3\lambda} = \frac m{0.3} = 3.3\,m$$
+
+The *weaker* the coupling, the heavier the kink. A series in powers of $\lambda$ can never find something that goes as $1/\lambda$.
+@marks
+- 2 The formula
+- 1 The number
+- 1 What a series misses
+@plain
+Put a twist in a belt and buckle it. You can push the twist along, but you cannot shake it out. The kink is a particle made of nothing but a field that has to change its mind somewhere.
+
+@long Why there are no lumps in space | 40
+The kink lives on a line. Could an electron be such a lump in our three dimensions? In 1964 G. H. Derrick found a short argument that says no, for this kind of field.
+@part 5 Squeeze it
+A lump at rest has the energy $E = K + U$, with $K = \int\tfrac12(\nabla\phi)^2d^Dx$ and $U = \int V\,d^Dx\ge0$. Replace $\phi(\mathbf x)$ by $\phi(\mathbf x/s)$, the same lump $s$ times as wide. Show that $E(s) = s^{D-2}K + s^DU$.
+@work
+Put $\mathbf x = s\mathbf y$. The volume element gives $s^D$. Each slope is $s$ times smaller, and there are two of them, which gives $s^{-2}$ in $K$. $V$ has no slopes.
+@marks
+- 2 The volume
+- 3 The slopes
+@part 5 Demand a balance
+If the lump is a solution, $E(s)$ must not change to first order at $s = 1$. What follows for $D = 1, 2, 3$?
+@work
+$$(D-2)\,K + D\,U = 0$$
+
+- $D = 1$: $K = U$. Possible.
+- $D = 2$: $U = 0$. Only if the field sits in its lowest values everywhere.
+- $D = 3$: $K + 3U = 0$. Both are positive or zero, so both are zero. There is no lump.
+@marks
+- 2 The condition
+- 3 The three cases
+@part 5 Test it on the kink
+Check $K = U$ for $\phi = v\tanh\tfrac{mx}2$. What is $K$ for a kink of energy 3.33?
+@answer $K =$ | 1.667 | 0.01 |
+@verify 1/(3*0.1)/2
+@work
+The kink obeys $\phi' = \sqrt{2V}$, so $\tfrac12\phi'^2 = V$ at *every* point, not only on average. Then $K = U = E/2 = 1.67$.
+@marks
+- 3 Equal at every point
+- 2 The number
+@part 5 Ways round it
+A theorem is only as strong as its assumptions. Name two ways in which nature can still have lumps in three dimensions.
+@work
+- *Let it move inside.* The argument is about fields at rest. A field whose phase turns steadily has an extra energy that resists squeezing.
+- *Add other fields or terms.* With a gauge field, or with four slopes instead of two, there is a part that grows when the lump shrinks: $s^{-1}$ in three dimensions. It can balance the rest. Magnetic monopoles in some theories are of this kind.
+@marks
+- 2 One way, with the reason
+- 3 Another, with the reason
+@plain
+A soap bubble with no air inside always shrinks. In three dimensions a plain lump is such a bubble: making it smaller always saves energy. To hold it up, something inside has to push back.
+
+@long Pushed by sunlight | 45
+Maxwell's field carries energy and momentum. Find both, and use them to sail. In ordinary units $u = \tfrac12\varepsilon_0E^2 + \dfrac{B^2}{2\mu_0}$.
+@part 6 Poynting's theorem
+Without charges show that $\dot u + \nabla\cdot\mathbf S = 0$ with $\mathbf S = \dfrac1{\mu_0}\mathbf E\times\mathbf B$. You may use
+
+$$\begin{aligned}\nabla\cdot(\mathbf E\times\mathbf B) &= \mathbf B\cdot(\nabla\times\mathbf E)\\ &\quad - \mathbf E\cdot(\nabla\times\mathbf B)\end{aligned}$$
+@work
+Maxwell's equations: $\nabla\times\mathbf E = -\dot{\mathbf B}$ and $\nabla\times\mathbf B = \mu_0\varepsilon_0\dot{\mathbf E}$. So
+
+$$\nabla\cdot\mathbf S = -\frac1{\mu_0}\mathbf B\cdot\dot{\mathbf B} - \varepsilon_0\mathbf E\cdot\dot{\mathbf E} = -\dot u$$
+@marks
+- 2 The two Maxwell equations
+- 2 Putting them in
+- 2 Recognizing $\dot u$
+@part 5 The field of sunlight
+Above the air the sunlight brings $1361$ W/m². How strong is its electric field at the peak, in V/m? (In a wave $B = E/c$.)
+@answer $E_0 =$ | 1013 | 6 | V/m
+@verify sqrt(2*1361/(8.8541878e-12*299792458))
+@work
+$S = \dfrac{E^2}{\mu_0c} = \varepsilon_0cE^2$, on average $\tfrac12\varepsilon_0cE_0^2$. So
+
+$$E_0 = \sqrt{\frac{2\times1361}{8.85\times10^{-12}\times3.00\times10^8}} = 1.01\times10^3\ \text{V/m}$$
+@marks
+- 3 The average
+- 2 The number
+@part 4 The push
+Light with energy $U$ has the momentum $U/c$. What pressure does sunlight put on a perfect mirror that faces it?
+@work
+The light arrives with $U/c$ and leaves with $-U/c$. The mirror takes up twice as much:
+
+$$P = \frac{2S}c = \frac{2\times1361}{3.00\times10^8} = 9.1\times10^{-6}\ \text{Pa}$$
+
+That is the weight of about 1 mg on each square metre.
+@marks
+- 2 The factor 2
+- 2 The number
+@part 5 A sail against the Sun
+The Sun's gravity at our distance gives $5.93\times10^{-3}$ m/s². How light must a mirror sail be, in grams per m², to hover? Does the answer change nearer to the Sun?
+@answer mass per area | 1.53 | 0.02 | g/m²
+@verify 2*1361/299792458/5.93e-3*1000
+@work
+$$\sigma = \frac{9.08\times10^{-6}}{5.93\times10^{-3}} = 1.53\times10^{-3}\ \text{kg/m}^2$$
+
+Light and gravity both fall off as $1/r^2$, so the answer is the same at every distance. Kitchen foil has about 40 g/m². But a heavier sail is not useless: turned at an angle, it slowly gains or loses speed along its orbit.
+@marks
+- 2 The balance
+- 1 The number
+- 2 The same at every distance
+@plain
+Sunlight is a wind that never stops. It is about as strong as a mosquito leaning on a window. But in space there is nothing to rub against, so even a mosquito can get you to Venus.
+
+@sources H. Goldstein, C. Poole and J. Safko, Classical Mechanics, ch. 13. D. Tong, Lectures on Quantum Field Theory, ch. 1. G. H. Derrick, J. Math. Phys. 5, 1252 (1964).
