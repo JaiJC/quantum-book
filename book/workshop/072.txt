@@ -155,4 +155,222 @@ $29.3\times2.197\ \mu\text{s} = 64.4\ \mu\text{s}$, and $64.4\times10^{-6}\times
 @plain
 Without Einstein's slowing of time there would be only half a turn, and no experiment. Muons in the sky reach the ground for the same reason.
 
-@sources J. Schwinger, Phys. Rev. 73, 416 (1948). X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), for the electron. Muon g−2 Collaboration, final result (2025), and the Muon g−2 Theory Initiative white paper (2025).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long One electron in a trap | 50
+The sharpest test of any theory was made with a single electron in a small metal trap. Follow the experiment with numbers. The field is 5.3 T.
+@part 5 A ladder of circles
+The electron circles at $\nu_c = \dfrac{eB}{2\pi m}$. Its energy has steps of $h\nu_c$. How high is a step, as a temperature in K? Why must the trap be cooled to well below 1 K?
+@answer step | 7.12 | 0.05 | K
+@verify h*(1.602176634e-19*5.3/(2*PI*me))/kB
+@work
+$$\nu_c = \frac{1.602\times10^{-19}\times5.3}{2\pi\times9.109\times10^{-31}} = 148\ \text{GHz}$$
+
+$$\frac{h\nu_c}{k_B} = 7.1\ \text{K}$$
+
+At 0.1 K the chance of being on the first step is $e^{-71}$. The electron sits in its *lowest* quantum state of motion, and any jump upwards is seen as a jump.
+@marks
+- 2 The frequency
+- 1 As a temperature
+- 2 The cold
+@part 5 A room without a place for the light
+In free space the circling electron radiates and falls down with the rate $\dfrac{4r_e\omega_c^2}{3c}$. How long does it stay on the first step, in ms? In the trap it stays for many times longer. Why?
+@answer time | 91.8 | 0.6 | ms
+@verify 1000/(4*2.8179403e-15*(2*PI*1.602176634e-19*5.3/(2*PI*me))**2/(3*c))
+@work
+$\omega_c = 9.32\times10^{11}$ per second:
+
+$$\frac{3\times3.00\times10^8}{4\times2.818\times10^{-15}\times(9.32\times10^{11})^2} = 0.092\ \text{s}$$
+
+The metal walls of the trap form a box. It is built so that no wave of this frequency fits (Chapter 66). The electron cannot get rid of its energy, and there is time to look at it.
+@marks
+- 3 The time
+- 2 The box
+@part 6 The small difference
+The spin flips at $\nu_s = \dfrac g2\nu_c$. Show that $\dfrac g2 = 1 + \dfrac{\nu_s - \nu_c}{\nu_c}$. How exactly must the difference, 172 MHz, be known to get $g/2$ to $10^{-13}$? Why is this so much better than measuring $\nu_s$ and $\nu_c$ separately?
+@answer accuracy | 0.0148 | 0.0002 | Hz
+@verify 1e-13*1.602176634e-19*5.3/(2*PI*me)
+@work
+The formula follows by adding and subtracting $\nu_c$. An error of $10^{-13}$ in $g/2$ is
+
+$$10^{-13}\times148\ \text{GHz} = 0.015\ \text{Hz}$$
+
+Out of 172 MHz that is one part in $10^{10}$. Measured one by one, each frequency would have to be known to one part in $10^{13}$, and the field must not drift in between. The small difference carries all the news.
+@marks
+- 2 The formula
+- 2 The accuracy
+- 2 Why it is easier
+@part 4 What does it test?
+The result agrees with theory to about one part in $10^{12}$ of $g/2$. To which order in $\alpha/\pi$ does the theory have to be calculated?
+@work
+$\alpha/\pi = 0.00232$. Its powers are $5\times10^{-6}$, $1\times10^{-8}$, $3\times10^{-11}$ and $7\times10^{-14}$. The factors in front are of the size 1 to 10. So one needs the *fifth* order. That took thousands of diagrams and decades of work, led by Toichiro Kinoshita.
+@marks
+- 2 The powers
+- 2 The fifth order
+@plain
+To check whether two church bells have the same tone, do not measure each one. Strike both and count how often the sound swells and fades.
+
+@long Two roads to one number | 45
+The strength of light, $\alpha$, can be found from the magnetism of the electron, with all of QED in between. It can also be found by weighing an atom's kick, with hardly any QED. Do the two agree?
+@part 6 The first road
+Measured: $a = 0.00115965218$. Theory, with $x = \alpha/\pi$:
+
+$$a = \frac x2 - 0.328479\,x^2 + 1.181241\,x^3 - \cdots$$
+
+What is $1/\alpha$ with one term, and with two?
+@answer with two terms | 137.034 | 0.002 |
+@verify (()=>{let x=2*0.00115965218059;for(let i=0;i<50;i++)x=2*(0.00115965218059+0.328478965*x*x);return 1/(PI*x)})()
+@work
+One term: $x = 2a = 0.0023193$, so $1/\alpha = \dfrac1{\pi x} = 137.244$.
+
+Two terms: put $x$ into the small term and solve again,
+
+$$x = 2\left(a + 0.328479\,x^2\right)$$
+
+$0.0023193$, then $0.0023228$, and it stays: $1/\alpha = 137.034$.
+
+With the third term it is 137.03601, with the fourth 137.035999. Each order adds two or three digits.
+@marks
+- 2 One term
+- 3 Two terms
+- 1 The pattern
+@part 5 The second road
+Hydrogen gives the Rydberg constant, $R = \dfrac{\alpha^2m_ec}{2h}$, to twelve digits. Show that
+
+$$\alpha^2 = \frac{2R}c\cdot\frac M{m_e}\cdot\frac hM$$
+
+for any atom of mass $M$. How can one measure $h/M$?
+@work
+Solve for $\alpha^2 = \dfrac{2Rh}{m_ec}$ and put in $M/M$.
+
+An atom that swallows a photon of wavelength $\lambda$ is kicked to the speed $v = \dfrac h{M\lambda}$. Give it a thousand kicks and measure the speed with an atom interferometer (Chapter 53). $M/m_e$ comes from comparing how the two circle in a trap.
+@marks
+- 2 The formula
+- 3 The kick
+@part 5 Put in the numbers
+For rubidium-87 $h/M = 4.59135926\times10^{-9}$ m²/s and $M/m_e = 158\,425.745$, and $R = 1.0973732\times10^7$ per metre. What is $1/\alpha$?
+@answer $1/\alpha =$ | 137.036 | 0.0005 |
+@verify 1/sqrt(2*10973731.568157/c*(86.909180531/5.48579909065e-4)*4.59135925890e-9)
+@work
+$$\frac{2R}c = \frac{2\times1.0973732\times10^7}{2.9979246\times10^8} = 0.0732089$$
+
+$$\begin{aligned}\alpha^2 &= 0.0732089\times158\,425.745\\ &\quad\times4.59135926\times10^{-9}\end{aligned}$$
+
+This is $5.32514\times10^{-5}$, so $1/\alpha = 137.0360$.
+@marks
+- 3 Putting in
+- 2 The number
+@part 4 Judge it
+The best values of $1/\alpha$ are $137.035\,999\,166(15)$ from the electron, $137.035\,999\,206(11)$ from rubidium and $137.035\,999\,046(27)$ from cesium. How many standard deviations are the two atoms apart? What do you conclude?
+@answer difference | 5.5 | 0.1 | σ
+@verify (206-46)/sqrt(11**2+27**2)
+@work
+$$\frac{206 - 46}{\sqrt{11^2 + 27^2}} = \frac{160}{29} = 5.5$$
+
+The two *atoms* disagree, though they were measured with the same idea. So at least one experiment has an error that was not noticed. The electron lies between them. All three still agree to nine digits. Until the atoms agree, one cannot use the last digits to look for new particles.
+@marks
+- 2 The distance
+- 2 The conclusion
+@plain
+You find the height of a tower from its shadow and from the fall of a stone. If the two agree to nine digits, you may trust your ideas about light and about gravity at once.
+
+@long A new particle, seen without making it | 45
+Suppose there is a second photon with a mass $M$ that couples to the muon like light, only weaker by a factor $\varepsilon$. It would change the muon's magnetism. How well does the muon see it?
+@part 5 The new loop
+For such a particle Schwinger's integral becomes
+
+$$\Delta a = \frac{\varepsilon^2\alpha}{2\pi}\int_0^1\frac{2z(1-z)^2\,m^2}{(1-z)^2m^2 + zM^2}\,dz$$
+
+Check that $M = 0$, $\varepsilon = 1$ gives $\alpha/2\pi$. What does the new term in the bottom do?
+@work
+With $M = 0$ the factors $(1-z)^2m^2$ cancel, and $\int_0^12z\,dz = 1$.
+
+$zM^2$ makes the bottom larger and the result smaller. The heavier the particle, the less it can do in the short time for which it exists.
+@marks
+- 3 The check
+- 2 The new term
+@part 5 A heavy one
+Show that for $M\gg m$: $\Delta a = \dfrac{\varepsilon^2\alpha}{3\pi}\,\dfrac{m^2}{M^2}$.
+@work
+Now $zM^2$ is far larger than the other term, except in a tiny piece near $z = 0$, which does not count:
+
+$$\frac{\varepsilon^2\alpha}{2\pi}\cdot\frac{2m^2}{M^2}\int_0^1(1-z)^2dz = \frac{\varepsilon^2\alpha}{2\pi}\cdot\frac{2m^2}{3M^2}$$
+
+This is the rule $m^2/M^2$ of Derivation 3, now with its factor.
+@marks
+- 2 The bottom
+- 3 The integral
+@part 6 How much room is left?
+Theory and experiment leave room for about $1.5\times10^{-9}$ at most. Which $\varepsilon$ is still allowed for a very light particle ($M\ll m_\mu$)? And for $M = 1$ GeV, with the formula of part (b)? Answer for the light one, in units of $10^{-3}$.
+@answer $\varepsilon<$ | 1.14 | 0.01 | × 10⁻³
+@verify sqrt(1.5e-9*2*PI*137.036)*1000
+@work
+Light: $\varepsilon^2 = \dfrac{2\pi}\alpha\times1.5\times10^{-9} = 1.29\times10^{-6}$, so $\varepsilon = 1.1\times10^{-3}$.
+
+Heavy: $\varepsilon^2 = \dfrac{3\pi}\alpha\cdot\dfrac{M^2}{m^2}\times1.5\times10^{-9}$. With $(1000/105.7)^2 = 89.6$ this is $1.7\times10^{-4}$, so $\varepsilon = 0.013$.
+@marks
+- 3 The light one
+- 3 The heavy one
+@part 4 A cautionary tale
+For about twenty years experiment lay above theory, by three to five standard deviations in the later years. Many papers were written about new particles. What happened then?
+@work
+The hard part of the theory is the strong force: quarks and gluons in the loop. At first it was taken from measurements of $e^+e^-\to$ hadrons. Then large computer calculations gave a higher value, and a new measurement of the hadrons did not agree with the older ones. With the computer value the difference is gone (2025).
+
+So the gap was probably not a new particle but a part of the old theory that is hard to calculate. The lesson: before you announce something new, check the largest piece that you took from others.
+@marks
+- 2 The strong part
+- 2 The lesson
+@plain
+You need not see a guest to know that somebody was in the kitchen. It is enough that the soup is a little lower than it should be. But first make sure that you measured the pot correctly.
+
+@long Reading a spin by counting | 45
+Nobody can look at the spin of a muon. And yet a storage ring tells its direction to a tenth of a part in a million. The muon tells it itself, when it dies.
+@part 5 A clock that dies
+A muon decays into an electron and two neutrinos. The weak force makes the *fast* electrons prefer one direction relative to the spin. (The experiments used positive muons and positrons. The idea is the same.) Explain why the number of fast ones in a detector follows
+
+$$N(t) = N_0e^{-t/\gamma\tau}\left[1 + A\cos(\omega_at + \varphi)\right]$$
+@work
+- $e^{-t/\gamma\tau}$: the muons become fewer, with the lengthened life $\gamma\tau$.
+- The spin turns relative to the motion with $\omega_a = a\,\dfrac{eB}m$. When it points in the preferred direction, more particles get a push along the flight and are fast in the laboratory. Half a turn later there are fewer.
+- $A$ says how strong the preference is, and $\varphi$ where the spin started.
+@marks
+- 2 Fewer muons
+- 3 The turning spin
+@part 5 Two frequencies, one number
+$\omega_a$ contains the field $B$. The field is measured with protons in water, which turn at $\omega_p = 2\mu_pB/\hbar$. Show that $a$ then depends only on ratios.
+@work
+$$a = \frac{\omega_a\,m}{eB} = \frac{\omega_a}{\omega_p}\cdot\frac{2\mu_pm}{e\hbar}$$
+
+With $\dfrac{e\hbar}{2m_e} = \mu_B$ the last factor is $\dfrac{\mu_p}{\mu_B}\cdot\dfrac m{m_e}$. Both ratios are known from other experiments. No meter, no ampere and no tesla is left. Ratios of frequencies are what people can measure best.
+@marks
+- 3 The formula
+- 2 Only ratios
+@part 6 How many decays?
+The relative error of $\omega_a$ from counting is $\dfrac{\sqrt2}{\omega_a\,\gamma\tau\,A\sqrt N}$. Take $\omega_a = 1.44\times10^6$ per second, $\gamma\tau = 64.4$ µs and $A = 0.4$. How many decays are needed for one part in $10^7$, in units of $10^{11}$?
+@answer $N =$ | 1.45 | 0.02 | × 10¹¹
+@verify 2/(2*PI*2.291e5*64.4e-6*0.4*1e-7)**2/1e11
+@work
+$\omega_a\gamma\tau = 92.7$, times 0.4 is 37.1:
+
+$$N = \frac2{(37.1\times10^{-7})^2} = 1.45\times10^{11}$$
+
+The Fermilab experiment counted for six years and collected some $3\times10^{11}$.
+
+The formula also says why one wants a long life and a strong field: many turns before the muon dies.
+@marks
+- 2 The product
+- 3 The number
+- 1 What helps
+@part 4 A sealed envelope
+The clock of the experiment ran at a slightly wrong speed, and only a few people outside the team knew the true value until the analysis was finished. Why?
+@work
+Whoever knows the "expected" answer stops looking for mistakes as soon as the result comes close to it. Nobody has to cheat for that. If the scale is hidden, one must check everything with the same care and decide that the work is finished *before* the envelope is opened. After that nothing may be changed.
+@marks
+- 2 The danger
+- 2 The cure
+@plain
+A lighthouse keeper you cannot see turns his lamp. You count the flashes and know how fast he turns. You also ask a friend not to tell you what the logbook says until you have finished counting.
+
+@sources J. Schwinger, Phys. Rev. 73, 416 (1948). X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), for the electron. Muon g−2 Collaboration, final result (2025), and the Muon g−2 Theory Initiative white paper (2025). L. Morel et al., Nature 588, 61 (2020), for rubidium. R. H. Parker et al., Science 360, 191 (2018), for cesium.

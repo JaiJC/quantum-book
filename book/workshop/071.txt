@@ -166,4 +166,228 @@ $100^{0.630} = e^{0.630\times4.605} = e^{2.901} = 18.2$.
 @plain
 Near enough to the point, the patches in a fluid become as large as the wavelength of light, and a clear liquid turns milky. This is called critical opalescence.
 
-@sources L. P. Kadanoff, Physics 2, 263 (1966). K. G. Wilson, Phys. Rev. B 4, 3174 (1971). L. Onsager, Phys. Rev. 65, 117 (1944), for the exact square grid. A. A. Migdal (1975) and L. P. Kadanoff, Ann. Phys. 100, 359 (1976).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A chain of magnets is a single spin | 45
+A row of a million little magnets at some temperature, and one quantum spin that evolves in imaginary time: the two are the same mathematics. Show it. $K = J/k_BT$.
+@part 5 A matrix for each link
+Write the sum over all spins of $e^{K\sum s_is_{i+1}}$ as a product of 2×2 matrices. The chain is closed to a ring of $N$ spins.
+@work
+Let $T_{ss'} = e^{Kss'}$:
+
+$$T = \begin{pmatrix}e^K&e^{-K}\\e^{-K}&e^K\end{pmatrix} = e^K\,1 + e^{-K}\sigma_x$$
+
+To sum over a spin between two links is just what matrix multiplication does. Around the ring:
+
+$$Z = \text{Tr}\,T^N$$
+@marks
+- 2 The matrix
+- 3 The product
+@part 5 All of it at once
+Find $Z$ for a long ring, and show that spins $r$ apart have $\langle s_0s_r\rangle = (\tanh K)^r$.
+@work
+$\sigma_x$ has the eigenvalues $\pm1$, so $T$ has $\lambda_+ = 2\cosh K$ and $\lambda_- = 2\sinh K$. For large $N$ only the larger one counts: $Z = (2\cosh K)^N$.
+
+For the average, put $\sigma_z$ at the places 0 and $r$. $\sigma_z$ turns one eigenvector into the other. So on the $r$ links between them $\lambda_-$ stands in place of $\lambda_+$:
+
+$$\langle s_0s_r\rangle = \left(\frac{\lambda_-}{\lambda_+}\right)^r = (\tanh K)^r$$
+@marks
+- 2 Eigenvalues
+- 3 The correlation
+@part 6 Read it as time
+A spin with $H = -\Delta\,\sigma_x$ evolves for a small imaginary time $\tau$ by $e^{\tau\Delta\sigma_x}$. Show that this is $T$ up to a factor, if $\tanh\tau\Delta = e^{-2K}$. Which $K$ belongs to $\tau\Delta = 0.10$?
+@answer $K =$ | 1.153 | 0.005 |
+@verify -0.5*log(Math.tanh(0.1))
+@work
+$$e^{\tau\Delta\sigma_x} = \cosh\tau\Delta\,(1 + \sigma_x\tanh\tau\Delta)$$
+
+$$T = e^K\left(1 + e^{-2K}\sigma_x\right)$$
+
+They agree if $\tanh\tau\Delta = e^{-2K}$. For 0.10: $e^{-2K} = 0.0997$ and $K = 1.153$.
+
+A slow quantum spin is a *cold* chain: it seldom flips from one moment to the next.
+@marks
+- 2 The exponential
+- 2 Comparing
+- 2 The number
+@part 4 Length and gap
+Show that $\xi = \dfrac1{2\tau\Delta}$ in units of the spacing. What is this in the language of the spin?
+@work
+$$\tanh K = \frac{1 - e^{-2K}}{1 + e^{-2K}} = \frac{1 - \tanh\tau\Delta}{1 + \tanh\tau\Delta} = e^{-2\tau\Delta}$$
+
+So $\xi = -\dfrac1{\ln\tanh K} = \dfrac1{2\tau\Delta}$, here 5 spacings.
+
+$2\Delta$ is the distance between the two levels of the spin. So a *correlation length* is one over an *energy gap*. That is how computers find masses of particles: they watch how fast correlations die out on a grid.
+@marks
+- 2 The formula
+- 2 The gap
+@plain
+Lay the frames of a film side by side on a table. You no longer have one spin that moves, but a row of spins that stand still. Physics in time and patterns in space are two ways to look at the same strip of film.
+
+@long The mirror that finds the critical point | 50
+In 1941 Hendrik Kramers and Gregory Wannier found the exact critical temperature of a square magnet, three years before anyone could solve it. They held it up to a mirror in which hot and cold change places.
+@part 6 Hot: count loops
+For each link use $e^{Kss'} = \cosh K\,(1 + ss'\tanh K)$. Multiply out over the whole grid ($N$ spins, $2N$ links). Which terms survive the sum over all spins?
+@work
+Each term is a set of chosen links, with a factor $\tanh K$ for each. A spin at which an odd number of chosen links meet appears as $s$, and $\sum_{s=\pm1}s = 0$. So only sets survive in which an even number meet at every point: closed loops. (Loops that run right round the edge of the grid do not matter for a large grid.)
+
+$$Z = 2^N(\cosh K)^{2N}\sum_\text{loops}(\tanh K)^\text{length}$$
+@marks
+- 2 Multiply out
+- 3 Only loops
+- 1 The formula
+@part 5 Cold: count walls
+At low temperature nearly all spins agree. Draw a wall between any two neighbours that differ. Write $Z$ as a sum over walls.
+@work
+The walls run along the lines *between* the spins, which form a square grid too. They are closed, since they separate up from down. Each piece of wall costs a factor $e^{-2K}$ against agreement:
+
+$$Z = 2\,e^{2NK}\sum_\text{loops}\left(e^{-2K}\right)^\text{length}$$
+
+The 2 is there because all spins may be turned over.
+@marks
+- 2 Closed walls
+- 3 The formula
+@part 5 Hold up the mirror
+Both sums run over the same loops. So a cold magnet with $K$ is a hot one with $K^*$, where $\tanh K^* = e^{-2K}$. Show that this means $\sinh2K\,\sinh2K^* = 1$.
+@work
+$$\sinh2K^* = \frac{2\tanh K^*}{1 - \tanh^2K^*} = \frac{2e^{-2K}}{1 - e^{-4K}} = \frac1{\sinh2K}$$
+
+Large $K$ belongs to small $K^*$ and the other way round.
+@marks
+- 3 The algebra
+- 2 Hot and cold
+@part 4 The fixed point
+If there is only one critical point, where must it be? Give $K_c$.
+@answer $K_c =$ | 0.4407 | 0.0005 |
+@verify 0.5*log(1+sqrt(2))
+@work
+The mirror maps a critical point to a critical point. If there is only one, it must be its own mirror image: $\sinh2K_c = 1$.
+
+$$K_c = \tfrac12\ln\left(1 + \sqrt2\right) = 0.4407$$
+
+So $k_BT_c = 2.27\,J$. In 1944 Lars Onsager solved the model exactly and confirmed it. The rough blur of Derivation 3 gave 0.305.
+@marks
+- 2 Its own image
+- 2 The number
+@plain
+You do not know where the middle of a seesaw is, but you know that swapping the two ends changes nothing. Then the point that stays where it is must be the middle.
+
+@long A curve that flattens at the bottom | 45
+Before anyone could blur a magnet, Lev Landau had an idea of great simplicity: close to the critical point the magnetization $m$ is small, so write the energy as a short power series and look at its shape.
+@part 5 A bowl becomes a hat
+Let $f = \tfrac12at\,m^2 + \tfrac14bm^4$ with $t = (T - T_c)/T_c$ and $a, b>0$. Why are there no odd powers? Find $m$ below $T_c$.
+@work
+Turning all spins over must not change the energy, so only even powers are allowed.
+
+$$\frac{df}{dm} = at\,m + bm^3 = 0$$
+
+For $t>0$ only $m = 0$ solves it. For $t<0$ also
+
+$$m = \pm\sqrt{\frac{a|t|}b}$$
+
+It grows as $|t|^\beta$ with $\beta = \tfrac12$. The quantity $b$ and all details of the material change only the factor.
+@marks
+- 1 Even powers
+- 3 The minimum
+- 1 The exponent
+@part 5 How easily can it be turned?
+Add a small field, $-Hm$. Find the response $\chi = dm/dH$ above and below $T_c$, and the ratio of the two at the same distance from $T_c$.
+@answer ratio (above : below) | 2 | 0.02 |
+@verify (1/0.1)/(1/(0.1*3-0.1))
+@work
+$H = at\,m + bm^3$, so $\dfrac1\chi = at + 3bm^2$.
+
+- Above: $m = 0$ and $\chi = \dfrac1{at}$.
+- Below: $bm^2 = a|t|$, so $\dfrac1\chi = -a|t| + 3a|t| = 2a|t|$.
+
+The ratio is 2. On both sides $\chi$ blows up as $1/|t|$: near $T_c$ a breath of a field turns the whole magnet.
+@marks
+- 2 Above
+- 2 Below
+- 1 The ratio
+@part 5 Hold it against nature
+In real magnets and fluids in three dimensions $\beta = 0.326$. By what factor does $m$ shrink when $|t|$ goes from 1% to 0.01%, in Landau's theory and in nature?
+@answer in nature | 4.50 | 0.05 |
+@verify 100**0.3264
+@work
+Landau: $\sqrt{100} = 10$. Nature: $100^{0.326} = 4.5$.
+
+The theory has the right shape but the wrong number. And the wrong number is the same for quite different materials, so something general is missing.
+@marks
+- 3 Two factors
+- 2 The verdict
+@part 5 What was forgotten
+Landau took $m$ to be the same everywhere. Fluctuations in a patch of size $\xi\propto|t|^{-1/2}$ have the size $\langle\delta m^2\rangle\propto\chi/\xi^D$. Compare them with $m^2$. In how many dimensions $D$ is Landau right?
+@work
+$\chi/\xi^D\propto|t|^{-1}\,|t|^{D/2}$ and $m^2\propto|t|$. So
+
+$$\frac{\langle\delta m^2\rangle}{m^2}\propto|t|^{D/2 - 2}$$
+
+For $D>4$ it goes to zero at $T_c$, and Landau is right. For $D<4$ it blows up, and patches of all sizes take over. At $D = 4$ it is just on the edge, with logarithms.
+
+This is why Kenneth Wilson and Michael Fisher could start from four dimensions and expand in $4 - D$, and why $\phi^4$ in our four-dimensional space-time is so well-behaved.
+@marks
+- 2 The ratio
+- 2 The border
+- 1 The use
+@plain
+In a very large family each member hears so many voices that only the average counts. In a small one a single loud uncle can turn the mood. Four dimensions are where a point begins to have enough neighbours.
+
+@long When does the coffee run through? | 40
+Fill a triangular grid with grains. Each place is open with the chance $p$. Is there an open path from one side to the other? This is the simplest critical point there is, and one blur nearly solves it.
+@part 5 Three become one
+Group the places into triangles of three. Call a triangle open if at least two of its places are. Show that $p' = 3p^2 - 2p^3$. By how much do lengths shrink?
+@work
+All three open: $p^3$. Exactly two: $3p^2(1 - p)$. Together
+
+$$p' = p^3 + 3p^2 - 3p^3 = 3p^2 - 2p^3$$
+
+One new place stands for three old ones. In a plane the area shrinks by 3, so lengths shrink by $b = \sqrt3$.
+@marks
+- 3 Counting
+- 2 The scale
+@part 5 The tipping point
+Find all $p$ that stay the same. Which one is the critical point?
+@answer $p^* =$ | 0.5 | 0.005 |
+@verify 0.5
+@work
+$$2p^3 - 3p^2 + p = 0$$
+
+$$p(2p - 1)(p - 1) = 0$$
+
+So $p = 0$, $\tfrac12$ or 1.
+
+0 (all closed) and 1 (all open) attract. $\tfrac12$ lies between them and pushes away. For this grid the exact threshold is $\tfrac12$ too. The rough blur has hit it exactly.
+@marks
+- 2 Three solutions
+- 2 Which one tips
+- 1 The value
+@part 6 The exponent
+Find $\nu$ from the slope at $p^*$.
+@answer $\nu =$ | 1.355 | 0.01 |
+@verify log(sqrt(3))/log(1.5)
+@work
+$$\frac{dp'}{dp} = 6p - 6p^2 = \tfrac32 \quad\text{at }p = \tfrac12$$
+
+$$\nu = \frac{\ln\sqrt3}{\ln\tfrac32} = \frac{0.5493}{0.4055} = 1.355$$
+
+The exact value is $\tfrac43 = 1.333$, proved in 2001. We are 1.6% off with three grains and one line of algebra.
+@marks
+- 2 The slope
+- 3 The exponent
+- 1 The comparison
+@part 4 Follow it
+Start at $p = 0.45$. After how many blurs is $p$ below 0.10? How large are the open patches, roughly?
+@answer blurs | 6 | 0.1 |
+@verify (()=>{let p=0.45,n=0;while(p>0.1){p=3*p*p-2*p**3;n++}return n})()
+@work
+0.45, 0.425, 0.389, 0.336, 0.263, 0.171, 0.077. After 6 steps. Lengths have shrunk by $\sqrt3^{\,6} = 27$. So the open patches are a few dozen places wide: larger patches would still be visible after the blurs.
+@marks
+- 2 The steps
+- 2 The size
+@plain
+Forest fires, coffee, rumours and porous rock all have such a point. Just below it everything stays local. Just above it one spark is enough for the whole wood.
+
+@sources L. P. Kadanoff, Physics 2, 263 (1966). K. G. Wilson, Phys. Rev. B 4, 3174 (1971). L. Onsager, Phys. Rev. 65, 117 (1944), for the exact square grid. A. A. Migdal (1975) and L. P. Kadanoff, Ann. Phys. 100, 359 (1976). H. A. Kramers and G. H. Wannier, Phys. Rev. 60, 252 (1941). S. Smirnov and W. Werner, Math. Res. Lett. 8, 729 (2001).

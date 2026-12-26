@@ -164,4 +164,216 @@ $$-\ln\frac{0.17\times0.60}{0.38^2} = -\ln0.7064 = 0.348$$
 @plain
 This number is the energy per length of the string between two quarks, in units of the grid. If it stays the same for larger loops, the force never fades. Quarks are then locked in.
 
-@sources H. Weyl, Z. Phys. 56, 330 (1929). K. G. Wilson, Phys. Rev. D 10, 2445 (1974). S. Elitzur, Phys. Rev. D 12, 3978 (1975). M. Creutz, Phys. Rev. Lett. 45, 313 (1980).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The strong force on a sheet of paper | 45
+Nobody can solve the strong force in our world exactly. But in a world with one dimension of space and one of time, gauge theory on a grid can be solved to the end. You will see charges being locked in.
+@part 5 Every square for itself
+The weight of a grid of links is $\prod e^{\beta\cos\Phi}$, one factor per square, with $\Phi$ the loop phase and $\beta = 1/e^2$ in units of the grid. In a plane without edges to worry about you may use the $\Phi$ of the squares as variables in place of the links. Why? What changes in three dimensions?
+@work
+Each step of a comb of links can be set to zero by the free choice at the points (Derivation 3). The links that are left can then be found one by one from the squares: each new square brings just one new link.
+
+So the squares are *independent*, like throws of dice. In three dimensions the six squares of a cube share their links, and their phases must add up to zero. Then they are not free, and the problem becomes hard.
+@marks
+- 3 One link per square
+- 2 The cube
+@part 5 The loop
+Show that a loop around $\mathcal A$ squares has the average $W = \left(\dfrac{I_1(\beta)}{I_0(\beta)}\right)^{\mathcal A}$, where
+
+$$I_n(\beta) = \int_0^{2\pi}\frac{d\Phi}{2\pi}\,e^{\beta\cos\Phi}\cos n\Phi$$
+@work
+The phase of a large loop is the sum of the phases of the squares inside, since inner links cancel. So $e^{i\Phi_\text{loop}}$ is a product of $\mathcal A$ factors, and independent averages multiply. For one square
+
+$$\langle e^{i\Phi}\rangle = \frac{\int e^{\beta\cos\Phi}\cos\Phi\,d\Phi}{\int e^{\beta\cos\Phi}\,d\Phi} = \frac{I_1}{I_0}$$
+@marks
+- 2 The sum of phases
+- 3 One square
+@part 5 Locked in
+A loop of $r\times t$ steps has $W = e^{-V(r)\,t}$, where $V$ is the energy of two charges at the distance $r$. Find $V$ for $\beta = 1$, where $I_1/I_0 = 0.4464$.
+@answer $V/r =$ | 0.807 | 0.004 |
+@verify -log(0.44639)
+@work
+$W = (0.4464)^{rt} = e^{-0.807\,rt}$, so $V = 0.807\,r$. The energy grows without limit with the distance. Two charges can never be pulled apart. This is an *area law*, the sign of confinement.
+@marks
+- 2 The logarithm
+- 2 $V\propto r$
+- 1 What it means
+@part 5 Compare with school physics
+For large $\beta$, $I_1/I_0\approx1 - \dfrac1{2\beta}$. Show that $V = \tfrac12e^2r$, and get the same from Gauss's law. Does it follow that light confines charges in our world?
+@work
+$-\ln\left(1 - \tfrac1{2\beta}\right)\approx\tfrac1{2\beta} = \tfrac12e^2$.
+
+Gauss: on a line the field cannot spread out. Between two charges it is $\mathcal E = e$ everywhere, with the energy $\tfrac12e^2$ per length. The same.
+
+In three dimensions field lines spread, and electricity falls off. On a grid with small $\beta$ even light confines, but at some $\beta$ this ends, and our world lies on the free side. For the strong force computers find no such end: it confines at every strength.
+@marks
+- 2 The limit
+- 2 Gauss
+- 1 Our world
+@plain
+Squeeze a garden hose and all the water must go along it. On a line, field lines have no room to spread, so the pull never gets weaker. The strong force makes its own hose in our wide space.
+
+@long The magnet with one pole | 50
+Nobody has ever found a magnetic north pole without a south pole. In 1931 Paul Dirac asked what quantum mechanics would say to one. The answer: a single pole anywhere in the universe would explain why electric charge comes in lumps.
+@part 5 No single map
+A pole sends out the total magnetic flux $\Phi_m$ in all directions. Show that no single $\mathbf A$ without a flaw can describe this on a whole sphere around it.
+@work
+Draw a small circle around the north pole of the sphere. The phase loop $\oint\mathbf A\cdot d\boldsymbol\ell$ is the flux through the cap inside. Let the circle grow over the equator and shrink towards the south pole. The flux inside grows to the full $\Phi_m$, but the circle shrinks to a point. With a smooth $\mathbf A$ the loop must then go to zero. Contradiction.
+
+So one needs two maps, as for the Earth: $\mathbf A_N$ for the north and $\mathbf A_S$ for the south.
+@marks
+- 3 The growing circle
+- 2 Two maps
+@part 6 The maps must agree
+On the equator the two maps differ only by bookkeeping. Show that $q\,\Phi_m = nh$ with a whole number $n$.
+@work
+The loops around the equator differ by
+
+$$\oint(\mathbf A_N - \mathbf A_S)\cdot d\boldsymbol\ell = \Phi_m$$
+
+because one map gives the flux of the upper half, and the other minus that of the lower half. The wave of a charge $q$ in the two maps differs by a phase, which changes by $q\Phi_m/\hbar$ around the equator. Both waves must come back to themselves, so this change is a whole number of full turns:
+
+$$\frac{q\Phi_m}\hbar = 2\pi n$$
+@marks
+- 2 The difference
+- 2 The phase
+- 2 A whole number
+@part 5 What follows for charge
+Suppose one pole exists with flux $\Phi_m$. What does the rule say about *every* electric charge in the universe? What is the smallest possible flux, if the electron has the smallest charge? How would one catch a pole?
+@work
+Every charge must be a whole multiple of $h/\Phi_m$. So charge comes in lumps, for a reason.
+
+The smallest flux is $h/e = 4.14\times10^{-15}$ T m². When a pole flies through a superconducting ring, the flux in the ring jumps by just this amount and stays. On 14 February 1982 Blas Cabrera's ring in Stanford showed one such jump. It never happened again, there or elsewhere.
+@marks
+- 2 Lumps
+- 1 The flux
+- 2 The ring
+@part 4 How strongly would two poles pull?
+The force between two smallest poles is larger than that between two electrons by $\left(\dfrac1{2\alpha}\right)^2$. How much is this?
+@answer factor | 4695 | 10 |
+@verify (137.036/2)**2
+@work
+$(137.04/2)^2 = 68.5^2 = 4695$.
+
+Such poles would be impossible to overlook if they were light and common. In theories that unite the forces they appear as heavy lumps of field, perhaps $10^{16}$ times as heavy as a proton.
+@marks
+- 2 The number
+- 2 The meaning
+@plain
+You cannot wrap a football in one flat sheet of paper without a crease. Dirac noticed that the crease does no harm if every charge in the world is a whole number of steps.
+
+@long A ruler made of phase | 45
+Two superconductors with a very thin gap between them let a current through without any voltage. Bend this into a ring and you get the best magnetometer there is. Pairs of electrons have the charge $2e$. ($\Phi_0 = h/2e = 2.068\times10^{-15}$ T m²)
+@part 5 The phase that counts
+The current through a gap is $I_0\sin\delta$. Why can $\delta$ not simply be the difference of the two phases $\theta_2 - \theta_1$? What must it be?
+@work
+$\theta_2 - \theta_1$ depends on where the zero of the phase is put at each place (Derivation 1). A current can be measured and cannot depend on that. The link must be taken off:
+
+$$\delta = \theta_2 - \theta_1 - \frac{2e}\hbar\int_1^2\mathbf A\cdot d\boldsymbol\ell$$
+@marks
+- 2 Not allowed
+- 3 The right one
+@part 6 Two gaps in a ring
+A ring has two equal gaps, and the flux $\Phi$ goes through it. Show that $\delta_1 - \delta_2 = 2\pi\Phi/\Phi_0$, and that the largest current without voltage is $2I_0\left|\cos\dfrac{\pi\Phi}{\Phi_0}\right|$.
+@work
+Go once around. Deep inside the metal there is no current, so the phase follows the links exactly. The phase comes back to itself up to full turns, and what is left over sits in the gaps:
+
+$$\delta_1 - \delta_2 = \frac{2e}\hbar\oint\mathbf A\cdot d\boldsymbol\ell = \frac{2\pi\Phi}{\Phi_0}$$
+
+The total current is
+
+$$\begin{aligned}&I_0(\sin\delta_1 + \sin\delta_2)\\ &= 2I_0\cos\frac{\delta_1 - \delta_2}2\,\sin\frac{\delta_1 + \delta_2}2\end{aligned}$$
+
+The last sine is at most 1.
+@marks
+- 3 Around the ring
+- 3 The sum
+@part 5 How fine is the ruler?
+The ring has an area of 1.0 mm². Which change of the field takes the current through one full period, in nT? A good device sees a millionth of that. What can one measure with it?
+@answer change of field | 2.07 | 0.02 | nT
+@verify h/(2*1.602176634e-19)/1e-6*1e9
+@work
+$$\frac{2.068\times10^{-15}}{10^{-6}} = 2.07\times10^{-9}\ \text{T}$$
+
+A millionth of it is about 2 fT, some $4\times10^{-11}$ of the Earth's field. The currents in a thinking brain make some 100 fT outside the head. Helmets with hundreds of such rings listen to them.
+@marks
+- 3 The period
+- 2 The use
+@part 4 A voltage that is a frequency
+With a voltage $U$ across a gap, $\dot\delta = 2eU/\hbar$. What frequency belongs to 1 µV? Why is this useful?
+@answer frequency | 483.6 | 1 | MHz
+@verify 2*1.602176634e-19*1e-6/h/1e6
+@work
+$$f = \frac{2eU}h = \frac{10^{-6}}{2.068\times10^{-15}} = 4.84\times10^8\ \text{Hz}$$
+
+The gap turns a voltage into a frequency, with a factor made only of $e$ and $h$. Frequencies are what we measure best. So today the volt is realized with rows of such gaps, the same in every country.
+@marks
+- 2 The number
+- 2 The volt
+@plain
+This is the two-slit experiment with a wave as large as your fingernail. The two gaps are the slits, and the magnetic field moves the stripes.
+
+@long Quantum light on a single square | 50
+The smallest world with a gauge field is one square: four links and four points. Solve its quantum mechanics. It has everything: Gauss's law, a photon, and confinement. In units of the grid
+
+$$H = \frac{g^2}2\sum_\text{links}E^2 + \frac1{g^2}(1 - \cos\Phi)$$
+
+where $E$, the electric field of a link, has whole numbers as values.
+@part 5 Gauss leaves one number
+There are no charges. Show that only one whole number $L$ is left, and write $H$ with it.
+@work
+At each corner two links meet. Without a charge, what flows in must flow out. So $E$ is the same on all four links, running round: $E = L$. Then
+
+$$H = 2g^2L^2 + \frac1{g^2}(1 - \cos\Phi), \qquad L = -i\frac d{d\Phi}$$
+
+It is a pendulum. The angle of the pendulum is the magnetic flux, and its spin is the electric field.
+@marks
+- 3 Gauss
+- 2 The pendulum
+@part 5 Weak coupling: a photon
+For small $g$ the pendulum hardly swings. Find its frequency and show that $g$ drops out.
+@work
+$1 - \cos\Phi\approx\tfrac12\Phi^2$. Compare with $\dfrac{p^2}{2M} + \tfrac12k\Phi^2$: $M = \dfrac1{4g^2}$ and $k = \dfrac1{g^2}$.
+
+$$\omega = \sqrt{\frac kM} = \sqrt{\frac{4g^2}{g^2}} = 2$$
+
+The quanta all have the same distance 2 and do not depend on the strength. These are the photons of this tiny world.
+@marks
+- 2 Mass and spring
+- 3 The frequency
+@part 5 Strong coupling: a gap
+For large $g$ the electric part rules. What are the lowest levels? By how much does the other part lower the ground state in second order? Evaluate the ground state energy for $g^2 = 2$.
+@answer $E_0 =$ | 0.469 | 0.002 |
+@verify 0.5-1/(4*8)
+@work
+$L = 0$ costs nothing, $L = \pm1$ costs $2g^2$.
+
+$\cos\Phi$ changes $L$ by $\pm1$, with the matrix element $-\dfrac1{2g^2}$ for each:
+
+$$E_0 = \frac1{g^2} - 2\cdot\frac{(1/2g^2)^2}{2g^2} = \frac1{g^2} - \frac1{4g^6}$$
+
+For $g^2 = 2$: $0.5 - 0.03125 = 0.469$. An exact calculation on a computer gives 0.46896.
+@marks
+- 1 Levels
+- 3 Second order
+- 1 The number
+@part 5 Pull two charges apart
+On a large grid with strong coupling, put a charge $+1$ and a charge $-1$ at the distance $r$. What does Gauss's law demand? What does it cost?
+@work
+Field must leave the one and end at the other. The cheapest way is one straight line of links with $E = 1$ between them:
+
+$$V = \frac{g^2}2\,r$$
+
+It grows in step with the distance: a string. In weak coupling and three dimensions the field spreads over many ways, and the string dissolves.
+
+In 2016 a small quantum computer with four trapped ions played through a similar theory with one dimension of space. Quantum computers may one day follow the strong force in real time, which ordinary ones cannot.
+@marks
+- 2 The line
+- 2 The cost
+- 1 The outlook
+@plain
+A field theory sounds like endlessly many things at once. Yet one square already knows both faces of nature: when the coupling is weak it sings like light, and when it is strong it ties charges together with string.
+
+@sources H. Weyl, Z. Phys. 56, 330 (1929). K. G. Wilson, Phys. Rev. D 10, 2445 (1974). S. Elitzur, Phys. Rev. D 12, 3978 (1975). M. Creutz, Phys. Rev. Lett. 45, 313 (1980). P. A. M. Dirac, Proc. R. Soc. Lond. A 133, 60 (1931). B. Cabrera, Phys. Rev. Lett. 48, 1378 (1982). R. C. Jaklevic et al., Phys. Rev. Lett. 12, 159 (1964). E. A. Martinez et al., Nature 534, 516 (2016).

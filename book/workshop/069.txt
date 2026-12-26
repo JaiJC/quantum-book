@@ -176,4 +176,239 @@ Divide by $h$: about 1050 MHz.
 @plain
 The measured splitting is 1058 MHz. A cutoff at $mc^2$ and one subtraction gave the right answer to about one percent. It showed that the infinities could be handled.
 
-@sources H. A. Bethe, Phys. Rev. 72, 339 (1947). W. E. Lamb and R. C. Retherford, Phys. Rev. 72, 241 (1947). M. D. Schwartz, Quantum Field Theory and the Standard Model, Part III (Renormalization).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long An infinity in a flat world | 50
+You do not need field theory to meet an infinity that can be cured. One particle in a plane with one tiny spike is enough. Units: $\hbar^2/2m = 1$, so $H = p^2 - g\,\delta^2(\mathbf r)$ and the energy is $k^2$.
+@part 5 Look for a bound state
+Show that a bound state with energy $-B$ needs $\dfrac1g = \displaystyle\int\frac{d^2k}{(2\pi)^2}\,\frac1{k^2 + B}$.
+@work
+In terms of waves, $(k^2 + B)\,\tilde\psi(\mathbf k) = g\,\psi(0)$, because a spike at the origin feeds all waves equally. So
+
+$$\tilde\psi(\mathbf k) = \frac{g\,\psi(0)}{k^2 + B}$$
+
+The value at the origin is the sum over all waves:
+
+$$\psi(0) = \int\frac{d^2k}{(2\pi)^2}\,\frac{g\,\psi(0)}{k^2 + B}$$
+
+Divide by $g\,\psi(0)$.
+@marks
+- 2 Waves
+- 2 The sum
+- 1 Dividing
+@part 5 It blows up
+Do the integral with a cutoff $\Lambda$. What goes wrong? What does $g$ have to do as $\Lambda$ grows, if $B$ is to stay fixed?
+@work
+$$\frac1g = \frac1{2\pi}\int_0^\Lambda\frac{k\,dk}{k^2 + B} = \frac1{4\pi}\ln\frac{\Lambda^2 + B}B$$
+
+For $\Lambda\to\infty$ the right side is infinite. With a fixed $g$, $B$ would run off to infinity.
+
+But you may turn it round. Choose $g$ for each $\Lambda$ so that $B$ keeps its measured value:
+
+$$g(\Lambda)\approx\frac{4\pi}{\ln(\Lambda^2/B)}$$
+
+It goes slowly to zero.
+@marks
+- 2 The integral
+- 1 The trouble
+- 2 The cure
+@part 5 Now predict something
+The strength of scattering at the energy $E = k^2$ is $T$, with
+
+$$\frac1T = \frac1g - \int\frac{d^2q}{(2\pi)^2}\,\frac1{q^2 - E - i\epsilon}$$
+
+Show that $\Lambda$ drops out.
+@work
+The integral is $\dfrac1{4\pi}\left(\ln\dfrac{\Lambda^2}E + i\pi\right)$. The $i\pi$ comes from the pole, as in Chapter 64. So
+
+$$\frac1T = \frac1{4\pi}\left(\ln\frac{\Lambda^2}B - \ln\frac{\Lambda^2}E - i\pi\right)$$
+
+$$T = \frac{4\pi}{\ln(E/B) - i\pi}$$
+
+Two infinite logarithms have cancelled. One measured number, $B$, now predicts scattering at *every* energy.
+@marks
+- 2 The integral
+- 2 Cancelling
+- 1 What it means
+@part 5 A number, and a surprise
+In a plane, a cross section is a length: $\sigma = |T|^2/4k$. Find $\sigma k$ at $E = 100B$. Then: $g$ is a pure number and the problem had no length in it. Where does $B$ come from?
+@answer $\sigma k =$ | 1.27 | 0.01 |
+@verify 4*PI**2/(log(100)**2+PI**2)
+@work
+$$\sigma k = \frac{4\pi^2}{\ln^2(E/B) + \pi^2} = \frac{39.5}{21.2 + 9.9} = 1.27$$
+
+On paper the problem looks the same at every zoom, like $1/x^2$ in Chapter 59. The cutoff spoils this, and even after it is gone the length $1/\sqrt B$ remains. A pure number has been traded for a scale. The strong force gets the mass of the proton in the same way.
+@marks
+- 3 The number
+- 2 The scale
+@plain
+You were asked for a map and found that the printer needs infinitely much ink. So you agreed on one known distance on the map, and suddenly all the others could be printed with ordinary ink.
+
+@long The weight of an electric field | 45
+An electron carries its field with it. The field has energy, and energy has mass. How much of the electron is its own field?
+@part 5 The old answer
+Find the energy of the electric field outside a ball of radius $a$ with the charge $e$. Use $\dfrac{e^2}{4\pi\varepsilon_0} = \alpha\hbar c$.
+@work
+The energy density is $\tfrac12\varepsilon_0\mathcal E^2$ with $\mathcal E = \dfrac e{4\pi\varepsilon_0r^2}$:
+
+$$\int_a^\infty\frac{\varepsilon_0}2\left(\frac e{4\pi\varepsilon_0r^2}\right)^24\pi r^2dr = \frac{e^2}{8\pi\varepsilon_0a} = \frac{\alpha\hbar c}{2a}$$
+
+Make the ball smaller and it grows without limit, as $1/a$.
+@marks
+- 2 The density
+- 3 The integral
+@part 5 Far too heavy
+No inner structure of the electron has been seen down to $10^{-18}$ m. What is this field energy for $a = 10^{-3}$ fm, in MeV? Compare it with the whole mass.
+@answer energy | 720 | 5 | MeV
+@verify 197.3269804/137.036/2/1e-3
+@work
+$\alpha\hbar c = 1.44$ MeV fm:
+
+$$\frac{1.44}{2\times10^{-3}} = 720\ \text{MeV}$$
+
+The electron has 0.511 MeV, 1400 times less. Something is badly wrong with the picture. In classical physics the ball could not be smaller than about 1.4 fm.
+@marks
+- 3 The number
+- 2 The conflict
+@part 5 The positron helps
+With pairs in the vacuum the answer changes to $\dfrac{\delta m}m = \dfrac{3\alpha}{2\pi}\ln\dfrac{\hbar}{mca}$. How large is this for the same $a$, in percent?
+@answer share | 4.5 | 0.1 | %
+@verify 3/137.036/2/PI*log(386.159/1e-3)*100
+@work
+$\hbar/mc = 386$ fm:
+
+$$\ln\frac{386}{10^{-3}} = 12.9, \qquad \frac{3\alpha}{2\pi} = 0.00348$$
+
+Together 0.045. From 1400 times too much to 4.5 percent!
+@marks
+- 2 The logarithm
+- 3 The size
+@part 5 Why so gentle?
+Give a reason in words. Then: what does it say about a particle that has no such partner to help it, like the Higgs boson?
+@work
+Closer than $\hbar/mc$ the electron is not one point any more. In the vacuum near it pairs appear, and the original electron may vanish together with the positron of a pair while the other electron goes on. So the charge is spread over a region of the size $\hbar/mc$, and the strong growth $1/a$ stops there.
+
+Behind this stands a symmetry: an electron without mass would stay without mass, so $\delta m$ must be proportional to $m$. The Higgs boson has no such protection. Its corrections grow as a power of the cutoff. Why it is nevertheless light is called the hierarchy problem (Chapter 90).
+@marks
+- 3 The smeared charge
+- 2 No protection
+@plain
+Before the positron was known, physicists wondered why the electron does not burst under its own field. The answer was antimatter. When something looks impossibly delicate, there may be a partner you have not met yet. Victor Weisskopf worked this out in the 1930s.
+
+@long Space with 3.98 dimensions | 45
+Professionals tame infinite loops by changing the number of dimensions a little. That sounds mad. Do it yourself and you will see that it is only the art of reading a formula where nobody meant it to be read.
+@part 5 The size of a sphere in d dimensions
+The integral $\int e^{-k^2}d^dk$ is $\pi^{d/2}$, one factor $\sqrt\pi$ per dimension. Use it to find the surface $\Omega_d$ of the unit sphere. Use $\Gamma(z) = \int_0^\infty t^{z-1}e^{-t}dt$. Check $d = 2$ and 3.
+@work
+In shells, $\int e^{-k^2}d^dk = \Omega_d\int_0^\infty k^{d-1}e^{-k^2}dk$. With $t = k^2$ the last integral is $\tfrac12\Gamma(d/2)$. So
+
+$$\Omega_d = \frac{2\pi^{d/2}}{\Gamma(d/2)}$$
+
+$d = 2$: $2\pi/\Gamma(1) = 2\pi$. $d = 3$: $\Gamma(\tfrac32) = \tfrac12\sqrt\pi$ gives $4\pi$. Right.
+
+Nothing in the formula says that $d$ must be a whole number.
+@marks
+- 3 The formula
+- 2 Two checks
+@part 6 The loop in any dimension
+Show that
+
+$$I_d = \int\frac{d^dk}{(k^2 + m^2)^2} = \pi^{d/2}\,\Gamma\!\left(2 - \tfrac d2\right)m^{d-4}$$
+
+Hint: $\dfrac1{A^2} = \displaystyle\int_0^\infty s\,e^{-sA}ds$.
+@work
+$$I_d = \int_0^\infty ds\,s\,e^{-sm^2}\int d^dk\,e^{-sk^2}$$
+
+The inner integral is $(\pi/s)^{d/2}$. So
+
+$$I_d = \pi^{d/2}\int_0^\infty s^{1-d/2}e^{-sm^2}ds$$
+
+With $t = sm^2$ this is the gamma function given above.
+@marks
+- 2 The trick
+- 2 The bell curves
+- 2 The gamma function
+@part 4 A check in three dimensions
+What is $I_3$ for $m = 1$?
+@answer $I_3 =$ | 9.87 | 0.02 |
+@verify PI**2
+@work
+$\pi^{3/2}\,\Gamma(\tfrac12) = \pi^{3/2}\sqrt\pi = \pi^2 = 9.87$.
+
+Directly: $4\pi\displaystyle\int_0^\infty\frac{k^2dk}{(k^2+1)^2} = 4\pi\cdot\frac\pi4$. The same.
+@marks
+- 2 The number
+- 2 The check
+@part 5 Close to four
+Put $d = 4 - 2\epsilon$. Use $\Gamma(\epsilon)\approx\dfrac1\epsilon - 0.577$. Where did the infinity go? What is $I$ for mass $m_1$ minus $I$ for $m_2$? And what does the formula give for $d = 5$, where the integral is really infinite?
+@work
+$$I\approx\pi^2\left(\frac1\epsilon - 0.577 - \ln\pi - 2\ln m\right)$$
+
+The infinity is the $1/\epsilon$. In the difference it cancels, and all the odd constants with it:
+
+$$I(m_1) - I(m_2) = 2\pi^2\ln\frac{m_2}{m_1}$$
+
+For $d = 5$ it gives $\pi^{5/2}\,\Gamma(-\tfrac12)\,m = -2\pi^3m$: finite, and negative! With a cutoff the integral is $\tfrac{8\pi^2}3\Lambda - 2\pi^3m$. The method has simply left out the piece with $\Lambda$, which does not depend on $m$ and would be absorbed anyway.
+@marks
+- 2 Close to four
+- 1 The difference
+- 2 Five dimensions
+@plain
+You know $2^3$ as $2\times2\times2$. Then somebody shows you $2^{2.98}$, and no one can write it as a product, yet it makes perfect sense. Dimension 3.98 is meant in just this way.
+
+@long Which theories can be cured? | 40
+Some theories need two or three measured numbers and then predict everything. In others each new step brings a new infinity. A little counting decides which is which.
+@part 6 Count the powers
+A diagram in $d$ dimensions has $L$ loops, $I$ inside lines, $E$ outside lines and $V$ points where $n$ lines meet. Each loop brings $d$ powers of momentum and each inside line takes two away. Show that the surplus is
+
+$$\begin{aligned}D &= d - \tfrac12(d-2)E\\ &\quad + \left[\tfrac n2(d-2) - d\right]V\end{aligned}$$
+@work
+$D = dL - 2I$ and $L = I - V + 1$ (Chapter 64). Count line ends: $nV = E + 2I$, so $I = \tfrac12(nV - E)$. Then
+
+$$D = d(I - V + 1) - 2I = (d - 2)I - dV + d$$
+
+Put in $I$.
+@marks
+- 2 Loops and lines
+- 2 Counting ends
+- 2 Putting together
+@part 5 Read it
+If $D<0$ the diagram is harmless by itself. What decides whether a theory can be cured? For which $n$ is this just possible in $d = 4$, $3$ and $6$?
+@answer $n$ for $d=3$ | 6 | 0.05 |
+@verify 2*3/(3-2)
+@work
+Everything hangs on the bracket in front of $V$.
+
+- Negative: more points make things *better*. Only a few diagrams are infinite.
+- Zero: $D$ depends only on $E$. Infinities appear only in the few quantities with small $E$, at every order the same ones.
+- Positive: more points make it *worse*. Every quantity becomes infinite sooner or later.
+
+The border is $n = \dfrac{2d}{d-2}$: 4 for $d = 4$, 6 for $d = 3$, and 3 for $d = 6$.
+@marks
+- 3 Three cases
+- 2 The border
+@part 4 Two infinities to cure
+For $\phi^4$ in four dimensions $D = 4 - E$. Which quantities need a measured number?
+@work
+$E = 2$, with $D = 2$: the mass of the particle and the size of the field. $E = 4$, with $D = 0$: the strength $\lambda$. With $E = 6$ or more $D$ is negative.
+
+So the mass and the strength have to be measured. The size of the field is only a choice of units. All else is predicted.
+@marks
+- 2 The list
+- 2 What is measured
+@part 5 And gravity?
+In Einstein's theory each point brings two powers of momentum, $D = 4L - 2I + 2V$. Show that $D = 2L + 2$. What does this mean? Is the theory useless?
+@work
+$I - V = L - 1$, so $D = 4L - 2(L - 1) = 2L + 2$. It grows with every loop. At each step new measured numbers may be needed, and in the end infinitely many.
+
+But at low energy a term with more loops is smaller by a factor of $(E/E_\text{Planck})^2$ each. So the theory works very well up to near $10^{19}$ GeV and says itself where it stops (Chapter 70).
+@marks
+- 2 The count
+- 1 What it means
+- 2 Still useful
+@plain
+A roof with two leaks needs two buckets, and you can live under it. A roof that leaks in a new place after every shower needs a new roof, or a very dry climate. We live in a dry climate.
+
+@sources H. A. Bethe, Phys. Rev. 72, 339 (1947). W. E. Lamb and R. C. Retherford, Phys. Rev. 72, 241 (1947). M. D. Schwartz, Quantum Field Theory and the Standard Model, Part III (Renormalization). V. F. Weisskopf, Phys. Rev. 56, 72 (1939). C. B. Thorn, Phys. Rev. D 19, 639 (1979).

@@ -161,4 +161,218 @@ $\sqrt{\tfrac14+\tfrac34} = 1$. The gluon that turns red into green has the char
 @plain
 No colour is special. The six gluons that change colour sit at the corners of a perfect hexagon, and the other two sit in its centre.
 
-@sources C. N. Yang and R. L. Mills, Phys. Rev. 96, 191 (1954). L. D. Faddeev and V. N. Popov, Phys. Lett. B 25, 29 (1967). M. E. Peskin and D. V. Schroeder, ch. 15 and 16.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Valleys without a way out | 45
+Take the Yang–Mills field when it is the same everywhere in space. Then it is only a few numbers that move, and you get a first idea why gluons on their own make heavy lumps. Let $x = A^1_x$ and $y = A^2_y$. ($\hbar = 1$)
+@part 5 Find the potential
+Show that the energy is $H = \tfrac12(p_x^2 + p_y^2) + \tfrac12g^2x^2y^2$ (for a unit volume). Where can the field run away without cost?
+@work
+The electric field is $\dot A$, which gives the kinetic part. Derivatives in space vanish. What is left of the magnetic field is the commutator: $F^3_{xy} = g\,xy$, with the energy $\tfrac12(g\,xy)^2$.
+
+Along $x = 0$ or $y = 0$ the potential is zero, however large the other one is. The landscape has four valleys that go to infinity.
+@marks
+- 3 The energy
+- 2 The valleys
+@part 5 Classically it escapes
+A ball rolls out along the valley $x\approx0$. What would you expect for the quantum levels, if you go by the space that is open to the ball?
+@work
+Roughly there is one state for each area $2\pi$ in phase space per direction. Here the area under any energy is infinite, since the valleys never end. So one would expect a continuous spectrum down to zero: field waves of any small energy.
+@marks
+- 3 Infinite area
+- 2 The wrong guess
+@part 6 Quantum mechanics closes the valley
+Far out at a fixed $y$ the motion across the valley is a spring. Find its lowest energy, and the energy that the motion along $y$ then feels. Can the ball escape?
+@work
+Across: $\tfrac12p_x^2 + \tfrac12(g|y|)^2x^2$ is a spring with the frequency $g|y|$. Even at rest it costs $\tfrac12g|y|$.
+
+So the motion along $y$ has the Hamiltonian
+
+$$H_\text{eff} = \tfrac12p_y^2 + \tfrac12g|y|$$
+
+The narrower the valley, the more the squeezing costs. It is a wall that rises with the distance. The ball is caught, and all levels are separate, with a *gap* above zero.
+@marks
+- 2 The spring
+- 2 The new potential
+- 2 Caught
+@part 4 How high is the ground state?
+The lowest level of $\tfrac12p^2 + F|y|$ is $1.0188\left(\tfrac12F^2\right)^{1/3}$. Find it for $g = 1$. A computer gives 0.554 for the full problem. How does it change with $g$?
+@answer $E =$ | 0.509 | 0.002 |
+@verify 1.018793*(0.5*0.25)**(1/3)
+@work
+$F = \tfrac12$: $\tfrac12F^2 = \tfrac18$ and its cube root is $\tfrac12$. So $E = 0.509$, 8% below the exact value.
+
+In general $E\propto g^{2/3}$. In real Yang–Mills theory in four dimensions the size of the gap is not fixed by $g$ in this way. To *prove* that there is a gap is one of the great open problems of mathematics, with a prize of a million dollars.
+@marks
+- 2 The number
+- 2 The open problem
+@plain
+A corridor that gets narrower for ever has no end. A classical ball rolls on and on. A wave cannot be squeezed for nothing, so it turns round. In the same way quantum physics gives a weight to a field that has none.
+
+@long The strong force on a line | 45
+In a world with one dimension of space gluons cannot shake sideways, so there are no gluon waves. What remains is the pure colour field between charges. It shows how the force depends on the family of the charge.
+@part 5 No waves
+How many wave polarizations does a gauge field have in one dimension of space? Count as in Chapter 74.
+@work
+Each point owns one link, so $1\times2 = 2$ numbers per generator. Subtract one for the free choice and one for Gauss's law: 0. There are no waves. The field is completely fixed by the charges.
+@marks
+- 3 The count
+- 2 What remains
+@part 5 The energy between two charges
+A quark sits at one place and an antiquark at the distance $r$. Between them the colour field is $E^a = g\,T^a$. Show that the energy is $V = \tfrac12g^2C\,r$, with $C = \sum_aT^aT^a$ the number of the quark's family.
+@work
+The energy per length is
+
+$$\tfrac12\sum_aE^aE^a = \tfrac12g^2\sum_aT^aT^a = \tfrac12g^2C$$
+
+On a line the field cannot spread, so it is the same everywhere between the two. Outside it is zero, because the pair together has no colour.
+@marks
+- 3 The energy density
+- 2 The length
+@part 6 Compare families
+Find the ratio of the string tensions of two gluon-like charges (the family of eight) and two quarks, for three colours. And for the family of six, (2,0)? Use $C = \tfrac13(p^2 + q^2 + pq) + p + q$.
+@answer eight : three | 2.25 | 0.02 |
+@verify 3/(4/3)
+@work
+- quark (1,0): $\tfrac13 + 1 = \tfrac43$
+- eight (1,1): $1 + 2 = 3$
+- six (2,0): $\tfrac43 + 2 = \tfrac{10}3$
+
+The ratios are $3 : \tfrac43 = \tfrac94$ and $\tfrac{10}3 : \tfrac43 = \tfrac52$. Computers find nearly the same ratios for the real strong force in three dimensions, at distances that are not too large. Nobody expected such a simple rule to work so well there.
+@marks
+- 3 Three numbers
+- 2 The ratios
+- 1 The real world
+@part 4 When the string snaps
+Pull two charges of the family of eight far apart in a theory with real gluons. What happens? And two quarks?
+@work
+A gluon can pop out of the field and join each charge. Eight and eight can combine to a singlet, so each charge is wrapped up and no longer has colour. The string breaks when its energy is enough for two such lumps.
+
+For quarks gluons cannot help: no number of gluons turns a triplet into a singlet. Here a new quark–antiquark pair is needed. That makes two mesons, and this is what happens in every collision at the LHC.
+@marks
+- 2 Eight
+- 2 Three
+@plain
+Stretch a rubber band and it pulls back, and a thicker band pulls harder. The family of the charge says how many strands the band has. Pull too hard and it snaps, and suddenly you hold two bands.
+
+@long The smallest gauge theory | 50
+Take a particle in a plane and declare that its angle is bookkeeping only. This toy has everything that makes Yang–Mills theory hard: Gauss's law, the factor $r$ and the ghosts. The particle hangs on a round spring with $\omega = m = \hbar = 1$.
+@part 5 Gauss's law
+If turning the plane by any angle at any moment changes nothing real, which quantity must be zero? Which levels of the round spring are left?
+@work
+The generator of turns is the angular momentum $J$. A state that does not change under turns has $J = 0$. This is the Gauss law of the toy.
+
+The round spring has energies $n + 1$ with $J = -n, -n+2, \dots, n$. $J = 0$ occurs only for even $n$, once each:
+
+$$E = 1, 3, 5, \dots$$
+@marks
+- 2 $J = 0$
+- 3 The levels
+@part 5 The factor that will not go away
+For $J = 0$ the kinetic energy is $-\tfrac12\left(R'' + \tfrac1rR'\right)$. Put $R = u/\sqrt r$. What equation does $u$ obey?
+@work
+$$R'' + \frac1rR' = \frac1{\sqrt r}\left(u'' + \frac u{4r^2}\right)$$
+
+$$-\tfrac12u'' - \frac u{8r^2} + \tfrac12r^2u = Eu$$
+
+It looks like motion on a line, but with an extra pull $-\dfrac1{8r^2}$. This pull is the trace of the factor $r$ in $r\,dr$. If you forget it, you solve the wrong problem.
+@marks
+- 3 The derivative
+- 2 The extra pull
+@part 5 What you get if you forget
+Without the extra term, and with $u = 0$ at $r = 0$, what would the levels be? Compare.
+@work
+That is half a spring with a wall at 0. Only the odd levels of the spring vanish there: $E = \tfrac32, \tfrac72, \tfrac{11}2, \dots$ All are too high by $\tfrac12$.
+
+In field theory such an error does not only shift levels. It makes chances that do not add up to one. The ghosts repair just this.
+@marks
+- 3 The wrong levels
+- 2 The lesson
+@part 5 Average over the bookkeeping
+Another way to get only $J = 0$: take the sum over *all* states with $e^{i\alpha J}$ and average over $\alpha$. The full sum is
+
+$$Z(\alpha) = \frac1{4\sinh\frac{\beta + i\alpha}2\,\sinh\frac{\beta - i\alpha}2}$$
+
+Check it at $\alpha = 0$ and explain why the average keeps only $J = 0$. What must come out? Evaluate for $\beta = 1$.
+@answer average | 0.4255 | 0.002 |
+@verify 1/(2*Math.sinh(1))
+@work
+At $\alpha = 0$ it is $\left(\dfrac1{2\sinh(\beta/2)}\right)^2$, two independent springs. Right.
+
+$\dfrac1{2\pi}\displaystyle\int_0^{2\pi}e^{i\alpha J}d\alpha$ is 1 for $J = 0$ and 0 otherwise. So the average must be
+
+$$e^{-\beta} + e^{-3\beta} + \cdots = \frac1{2\sinh\beta} = 0.4255$$
+
+$\alpha$ plays the part of the time component $A_0$ of a gauge field: its only job is to enforce Gauss's law.
+@marks
+- 2 Two checks
+- 2 The sum
+- 1 The number
+@plain
+If you want to know how the crowd in a round arena is spread over the rows, you must not forget that outer rows have more seats. That is all a ghost is: the number of seats in a row.
+
+@long Why gluons strengthen a field | 50
+In Chapter 79 two numbers decide how forces change with distance: $-\tfrac13$ for the circling of a particle and $(2s)^2$ for its spin. There they are quoted. Here you derive both with one school trick. ($\hbar = c = 1$)
+@part 5 Rungs in a field
+A massless particle of charge $e$ and spin $s$ (with $g = 2$) in a field $B$ along $z$ has
+
+$$E^2 = k^2 + (2n + 1)eB\pm2s\,eB$$
+
+where $k$ is the momentum along $z$. Explain the terms. How many states does each rung hold per area?
+@work
+- $k^2$: free motion along the field.
+- $(2n+1)eB$: circles in the plane, the Landau levels (Chapter 42), here for $E^2$ instead of $2mE$.
+- $\pm2s\,eB$: the magnet of the spin, along or against the field.
+
+Each rung holds $\dfrac{eB}{2\pi}$ states per area.
+
+(For $s = 1$ the lowest rung has $E^2<0$ at small $k$. That is a true instability of such a field, but it does not change the logarithm that you will find.)
+@marks
+- 3 Three terms
+- 2 The number of states
+@part 5 A sum is almost an integral
+Compare the staircase sum with a smooth integral. For steps of width $w$ show that
+
+$$w\sum_{n=0}^\infty f\!\left((n+\tfrac12)w\right)\approx\int_0^\infty f\,du + \frac{w^2}{24}f'(0)$$
+
+if $f$ and its slope vanish far away.
+@work
+In one step the value in the middle differs from the average over the step by $-\tfrac1{24}w^2f''$, because the average of $\tfrac12(u - u_0)^2$ over the step is $\tfrac1{24}w^2$. Add over all steps:
+
+$$-\frac{w^2}{24}\int_0^\infty f''\,du = +\frac{w^2}{24}f'(0)$$
+@marks
+- 3 One step
+- 2 All steps
+@part 6 Both numbers at once
+Use $f(u) = \sqrt{k^2 + u}$, with $w = 2eB$, and shift $u$ by $\pm2s\,eB$ for the spin. Show that the change of the average is $\tfrac12(eB)^2f'(0)\left[\tfrac13 - (2s)^2\right]$.
+@work
+Circles, with $w = 2eB$:
+
+$$\frac{w^2}{24}f'(0) = \tfrac12(eB)^2f'(0)\cdot\tfrac13$$
+
+Spin: let $\sigma = 2s\,eB$. Average the integral over the two shifts:
+
+$$\tfrac12\int_0^\infty\left[f(u+\sigma) + f(u-\sigma)\right]du$$
+
+The terms linear in $\sigma$ cancel. The next one is $\tfrac12\sigma^2\displaystyle\int_0^\infty f''du = -\tfrac12\sigma^2f'(0)$, which is $-\tfrac12(eB)^2f'(0)(2s)^2$. Add.
+@marks
+- 2 The circles
+- 3 The spin
+- 1 Together
+@part 4 Read it
+$f'(0) = 1/2|k|$, and the sum over $k$ gives a logarithm. The energy of a field that is $\tfrac12B^2$ on paper gets this correction. What is the bracket for a particle without spin and for a gluon? How large is the ratio of the two? What does the sign say?
+@answer ratio (gluon : no spin) | -11 | 0.05 |
+@verify (1/3-4)/(1/3)
+@work
+No spin: $+\tfrac13$. The field costs *more*: the vacuum pushes magnetic fields away, and therefore hides electric charge. Gluon, $s = 1$: $\tfrac13 - 4 = -\tfrac{11}3$. The field costs *less*. The vacuum pulls it in and strengthens colour charge.
+
+The ratio is $-11$. (For fermions the whole thing changes its sign, since their vacuum energy is negative: $-\left(\tfrac13 - 1\right) = +\tfrac23$ for $s = \tfrac12$. They hide the charge too.)
+@marks
+- 2 Two brackets
+- 2 The sign
+@plain
+A crowd in a square can do two things with a marching band: walk in circles against it or turn round and march along. Particles with little spin mostly circle. Gluons, with their large spin, join the march. This is why quarks are nearly free at short distances.
+
+@sources C. N. Yang and R. L. Mills, Phys. Rev. 96, 191 (1954). L. D. Faddeev and V. N. Popov, Phys. Lett. B 25, 29 (1967). M. E. Peskin and D. V. Schroeder, ch. 15 and 16. B. Simon, Ann. Phys. 146, 209 (1983). N. K. Nielsen, Am. J. Phys. 49, 1171 (1981).
