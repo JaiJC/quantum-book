@@ -145,4 +145,218 @@ $$\frac{5.325\times10^{-5}\times2.459\times10^6}{1984.4\times8482} = 7.78\times1
 @plain
 The measured value is about 7.8 eV. In this formula one colour would give nine times less. (The charges of the quarks are kept fixed here.) A particle that lives for $10^{-16}$ s has counted the colours of the quarks.
 
-@sources O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964). M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). Particle Data Group for R, the W and tau decay fractions, and the pion width.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Two heavy atoms with one spacing | 45
+A charm quark and its antiquark make an "atom", and so do a bottom quark and its antiquark. Bottom is three times as heavy as charm. And yet the first step of both ladders is nearly the same: 589 MeV and 563 MeV. That says something about the force. ($\hbar = c = 1$)
+@part 6 Stretch the ruler
+Two quarks of mass $m$ in a potential $V(r)$ obey $-\dfrac1mu'' + V(r)\,u = Eu$. Take $V = K r^\nu$. Show by a change of the ruler that all level spacings go as $m^{-\nu/(2+\nu)}$.
+@work
+Put $r = as$ with a new length $a$:
+
+$$-\frac1{ma^2}\frac{d^2u}{ds^2} + Ka^\nu s^\nu u = Eu$$
+
+Choose $a$ so that both terms have the same size: $\dfrac1{ma^2} = Ka^\nu$, or $a\propto m^{-1/(2+\nu)}$. Then the equation in $s$ has no numbers left, and the energies are pure numbers times
+
+$$\frac1{ma^2}\propto m^{-1 + 2/(2+\nu)} = m^{-\nu/(2+\nu)}$$
+@marks
+- 2 The new ruler
+- 2 Equal size
+- 2 The power
+@part 4 Two failures
+What does this say for a force like electricity ($\nu = -1$) and for a string ($\nu = 1$), if the mass is three times larger?
+@answer string: factor | 0.693 | 0.004 |
+@verify 3**(-1/3)
+@work
+- $\nu = -1$: spacing $\propto m$. Bottom would have three times the spacing.
+- $\nu = 1$: spacing $\propto m^{-1/3}$, a factor of 0.69.
+
+Measured: $563/589 = 0.96$. Neither fits alone. The truth must lie between, near $\nu = 0$.
+@marks
+- 2 Two factors
+- 2 In between
+@part 5 The case in the middle
+The limit $\nu\to0$ is $V = C\ln r$. Show directly that the spacing does not depend on the mass at all.
+@work
+Put $r = s/\sqrt m$:
+
+$$-\frac{d^2u}{ds^2} + C\ln s\;u = \left(E + \tfrac12C\ln m\right)u$$
+
+The mass only shifts *all* levels by the same amount. The steps between them stay the same.
+
+Nobody thinks that the true force is a logarithm. But between 0.1 and 1 fm the sum of a Coulomb part and a string looks very much like one.
+@marks
+- 3 The shift
+- 2 What it means
+@part 5 How fast are the quarks?
+For $V = C\ln r$ the virial theorem gives $2\langle T\rangle = \langle rV'\rangle = C$, and a computer gives 0.803 $C$ for the first step. Find $C$ from charm. How large is $v^2$ for charm ($m = 1.5$ GeV) and for bottom (4.7 GeV)?
+@answer $v^2$ for charm | 0.245 | 0.004 |
+@verify 0.5892/0.8031/2/1.5
+@work
+$C = 0.589/0.803 = 0.73$ GeV. The two quarks together have $T = 2\cdot\tfrac12mv^2 = mv^2 = \tfrac12C$:
+
+$$v^2 = \frac{0.367}{1.5} = 0.24, \qquad \frac{0.367}{4.7} = 0.08$$
+
+Charm moves at half the speed of light. So the simple Schrödinger equation is a rough tool there. For bottom it is a good one.
+@marks
+- 2 The constant
+- 2 Two speeds
+- 1 The judgement
+@plain
+Two pianos, one with heavy strings and one with light ones, are tuned lower and higher. But the intervals between the keys are the same. From this you can tell how the strings are fixed without opening the piano.
+
+@long The third jet | 45
+Nobody can catch a gluon. In 1979 in Hamburg it left its trace all the same: sometimes an electron and a positron made three bundles of particles in place of two.
+@part 5 Energies from angles
+Three massless particles share the total energy $W$ and lie in one plane. Let $\theta_1$ be the angle between particles 2 and 3, and so on. Show that $E_1 : E_2 : E_3 = \sin\theta_1 : \sin\theta_2 : \sin\theta_3$.
+@work
+The momenta add up to zero, and for massless particles the size of the momentum is the energy. Three arrows that add to zero form a triangle with the sides $E_1, E_2, E_3$. Its angles are $180^\circ - \theta_i$, opposite to the sides. By the law of sines the sides go as the sines of these angles, and $\sin(180^\circ - \theta) = \sin\theta$.
+@marks
+- 2 A triangle
+- 3 The law of sines
+@part 5 Measure the jets
+At $W = 30$ GeV three jets have angles of 150°, 120° and 90° between them. What are the energies? Give the smallest, in GeV.
+@answer smallest | 6.34 | 0.03 | GeV
+@verify 30*sin(150*PI/180)/(sin(150*PI/180)+sin(120*PI/180)+1)
+@work
+The sines are 0.500, 0.866 and 1. Their sum is 2.366:
+
+$$30\times\frac{0.500}{2.366} = 6.3\ \text{GeV}$$
+
+and 11.0 and 12.7 GeV for the others. You need only the *directions*. That is good, because a detector measures them far better than energies.
+@marks
+- 3 The energies
+- 2 Only directions
+@part 6 Which one is the gluon?
+Let $x_i = 2E_i/W$, with quarks 1 and 2. Theory gives the rate
+
+$$\frac{x_1^2 + x_2^2}{(1 - x_1)(1 - x_2)}$$
+
+times $\tfrac43\,\dfrac{\alpha_s}{2\pi}$. Show that $(1 - x_1)W^2$ is the squared mass of particles 2 and 3 together. When is the rate large? What follows for the three jets above?
+@work
+Particle 1 has $E_1 = x_1W/2$. The rest has the energy $W - E_1$ and the momentum $E_1$:
+
+$$(W - E_1)^2 - E_1^2 = W^2 - 2WE_1 = W^2(1 - x_1)$$
+
+This is small if quark 2 and the gluon fly in the same direction, or if the gluon has little energy. So most gluons are soft or stick to a quark, and there one sees only two jets. In a clear three-jet event the gluon is most likely the jet with the *least* energy. But one cannot be sure for a single event.
+@marks
+- 3 The mass
+- 3 The most likely case
+@part 4 What was tested?
+What does the share of three-jet events measure? How could one see that a gluon has spin 1?
+@work
+A gluon costs one factor of $\alpha_s$. So the share of events with three clear jets measures the strength of the strong force.
+
+The formula above belongs to spin 1. A gluon with spin 0 would give a different rate for each division of the energy. The measured spread of the energies fits spin 1 and not spin 0.
+@marks
+- 2 The strength
+- 2 The spin
+@plain
+You find three groups of footprints that lead away from one spot in the snow. From their directions alone you can tell how hard each one ran. And there were only two people at the start.
+
+@long Counting the ways to be white | 45
+Only colourless things exist on their own. How many ways are there to put quarks and gluons together without colour? The answer explains why one famous particle lives a thousand times too long.
+@part 5 Pairs and fours
+$3\otimes\bar3 = 1\oplus8$. How large is the chance that a quark and an antiquark with random colours are colourless? In how many ways can two quarks and two antiquarks be colourless?
+@answer ways for four | 2 | 0.05 |
+@verify 1**2+1**2
+@work
+One state out of nine: 1/9.
+
+Four: take two pairs. Each pair is a 1 or an 8. Together they are colourless if both are 1, and also in one way if both are 8 (each arrow with its partner). So there are 2 ways.
+@marks
+- 2 The chance
+- 3 Two ways
+@part 6 Gluons
+$8\otimes8 = 1\oplus8\oplus8\oplus10\oplus\overline{10}\oplus27$. Two families can combine to a colourless whole only if they are partners, and then in just one way. In how many ways can two, three and four gluons be colourless?
+@answer four gluons | 8 | 0.05 |
+@verify 1+2**2+1+1+1
+@work
+- Two gluons: the 1 appears once. 1 way.
+- Three: the first two must form an 8 to match the third. The 8 appears twice: 2 ways.
+- Four: the first pair and the second pair must match. $1^2 + 2^2 + 1 + 1 + 1 = 8$ ways. (The 8 can be chosen in two ways on each side. A 10 pairs with a $\overline{10}$.)
+
+One gluon alone: no way.
+@marks
+- 1 Two
+- 2 Three
+- 3 Four
+@part 5 The particle that would not die
+The $J/\psi$ is made of charm and anticharm. It is too light to fall apart into two particles with charm, so the pair must annihilate. Why not into one gluon? Why not two? (It can be made from a single photon.)
+@work
+- One gluon has colour, and the $J/\psi$ has none.
+- Like the photon it changes its sign if particles and antiparticles are swapped ($C = -1$). Two gluons in the one colourless way behave like two photons: $C = +1$. Forbidden.
+- Three gluons: of the two colourless ways one has $C = -1$. Allowed.
+
+So it needs three gluons, and the rate contains $\alpha_s^3$.
+@marks
+- 1 One
+- 2 Two
+- 2 Three
+@part 4 How long?
+The $J/\psi$ has a width of 0.093 MeV. Its heavier relative $\psi(3770)$ is just heavy enough to fall apart into two D mesons and has 27 MeV. What is the ratio? What did people learn from it in 1974?
+@answer ratio | 290 | 5 |
+@verify 27/0.0926
+@work
+$27/0.093 = 290$.
+
+A particle with three times the mass of the proton should fall apart at once. That it did not showed that it contains something new which cannot get out: a new quark. It also showed that at such an energy $\alpha_s$ is small enough for three gluons to be a real obstacle.
+@marks
+- 2 The ratio
+- 2 The new quark
+@plain
+At a costume ball only groups that are white together may leave. A single gluon cannot get through the door. Two can, but they have the wrong ticket. So the $J/\psi$ waits until three have gathered.
+
+@long Three quarks and one knot | 45
+Between a quark and an antiquark there is one string. What does it look like between three quarks?
+@part 5 Half as strong
+At short distances the force between two colours is $\dfrac{\alpha_s}r\,T_1\cdot T_2$. In a proton $T_1 + T_2 + T_3 = 0$. Show without any table that each pair of quarks attracts just half as strongly as a quark and an antiquark.
+@work
+$T_1 + T_2 = -T_3$. Square it. Each square is $\tfrac43$:
+
+$$\tfrac43 + \tfrac43 + 2\,T_1\cdot T_2 = \tfrac43 \;\Rightarrow\; T_1\cdot T_2 = -\tfrac23$$
+
+For quark and antiquark $T_1 + T_2 = 0$, so $T_1\cdot T_2 = -\tfrac43$. Half of it.
+@marks
+- 3 The square
+- 2 The comparison
+@part 5 The knot
+At large distance three strings of equal tension run from the quarks to a common knot. Where does the knot sit?
+@work
+The knot moves until the three pulls cancel. Three equal arrows add to zero only if they are at 120° to each other. So the knot is the point from which all three quarks appear 120° apart (if no angle of the triangle is larger than that). It is also the point with the shortest total length of string.
+@marks
+- 3 120°
+- 2 Shortest length
+@part 6 Star or triangle?
+Another idea: a string on each side of the triangle, half as strong. Compare the two energies for an equilateral triangle with the side $d$. What is the energy of the star for $d = 1.0$ fm and a tension of 0.912 GeV/fm, in GeV?
+@answer energy | 1.58 | 0.01 | GeV
+@verify 0.912*sqrt(3)
+@work
+Star: the centre is $d/\sqrt3$ from each corner, so the length is $3d/\sqrt3 = \sqrt3\,d = 1.73\,d$.
+
+Triangle: $\tfrac12\times3d = 1.50\,d$.
+
+$$1.73\times0.912 = 1.58\ \text{GeV}$$
+
+The two differ by only 15%. Computers needed great care to tell them apart. They find the triangle rule at small distances and come close to the star at large ones.
+@marks
+- 2 The star
+- 2 The triangle
+- 2 The number and the verdict
+@part 4 Spin it
+The Δ family has the masses 1.232 (spin 3/2), 1.95 (7/2) and 2.42 GeV (11/2). By how much does $M^2$ rise per unit of spin between the first two? For mesons it is 1.1 GeV². What does this suggest?
+@answer rise | 1.14 | 0.02 | GeV²
+@verify (1.95**2-1.232**2)/2
+@work
+$$\frac{3.80 - 1.52}2 = 1.14\ \text{GeV}^2$$
+
+For the next step it is $\tfrac12(5.86 - 3.80) = 1.03$. This is the same slope as for mesons, so it is the same string. A fast spinning baryon seems to look like a meson: one quark at one end, and at the other end two quarks close together, which have the colour of an antiquark.
+@marks
+- 2 The slope
+- 2 The picture
+@plain
+Three children hold three equal ropes that are tied together. If all pull with the same force, the knot comes to rest where the ropes make a perfect star.
+
+@sources O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964). M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). Particle Data Group for R, the W and tau decay fractions, and the pion width. J. Ellis, M. K. Gaillard and G. G. Ross, Nucl. Phys. B 111, 253 (1976). D. P. Barber et al., Phys. Rev. Lett. 43, 830 (1979). C. Quigg and J. L. Rosner, Phys. Lett. B 71, 153 (1977). J. Ellis, M. K. Gaillard and G. G. Ross, Nucl. Phys. B 111, 253 (1976). D. P. Barber et al., Phys. Rev. Lett. 43, 830 (1979).

@@ -171,4 +171,198 @@ $\gamma = 47{,}300$. The path is $658.6\times47{,}300 = 3.12\times10^7$ m, which
 @plain
 A tenth of a second is enough for thousands of chances to collide. That is why people think seriously about a machine whose particles are dying all the time.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long When does the beam survive? | 45
+A row of lenses, good and bad in turn, holds a beam together. But if they are too strong, all is lost within a few laps. Find the border.
+@part 5 Lenses as matrices
+A particle has the height $x$ and the slope $x'$. Write the matrix for a free way $d$ and for a lens that changes the slope by $-x/f$. What is the determinant of each?
+@work
+$$D = \begin{pmatrix}1&d\\0&1\end{pmatrix}, \qquad F = \begin{pmatrix}1&0\\-1/f&1\end{pmatrix}$$
+
+Both have the determinant 1. So the determinant of any row of them is 1 too: an area in the plane of $x$ and $x'$ never changes. A lens cannot make a beam both small and parallel.
+@marks
+- 3 Two matrices
+- 2 The area
+@part 6 One cell
+One cell is a good lens, a way $d$, a bad lens (with $-f$) and again a way $d$. Show that the sum of the diagonal of its matrix is $2 - d^2/f^2$.
+@work
+Let $k = d/f$. First, the bad lens and then a way: $D\,F_- = \begin{pmatrix}1 + k&d\\1/f&1\end{pmatrix}$. For the good one: $D\,F_+ = \begin{pmatrix}1 - k&d\\-1/f&1\end{pmatrix}$.
+
+The diagonal of the product:
+
+$$(1 + k)(1 - k) - \frac df + \frac df + 1 = 2 - k^2$$
+@marks
+- 3 Two halves
+- 3 The sum
+@part 5 The border
+After many cells the matrix is multiplied by itself many times. Its two eigenvalues have the product 1. When does the beam stay small? Which $f$ is just allowed?
+@answer smallest $f/d$ | 0.5 | 0.005 |
+@verify 1/2
+@work
+Eigenvalues $e^{\pm i\mu}$ have the sum $2\cos\mu$, between $-2$ and 2. Then the particle swings and stays. If the sum is outside, one eigenvalue is larger than 1 in size and the swings grow with each cell.
+
+$$2 - \frac{d^2}{f^2}>-2 \;\Rightarrow\; f>\frac d2$$
+@marks
+- 3 Swinging or growing
+- 2 The border
+@part 4 The LHC
+There $d = 53.45$ m, and in each cell the swing advances by $\mu = 90^\circ$. What is $f$, in m?
+@answer $f =$ | 37.8 | 0.2 | m
+@verify 53.45/sqrt(2)
+@work
+$2\cos90^\circ = 0 = 2 - d^2/f^2$, so $f = d/\sqrt2 = 37.8$ m.
+
+This is safely above the border at 26.7 m. In one lap of the LHC a particle swings about 60 times. The number must not be whole, or small errors of the magnets would hit it at the same place each time.
+@marks
+- 2 The value
+- 2 Not a whole number
+@plain
+Pushing a swing at the right moments keeps it going. A ball rolling through a row of valleys and hills stays on course if the walls are gentle. With walls that are too steep it is thrown from side to side and out.
+
+@long The bunch that holds itself together | 45
+Protons in a ring do not all have exactly the same energy. Why does a bunch not spread out over the whole ring? Because the electric field that speeds them up is also a trap.
+@part 5 Who comes first?
+At very high energy all protons are practically as fast as light. One with a little more energy runs on a slightly wider circle. Does it come back earlier or later than the others? Let the shift per lap be $\eta\,\dfrac{\Delta E}E$ of the time of a lap.
+@work
+All are equally fast, but its way is longer. So it comes *later*. (At low energy it is the other way round, since there more energy still means more speed. In between the two effects cancel. This is called transition, and there the trap has to be turned over.)
+@marks
+- 3 Later
+- 2 Low energy
+@part 6 A pendulum
+The voltage is $U\sin\phi$, where $\phi$ says when the proton arrives. It swings $h$ times per lap. Show that small deviations obey the equation of a pendulum. How many swings per lap does it make?
+@work
+Per lap the energy changes by $\mp eU\phi$ (for small $\phi$), and the phase by $2\pi h\eta\,\dfrac{\Delta E}E$. The sign is chosen so that a late proton loses energy. Then
+
+$$\frac{d^2\phi}{dn^2} = -\frac{2\pi h\eta\,eU}E\,\phi$$
+
+where $n$ counts laps. The number of swings per lap is
+
+$$Q_s = \sqrt{\frac{h\eta\,eU}{2\pi E}}$$
+@marks
+- 2 Two changes
+- 2 The equation
+- 2 The swings
+@part 5 The LHC
+$h = 35{,}640$, $eU = 16$ MeV, $E = 7$ TeV, $\eta = 3.22\times10^{-4}$ and 11,245 laps per second. How often per second does a proton swing back and forth in its bunch, in Hz?
+@answer frequency | 23.0 | 0.2 | Hz
+@verify 11245*sqrt(35640*3.225e-4*16e6/(2*PI*7e12))
+@work
+$$Q_s = \sqrt{\frac{35{,}640\times3.22\times10^{-4}\times1.6\times10^7}{2\pi\times7\times10^{12}}} = 0.00204$$
+
+Times 11,245: 23 Hz. A proton needs almost 500 laps for one swing. It is a pendulum as slow as a low hum, on a particle at the speed of light.
+@marks
+- 3 Per lap
+- 2 The frequency
+@part 4 The size of a bucket
+Why is there a limit for the energy deviation that the trap can hold? Why is this good for a collider?
+@work
+A pendulum with too much swing goes over the top. Protons whose energy is too far off are not caught. They drift out of the bunch and get lost.
+
+The wave makes a row of such "buckets" around the ring, and only some of them are filled. So the protons come in short bunches of some centimetres, 25 ns apart. The detectors know when to look.
+@marks
+- 2 Over the top
+- 2 Bunches
+@plain
+Marbles in a bowl on a moving train: each rolls back and forth, but none leaves the bowl. You need not know where each marble is. The bowl takes care of it.
+
+@long A wiggle becomes an X-ray | 45
+Synchrotron light is a tax for those who want fast electrons. Others have turned it into the brightest X-ray lamp on Earth. The trick: shake the electrons to and fro with a row of magnets.
+@part 6 Two gifts of relativity
+The magnets repeat after $\lambda_u$, some centimetres. Find the wavelength of the light straight ahead, for an electron with $\gamma\gg1$ that is shaken only a little.
+@work
+Seen by the electron the row of magnets is shorter: $\lambda_u/\gamma$. It shakes with this wavelength and sends out light of the same wavelength.
+
+In the laboratory this light comes from a source that flies towards us. It is shortened once more, by $2\gamma$:
+
+$$\lambda = \frac{\lambda_u}{2\gamma^2}$$
+@marks
+- 3 The shorter row
+- 3 The flying source
+@part 5 See it in another way
+Derive the same without changing frames: by how much does the electron fall behind its own light in one period?
+@work
+Light needs $\lambda_u/c$ for one period, the electron $\lambda_u/v$. It falls behind by
+
+$$c\left(\frac{\lambda_u}v - \frac{\lambda_u}c\right)\approx\lambda_u\left(1 - \frac vc\right)\approx\frac{\lambda_u}{2\gamma^2}$$
+
+If this is just one wavelength, the light from each period is in step with that of the one before, and all add up.
+@marks
+- 3 Falling behind
+- 2 In step
+@part 5 Numbers
+With strong magnets the electron goes a longer way, and $\lambda = \dfrac{\lambda_u}{2\gamma^2}\left(1 + \tfrac12K^2\right)$. What is $\lambda$ for $\lambda_u = 40$ mm, electrons of 14 GeV and $K = 2$, in units of $10^{-10}$ m?
+@answer $\lambda =$ | 0.80 | 0.01 | × 10⁻¹⁰ m
+@verify 0.04/2/(14e9/510998.95)**2*3*1e10
+@work
+$\gamma = \dfrac{14\,000}{0.511} = 27\,400$:
+
+$$\frac{0.040}{2\times7.51\times10^8}\times3 = 8.0\times10^{-11}\ \text{m}$$
+
+Smaller than an atom. Four centimetres have shrunk by a factor of five hundred million. Lamps with such numbers stand near Hamburg and in California.
+@marks
+- 2 The value of $\gamma$
+- 3 The wavelength
+@part 4 In step
+$N$ electrons usually radiate without order, and the brightness goes as $N$. How does it go if all sit in thin slices, one wavelength apart? How do they get there?
+@work
+Then all amplitudes add up and the brightness goes as $N^2$. For millions of electrons that is a factor of millions.
+
+They do it by themselves. The light that is already there pushes some electrons forward and others back, depending on where they are. So slices form, the light gets stronger, and the slices get sharper. This is a free-electron laser. With its flashes one takes pictures of molecules in the middle of a chemical reaction.
+@marks
+- 2 The square
+- 2 Slices
+@plain
+A stick pulled along a fence rattles. The faster you run, the higher the tone. Electrons run along a fence of magnets so fast that the rattle becomes an X-ray.
+
+@long A thin waist and wide hips | 45
+To make many collisions the beams must be squeezed at one point to the width of a fine hair. Nature lets you do that, but takes payment to the left and right of it.
+@part 6 The payment
+In the middle the beam has the width $\sigma^*$ and the spread of angles $\theta$, and $\varepsilon = \sigma^*\theta$ cannot be changed by any lens. Show that at the distance $s$ the width is $\sigma(s) = \sigma^*\sqrt{1 + s^2/\beta^{*2}}$, with $\beta^* = \sigma^*/\theta$.
+@work
+A particle that starts at $x_0$ with the angle $x'$ is at $x_0 + x's$. In the narrowest place height and angle are independent, so their squares add:
+
+$$\sigma^2(s) = \sigma^{*2} + \theta^2s^2 = \sigma^{*2}\left(1 + \frac{s^2}{\beta^{*2}}\right)$$
+
+From $\sigma^* = \beta^*\theta$ and $\varepsilon = \sigma^*\theta$ also $\sigma^* = \sqrt{\varepsilon\beta^*}$.
+@marks
+- 2 One particle
+- 3 The squares
+- 1 The width
+@part 5 The LHC at the point of collision
+$\varepsilon = 5.03\times10^{-10}$ m and $\beta^* = 0.55$ m. How wide is the beam in the middle, in µm? How wide is it 23 m away, where the first lens stands, in mm?
+@answer width in the middle | 16.6 | 0.1 | µm
+@verify sqrt(5.03e-10*0.55)*1e6
+@work
+$$\sigma^* = \sqrt{5.03\times10^{-10}\times0.55} = 16.6\ \mu\text{m}$$
+
+$23/0.55 = 41.8$, so the beam there is $16.6\times41.8 = 695$ µm, or 0.70 mm.
+@marks
+- 3 The waist
+- 2 The hips
+@part 5 Squeeze harder
+What happens to the number of collisions and to the width in the lens, if $\beta^*$ is halved? What sets the limit?
+@work
+The area is $4\pi\varepsilon\beta^*$, so there are twice as many collisions. In the lens the width $\approx s\sqrt{\varepsilon/\beta^*}$ grows by $\sqrt2$.
+
+The first limit is the opening of the lens: the beam needs room for more than ten widths, and strong magnets with a wide opening are hard to build. For the next stage of the LHC such magnets were developed from a new superconductor.
+
+The second limit: a bunch is about 7.5 cm long. If $\beta^*$ is smaller than that, only its middle is narrow when the bunches cross.
+@marks
+- 2 Twice, and root two
+- 3 Two limits
+@part 4 You know this formula
+Compare with a free wave packet and with a laser beam. What is $\varepsilon$ there?
+@work
+A quantum packet with the width $\sigma$ has a spread of momenta of $\hbar/2\sigma$, so $\varepsilon = \sigma\theta = \dfrac\hbar{2p} = \dfrac\lambda{4\pi}$. It spreads by the same formula. For a laser beam it is the same with the wavelength of light.
+
+For the LHC $\lambda/4\pi$ would be about $10^{-20}$ m. The beam is more than ten thousand million times worse than quantum physics demands. Its width is disorder and not uncertainty.
+@marks
+- 2 The packet
+- 2 The comparison
+@plain
+Squeeze a balloon in the middle and it bulges at the ends. No lens can take the air out of it. Only cooling the beam would do that.
+
 @sources E. D. Courant, M. S. Livingston and H. S. Snyder, Phys. Rev. 88, 1190 (1952). LHC Design Report, CERN-2004-003. Particle Data Group, review of accelerator physics.

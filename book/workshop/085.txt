@@ -168,4 +168,209 @@ Times $\sqrt2\,G_F = 1.650\times10^{-23}$ gives $7.63\times10^{-12}$ eV.
 @plain
 A push of a few million-millionths of an electronvolt decides what we see. It can do so because the mass differences are just as tiny.
 
-@sources Super-Kamiokande, Phys. Rev. Lett. 81, 1562 (1998). SNO, Phys. Rev. Lett. 89, 011301 (2002). KamLAND, Phys. Rev. Lett. 100, 221803 (2008). Particle Data Group, review of neutrino masses and mixing.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Catching ghosts next to a reactor | 45
+No other machine sends out as many antineutrinos as a nuclear power station. In 2012 an experiment in China used them to find the last of the three mixing angles.
+@part 5 How many?
+Each fission gives 205 MeV and about six antineutrinos. The power stations of Daya Bay give 17.4 GW of heat. How many antineutrinos per second is that, in units of $10^{21}$?
+@answer number | 3.18 | 0.03 | × 10²¹
+@verify 17.4e9/(205e6*1.602176634e-19)*6/1e21
+@work
+205 MeV is $3.28\times10^{-11}$ J.
+
+$$\frac{17.4\times10^9}{3.28\times10^{-11}}\times6 = 3.2\times10^{21}$$
+
+The reactor makes them for nothing, in all directions, day and night.
+@marks
+- 3 Fissions
+- 2 Antineutrinos
+@part 5 How far away?
+With $\Delta m^2 = 2.5\times10^{-3}$ eV² and energies around 4 MeV, where is the first dip? Give it in km.
+@answer distance | 1.98 | 0.02 | km
+@verify PI/2/1.267/2.5e-3*0.004
+@work
+$1.267\,\dfrac{\Delta m^2L}E = \dfrac\pi2$, so
+
+$$L = \frac{1.571\times0.004}{1.267\times0.0025} = 2.0\ \text{km}$$
+
+The antineutrinos have too little energy to make a muon or a tau. So one cannot see what they *become*. One can only see that some are missing.
+@marks
+- 3 The distance
+- 2 Only missing
+@part 6 Measure a small loss
+The detectors stood at about 0.5 km and 1.65 km, and $\sin^22\theta = 0.085$. How large is the loss at 4 MeV at each place? Why are both needed? Answer for the far one, in percent.
+@answer far loss | 7.9 | 0.1 | %
+@verify 100*0.085*sin(1.267*2.5e-3*1.65/0.004)**2
+@work
+Far: the phase is
+
+$$\frac{1.267\times0.0025\times1.65}{0.004} = 1.307$$
+
+and $\sin^2 = 0.932$: $0.085\times0.932 = 7.9\%$.
+
+Near: the phase is 0.396, $\sin^2 = 0.149$: 1.3%.
+
+Nobody knows the number of antineutrinos from a reactor better than to a few percent. That is as large as the effect. But if you compare *equal* detectors near and far, this number drops out.
+@marks
+- 3 Two losses
+- 3 Why two places
+@part 4 Why the world was waiting
+The third angle might have been zero. Why would that have been bad news for the search for differences between neutrinos and antineutrinos?
+@work
+As with quarks (Chapter 83) such a difference needs all three families and a phase. It is proportional to the product of the sines of all three angles. If one of them is zero, the phase drops out of everything. With $\theta_{13} = 8.5^\circ$ the door is open. The large experiments that are now being built depend on it.
+@marks
+- 2 All three angles
+- 2 The door is open
+@plain
+You want to know whether your milk is being drunk in the night. You do not know exactly how much was delivered. So put one bottle by the door and an equal one far down the hall, and compare.
+
+@long The Earth as a lens for neutrinos | 45
+Neutrinos fly through the whole Earth as if it were not there. Not quite: its electrons change the beat. This may tell us which neutrino is the heaviest.
+@part 5 The beat in matter
+Matter adds $V$ to the energy of electron neutrinos. Write the two-state problem with $\Delta = \dfrac{\Delta m^2}{2E}$ and show that the mixing in matter is
+
+$$\sin^22\theta_M = \frac{\sin^22\theta}{\sin^22\theta + (\cos2\theta - V/\Delta)^2}$$
+@work
+Up to a common part,
+
+$$H = \frac12\begin{pmatrix}-\Delta\cos2\theta + V&\Delta\sin2\theta\\ \Delta\sin2\theta&\Delta\cos2\theta - V\end{pmatrix}$$
+
+For any such matrix with $a$ on the diagonal and $b$ beside it, the angle of the states has $\sin^22\theta_M = \dfrac{b^2}{a^2 + b^2}$. Put in $a = \Delta\cos2\theta - V$, $b = \Delta\sin2\theta$ and divide by $\Delta^2$.
+@marks
+- 3 The matrix
+- 2 The angle
+@part 5 Resonance
+When is the mixing complete, however small $\theta$ is? In the mantle of the Earth $V = 1.72\times10^{-13}$ eV. At what energy does it happen, for $\Delta m^2 = 2.5\times10^{-3}$ eV² and $\cos2\theta = 0.957$, in GeV?
+@answer $E =$ | 6.96 | 0.05 | GeV
+@verify 2.5e-3*0.957/(2*1.717e-13)/1e9
+@work
+When the bracket is zero, $V = \Delta\cos2\theta$:
+
+$$E = \frac{\Delta m^2\cos2\theta}{2V} = \frac{2.39\times10^{-3}}{3.43\times10^{-13}} = 7\times10^9\ \text{eV}$$
+
+Just at energies that cosmic rays deliver.
+@marks
+- 2 The condition
+- 3 The energy
+@part 6 Neutrinos against antineutrinos
+For antineutrinos $V$ has the opposite sign. Find $\sin^22\theta_M$ for both at 3 GeV, with $\sin^22\theta = 0.085$. ($V/\Delta = 0.412$.) Give it for neutrinos.
+@answer neutrinos | 0.223 | 0.003 |
+@verify 0.085/(0.085+(0.9566-0.412)**2)
+@work
+- Neutrinos: the bracket is $0.957 - 0.412 = 0.545$, squared 0.297. So $\dfrac{0.085}{0.382} = 0.22$.
+- Antineutrinos: $0.957 + 0.412 = 1.369$, squared 1.873. So $\dfrac{0.085}{1.958} = 0.043$.
+
+Matter makes the mixing of one kind larger and that of the other smaller. The Earth has only electrons and no positrons, so it is not neutral in this question.
+@marks
+- 3 Neutrinos
+- 3 Antineutrinos
+@part 4 Which one is heaviest?
+All this holds if the third neutrino is the *heaviest*. What if it is the lightest? How can this be decided?
+@work
+Then $\Delta m^2$ is negative, and everything is swapped: *antineutrinos* have the resonance.
+
+So one compares neutrinos and antineutrinos after a long way through the Earth. Detectors in the ice at the South Pole and in the Mediterranean use cosmic rays, and beams travel 800 km through rock, with 1300 km being prepared. JUNO in China uses another way, the fine pattern of a reactor's spectrum. A clear answer was still missing when this was written.
+@marks
+- 2 The swap
+- 2 The experiments
+@plain
+Wet a wine glass and its tone changes. A glass with the same tone but made the other way round would change the other way. So you dip both, listen, and know how they are made.
+
+@long The decay with nothing missing | 45
+Is a neutrino its own antiparticle? There is only one practical way to find out: watch a lump of germanium for years and wait for a decay in which something does *not* come out.
+@part 5 Two at once
+Germanium-76 cannot turn into arsenic-76, which is heavier. But it can turn into selenium-76, with two neutrons becoming protons at once. Normally two electrons *and* two antineutrinos come out. How could it happen without them?
+@work
+If neutrino and antineutrino are the same particle, the one that the first neutron sends out can be swallowed by the second. Then only two electrons come out.
+
+It works only if the neutrino has a mass. The first neutron sends it out right-handed, and the second can only take a left-handed one. The wrong hand has an amplitude proportional to $m/E$ (Chapter 81). So the rate goes as $m^2$.
+@marks
+- 3 Sent and swallowed
+- 2 The hand
+@part 5 How would you recognize it?
+Draw in words the spectrum of the summed energy of the electrons for both cases. What does the detector have to be able to do?
+@work
+With antineutrinos the energy is shared, so the sum of the electrons is a broad hump that ends at 2.04 MeV. Without them all the energy is in the electrons: a sharp line just at 2.04 MeV.
+
+So one needs a very good energy measurement, and almost no radioactivity in the neighbourhood. The experiments are deep under mountains, and the germanium is the source and the detector at the same time.
+@marks
+- 3 Hump and line
+- 2 The detector
+@part 5 Wait
+Suppose the half-life is $10^{26}$ years. How many decays per year happen in 100 kg of pure germanium-76?
+@answer decays | 5.5 | 0.1 | per year
+@verify log(2)*1e5/75.92*6.02214076e23/1e26
+@work
+100 kg are $\dfrac{10^5}{75.9}\times6.02\times10^{23} = 7.9\times10^{26}$ atoms.
+
+$$\frac{0.693\times7.9\times10^{26}}{10^{26}} = 5.5$$
+
+The universe is $1.4\times10^{10}$ years old. One can see such rare decays only because there are so many atoms. The best limits today are a little above $10^{26}$ years.
+@marks
+- 2 The atoms
+- 3 The decays
+@part 5 How far to go?
+The rate depends on $m_{\beta\beta} = |\sum U_{ei}^2m_i|$, a sum with unknown phases. Take the case that the third neutrino is the lightest, with no mass. Then the others have about 0.050 eV, and $m_{\beta\beta}$ is $0.98\times0.050\times(0.69\pm0.31)$ at the two ends. Find the range. What if nothing is seen below it?
+@answer lower end | 18.6 | 0.5 | meV
+@verify 0.98*50*(0.69-0.31)
+@work
+$0.98\times50 = 49$ meV at the top and $49\times0.38 = 19$ meV at the bottom.
+
+If an experiment goes below 19 meV and sees nothing, then either the third neutrino is the heaviest, or neutrinos are not their own antiparticles. If the third is the heaviest, $m_{\beta\beta}$ can be a few meV, or by bad luck even zero. Then this way is closed for a long time.
+
+A single clear line, on the other hand, would settle the question.
+@marks
+- 3 The range
+- 2 What follows
+@plain
+You watch a letter box for years. Each day two letters go out. You wait for the day on which two people meet at the box, one hands the letter straight to the other, and nothing is posted.
+
+@long Weigh a neutrino at the end of a curve | 45
+Beats tell only the *differences* of the masses. For the mass itself you must look at the very end of a spectrum, where the neutrino has almost no energy left.
+@part 5 The last electronvolts
+In the decay of tritium the electron gets at most $Q = 18.6$ keV. Let $\varepsilon$ be the energy left for the neutrino. Show that near the end the spectrum goes as $\varepsilon\sqrt{\varepsilon^2 - m^2}$. What does it look like with and without a mass?
+@work
+Near the end the electron's own part hardly changes. The neutrino has $p^2dp$ states, and $p\,dp = \varepsilon\,d\varepsilon$: $p\,\varepsilon = \varepsilon\sqrt{\varepsilon^2 - m^2}$.
+
+Without a mass it is a parabola $\varepsilon^2$ that touches zero softly. With a mass it ends earlier, at $\varepsilon = m$, and with a steep edge.
+@marks
+- 3 The states
+- 2 The shape
+@part 5 Count what is left
+The experiment counts all electrons above a threshold, so that the neutrino gets at most $E$. Show that the count goes as $(E^2 - m^2)^{3/2}$.
+@work
+$$\int_m^E\varepsilon\sqrt{\varepsilon^2 - m^2}\,d\varepsilon = \tfrac13\left(E^2 - m^2\right)^{3/2}$$
+
+since the derivative of the right side is what stands under the integral. For $E\gg m$ this is $\tfrac13E^3 - \tfrac12m^2E$. So one measures $m^2$ and not $m$.
+@marks
+- 3 The integral
+- 2 The square
+@part 5 How small is the effect?
+The present limit is 0.45 eV. By how many percent does the count fall for this mass, if $E = 5$ eV?
+@answer loss | 1.21 | 0.02 | %
+@verify 100*(1-(1-0.45**2/25)**1.5)
+@work
+$$\left(1 - \frac{0.2025}{25}\right)^{3/2} = 0.9879$$
+
+1.2% less. Closer to the end the effect is larger, but there are hardly any electrons left.
+@marks
+- 3 The number
+- 2 The trade-off
+@part 5 How few?
+Only about $3\times10^{-13}$ of all decays lie in the last electronvolt. The source has $10^{11}$ decays per second. How many of these electrons are there per day? Why is the machine 23 m long and 10 m wide?
+@answer electrons | 2600 | 60 | per day
+@verify 1e11*3e-13*86400
+@work
+$10^{11}\times3\times10^{-13} = 0.03$ per second, or 2600 per day, before losses.
+
+The machine, KATRIN in Karlsruhe, is a hill of voltage that only the fastest electrons can climb. A weak magnetic field turns their sideways motion into forward motion, so that all their energy counts. To turn 18.6 keV electrons so well, the field must drop from tesla to less than a thousandth of a tesla. So the field lines spread out, and the tank must be wide.
+@marks
+- 2 The count
+- 3 The machine
+@plain
+You want to know the price of the cheapest ticket. Look at the people who went home with almost all their money. How much is missing even there? But such people are one in a million million.
+
+@sources Super-Kamiokande, Phys. Rev. Lett. 81, 1562 (1998). SNO, Phys. Rev. Lett. 89, 011301 (2002). KamLAND, Phys. Rev. Lett. 100, 221803 (2008). Particle Data Group, review of neutrino masses and mixing. F. P. An et al., Phys. Rev. Lett. 108, 171803 (2012). L. Wolfenstein, Phys. Rev. D 17, 2369 (1978). KATRIN Collaboration, Science 388, 180 (2025).

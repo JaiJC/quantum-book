@@ -165,4 +165,224 @@ $\sqrt{3040\times1.9848} = 77.7$ GeV.
 @plain
 It can never be larger than the true mass, apart from measurement errors and the W's own width. So the edge of many such values shows the mass of the W, 80.4 GeV, although one particle is never seen.
 
-@sources Particle Data Group, reviews of particle detectors and of the passage of particles through matter. CMS Collaboration, JINST 3, S08004 (2008). T. Bortfeld, Med. Phys. 24, 2024 (1997).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A ring that tells the name | 45
+A detector knows the momentum of a track from its bend. To know *which* particle it was, it also needs the speed. Particles that are faster than light in a gas give it away.
+@part 5 The angle
+Light in a medium runs at $c/n$. A charged particle flies through it with the speed $\beta c$. Show that it sends out light at an angle with $\cos\theta = \dfrac1{n\beta}$. When does nothing come?
+@work
+While the particle goes $\beta ct$, the light from the start has gone $ct/n$. All the small waves are in step along a line from the particle that touches this circle. In the right-angled triangle
+
+$$\cos\theta = \frac{ct/n}{\beta ct} = \frac1{n\beta}$$
+
+If $\beta<1/n$, there is no such angle. The particle is slower than its light and no front can form. It is the bow wave of a ship, or the bang of a fast aeroplane.
+@marks
+- 3 The triangle
+- 2 The threshold
+@part 5 Who may shine?
+A gas has $n = 1.0014$. From which momentum do pions (0.1396 GeV) and kaons (0.4937 GeV) give light? Answer for kaons, in GeV.
+@answer kaons | 9.33 | 0.05 | GeV
+@verify 0.49368/sqrt(1.0014**2-1)
+@work
+At the threshold $\beta = 1/n$, so $p = m\beta\gamma = \dfrac m{\sqrt{n^2 - 1}}$. $\sqrt{n^2 - 1} = 0.0529$:
+
+- pions: $0.1396/0.0529 = 2.6$ GeV
+- kaons: $0.4937/0.0529 = 9.3$ GeV
+
+Between the two, light means "pion" and darkness means "kaon".
+@marks
+- 3 The formula
+- 2 Two values
+@part 6 Rings
+At 30 GeV both shine. Find the two angles in thousandths of a radian, and the difference.
+@answer difference | 2.42 | 0.05 | mrad
+@verify 1000*(acos(1/1.0014*sqrt(1+(0.13957/30)**2))-acos(1/1.0014*sqrt(1+(0.49368/30)**2)))
+@work
+$\dfrac1\beta = \sqrt{1 + m^2/p^2}$: 1.0000108 for the pion and 1.0001354 for the kaon. Divided by 1.0014:
+
+- pion: $\cos\theta = 0.998613$, $\theta = 52.7$ mrad
+- kaon: $\cos\theta = 0.998737$, $\theta = 50.3$ mrad
+
+A mirror turns the cone into a ring. The two rings differ by 2.4 mrad, so the angle must be known to about half a milliradian. With this LHCb tells B decays apart that differ in one single particle.
+@marks
+- 2 Speeds
+- 3 Two angles
+- 1 The accuracy
+@part 4 How much light?
+The number of photons per length is $2\pi\alpha\sin^2\theta\left(\dfrac1{\lambda_1} - \dfrac1{\lambda_2}\right)$. How many between 300 and 600 nm does a fast particle make in 1 cm of water ($n = 1.33$)?
+@answer photons | 332 | 3 |
+@verify 2*PI/137.036*(1-1/1.33**2)*(1/300e-7-1/600e-7)
+@work
+$\sin^2\theta = 1 - \dfrac1{1.33^2} = 0.435$ and the bracket is $1.67\times10^4$ per cm:
+
+$$0.04585\times0.435\times1.67\times10^4 = 332$$
+
+Few for the eye, but enough for a tank of 50,000 tonnes with thousands of light sensors. In this way neutrinos were seen to change (Chapter 85). It is also the blue glow in the water of a reactor.
+@marks
+- 2 The number
+- 2 The use
+@plain
+A duck that swims slowly makes rings. A fast one makes a wedge, and from the angle of the wedge you can read how fast it is. Then you also know whether it was a duck or a swan.
+
+@long The drunkard in the silicon | 45
+A tracker should be thick, so that it sees much, and thin, so that it does not disturb. For slow particles the second matters more.
+@part 5 Many small knocks
+A track passes many nuclei, and each gives it a tiny kick to a random side. Why does the total angle grow as the *square root* of the thickness? Why does it go as $1/p$?
+@work
+The kicks have no preferred side, so on average they cancel. But the squares add up: after $N$ kicks $\langle\theta^2\rangle = N\,\langle\theta_1^2\rangle$, as with a drunkard's walk. $N$ grows with the thickness $x$.
+
+Each kick $\Delta p$ is fixed by the charge of the nucleus and the distance. The angle is $\Delta p/p$. In practice
+
+$$\theta = \frac{13.6\ \text{MeV}}p\sqrt{\frac x{X_0}}$$
+
+for fast particles, with the radiation length $X_0$ of the material.
+@marks
+- 3 The root
+- 2 The momentum
+@part 6 The error that stays
+The magnet bends the track by the angle $\dfrac{0.3BL}p$. Show that the error of $p$ from the kicks does not depend on $p$. How large is it for $x/X_0 = 0.10$, $B = 3.8$ T and $L = 1.1$ m, in percent?
+@answer error | 0.343 | 0.004 | %
+@verify 100*0.0136*sqrt(0.1)/(0.299792*3.8*1.1)
+@work
+Both angles go as $1/p$, so their ratio does not:
+
+$$\frac{\delta p}p = \frac{0.0136\sqrt{x/X_0}}{0.3\,BL} = \frac{0.0136\times0.316}{1.253} = 0.34\%$$
+
+(This is rough: the kicks are spread along the way, and a full calculation gives a factor of about one.)
+@marks
+- 3 The ratio
+- 3 The number
+@part 5 Two enemies
+The error from measuring the bow is $1.16\%\times\dfrac p{100\ \text{GeV}}$. The two add like the sides of a right triangle. At which momentum are they equal, in GeV? What does this say about building a tracker?
+@answer momentum | 29.6 | 0.4 | GeV
+@verify 0.3432/1.16*100
+@work
+$$p = \frac{0.343}{1.16}\times100 = 30\ \text{GeV}$$
+
+Below 30 GeV better sensors do not help. Only *less material* helps. Most particles at the LHC are far below that. So people fight for every gram: thin silicon, light carbon supports, and cooling with carbon dioxide in very thin tubes.
+@marks
+- 3 The momentum
+- 2 The lesson
+@part 4 Useful all the same
+In 2017 physicists found a large hidden space in the pyramid of Cheops with muons from the sky. Which of the effects in this chapter did they use? How could the *kicks* be used to search a lorry for uranium?
+@work
+In the pyramid: muons lose energy in stone, and fewer arrive through more stone. From one direction too many came, so there is less stone.
+
+In the lorry: heavy nuclei kick harder, because $X_0$ is 0.32 cm for uranium and 1.76 cm for iron. Measure each muon before and behind the lorry. Where the tracks have a kink, there is something heavy, even behind lead.
+@marks
+- 2 The pyramid
+- 2 The lorry
+@plain
+Walk through a crowd. If you run, the elbows hardly turn you aside. If you stroll, you come out somewhere else than you meant to. What counts is how many people stand in the way and how much of a hurry you are in.
+
+@long The track that misses | 45
+A b quark cannot be seen. But the particle that it makes flies a few millimetres before it falls apart. Its daughters point back to the wrong place.
+@part 6 How much do they miss?
+A B meson flies the way $\beta\gamma ct$ and then decays. A light daughter leaves at 90° in its own frame. Show that in the laboratory its angle has $\tan\theta = \dfrac1{\beta\gamma}$, and that its line misses the starting point by just $\approx ct$, *however fast* the B meson was.
+@work
+At 90° the daughter has the sideways momentum $p$ and no forward momentum. In the laboratory the sideways part stays and the forward part becomes $\beta\gamma p$ (the energy of a massless daughter is $p$). So $\tan\theta = \dfrac1{\beta\gamma}$ and $\sin\theta = \dfrac1{\sqrt{1 + \beta^2\gamma^2}} = \dfrac1\gamma$.
+
+The distance by which the line misses is
+
+$$b = \beta\gamma ct\,\sin\theta = \beta ct\approx ct$$
+
+A faster B meson flies further, but its daughters are thrown forward more. The two cancel.
+@marks
+- 3 The angle
+- 3 The miss
+@part 5 Is that enough?
+For B mesons $c\tau = 0.456$ mm on average. The detector measures the miss to 0.02 mm. In what share of the decays is it larger than 0.1 mm (five errors), if $b = ct$?
+@answer share | 0.803 | 0.004 |
+@verify exp(-0.1/0.456)
+@work
+Lifetimes follow $e^{-t/\tau}$:
+
+$$e^{-0.1/0.456} = 0.80$$
+
+This is a simple estimate, since real daughters leave at all angles and some are slow. In practice one b jet in about 70–85% of all cases is recognized.
+@marks
+- 3 The share
+- 2 Reality
+@part 5 False friends
+Which other particles make tracks that miss? How can one tell them from b quarks?
+@work
+- Particles with charm: they live 0.2 to 1 ps, so their miss is smaller but not zero. They are also lighter. So one looks at the mass of all tracks that come from the same second point: clearly more than 2 GeV is hardly ever charm.
+- $K_S$ and Λ: they fly centimetres. Their two tracks have a fixed mass and can be recognized.
+- Tracks that were kicked in the material.
+
+No sign alone is enough. Computers weigh dozens of them together.
+@marks
+- 3 Three kinds
+- 2 Telling them apart
+@part 4 Both of them
+A Higgs boson turns into two b quarks in 58% of all cases. Each is recognized with a chance of 75%, and a light jet is mistaken for one in 1% of all cases. How large is the chance to recognize both? By what factor are pairs of light jets reduced?
+@answer both | 0.5625 | 0.003 |
+@verify 0.75**2
+@work
+$0.75^2 = 0.56$. And light pairs: $0.01^2 = 10^{-4}$, ten thousand times fewer.
+
+So half of the signal is kept, and most of the wrong events go. What remains is mostly *true* pairs of b quarks from gluons. Therefore this most frequent decay of the Higgs boson was seen clearly only in 2018, six years after the rare one into two photons.
+@marks
+- 2 Two chances
+- 2 What remains
+@plain
+Shots were fired in a yard. All bullets fly from one place, but two tracks come from a spot half a metre to the side. So somebody carried a gun over there first. How fast they ran, you need not know.
+
+@long Fifty at once | 45
+Every 25 nanoseconds two bunches of protons cross at the LHC, and each time not one but some fifty pairs of protons collide. Somewhere in there one looks for a Higgs boson.
+@part 5 How many?
+The chance of a proton–proton collision corresponds to $8\times10^{-26}$ cm². With $2\times10^{34}$ per cm² and second and 2736 bunches that go round 11,245 times per second: how many collisions are there each time?
+@answer collisions | 52 | 0.5 |
+@verify 8e-26*2e34/(2736*11245)
+@work
+$8\times10^{-26}\times2\times10^{34} = 1.6\times10^9$ collisions per second, and $2736\times11{,}245 = 3.08\times10^7$ crossings per second:
+
+$$\frac{1.6\times10^9}{3.08\times10^7} = 52$$
+@marks
+- 3 Two rates
+- 2 The number
+@part 5 One in how many?
+A Higgs boson is made with $5.5\times10^{-35}$ cm². How many are made per second? In how many collisions is there one, in units of $10^9$?
+@answer one in | 1.45 | 0.02 | × 10⁹
+@verify 8e-26/5.5e-35/1e9
+@work
+$5.5\times10^{-35}\times2\times10^{34} = 1.1$ per second.
+
+$$\frac{8\times10^{-26}}{5.5\times10^{-35}} = 1.5\times10^9$$
+
+One Higgs boson per second does not sound so rare. But most of them decay in ways that look like all the rest.
+@marks
+- 2 Per second
+- 3 One in how many
+@part 6 Pull them apart
+The 52 collisions are spread along the beam like a bell curve with a width of 4.5 cm. How many are there per mm in the middle? What is the chance that *no* other one lies within 0.5 mm of the one you want? Answer the second.
+@answer chance | 0.63 | 0.01 |
+@verify exp(-52/(4.5*sqrt(2*PI))*0.1)
+@work
+In the middle: $\dfrac{52}{4.5\times2.507} = 4.6$ per cm, or 0.46 per mm.
+
+Within ±0.5 mm (1 mm in all) there are 0.46 on average. The chance of none is $e^{-0.46} = 0.63$.
+
+A tracker finds the starting point of a track to a tenth of a millimetre or better. So most collisions can be separated. In the next stage of the LHC there will be up to 200. Then one will also measure the *time*, to some 30 millionths of a millionth of a second.
+@marks
+- 2 The density
+- 3 The chance
+- 1 The future
+@part 4 Throw away almost everything
+One picture takes about 1.5 MB. How much would come per second, in TB? About 1,000 to 3,000 pictures per second can be kept. How is it decided which ones?
+@answer data | 46 | 1 | TB per second
+@verify 2736*11245*1.5e6/1e12
+@work
+$3.08\times10^7\times1.5\times10^6 = 4.6\times10^{13}$ bytes: 46 TB per second.
+
+First fast electronics look at a rough picture and decide in a few millionths of a second: is there a muon, an electron or a jet with much sideways energy? Then a large computer farm looks at the rest more closely. All others are gone for ever. If something new looks as harmless as the crowd, one would not notice it. So people keep thinking about what else to look for.
+@marks
+- 2 The data
+- 2 The choice
+@plain
+Fifty people talk at the same time, thirty million times per second, and you want to hear one sentence that is spoken once a second. Do not try to write down everything. Decide quickly who is worth listening to, and be aware of what you miss.
+
+@sources Particle Data Group, reviews of particle detectors and of the passage of particles through matter. CMS Collaboration, JINST 3, S08004 (2008). T. Bortfeld, Med. Phys. 24, 2024 (1997). K. Morishima et al., Nature 552, 386 (2017), for the pyramid.
