@@ -191,4 +191,243 @@ $$\frac{3\times0.6652}{8\times19.57}\times4.167 = 0.0531$$
 @plain
 The exact formula gives 0.051. Above such energies photons prefer to turn into electron–positron pairs in the field of a nucleus.
 
-@sources O. Klein and Y. Nishina, Z. Phys. 52, 853 (1929). N. F. Mott, Proc. R. Soc. A 126, 259 (1930). C. Møller, Ann. Phys. 406, 531 (1932). M. E. Peskin and D. V. Schroeder, ch. 5.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Weigh the electron with a pencil lead | 45
+In 1923 Arthur Compton sent X-rays at a piece of graphite and measured the wavelength of what came out sideways. With his method you can weigh the electron without ever touching it.
+@part 5 From energy to wavelength
+Start from $E' = \dfrac E{1 + \frac E{mc^2}(1 - \cos\theta)}$ and $E = hc/\lambda$. Show that the wavelength grows by an amount that does not depend on the X-rays at all.
+@work
+Turn the formula upside down:
+
+$$\frac1{E'} = \frac1E + \frac{1 - \cos\theta}{mc^2}$$
+
+Multiply by $hc$:
+
+$$\lambda' - \lambda = \frac h{mc}(1 - \cos\theta)$$
+
+The old wavelength has dropped out. Only the angle and the mass $m$ of the target count.
+@marks
+- 2 Upside down
+- 2 Wavelengths
+- 1 What dropped out
+@part 5 Weigh it
+At 90° the X-rays are longer by 2.43 pm. What is the mass of the thing that was hit, in units of $10^{-31}$ kg?
+@answer $m =$ | 9.10 | 0.05 | × 10⁻³¹ kg
+@verify h/(2.43e-12*c)*1e31
+@work
+At 90° $\cos\theta = 0$, so $m = \dfrac h{c\,\Delta\lambda}$:
+
+$$\frac{6.626\times10^{-34}}{3.00\times10^8\times2.43\times10^{-12}} = 9.1\times10^{-31}\ \text{kg}$$
+
+That is the electron. The X-rays have weighed it.
+@marks
+- 2 The formula
+- 2 The number
+- 1 Recognizing it
+@part 5 The line that did not move
+Next to the shifted line Compton also saw one at the *old* wavelength. Where does it come from? How large is the shift if a whole carbon atom takes the push?
+@work
+Some electrons are bound so tightly that the photon cannot knock them out. Then the whole atom recoils. Its mass is about 22,000 times larger ($12\times1823$), so the shift is 22,000 times smaller: about $10^{-4}$ pm. Nobody could see that.
+
+So the two lines are two targets: a loose electron, and an atom as one piece.
+@marks
+- 3 The whole atom
+- 2 The size
+@part 5 The electron flies off too
+Show that the electron leaves at an angle $\varphi$ with $\tan\varphi = \dfrac{\cot(\theta/2)}{1 + \varepsilon}$, where $\varepsilon = E/mc^2$. Why was it important to catch both?
+@work
+Momentum sideways and forwards (times $c$):
+
+$$\tan\varphi = \frac{E'\sin\theta}{E - E'\cos\theta}$$
+
+Put in $E/E' = 1 + \varepsilon(1 - \cos\theta)$:
+
+$$\tan\varphi = \frac{\sin\theta}{(1 + \varepsilon)(1 - \cos\theta)}$$
+
+And $\dfrac{\sin\theta}{1 - \cos\theta} = \cot\dfrac\theta2$.
+
+In 1924 Bohr, Kramers and Slater suggested that energy might be conserved only on average. Then the electron need not come at the same moment as the photon. In 1925 Walther Bothe and Hans Geiger found that the two *do* come together. Energy is conserved in each single event.
+@marks
+- 2 Two momenta
+- 1 Simplifying
+- 2 Together
+@plain
+Throw a ball at something hidden in the fog. From how it bounces you can tell the weight of what you hit. Compton threw light, and what he hit weighed exactly one electron.
+
+@long Light that gains energy | 45
+In Compton's experiment light *loses* energy to an electron at rest. Let the electron come at you at nearly the speed of light, and it is the other way round.
+@part 6 Three steps
+A photon of energy $\omega$ meets an electron with $\gamma\gg1$ head-on and goes straight back. Find its new energy by changing frames twice. ($c = 1$)
+@work
+Seen from the electron, light that comes towards it is raised by the factor $\gamma(1 + v)\approx2\gamma$:
+
+$$\omega_1 = 2\gamma\omega$$
+
+There the electron is at rest. Bouncing straight back:
+
+$$\omega_2 = \frac{\omega_1}{1 + 2\omega_1/m}$$
+
+Back in our frame the photon now flies *with* the electron and is raised once more by $2\gamma$:
+
+$$\omega' = \frac{4\gamma^2\omega}{1 + 4\gamma\omega/m}$$
+@marks
+- 2 Into the electron's frame
+- 2 The bounce
+- 2 Back again
+@part 4 The limit
+Write it with the electron's energy $E = \gamma m$ and $x = \dfrac{4E\omega}{m^2}$. How large can $\omega'$ become?
+@work
+$4\gamma^2\omega = Ex$ and $4\gamma\omega/m = x$. So
+
+$$\omega' = E\,\frac x{1 + x}$$
+
+For small $x$ it grows as $\gamma^2$. For large $x$ it comes close to $E$: the photon takes nearly everything and the electron almost stops. It can never get more.
+@marks
+- 2 The formula
+- 2 The limit
+@part 5 Green light becomes a gamma ray
+In the 1990s green laser light (2.35 eV) met electrons of 46.6 GeV at Stanford. What is the highest photon energy for a head-on meeting, in GeV?
+@answer $\omega' =$ | 29.2 | 0.2 | GeV
+@verify (()=>{const x=4*46.6e9*2.353/(510998.95**2);return 46.6*x/(1+x)})()
+@work
+$$x = \frac{4\times46.6\times10^9\times2.35}{(5.11\times10^5)^2} = 1.68$$
+
+$$\omega' = 46.6\times\frac{1.68}{2.68} = 29.2\ \text{GeV}$$
+
+The photon has gained a factor of more than ten thousand million.
+@marks
+- 2 The value of $x$
+- 3 The energy
+@part 5 In the sky
+Hot gas in clusters of galaxies has electrons, and through it passes the cold light left over from the Big Bang. What happens to this light, and how can an astronomer use it?
+@work
+Fast electrons hit slow photons, so on average the photons gain energy. A little of the light moves from low to high frequencies. In radio waves the cluster looks like a *shadow*, and at higher frequencies like a bright spot.
+
+The effect does not get weaker with distance, since every part of the background starts from the same light. So it finds clusters however far away they are. It is named after Rashid Sunyaev and Yakov Zeldovich.
+@marks
+- 3 Gain of energy
+- 2 The use
+@plain
+A tennis ball bounces softly off a parked lorry. If the lorry is racing towards you, the ball comes back far faster than you threw it. Light does the same with electrons.
+
+@long The brightest a star can be | 45
+Light pushes electrons. In a very bright star the push of the light can beat gravity, and the star blows itself apart. The Thomson cross section $\sigma_T = 6.65\times10^{-29}$ m² tells you where the limit is.
+@part 6 Two forces
+At the distance $r$ from a star of luminosity $L$ and mass $M$, find the push of light on an electron and the pull of gravity on a proton. (Take the gas to be hydrogen.) Why may you compare the two, although they act on different particles?
+@work
+Energy per area and time is $\dfrac L{4\pi r^2}$. Divide by $c$ to get momentum, and multiply by the area of the target:
+
+$$F_\text{light} = \frac{L\,\sigma_T}{4\pi r^2c}, \qquad F_\text{grav} = \frac{GMm_p}{r^2}$$
+
+The light pushes the electrons, because they are light and shake easily. Gravity pulls mainly the protons, because they are heavy. But the electric force ties the two together: if the electrons left, they would drag the protons along.
+@marks
+- 2 The push
+- 1 The pull
+- 3 Tied together
+@part 5 The limit
+Show that there is a largest luminosity and find it for one solar mass, in units of $10^{31}$ W.
+@answer $L =$ | 1.26 | 0.01 | × 10³¹ W
+@verify 4*PI*6.6743e-11*1.98841e30*mp*c/6.6524587e-29/1e31
+@work
+Set the two equal. $r$ drops out:
+
+$$L_\text{max} = \frac{4\pi GMm_pc}{\sigma_T}$$
+
+$GM = 1.327\times10^{20}$ m³/s² for the Sun:
+
+$$\frac{4\pi\times1.327\times10^{20}\times1.673\times10^{-27}\times3.00\times10^8}{6.65\times10^{-29}}$$
+
+That is $1.26\times10^{31}$ W, about 33,000 times what the Sun gives off. The limit is named after Arthur Eddington.
+@marks
+- 2 $r$ drops out
+- 3 The number
+@part 4 Weigh a quasar
+A quasar shines with $10^{40}$ W and looks steady. What can you say about its mass?
+@work
+It must be below its limit, so
+
+$$M>\frac{10^{40}}{1.26\times10^{31}} = 8\times10^8\ \text{Suns}$$
+
+Nothing but a huge black hole that swallows gas fits so much mass into so small a place.
+@marks
+- 2 The bound
+- 2 What it is
+@part 5 How fast can a black hole grow?
+A black hole turns a tenth of the swallowed mass into light. It shines at the limit. In what time does its mass grow by the factor $e$, in millions of years?
+@answer time | 50 | 1 | million years
+@verify 0.1*6.6524587e-29*c/(4*PI*6.6743e-11*mp)/3.15576e7/1e6/0.9
+@work
+If gas falls in at the rate $\dot m$, then $L = 0.1\,\dot mc^2$, and the hole keeps $0.9\,\dot m$:
+
+$$\frac{\dot M}M = \frac{0.9}{0.1}\cdot\frac{4\pi Gm_p}{\sigma_Tc}$$
+
+One over this is $1.58\times10^{15}$ s, or 50 million years.
+
+From 10 to $10^9$ solar masses takes $\ln10^8 = 18.4$ such times, about 920 million years. But quasars of this mass are seen when the universe was hardly 800 million years old. How they grew so fast is an open question.
+@marks
+- 2 The rate
+- 2 The time
+- 1 The puzzle
+@plain
+Eat faster, glow brighter, and your own glow blows the food off the table. A black hole has table manners, and one small cross section sets them.
+
+@long Why the sky is blue, and how thick the air is | 45
+An electron in a molecule is not free. It hangs on a spring. This turns Thomson's constant into something that depends strongly on colour.
+@part 5 A shaken spring
+A wave of frequency $\omega$ shakes an electron on a spring with its own frequency $\omega_0$. Show that the cross section becomes $\sigma = \sigma_T\,\dfrac{\omega^4}{(\omega_0^2 - \omega^2)^2}$.
+@work
+$m\ddot x + m\omega_0^2x = eE_0\cos\omega t$. Try $x\propto\cos\omega t$:
+
+$$x = \frac{eE_0}{m(\omega_0^2 - \omega^2)}\cos\omega t$$
+
+The acceleration has the size $\omega^2|x|$. For a free electron it was $eE_0/m$. So it changes by the factor $\dfrac{\omega^2}{\omega_0^2 - \omega^2}$, and the scattered power by its square.
+@marks
+- 2 The motion
+- 2 The acceleration
+- 1 The square
+@part 5 Three cases
+What follows for $\omega\gg\omega_0$, for $\omega = \omega_0$ and for $\omega\ll\omega_0$? Which one is the sky? How much more is blue (450 nm) scattered than red (700 nm)?
+@answer factor | 5.86 | 0.05 |
+@verify (700/450)**4
+@work
+- $\omega\gg\omega_0$: $\sigma\to\sigma_T$. For X-rays the spring does not matter.
+- $\omega = \omega_0$: a resonance. The formula blows up, and friction must limit it.
+- $\omega\ll\omega_0$: $\sigma\approx\sigma_T(\omega/\omega_0)^4$. Air molecules absorb in the ultraviolet, so for visible light we are here.
+
+$$\left(\frac{700}{450}\right)^4 = 5.9$$
+@marks
+- 3 Three cases
+- 2 The factor
+@part 6 Measure it with a prism
+For slow shaking the same swinging charges also slow light down. This gives, without knowing any spring,
+
+$$\sigma = \frac{8\pi^3}3\,\frac{(n^2 - 1)^2}{\lambda^4N^2}$$
+
+Air has $n = 1.000278$ at 550 nm and $N = 2.55\times10^{25}$ molecules per m³. How far does green light get on average, in km?
+@answer distance | 91 | 1 | km
+@verify 1/(2.547e25*8*PI**3/3*(1.000278**2-1)**2/(550e-9)**4/2.547e25**2)/1000
+@work
+$n^2 - 1 = 5.56\times10^{-4}$ and $\lambda^4N^2 = 5.94\times10^{25}$ (SI units):
+
+$$\sigma = 82.7\times\frac{3.09\times10^{-7}}{5.94\times10^{25}} = 4.3\times10^{-31}\ \text{m}^2$$
+
+$$\frac1{N\sigma} = 9.1\times10^4\ \text{m}$$
+@marks
+- 3 The cross section
+- 3 The distance
+@part 4 Noon and evening
+All the air above us would be 8.4 km thick at sea-level density. How much green light is lost at noon? Why is the low Sun red?
+@work
+$1 - e^{-8.4/91} = 9\%$. For blue it is about twice as much, and that is the light of the sky.
+
+In the evening the light crosses some 38 times as much air. Then green is almost gone, blue completely, and a good part of red is left.
+@marks
+- 2 Noon
+- 2 Evening
+@plain
+The sky is the sunlight that did not make it straight to somebody else. Your blue sky is stolen from someone's sunset.
+
+@sources O. Klein and Y. Nishina, Z. Phys. 52, 853 (1929). N. F. Mott, Proc. R. Soc. A 126, 259 (1930). C. Møller, Ann. Phys. 406, 531 (1932). M. E. Peskin and D. V. Schroeder, ch. 5. A. H. Compton, Phys. Rev. 21, 483 (1923). C. Bula et al., Phys. Rev. Lett. 76, 3116 (1996).

@@ -158,4 +158,215 @@ Divide by $h$: 27.1 MHz.
 @plain
 The Lamb shift is about 1058 MHz and is measured far more precisely than 27 MHz. If empty space did not hide charge, theory and experiment would disagree.
 
-@sources E. A. Uehling, Phys. Rev. 48, 55 (1935). K. G. Wilson and J. Kogut, Phys. Rep. 12, 75 (1974). Particle Data Group, electroweak review, for 1/α at the Z mass.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Interest on interest | 45
+A strength $\lambda$ depends on the scale. The first loop gives $\lambda(Q) = \lambda + c\lambda^2\ln(Q/\mu)$. That cannot be the whole truth. The word "group" in "renormalization group" says why.
+@part 5 The road must not matter
+Let $L = \ln(Q/\mu)$. Going by $L_1$ and then by $L_2$ must give the same as going by $L_1 + L_2$ at once. Test the first-loop formula.
+@work
+After $L_1$: $\lambda_1 = \lambda + c\lambda^2L_1$. Then
+
+$$\begin{aligned}\lambda_1 + c\lambda_1^2L_2 &= \lambda + c\lambda^2(L_1 + L_2)\\ &\quad + 2c^2\lambda^3L_1L_2 + \cdots\end{aligned}$$
+
+The last terms are too much. The formula fails the test, though only at the next order in $\lambda$.
+@marks
+- 3 Two steps
+- 2 The mismatch
+@part 5 Demand it
+Make the steps very small. Find the equation that $\lambda(L)$ obeys and solve it.
+@work
+For a tiny step the formula is exact enough:
+
+$$\frac{d\lambda}{dL} = c\lambda^2 \;\Rightarrow\; \frac d{dL}\frac1\lambda = -c$$
+
+$$\lambda(L) = \frac\lambda{1 - c\lambda L}$$
+
+Going by $L_1$ and $L_2$ now adds up correctly, since $1/\lambda$ simply falls by $c(L_1 + L_2)$.
+@marks
+- 2 The equation
+- 2 The solution
+- 1 The test
+@part 6 A bank account
+Let $c\lambda = 1$ at the start and $L = 0.5$. What does the first-loop formula give for the growth factor? What do ten steps of 0.05 give? What is exact?
+@answer after ten steps | 1.884 | 0.004 |
+@verify (()=>{let y=1;for(let i=0;i<10;i++)y+=0.05*y*y;return y})()
+@work
+- One step: $1 + 0.5 = 1.5$.
+- Ten steps of $y\to y + 0.05y^2$: 1.05, 1.105, 1.166, …, 1.884.
+- Exact: $\dfrac1{1 - 0.5} = 2$.
+
+One step adds the interest once. Many small steps add interest on interest.
+@marks
+- 1 One step
+- 3 Ten steps
+- 2 The limit
+@part 4 What was summed?
+Expand the solution in powers of $\lambda$. Which diagrams has the equation added up for you? When does it matter?
+@work
+$$\lambda\left(1 + c\lambda L + (c\lambda L)^2 + \cdots\right)$$
+
+It contains the largest part of *every* loop order, $(\lambda L)^n$, though we calculated only one loop. It matters when $\lambda$ is small but $\lambda L$ is not, that is, when two scales are very far apart. What is still missing has one more $\lambda$ without its $L$.
+@marks
+- 2 All orders
+- 2 When it matters
+@plain
+If your savings grow by one percent a month, twelve months do not make twelve percent but a little more. A single sum misses it. A rule for each small step gets it right.
+
+@long The small atom that sees the cloud | 55
+Around every charge there is a thin cloud of short-lived pairs. In ordinary hydrogen the electron hardly notices it. Replace the electron by a muon, 207 times heavier, and the cloud decides the whole spectrum. ($\hbar = c = 1$)
+@part 4 How close does it get?
+The reduced mass of muon and proton is $m_r = 185.8\,m_e$. How large is this atom in units of $1/m_e$, the size of the cloud? Compare it with ordinary hydrogen.
+@work
+The Bohr radius is $a = \dfrac1{\alpha m_r}$:
+
+$$\frac{137.0}{185.8}\cdot\frac1{m_e} = 0.74\,\frac1{m_e}$$
+
+In ordinary hydrogen it is $137/m_e$. The electron circles far outside the cloud. The muon is right in it.
+@marks
+- 2 The size
+- 2 The comparison
+@part 6 One slice of the cloud
+The cloud adds to $-\alpha/r$ a sum of terms $-\dfrac\alpha r\,e^{-\kappa r}$ with different $\kappa$. The squared radial waves are $\dfrac1{2a^3}\left(1 - \dfrac r{2a}\right)^2e^{-r/a}$ for 2s and $\dfrac{r^2}{24a^5}\,e^{-r/a}$ for 2p. Show that with $x = \kappa a$
+
+$$\left\langle\frac{e^{-\kappa r}}r\right\rangle_{2s} - \left\langle\frac{e^{-\kappa r}}r\right\rangle_{2p} = \frac{x^2}{2a(1 + x)^4}$$
+@work
+Use $\int_0^\infty r^ne^{-br}dr = n!/b^{n+1}$ with $b = (1 + x)/a$, and $r^2dr$ for the volume.
+
+2p: $\dfrac1{24a^5}\cdot\dfrac{3!}{b^4} = \dfrac1{4a(1+x)^4}$.
+
+2s: $\dfrac1{2a^3}\left[\dfrac1{b^2} - \dfrac2{ab^3} + \dfrac6{4a^2b^4}\right]$. Take out $\dfrac1{2a(1+x)^4}$. Then the difference has the bracket
+
+$$(1+x)^2 - 2(1+x) + \tfrac32 - \tfrac12 = x^2$$
+@marks
+- 2 The state 2p
+- 2 The state 2s
+- 2 The square
+@part 5 Add the slices
+The whole cloud is $\dfrac{2\alpha}{3\pi}$ times a sum over all $\kappa\ge2m_e$. With the proper weights, the sum of $\dfrac{x^2}{(1+x)^4}$ is 0.05236. The scale is $\tfrac12\alpha^2m_r = 2528.5$ eV. By how much does 2s lie below 2p, in meV?
+@answer shift | 205 | 1 | meV
+@verify 2528.5*2/137.036/3/PI*0.052358*1000
+@work
+The energy is $\dfrac\alpha{2a}\cdot\dfrac{2\alpha}{3\pi}\cdot0.05236$, and $\dfrac\alpha{2a} = \tfrac12\alpha^2m_r$:
+
+$$2528.5\times0.0015486\times0.05236 = 0.205\ \text{eV}$$
+
+In ordinary hydrogen 2s lies *above* 2p, because of the jitter (the Bethe problem of Chapter 69). Here the cloud wins by far, and the order is turned round.
+@marks
+- 3 The number
+- 2 The order
+@part 5 Weigh the proton's size
+With all small corrections, theory gives $206.07 - 5.23\,r^2$ meV for the distance of the two levels, where $r$ is the radius of the proton in fm. An international team working at the Paul Scherrer Institute in Switzerland measured this distance. Its value of 2013 is 202.37 meV. How large is $r$?
+@answer $r =$ | 0.841 | 0.002 | fm
+@verify sqrt((206.0668-202.3706)/5.2275)
+@work
+$$r = \sqrt{\frac{206.07 - 202.37}{5.23}} = 0.841\ \text{fm}$$
+
+At that time experiments with electrons gave about 0.88 fm. This "proton radius puzzle" kept many people busy for years. Most of the newer measurements with electrons agree with the smaller value.
+@marks
+- 3 The radius
+- 2 The puzzle
+@plain
+From far away a lamp in the fog is one bright point. Go into the fog and you see the glow around it. The muon lives in the fog, and so it can also see how large the lamp is.
+
+@long Can light bump into light? | 45
+In Maxwell's theory two beams of light cross without a trace. In QED they can meet through a loop of electrons. How strongly, you can find almost without calculating. ($\hbar = c = 1$)
+@part 5 The first new term
+At low energy the electrons can be left out of the theory. They leave a small extra term behind. It must be built from the fields $\mathbf E$ and $\mathbf B$ and look the same in every frame. Why does it have *four* fields, and why is it divided by $m^4$?
+@work
+From two fields one gets $E^2 - B^2$, which is Maxwell's term itself, and $\mathbf E\cdot\mathbf B$, which has no effect. Three fields are forbidden, because the swap of electrons and positrons changes the sign of each. So four come first, such as $(E^2 - B^2)^2$ and $(\mathbf E\cdot\mathbf B)^2$.
+
+An energy density has the units mass⁴. A field squared has them already, so four fields have mass⁸. The only mass around is the electron's: divide by $m^4$. Four photons touch the loop, which brings $e^4\sim\alpha^2$.
+@marks
+- 2 Why four
+- 2 The units
+- 1 The factor $\alpha^2$
+@part 5 The cross section
+Two photons of frequency $\omega$ meet head-on. Find how $\sigma$ depends on $\alpha$, $\omega$ and $m$.
+@work
+Each field of a wave brings a factor $\omega$ into the amplitude: $\mathcal M\sim\alpha^2\dfrac{\omega^4}{m^4}$. The cross section goes as $|\mathcal M|^2$ and must be an area, $1/\omega^2$:
+
+$$\sigma\sim\frac{\alpha^4\omega^6}{m^8}$$
+
+The full calculation adds a factor of 0.031.
+@marks
+- 2 The amplitude
+- 3 The area
+@part 6 Two laser beams
+Find $\sigma$ for green light, $\omega = 2.5$ eV, in units of $10^{-67}$ m². ($1/m = 3.862\times10^{-13}$ m)
+@answer $\sigma =$ | 1.77 | 0.03 | × 10⁻⁶⁷ m²
+@verify 973/10125/PI/137.036**4*(2.5/510998.95)**6*(3.8615927e-13)**2*1e67
+@work
+Write it as $0.0306\,\alpha^4\left(\dfrac\omega m\right)^6\dfrac1{m^2}$.
+
+- $\alpha^4 = 2.84\times10^{-9}$
+- $\left(\dfrac{2.5}{511\,000}\right)^6 = 1.37\times10^{-32}$
+- $\dfrac1{m^2} = 1.49\times10^{-25}$ m²
+
+Together $1.8\times10^{-67}$ m². That is $10^{38}$ times smaller than the cross section of an electron for light. You can shine torches through each other in peace.
+@marks
+- 4 The number
+- 2 The comparison
+@part 4 Make it visible
+How much larger is $\sigma$ for photons of 100 keV? What happens above 511 keV? How was the effect seen?
+@work
+$\left(\dfrac{10^5}{2.5}\right)^6 = 4\times10^{27}$ times larger. Above 511 keV each, the photons can make real pairs. The formula is no longer valid, and $\sigma$ falls again with energy.
+
+At the LHC lead nuclei pass each other at a small distance. Their strong fields act like beams of very hard photons. The first evidence for the scattering of light by light came from there in 2017, and by 2019 it was clearly seen.
+@marks
+- 2 The factor
+- 2 The experiments
+@plain
+From $1/137$, the mass of the electron and the rule that units must fit, you got the main result of famous work by Hans Euler, Bernhard Kockel and Werner Heisenberg from 1935 and 1936, up to one pure number.
+
+@long How heavy may a Higgs boson be? | 45
+Long before the Higgs boson was found, physicists had a good idea of how heavy it could be. The argument needs only one running number. Units are $c = 1$.
+@part 5 Set up the race
+The Higgs potential contains a strength $\lambda$, with $m_h^2 = 2\lambda v^2$ and $v = 246$ GeV. By its own loops it grows: $\dfrac{d\lambda}{d\ln Q} = \dfrac{24\lambda^2}{16\pi^2}$. Leave out all other particles. Solve the equation.
+@work
+$$\frac d{d\ln Q}\frac1\lambda = -\frac3{2\pi^2} \;\Rightarrow\; \frac1{\lambda(Q)} = \frac1\lambda - \frac3{2\pi^2}\ln\frac Qv$$
+
+It is a straight line for one over the strength, as for $1/\alpha$ in this chapter, only steeper.
+@marks
+- 2 Turning it over
+- 3 The line
+@part 5 Where it breaks
+At what scale does $\lambda$ become infinite? Write the answer with $m_h$ and $v$.
+@work
+The right side is zero at $\ln\dfrac Qv = \dfrac{2\pi^2}{3\lambda}$. With $\lambda = \dfrac{m_h^2}{2v^2}$:
+
+$$\ln\frac Qv = \frac{4\pi^2v^2}{3m_h^2}$$
+
+A heavier Higgs boson means a larger $\lambda$ and an *earlier* breakdown.
+@marks
+- 2 The pole
+- 3 With the mass
+@part 6 The bound
+Demand that nothing breaks before the Planck scale, $1.22\times10^{19}$ GeV. How heavy may the Higgs boson be, in GeV?
+@answer $m_h<$ | 144 | 1 | GeV
+@verify 246.22*sqrt(4*PI**2/3/log(1.2209e19/246.22))
+@work
+$\ln\dfrac{1.22\times10^{19}}{246} = 38.4$, so
+
+$$m_h<246\sqrt{\frac{4\pi^2}{3\times38.4}} = 144\ \text{GeV}$$
+
+This is only a rough limit, since we left out the top quark and the W and Z. In the full calculation the limit is higher, some 170 to 180 GeV.
+@marks
+- 2 The logarithm
+- 3 The mass
+- 1 What is left out
+@part 4 What was found
+In 2012 the Higgs boson was found at 125 GeV. What does this say? The top quark pushes $\lambda$ *down*. What could go wrong on that side?
+@work
+125 GeV is below the limit. So this theory could be valid up to the Planck scale without breaking. It does not have to be.
+
+The top quark is heavy and its loops lower $\lambda$. With the measured masses, the full calculation most likely makes $\lambda$ slightly *negative* above roughly $10^{10}$ GeV. Then our vacuum would not be the deepest one, though its life would be far longer than the age of the universe. The Higgs boson sits close to the edge between the two cases. Nobody knows whether that is chance.
+@marks
+- 2 No breakdown
+- 2 The other side
+@plain
+Too heavy, and the theory explodes. Too light, and the ground gives way. The real Higgs boson walks along the narrow path between them.
+
+@sources E. A. Uehling, Phys. Rev. 48, 55 (1935). K. G. Wilson and J. Kogut, Phys. Rep. 12, 75 (1974). Particle Data Group, electroweak review, for 1/α at the Z mass. W. Heisenberg and H. Euler, Z. Phys. 98, 714 (1936). R. Pohl et al., Nature 466, 213 (2010). A. Antognini et al., Science 339, 417 (2013).

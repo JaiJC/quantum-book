@@ -182,4 +182,213 @@ $3\times2.465 = 7.40$.
 @plain
 Extra gluons raise this to about 9.3. Both decays have been seen at the LHC, at the expected rates. Heavier things really do feel the Higgs more.
 
-@sources P. W. Anderson, Phys. Rev. 130, 439 (1963). F. Englert and R. Brout, Phys. Rev. Lett. 13, 321 (1964). P. W. Higgs, Phys. Rev. Lett. 13, 508 (1964). S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967). Masses: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The machine that could not lose | 50
+Before the LHC was built, physicists knew that it would find either the Higgs boson or something else. The proof uses the hat and unitarity. The fields sideways in the brim are $\pi_1, \pi_2, \pi_3$. At high energy they behave like W and Z bosons that shake along their motion.
+@part 5 Two ways to scatter
+The hat is $V = \tfrac\lambda4\left(\sigma^2 + \pi^2 - v^2\right)^2$, with $\sigma = v + h$. Find the terms $h^2$, $h\,\pi^2$ and $\pi_1^2\pi_2^2$.
+@work
+The bracket is $2vh + h^2 + \pi^2$. Its square times $\tfrac\lambda4$ contains
+
+- $\lambda v^2h^2$: a mass, $m_h^2 = 2\lambda v^2$.
+- $\lambda v\,h\,\pi^2$: a Higgs boson meets two $\pi$.
+- $\tfrac\lambda2\pi_1^2\pi_2^2$: four $\pi$ meet at a point.
+@marks
+- 1 The bracket
+- 4 The terms
+@part 6 Add them
+For $\pi_1\pi_1\to\pi_2\pi_2$ the point gives $-2\lambda$. The exchange of an $h$ gives $-\dfrac{(2\lambda v)^2}{s - m_h^2}$. Show that together $\mathcal M = -\dfrac{m_h^2}{v^2}\cdot\dfrac s{s - m_h^2}$. What is this far below and far above $m_h$?
+@work
+With $4\lambda^2v^2 = 2\lambda m_h^2$:
+
+$$-2\lambda\left(1 + \frac{m_h^2}{s - m_h^2}\right) = -2\lambda\,\frac s{s - m_h^2}$$
+
+and $2\lambda = m_h^2/v^2$.
+
+- $s\ll m_h^2$: $\mathcal M\approx\dfrac s{v^2}$. It grows with the energy.
+- $s\gg m_h^2$: $\mathcal M\approx-\dfrac{m_h^2}{v^2}$. It stays constant.
+
+The Higgs boson stops the growth.
+@marks
+- 3 The sum
+- 3 Two limits
+@part 5 Without a Higgs boson
+Without it the amplitude would go on as $s/v^2$. For the best mixture of W and Z the first partial wave is $a_0 = \dfrac s{16\pi v^2}$, and unitarity demands $|a_0|\le\tfrac12$. At which energy does the theory break down, in GeV?
+@answer $\sqrt s =$ | 1234 | 8 | GeV
+@verify sqrt(8*PI)*246.22
+@work
+$$s = 8\pi v^2, \qquad \sqrt s = 5.013\times246 = 1234\ \text{GeV}$$
+
+So something new had to show itself at about 1 TeV or below. The LHC was built to reach this.
+@marks
+- 3 The bound
+- 2 The conclusion
+@part 4 A Higgs boson that is too heavy
+With a Higgs boson, high above its mass, $a_0 = -\dfrac{5m_h^2}{32\pi v^2}$. How heavy may it be, in GeV?
+@answer $m_h<$ | 781 | 5 | GeV
+@verify sqrt(16*PI/5)*246.22
+@work
+$$m_h^2\le\frac{16\pi v^2}5, \qquad m_h\le3.17\times246 = 781\ \text{GeV}$$
+
+Similar limits, "below about 1 TeV", were found in 1977. The boson was found at 125 GeV, well below. Whether it does the *whole* job of stopping the growth is now being tested by scattering W bosons on each other.
+@marks
+- 2 The mass
+- 2 The outlook
+@plain
+If a bridge must break when it gets longer than a kilometre, and you see one that is longer, there is a pillar that you have not noticed. Go there and look, and you will either find the pillar or learn something new about bridges.
+
+@long How the Higgs boson dies | 45
+The Higgs boson lives for a tenth of a billionth of a trillionth of a second. From its coupling $m/v$ you can work out how fast it turns into each kind of fermion. ($\hbar = c = 1$)
+@part 6 The rate
+For $h\to f\bar f$ the sum over spins is $|\mathcal M|^2 = \dfrac{m_f^2}{v^2}\cdot2m_h^2$ if $m_f\ll m_h$. The two-body rate is $\Gamma = \dfrac{p}{8\pi m_h^2}|\mathcal M|^2$ with $p = \tfrac12m_h$. Show that $\Gamma = \dfrac{m_f^2m_h}{8\pi v^2}$. What changes for quarks?
+@work
+$$\Gamma = \frac{m_h/2}{8\pi m_h^2}\cdot\frac{2m_f^2m_h^2}{v^2} = \frac{m_f^2m_h}{8\pi v^2}$$
+
+Quarks come in three colours, and each is a separate way: a factor of 3. So the Higgs boson prefers the *heaviest* particles into which it can decay.
+@marks
+- 4 The rate
+- 2 The colours
+@part 5 Into two taus
+$m_h = 125.2$ GeV, $m_\tau = 1.777$ GeV, $v = 246.2$ GeV. Find the width in MeV.
+@answer $\Gamma_\tau =$ | 0.259 | 0.002 | MeV
+@verify 1.77693**2*125.2/(8*PI*246.22**2)*1000
+@work
+$$\frac{3.158\times125.2}{8\pi\times60\,620} = 2.59\times10^{-4}\ \text{GeV}$$
+
+The total width in the Standard Model is 4.1 MeV. So 6.3% of all Higgs bosons should end as two taus. This is what the LHC sees, within its errors.
+@marks
+- 3 The width
+- 2 The share
+@part 5 How long does it live?
+Find the lifetime from the total width, in units of $10^{-22}$ s. Can one see the width directly? The detector measures masses to about 1 GeV.
+@answer lifetime | 1.61 | 0.02 | × 10⁻²² s
+@verify 6.582119569e-22/4.1*1e22
+@work
+$$\tau = \frac\hbar\Gamma = \frac{6.58\times10^{-22}\ \text{MeV s}}{4.1\ \text{MeV}} = 1.6\times10^{-22}\ \text{s}$$
+
+No: 4 MeV is hundreds of times narrower than the blur of the detector. One needs indirect ways, for example comparing Higgs bosons at their mass with those far above it. They agree with about 4 MeV, with a large error.
+@marks
+- 3 The lifetime
+- 2 The width
+@part 4 Why not into the top?
+The top quark is the heaviest fermion, but $h\to t\bar t$ does not happen. Why? How do we still know that the Higgs boson couples to it? What about muons?
+@work
+Two tops weigh 345 GeV, more than the Higgs boson. But a loop of top quarks makes it from two gluons, and most Higgs bosons at the LHC are born in this way. It is also seen together with a pair of tops.
+
+Muons: $(m_\mu/m_\tau)^2 = 0.0035$, so 280 times rarer than taus. The first signs of this decay have been seen. It would be the first proof that the *second* generation gets its mass in the same way.
+@marks
+- 2 The top
+- 2 The muon
+@plain
+The Higgs boson is a rich uncle with odd habits. He leaves nearly everything to the heaviest relatives. By weighing the inheritances you can test whether he really is the one who made them heavy.
+
+@long The day the Higgs field switched on | 50
+The early universe was so hot that the hat was a simple bowl. The W, the Z and all fermions had no mass. When did that change? Units: $\hbar = c = k_B = 1$.
+@part 5 Hot gas does not like masses
+A hot gas of particles with mass $m\ll T$ has the free energy (per volume) of a massless gas plus $\dfrac{m^2T^2}{24}$ for each boson state and $\dfrac{m^2T^2}{48}$ for each fermion state. Why must this push the Higgs field to zero?
+@work
+The masses are proportional to the field $\phi$. So the gas adds a term $\propto T^2\phi^2$ with a plus sign. It is lowest at $\phi = 0$.
+
+In a picture: heavy particles are harder to make, so there are fewer of them and less disorder. At high temperature nature prefers disorder. It holds the field at the top of the hat, where all particles are light.
+@marks
+- 3 The term
+- 2 Disorder
+@part 6 Count the states
+$m_i = m_i^{(0)}\phi/v$ for W, Z and top. W has 6 states (with antiparticles), Z has 3, the top 12. The four fields of the hat together count as $3m_h^2\phi^2/v^2$. Show that the gas adds
+
+$$\begin{aligned}&\frac{T^2\phi^2}{24v^2}\,S, \quad\text{with}\\ &S = 6M_W^2 + 3M_Z^2 + 3m_h^2 + 6m_t^2\end{aligned}$$
+@work
+Bosons: $\dfrac{T^2}{24}\cdot\dfrac{\phi^2}{v^2}\left(6M_W^2 + 3M_Z^2 + 3m_h^2\right)$.
+
+Top: $12\cdot\dfrac{m_t^2}{48} = 6\cdot\dfrac{m_t^2}{24}$. All other particles are so light that they do not count.
+@marks
+- 3 Bosons
+- 3 The top
+@part 5 The temperature
+At $T = 0$ the hat starts with $-\tfrac14m_h^2\phi^2$. At which temperature does the hill in the middle disappear? Use 80.4, 91.2, 125.2 and 172.6 GeV and $v = 246.2$ GeV. Answer in GeV.
+@answer $T =$ | 140 | 1 | GeV
+@verify (()=>{const S=6*80.37**2+3*91.19**2+3*125.2**2+6*172.6**2;return sqrt(6*125.2**2*246.22**2/S)})()
+@work
+The two terms with $\phi^2$ cancel when
+
+$$\frac{T^2}{24v^2}S = \tfrac14m_h^2 \;\Rightarrow\; T = m_hv\sqrt{\frac6S}$$
+
+In GeV² the four parts of $S$ are 38,760 (W), 24,950 (Z), 47,030 (Higgs) and 178,750 (top). Together $S = 289\,500$:
+
+$$T = 125.2\times246.2\times\sqrt{\frac6{289\,500}} = 140\ \text{GeV}$$
+
+The top alone gives more than 60% of $S$. Large computer calculations find about 160 GeV.
+@marks
+- 2 The condition
+- 3 The number
+@part 4 When, and how?
+The universe had this temperature at the age of about $10^{-11}$ s. Did the field switch on suddenly, like boiling water, or smoothly? Why do people care?
+@work
+For a Higgs boson as heavy as ours it went smoothly, like fog that slowly gets thicker. With a mass below about 70 to 80 GeV it would have come in bubbles.
+
+Bubbles would be welcome. Their walls could have helped to make more matter than antimatter (Chapter 84), and their collisions would have left gravitational waves. With only the known particles, this did not happen. New particles could change it. Future detectors in space will look for the waves.
+@marks
+- 2 Smoothly
+- 2 Why it matters
+@plain
+Water vapour has no preferred direction. Cool it and ice crystals grow, with edges and corners. Our weak force, short and feeble, is a crystal that grew in the first hundred-billionth of a second.
+
+@long Threads of magnetism | 45
+A superconductor pushes magnetic fields out. Many let a strong field in after all, but only in thin threads. Such threads are the Higgs mechanism that you can photograph. ($\Phi_0 = h/2e = 2.068\times10^{-15}$ T m²)
+@part 5 A knot in the brim
+Around a thread the phase of the field $\phi$ turns once by $2\pi$. What must happen in the middle? How much magnetic flux does the thread carry?
+@work
+In the middle the phase cannot have a value. So $|\phi|$ must be zero there: the field climbs back to the top of the hat, and the metal is normal.
+
+Far outside no current flows, so the phase follows $\mathbf A$ exactly:
+
+$$2\pi = \frac{2e}\hbar\oint\mathbf A\cdot d\boldsymbol\ell \;\Rightarrow\; \Phi = \frac h{2e} = \Phi_0$$
+
+One turn, one flux quantum. The thread cannot fade away, because a whole number cannot shrink slowly.
+@marks
+- 2 The middle
+- 3 The flux
+@part 5 Two lengths
+Around the thread the magnetic field dies out over the length $\lambda = 1/m_A$, and $\phi$ recovers over $\xi\sim1/m_h$. What does each region cost or gain? When do many thin threads pay, and when not?
+@work
+- In the core of size $\xi$ superconductivity is lost: this *costs* energy.
+- In the wider region of size $\lambda$ the outside field may enter, so it need not be pushed out: this *gains* energy.
+
+If $\lambda$ is much larger than $\xi$, threads pay, and as many as possible. Such metals are of "type II". If $\xi$ is larger, threads do not pay, and the metal stays closed until it gives up all at once ("type I").
+
+In the language of particles: it depends on whether the photon or the Higgs boson is lighter.
+@marks
+- 2 Cost and gain
+- 2 Two types
+- 1 The masses
+@part 6 A lattice you can see
+Threads repel each other and form a pattern of triangles. In a field $B$ each has the area $\Phi_0/B$. In such a pattern the area for each thread is $\tfrac{\sqrt3}2d^2$. Find the distance $d$ at 1.0 T, in nm.
+@answer $d =$ | 48.9 | 0.4 | nm
+@verify sqrt(2*h/(2*1.602176634e-19)/sqrt(3))*1e9
+@work
+$$d = \sqrt{\frac{2\Phi_0}{\sqrt3\,B}} = \sqrt{\frac{2\times2.068\times10^{-15}}{1.732}} = 4.89\times10^{-8}\ \text{m}$$
+
+Alexei Abrikosov predicted this lattice in 1957. In 1967 Uwe Essmann and Hermann Träuble made it visible with very fine magnetic grains and an electron microscope.
+@marks
+- 3 The area
+- 3 The distance
+@part 4 How much can it take?
+The metal gives up when the cores touch, at about $\Phi_0/2\pi\xi^2$. How large is this for $\xi = 4$ nm? What does it have to do with a hospital, and with quarks?
+@answer field | 20.6 | 0.2 | T
+@verify h/(2*1.602176634e-19)/(2*PI*(4e-9)**2)
+@work
+$$\frac{2.068\times10^{-15}}{2\pi\times1.6\times10^{-17}} = 20.6\ \text{T}$$
+
+Alloys with such a small $\xi$ carry the coils of MRI scanners and of the LHC. The threads must be pinned by small flaws, because moving threads make heat.
+
+If there were magnetic poles in such a metal, each pair would be tied together by a thread, with an energy proportional to the distance. Many think that quarks are locked in like this, with electric and magnetic exchanged.
+@marks
+- 2 The field
+- 2 Magnets and quarks
+@plain
+Comb a dog's coat and somewhere there must be a swirl. A magnetic thread is such a swirl in the field that fills the metal. You can move it about, but you cannot comb it away.
+
+@sources P. W. Anderson, Phys. Rev. 130, 439 (1963). F. Englert and R. Brout, Phys. Rev. Lett. 13, 321 (1964). P. W. Higgs, Phys. Rev. Lett. 13, 508 (1964). S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967). Masses: Particle Data Group. B. W. Lee, C. Quigg and H. B. Thacker, Phys. Rev. D 16, 1519 (1977). M. D'Onofrio and K. Rummukainen, Phys. Rev. D 93, 025003 (2016).

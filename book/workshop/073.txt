@@ -163,4 +163,224 @@ $\tfrac13\times9+3 = 6$.
 @plain
 The number grows with the size of the family, as $s(s+1)$ grows with spin.
 
-@sources M. Gell-Mann, Caltech report CTSL-20 (1961). Y. Ne'eman, Nucl. Phys. 26, 222 (1961). H. Georgi, Lie Algebras in Particle Physics.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The second symmetry of hydrogen | 50
+Why does hydrogen have $n^2$ states at each level, and why do 2s and 2p have the same energy? In 1926 Wolfgang Pauli answered this with commutators only, before Schrödinger's equation was known to him. Units: $\hbar = m = 1$, and the force is $-K/r^2$.
+@part 5 Six conserved things
+Besides $\mathbf L$ hydrogen has a second conserved vector $\mathbf A$, which points along the ellipse (Chapter 59). For a level with energy $E<0$ put $\mathbf N = \mathbf A/\sqrt{-2E}$. The commutators are
+
+$$\begin{aligned}[L_x, L_y] &= iL_z, \quad [L_x, N_y] = iN_z\\ [N_x, N_y] &= iL_z\end{aligned}$$
+
+Show that $\mathbf I = \tfrac12(\mathbf L + \mathbf N)$ and $\mathbf J = \tfrac12(\mathbf L - \mathbf N)$ are two independent spins.
+@work
+$$[I_x, I_y] = \tfrac14\left(iL_z + iN_z + iN_z + iL_z\right) = iI_z$$
+
+In the same way $[J_x, J_y] = iJ_z$. And
+
+$$[I_x, J_y] = \tfrac14\left(iL_z - iN_z + iN_z - iL_z\right) = 0$$
+
+One algebra with six generators has split into two copies of the algebra of spin.
+@marks
+- 3 Each is a spin
+- 2 Independent
+@part 4 They are equally long
+$\mathbf A$ lies in the plane of the orbit, so $\mathbf L\cdot\mathbf N = 0$. What follows for $I^2$ and $J^2$? How many states does a level have?
+@work
+$I^2 - J^2 = \mathbf L\cdot\mathbf N = 0$. So both have the same size $i$, with $i = 0, \tfrac12, 1, \dots$ Each has $2i + 1$ directions, so a level has
+
+$$(2i + 1)^2 = n^2, \qquad n = 2i + 1 = 1, 2, 3, \dots$$
+
+states. Since $\mathbf L = \mathbf I + \mathbf J$, the values of $\ell$ run from 0 to $2i = n - 1$.
+@marks
+- 2 Equal length
+- 2 Counting
+@part 6 The energies
+The square of $\mathbf A$ is $A^2 = K^2 + 2E(L^2 + 1)$. Find $E$.
+@work
+Divide by $-2E$:
+
+$$N^2 = -\frac{K^2}{2E} - L^2 - 1 \;\Rightarrow\; L^2 + N^2 + 1 = -\frac{K^2}{2E}$$
+
+And $L^2 + N^2 = 2(I^2 + J^2) = 4i(i + 1)$. So the left side is $4i^2 + 4i + 1 = (2i + 1)^2 = n^2$:
+
+$$E = -\frac{K^2}{2n^2}$$
+
+That is Balmer's and Bohr's formula, with no wave and no integral.
+@marks
+- 2 Dividing
+- 2 Sum of the squares
+- 2 The levels
+@part 5 Switch on an electric field
+Inside one level the position acts like $\tfrac32\,\dfrac nK\,\mathbf N$ (up to a sign). Find the shifts in a weak field $\mathcal E$ along $z$. How large is the largest one for $n = 4$, in units of $ea_0\mathcal E$?
+@answer largest shift | 18 | 0.1 | ea₀𝓔
+@verify 1.5*4*3
+@work
+$N_z = I_z - J_z$, with values from $-(n-1)$ to $n - 1$ in whole steps. So the shift is $\tfrac32n(n_1 - n_2)\,ea_0\mathcal E$, where the difference of the two spin numbers has at most the size $n - 1$:
+
+$$\tfrac32\times4\times3 = 18$$
+
+For $n = 2$ it is 3, the number that took an integral in Chapter 44.
+@marks
+- 3 The values of $N_z$
+- 2 The number
+@plain
+You see a ball and think that it has only the symmetry of a ball. Then you find out that it is the shadow of a ball in *four* dimensions. Hydrogen has more symmetry than space itself, and its numbers show it.
+
+@long Two pushes make a turn | 45
+Two turns make a turn. Do two pushes make a push? Not in relativity. The small leftover turn halves a famous number in the atom.
+@part 5 Write a push with Pauli matrices
+On a spin ½, a push to the speed $v = \tanh\eta$ along $x$ acts as $B_x = e^{\eta\sigma_x/2}$, just as a turn acts as $e^{-i\alpha\sigma_x/2}$. Multiply a push along $x$ and one along $y$.
+@work
+$e^{\eta\sigma/2} = \cosh\tfrac\eta2 + \sigma\sinh\tfrac\eta2$. With $c_i, s_i$ for cosh and sinh of $\eta_i/2$, and $\sigma_x\sigma_y = i\sigma_z$:
+
+$$\begin{aligned}B_xB_y &= c_1c_2 + s_1c_2\,\sigma_x\\ &\quad + c_1s_2\,\sigma_y + i\,s_1s_2\,\sigma_z\end{aligned}$$
+
+A pure push would have no term with $i\sigma_z$. That one belongs to a *turn* about $z$.
+@marks
+- 2 One push
+- 2 The product
+- 1 The odd term
+@part 6 How large is the turn?
+A push followed by a turn $\alpha$ about $z$ has the ratio $\tan\tfrac\alpha2$ between the size of the $i\sigma_z$ term and the term without $\sigma$. Find $\alpha$ for two pushes to 0.6 of the speed of light, in degrees.
+@answer $\alpha =$ | 12.7 | 0.1 | °
+@verify 2*atan(1/9)*180/PI
+@work
+$$\tan\frac\alpha2 = \frac{s_1s_2}{c_1c_2} = \tanh\frac{\eta_1}2\,\tanh\frac{\eta_2}2$$
+
+For $\tanh\eta = 0.6$: $e^{2\eta} = 1.6/0.4 = 4$, so $e^\eta = 2$ and $\tanh\tfrac\eta2 = \dfrac{2-1}{2+1} = \tfrac13$.
+
+$$\tan\frac\alpha2 = \tfrac19 \;\Rightarrow\; \alpha = 12.7^\circ$$
+@marks
+- 2 The formula
+- 2 Half the push
+- 2 The angle
+@part 5 Go round in a circle
+An electron moves slowly in a circle. Each moment its velocity gets a small extra push $dv$ at right angles to $v$. Show that its own axes turn with $\omega_T = \dfrac{v^2}{2c^2}\,\omega$.
+@work
+For small speeds $\tanh\tfrac\eta2\approx\tfrac v{2c}$. So
+
+$$d\alpha\approx2\cdot\frac v{2c}\cdot\frac{dv}{2c} = \frac{v\,dv}{2c^2}$$
+
+On a circle $dv = v\,\omega\,dt$. So $\dfrac{d\alpha}{dt} = \dfrac{v^2}{2c^2}\,\omega$. Nothing turns the electron. It only gets pushed, again and again.
+@marks
+- 3 Small pushes
+- 2 The circle
+@part 4 The factor of two
+The electron in an atom sees the nucleus circle round it, and this magnetic field alone would give a splitting twice as large as the measured one. In 1926 Llewellyn Thomas found the reason. Explain.
+@work
+Seen from the electron, its magnet with $g = 2$ turns at the rate $\dfrac{v^2}{c^2}\,\omega$. But its axes themselves turn backwards at half this rate, as you just found. In the frame of the atom only one half is left. (It changes $g$ into $g - 1$.)
+
+So the "2" of the spin and the "½" of the pushes together give the fine structure of Chapter 44.
+@marks
+- 2 The turning axes
+- 2 One half is left
+@plain
+Walk one step forward and then one to the side, and you still face the same way. At nearly the speed of light you would not. Pushes are not a group of their own; they need the turns to be complete.
+
+@long A formula for the weight of a family | 45
+The proton, the neutron and six heavier relatives form a family of eight. If the symmetry were perfect, all would weigh the same. In 1961 and 1962 Murray Gell-Mann and Susumu Okubo found how the family weighs when the symmetry is bent.
+@part 6 The simplest way to bend it
+The strange quark is heavier. So the mass gets a piece that behaves like the generator $T^8$. For a whole family Okubo showed that this gives
+
+$$M = a + b\,Y + c\left[I(I+1) - \tfrac14Y^2\right]$$
+
+$I$ is the isospin and $Y$ the hypercharge: nucleon $(\tfrac12, 1)$, $\Lambda$ $(0,0)$, $\Sigma$ $(1,0)$, $\Xi$ $(\tfrac12,-1)$. Write down the four masses. How many predictions are there?
+@work
+- $N = a + b + \tfrac12c$
+- $\Lambda = a$
+- $\Sigma = a + 2c$
+- $\Xi = a - b + \tfrac12c$
+
+(For $N$ and $\Xi$: $\tfrac34 - \tfrac14 = \tfrac12$.) Four masses and three unknown numbers: one prediction.
+@marks
+- 4 Four masses
+- 2 Counting
+@part 5 The prediction
+Show that $2(N + \Xi) = 3\Lambda + \Sigma$.
+@work
+Left: $2(2a + c) = 4a + 2c$. The $b$ has gone.
+
+Right: $3a + a + 2c = 4a + 2c$.
+@marks
+- 2 Left
+- 3 Right
+@part 5 Test it
+The masses are $N = 938.9$, $\Lambda = 1115.7$, $\Sigma = 1193.2$ and $\Xi = 1318.3$ MeV. Predict $\Lambda$ from the other three, in MeV. How good is it?
+@answer $\Lambda =$ | 1107 | 1 | MeV
+@verify (2*(938.92+1318.29)-1193.15)/3
+@work
+$$\Lambda = \frac{2(938.9 + 1318.3) - 1193.2}3 = 1107\ \text{MeV}$$
+
+Measured: 1115.7. The error is 0.8%, although the masses in the family differ by up to 40%.
+@marks
+- 3 The number
+- 2 The judgement
+@part 4 The family of ten
+In the decuplet each family member has $I = 1 + \tfrac12Y$. Show that its masses are then equally spaced. What was this used for?
+@work
+$$I(I+1) - \tfrac14Y^2 = \left(1 + \tfrac Y2\right)\left(2 + \tfrac Y2\right) - \tfrac{Y^2}4 = 2 + \tfrac32Y$$
+
+The squares cancel, and $M$ is a straight line in $Y$. In 1962 nine of the ten were known. Gell-Mann predicted the tenth, the $\Omega^-$, with its mass. It was found in 1964 (Chapter 80).
+@marks
+- 3 The straight line
+- 1 The use
+@plain
+Weigh three brothers and sisters and you can tell the weight of the fourth to one percent, if you know how the family is built. You do not even have to know what it eats.
+
+@long One family for quarks and electrons | 45
+Why are the charges of proton and electron exactly opposite? The Standard Model does not say. If its groups are pieces of one larger group, the answer takes one line. In 1974 Howard Georgi and Sheldon Glashow chose SU(5).
+@part 5 Five in a row
+Put three colours of the antiparticle of the d quark, the electron and its neutrino into one family of five. The charge is a generator of SU(5). What does this say about its trace? What is the charge of the d quark?
+@work
+Generators of SU(N) have trace zero (Derivation 2). So the charges of the family add up to zero:
+
+$$3\,q_{\bar d} + (-1) + 0 = 0 \;\Rightarrow\; q_{\bar d} = +\tfrac13$$
+
+The d quark has $-\tfrac13$. The *third* is there because there are three colours.
+@marks
+- 2 Trace zero
+- 3 The charge
+@part 6 The ten others
+The rest of the first generation sits in the antisymmetric pairs of two fives. With the charges $-\tfrac13, -\tfrac13, -\tfrac13, +1, 0$ of a five made of d quarks and the positron's family, find the charges of the ten pairs and name the particles.
+@work
+Pairs add their charges, and no member pairs with itself: $\tfrac12\times5\times4 = 10$.
+
+- two of the three colours: $-\tfrac23$, three times. The anti-u quark.
+- a colour and $+1$: $+\tfrac23$, three times. The u quark.
+- a colour and 0: $-\tfrac13$, three times. The d quark.
+- $+1$ and 0: $+1$, once. The positron.
+
+Together with the first five: all 15 left-handed particles of one generation, none missing and none too many.
+@marks
+- 2 Ten pairs
+- 3 The charges
+- 1 Complete
+@part 4 Hydrogen is neutral
+Show that the charge of u + u + d is exactly 1. How well is it tested, and what would a mismatch of one part in $10^{18}$ do?
+@work
+$2\times\tfrac23 - \tfrac13 = 1$, exactly. The charges are whole multiples of $\tfrac13$ because of the group, not because somebody tuned them.
+
+Experiments show that matter is neutral to about one part in $10^{21}$. A mismatch of $10^{-18}$ would already make hydrogen atoms repel more strongly than gravity pulls them together. There would be no stars.
+@marks
+- 2 The sum
+- 2 Why it matters
+@part 5 The mixing angle
+In such a theory the strengths of all forces are equal at very high energy. Then $\sin^2\theta_W = \dfrac{\text{Tr}\,T_3^2}{\text{Tr}\,Q^2}$ over a whole family. Find it for the five. Measured at low energy: 0.231. Is that a failure?
+@answer $\sin^2\theta_W =$ | 0.375 | 0.002 |
+@verify 0.5/(3/9+1)
+@work
+Only electron and neutrino have $T_3 = \mp\tfrac12$: $\text{Tr}\,T_3^2 = \tfrac12$. And $\text{Tr}\,Q^2 = 3\times\tfrac19 + 1 = \tfrac43$:
+
+$$\sin^2\theta_W = \frac{1/2}{4/3} = \tfrac38$$
+
+This holds at the energy of unification. On the way down the three strengths run apart (Chapter 90). The simplest version ends near 0.21 and not at 0.231, and it also predicts that protons die faster than they do. So this version is wrong. The idea is not ruled out.
+@marks
+- 3 The number
+- 2 The judgement
+@plain
+Find three puzzle pieces and one that seem to have nothing to do with each other. If their edges match exactly, you will suspect that they come from the same box, even if you have never seen the picture on the lid.
+
+@sources M. Gell-Mann, Caltech report CTSL-20 (1961). Y. Ne'eman, Nucl. Phys. 26, 222 (1961). H. Georgi, Lie Algebras in Particle Physics. S. Okubo, Prog. Theor. Phys. 27, 949 (1962). H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32, 438 (1974). Masses of the baryons: Particle Data Group.
