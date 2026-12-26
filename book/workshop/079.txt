@@ -163,4 +163,215 @@ $M^2 = 0.601+3\times1.131 = 3.994$, so $M = 2.00$ GeV.
 @plain
 The real one, the $a_4$, has about 1.97 GeV. A lorry-strong string, spun four times as hard, gives the mass to within two percent.
 
-@sources D. J. Gross and F. Wilczek, Phys. Rev. Lett. 30, 1343 (1973). H. D. Politzer, Phys. Rev. Lett. 30, 1346 (1973). The spin picture of the number 11: N. K. Nielsen, Am. J. Phys. 49, 1171 (1981). Meson masses: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A string that wiggles until it melts | 50
+The string between two quarks is a quantum object. It cannot lie still. From this alone you can find a new force, and the temperature at which confinement ends. ($\hbar = c = k_B = 1$, $\sigma = 0.18$ GeV²)
+@part 5 It cannot lie still
+A string of length $r$ is fixed at both ends and can swing in two directions. Its tones are $\omega_k = \pi k/r$. Show that its zero-point energy is $-\dfrac\pi{12r}$. Give the endless sum $1 + 2 + 3 + \cdots$ the value $-\tfrac1{12}$. The working says what this means.
+@work
+$$2\times\tfrac12\sum_k\frac{\pi k}r = \frac\pi r\sum_kk = -\frac\pi{12r}$$
+
+The infinite part that was cut away is proportional to the length and only changes $\sigma$. (With a cutoff $e^{-\epsilon k}$ the sum is $\dfrac1{\epsilon^2} - \dfrac1{12}$.)
+@marks
+- 2 Two directions
+- 2 The sum
+- 1 What was cut away
+@part 4 How large?
+What is it at $r = 0.5$ fm, in MeV? Compare it with $\sigma r$. What is remarkable about the formula?
+@answer size | 103 | 1 | MeV
+@verify PI*197.327/(12*0.5)
+@work
+$$\frac{\pi\times197.3}{12\times0.5} = 103\ \text{MeV}$$
+
+$\sigma r = 0.912\times0.5 = 0.456$ GeV.
+
+The formula has neither $\alpha_s$ nor $\sigma$ in it. It would be the same for *any* thin string. Martin Lüscher and others found it around 1980, and computers that simulate the strong force see it.
+@marks
+- 2 The number
+- 2 No constants
+@part 6 A closed string
+Now let the string close to a ring of length $L$. An exact formula for a simple relativistic string is $E = \sigma L\sqrt{1 - \dfrac{2\pi}{3\sigma L^2}}$. Check it for large $L$: waves run both ways round, with $\omega_k = 2\pi k/L$, in two directions.
+@work
+Four kinds of waves: $4\times\tfrac12\displaystyle\sum_k\frac{2\pi k}L = -\frac\pi{3L}$.
+
+The formula for large $L$, with $\sqrt{1 - \epsilon}\approx1 - \tfrac12\epsilon$:
+
+$$E\approx\sigma L - \sigma L\cdot\frac\pi{3\sigma L^2} = \sigma L - \frac\pi{3L}$$
+
+The same.
+@marks
+- 3 Four kinds
+- 3 Expanding
+@part 5 It melts
+At the temperature $T$ imaginary time is a ring of length $L = 1/T$ (Chapter 71). A string wrapped round it costs $E(L)$ per length. At what temperature does the cost become zero, in MeV? What happens then?
+@answer $T =$ | 293 | 2 | MeV
+@verify 1000*sqrt(3*0.18/(2*PI))
+@work
+$$L^2 = \frac{2\pi}{3\sigma} \;\Rightarrow\; T = \sqrt{\frac{3\sigma}{2\pi}} = 0.293\ \text{GeV}$$
+
+Strings then cost nothing. They grow without limit and fill space, and confinement is over. Computers find about 270 MeV for a world with gluons only.
+
+In our world there are light quarks. They let strings snap long before, and the change comes smoothly at about 156 MeV, some $1.8\times10^{12}$ K.
+@marks
+- 3 The temperature
+- 2 Our world
+@plain
+A guitar string that trembles pulls its two ends together a little. Warm it and it trembles more. At some point the trembling is worth more than the tension, and the string is no longer a string.
+
+@long A bubble in the vacuum | 45
+How large is a proton, if quarks inside it are free but cannot leave? In 1974 a group at MIT made a model of a bubble. It has only one number to choose. ($\hbar = c = 1$)
+@part 5 Quarks in a bubble
+A massless quark in a bubble of radius $R$ has the energy $x/R$. The rule that nothing leaks out leads to $\tan x = \dfrac x{1 - x}$. Check that $x = 2.043$. Why must the energy go as $1/R$?
+@work
+$\tan2.043 = -1.959$ and $\dfrac{2.043}{1 - 2.043} = -1.959$. Right.
+
+The quark has no mass, and $R$ is the only length. So an energy can only be a number times $1/R$. It is the box of Chapter 33 for a particle at the speed of light.
+@marks
+- 3 The check
+- 2 The units
+@part 6 The pressure of nothing
+Emptiness outside pushes with a pressure $B$, so a bubble of volume $V$ costs $BV$. Write the energy of a proton and find the best radius. Show that then $M = \dfrac{4x}R$.
+@work
+$$E = \frac{3x}R + \frac{4\pi}3BR^3$$
+
+$$\frac{dE}{dR} = -\frac{3x}{R^2} + 4\pi BR^2 = 0 \;\Rightarrow\; \frac{4\pi}3BR^3 = \frac xR$$
+
+$$M = \frac{3x}R + \frac xR = \frac{4x}R$$
+
+One quarter of the mass is the bubble and three quarters are the motion of the quarks. Nothing of it is the mass of the quarks.
+@marks
+- 2 The energy
+- 2 The best radius
+- 2 The quarter
+@part 5 Numbers
+What is $R$ for $M = 938$ MeV, in fm? Compare with the measured charge radius, 0.84 fm.
+@answer $R =$ | 1.72 | 0.01 | fm
+@verify 4*2.0428*197.327/938
+@work
+$$R = \frac{4\times2.043\times197.3}{938} = 1.72\ \text{fm}$$
+
+The charge radius is an *average* distance from the centre, which in this bubble is $0.73R = 1.25$ fm. Still too large by half. The full model has more terms (zero-point energy, the spin force) and gives about 1.0 fm for $R$. The simple version finds the right size within a factor of two, from the mass alone.
+@marks
+- 3 The number
+- 2 The judgement
+@part 4 How strong is the push?
+Find $B$ in units of $10^{33}$ Pa. (1 GeV/fm³ is $1.602\times10^{35}$ Pa.)
+@answer $B =$ | 1.77 | 0.02 | × 10³³ Pa
+@verify 0.938/4/(4*PI/3*1.719**3)*1.602e2
+@work
+$$B = \frac{0.938/4}{\tfrac{4\pi}3\times1.72^3} = 0.0110\ \text{GeV/fm}^3$$
+
+That is $1.8\times10^{33}$ Pa, or $1.7\times10^{28}$ atmospheres. Empty space does not like free quarks.
+@marks
+- 2 The density
+- 2 The pressure
+@plain
+A diver's air bubble deep in the sea is held together by the water around it. A proton is a bubble of simple space in a vacuum that is much more complicated than it looks.
+
+@long What does the top quark do to a proton? | 45
+There is no top quark in a proton. It is 180 times as heavy as the whole proton. And yet, if the top quark were heavier, you would weigh more. Follow the running coupling to see why.
+@part 5 Λ on both sides of a mass
+With $n$ flavours $\Lambda_n^{b_n} = \mu^{b_n}\,e^{-2\pi/\alpha_s(\mu)}$, where $b_n = 11 - \tfrac23n$. At the mass $m$ of a heavy quark one flavour drops out, and $\alpha_s$ must be the same on both sides. Show that $\Lambda_{n-1}^{b_{n-1}} = m^{2/3}\,\Lambda_n^{b_n}$.
+@work
+Put $\mu = m$ in both formulas. The exponential is the same, so
+
+$$\frac{\Lambda_{n-1}^{b_{n-1}}}{\Lambda_n^{b_n}} = m^{\,b_{n-1} - b_n} = m^{2/3}$$
+@marks
+- 2 At the border
+- 3 The ratio
+@part 5 Three times
+Go from six flavours down to three. Show that $\Lambda_3\propto(m_cm_bm_t)^{2/27}$, if $\alpha_s$ is held fixed at some very high energy.
+@work
+Use the step three times:
+
+$$\Lambda_3^{9} = (m_cm_bm_t)^{2/3}\,\Lambda_6^{7}$$
+
+$\Lambda_6$ is fixed by $\alpha_s$ at high energy. Take the ninth root.
+@marks
+- 3 Three steps
+- 2 The root
+@part 5 A heavier top
+The proton's mass is nearly proportional to $\Lambda_3$. By how many percent would it grow if the top quark were twice as heavy? Why does a heavy quark make the proton *heavier*?
+@answer growth | 5.3 | 0.1 | %
+@verify (2**(2/27)-1)*100
+@work
+$2^{2/27} = 1.053$: 5.3%.
+
+Quarks hide colour a little, and so they slow down the growth of the force. If the top quark drops out earlier on the way down, the force grows faster and becomes strong at a higher energy. This sets the scale of the proton.
+@marks
+- 2 The number
+- 3 The reason
+@part 5 How the Higgs sees a proton
+All heavy quark masses are proportional to the Higgs field. By what share does the proton's mass change if the field grows by 1%, from this effect alone? What is it good for?
+@answer share | 0.222 | 0.003 | %
+@verify 3*2/27
+@work
+Three heavy quarks give $3\times\tfrac2{27} = \tfrac29$. So 1% more field makes the proton 0.22% heavier. In other words the Higgs boson couples to a proton as if $\tfrac29$ of its mass, some 210 MeV, came from the Higgs field. (Light quarks add something to this.)
+
+Shifman, Vainshtein and Zakharov found this in 1978. It is needed if you want to know how dark matter would knock on an atomic nucleus by exchanging Higgs bosons.
+@marks
+- 3 The share
+- 2 The use
+@plain
+A mountain lake in the next country decides how high the river is in your town, though not a drop of that lake is in your glass. So it is with the top quark and your weight.
+
+@long One number at both ends | 45
+The tau lepton weighs 1.78 GeV and the Z boson 91.2 GeV. From the death of the one you can predict how strong the strong force is at the other.
+@part 4 Count the ways
+A tau goes to $e\nu\bar\nu$ in 17.82% and to $\mu\nu\bar\nu$ in 17.39% of all cases. All the rest contains hadrons. Find $R_\tau$, the ratio of hadrons to electrons.
+@answer $R_\tau =$ | 3.636 | 0.005 |
+@verify (1-0.1782-0.1739)/0.1782
+@work
+$$\frac{1 - 0.1782 - 0.1739}{0.1782} = 3.64$$
+
+Without gluons it would be 3, for three colours. The surplus is their work.
+@marks
+- 2 The rest
+- 2 The ratio
+@part 6 Find the strength
+Theory says $R_\tau = 3.059\,(1 + a + 5.2a^2 + 26a^3)$ with $a = \alpha_s/\pi$. (The 0.059 is a small electroweak correction.) Find $\alpha_s$ at the mass of the tau.
+@answer $\alpha_s =$ | 0.325 | 0.006 |
+@verify (()=>{const d=(1-0.1782-0.1739)/0.1782/3.0594-1;let a=0.1;for(let i=0;i<200;i++)a=d/(1+5.2*a+26.4*a*a);return a*PI})()
+@work
+$a + 5.2a^2 + 26a^3 = 0.188$. Try:
+
+- $a = 0.10$: $0.100 + 0.052 + 0.026 = 0.178$. Too small.
+- $a = 0.105$: $0.105 + 0.057 + 0.030 = 0.192$. Too large.
+
+In between, $a = 0.1035$ and $\alpha_s = 0.325$.
+
+Look at the terms: 0.10, 0.06, 0.03. The series gets smaller only slowly. This is the edge of what one can calculate.
+@marks
+- 2 The equation
+- 3 The solution
+- 1 The warning
+@part 6 Run
+Take the straight line for $1/\alpha_s$ with four flavours from 1.777 to 4.18 GeV and with five up to 91.19 GeV. What is $\alpha_s$ at the Z?
+@answer $\alpha_s(M_Z) =$ | 0.125 | 0.001 |
+@verify 1/(1/0.325+25/3/(2*PI)*log(4.18/1.777)+23/3/(2*PI)*log(91.19/4.18))
+@work
+$b_0 = \tfrac{25}3$ and $\tfrac{23}3$:
+
+$$\begin{aligned}\frac1{\alpha_s} &= 3.08 + 1.326\times0.855\\ &\quad + 1.220\times3.083 = 7.97\end{aligned}$$
+
+$\alpha_s = 0.125$.
+@marks
+- 2 Two slopes
+- 3 The sum
+- 1 The value
+@part 4 Compare
+The direct measurement at the Z gives about 0.119. With more loops the tau result runs to about 0.118. Why does the error of $\alpha_s$ *shrink* on the way up?
+@work
+$1/\alpha_s$ is only shifted, so its error stays the same: $\delta(1/\alpha) = \delta\alpha/\alpha^2$. Therefore $\delta\alpha\propto\alpha^2$. From 0.325 to 0.12 it shrinks by a factor of 7.
+
+So a rough measurement at low energy is worth a fine one at high energy. And that both agree is one of the best tests of asymptotic freedom.
+@marks
+- 3 The error
+- 1 The test
+@plain
+Two climbers measure the height of a slope at two places and know how steep it is in between. If both are right, their numbers fit together. Here the slope comes from quantum physics, and the climbers never met.
+
+@sources D. J. Gross and F. Wilczek, Phys. Rev. Lett. 30, 1343 (1973). H. D. Politzer, Phys. Rev. Lett. 30, 1346 (1973). The spin picture of the number 11: N. K. Nielsen, Am. J. Phys. 49, 1171 (1981). Meson masses: Particle Data Group. A. Chodos et al., Phys. Rev. D 9, 3471 (1974). M. Lüscher, Nucl. Phys. B 180, 317 (1981). M. A. Shifman, A. I. Vainshtein and V. I. Zakharov, Phys. Lett. B 78, 443 (1978).

@@ -157,4 +157,205 @@ $Gm_H^2 = 1.869\times10^{-64}$ J m, so $q^2 = 8.10\times10^{-37}$ and $q = 9.0\t
 @plain
 An error in the eighteenth decimal place would be enough to blow stars apart. Laboratory tests show that atoms are neutral at least to about one part in $10^{21}$. The anomaly sums explain why it is exact.
 
-@sources C. P. Burgess and G. D. Moore, The Standard Model: A Primer. M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 29 and 30. Limit on the charge of atoms: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Why the W and the Z fit together | 45
+The W weighs 80.4 GeV and the Z 91.2 GeV. The ratio is just the cosine of the mixing angle. That is not automatic. It tells us what the Higgs field is made of.
+@part 6 Any family
+Let a field with weak spin $T$ and hypercharge $Y$ have a value $\phi$ in the vacuum. The part with a value must be neutral, so $T_3 = -Y$. Show that the masses go as
+
+$$\begin{aligned}M_W^2&\propto g^2\left[T(T+1) - Y^2\right]\phi^2\\ M_Z^2\cos^2\theta_W&\propto g^2\cdot2Y^2\,\phi^2\end{aligned}$$
+
+with the same factor.
+@work
+The mass comes from the square of the force acting on the vacuum value.
+
+The W acts with $T_1$ and $T_2$: $\tfrac12g^2(T_1^2 + T_2^2) = \tfrac12g^2(T(T+1) - T_3^2)$ for each of the two.
+
+The Z acts with $\dfrac g{\cos\theta_W}(T_3 - Q\sin^2\theta_W)$, and $Q = 0$. Its square is $\dfrac{g^2}{\cos^2\theta_W}Y^2$. Factor out $\tfrac12$.
+@marks
+- 3 The W
+- 3 The Z
+@part 5 One number for each family
+Let $\rho = \dfrac{M_W^2}{M_Z^2\cos^2\theta_W}$. Find it for the pair $(T, Y) = (\tfrac12, \tfrac12)$, for a triplet $(1, 1)$ and for $(3, 2)$.
+@answer $\rho$ for the triplet | 0.5 | 0.005 |
+@verify (2-1)/2
+@work
+$$\rho = \frac{T(T+1) - Y^2}{2Y^2}$$
+
+- Pair: $\dfrac{\tfrac34 - \tfrac14}{\tfrac12} = 1$.
+- Triplet: $\dfrac{2 - 1}2 = \tfrac12$.
+- $(3, 2)$: $\dfrac{12 - 4}8 = 1$.
+@marks
+- 2 The formula
+- 3 Three values
+@part 5 How much triplet may there be?
+Measured, after known loops, $\rho$ differs from 1 by less than about 0.001. Let the pair have the value $v = 246$ GeV and a triplet a small value $u$ besides. Show that $\rho\approx1 - 2u^2/v^2$. How large may $u$ be, in GeV?
+@answer $u<$ | 5.5 | 0.1 | GeV
+@verify 246.22*sqrt(0.0005)
+@work
+Add the contributions: $M_W^2\propto\tfrac12v^2 + u^2$ and $M_Z^2\cos^2\theta_W\propto\tfrac12v^2 + 2u^2$.
+
+$$\rho = \frac{\tfrac12v^2 + u^2}{\tfrac12v^2 + 2u^2}\approx1 - \frac{2u^2}{v^2}$$
+
+$u<246\sqrt{0.0005} = 5.5$ GeV. At least 99.9% of the mass of the W comes from pairs.
+@marks
+- 3 The sum
+- 2 The limit
+@part 4 A hidden symmetry
+A Higgs pair consists of four real numbers. The hat depends only on their length. Which symmetry does this have, and what is left of it in the vacuum? Why does this explain $\rho = 1$?
+@work
+The four numbers can be turned into each other like directions in four dimensions. In the vacuum one of them has a value. The turns of the *other three* are left.
+
+They turn the three $W^1, W^2, W^3$ into each other. So the hat must give all three the same mass. Only the mixing with $B$ makes the Z heavier, by $1/\cos\theta_W$. The heavy top and light bottom quark disturb the symmetry a little. From this the mass of the top was predicted before it was found in 1995.
+@marks
+- 2 Three turns
+- 2 Equal masses
+@plain
+You cannot see how the roof is built, but two beams have lengths that fit together to a tenth of a percent. That happens only if the carpenter used one particular joint.
+
+@long The lightest from the heaviest | 45
+Neutrinos are at least a million times lighter than electrons. There is an idea that explains this with a particle that is far too heavy ever to be made.
+@part 5 A field without any charge
+Add a right-handed neutrino $N$ to the list of fields. Which charges does it have? Which mass term is then allowed for it that is forbidden for all other particles of matter?
+@work
+It has no colour, no weak spin and $Y = 0$. Nothing at all.
+
+A mass normally ties a left hand to a right hand. A field may also be tied to its *own* antiparticle, but then all its charges must be zero. Only $N$ passes this test. So it may have a mass $M$ of its own. The Higgs field is not needed, so $M$ need not be near 246 GeV. It can be anything.
+@marks
+- 2 No charge
+- 3 Its own mass
+@part 5 The see-saw
+By the Higgs field $N$ is also tied to the ordinary neutrino, with an ordinary mass $m$. The masses are the eigenvalues of
+
+$$\begin{pmatrix}0&m\\m&M\end{pmatrix}$$
+
+Find them for $M\gg m$.
+@work
+$$x^2 - Mx - m^2 = 0 \;\Rightarrow\; x = \tfrac12\left(M\pm\sqrt{M^2 + 4m^2}\right)$$
+
+For large $M$: $x\approx M$ and $x\approx-\dfrac{m^2}M$. (The sign can be taken into the definition of the field.)
+
+The heavier the one, the lighter the other. The product is always $m^2$.
+@marks
+- 3 The equation
+- 2 The two masses
+@part 6 How heavy?
+The heaviest neutrino has at least 0.05 eV. If $m$ is as large as a mass from the Higgs field can naturally be, 174 GeV, what is $M$, in units of $10^{14}$ GeV? What if $m$ is as small as the electron's mass?
+@answer $M =$ | 6.06 | 0.05 | × 10¹⁴ GeV
+@verify (174.1e9)**2/0.05/1e9/1e14
+@work
+$$M = \frac{m^2}{0.05\ \text{eV}} = \frac{(1.74\times10^{11})^2}{0.05} = 6\times10^{23}\ \text{eV}$$
+
+That is $6\times10^{14}$ GeV, not far from the energy where the three forces seem to meet (Chapter 90). With $m = 0.511$ MeV it is only 5000 GeV. So the idea by itself does not say where $N$ is. It says why a neutrino *can* be light.
+@marks
+- 3 The heavy case
+- 2 The light case
+- 1 The judgement
+@part 4 How would one know?
+What property would the light neutrino have? Which experiment would show it?
+@work
+It would be a mixture that is tied to its own antiparticle: neutrino and antineutrino would be two hands of the *same* particle. Then lepton number is not conserved. Two neutrons in a nucleus could decay together *without* sending out any neutrinos (Chapter 85). It has been searched for since the 1940s and has not been seen for certain.
+@marks
+- 2 Its own antiparticle
+- 2 The decay
+@plain
+On a see-saw a very heavy child sits at one end. At the other end a light one is lifted very high, out of reach of everybody. If you see a child high up in the air, look for the one on the ground.
+
+@long Two numbers that almost never change | 45
+Protons do not decay, as far as we know. No law forbids it. It simply follows from the list of particles, and not quite.
+@part 5 Conserved by accident
+Try to build a term from three quarks and one lepton that could destroy a proton. Quark fields count as energy$^{3/2}$, and a good theory allows only terms up to energy⁴ (Chapter 69). What follows?
+@work
+Three quarks are needed to have no colour. Alone they have spin ½ or 3/2, so a fourth fermion must be added. Four fermions make $4\times\tfrac32 = 6$. That is more than 4, so the term must be divided by a large mass squared, $1/M^2$.
+
+So in the Standard Model itself no such term exists. Baryon number was not put in. It comes free of charge.
+@marks
+- 3 Counting
+- 2 By accident
+@part 5 The books of B and L
+Quantum loops can still break it. For the weak field the leak is proportional to the sum of the charge over all left-handed pairs. Do this for baryon number $B$ (quarks have $\tfrac13$) and for lepton number $L$, per generation.
+@work
+- $B$: three colours times $\tfrac13$: 1.
+- $L$: one lepton pair: 1.
+
+Both leak, and both by the *same* amount. So $B - L$ stays exactly conserved and only $B + L$ is lost. When the weak field winds once, with three generations
+
+$$\Delta B = \Delta L = 3$$
+@marks
+- 3 Two sums
+- 2 What is kept
+@part 5 How often?
+Today the field must tunnel to wind once, and the rate contains $e^{-4\pi/\alpha_W}$ with $\alpha_W = g^2/4\pi$ and $g = 0.652$. What power of ten is this?
+@answer power | -161 | 1 |
+@verify -4*PI/(0.652**2/(4*PI))/log(10)
+@work
+$\alpha_W = \dfrac{0.425}{12.57} = 0.0338$ and $\dfrac{4\pi}{0.0338} = 371$:
+
+$$e^{-371} = 10^{-161}$$
+
+There are some $10^{80}$ protons in the part of the universe that we can see. Not one of them has ever gone this way. (And since $B$ changes by 3, one proton alone could not do it at all.)
+@marks
+- 3 The exponent
+- 2 The meaning
+@part 5 When it was hot
+At temperatures above about 130 GeV the field need not tunnel. It can go *over* the barrier. What does this mean for the puzzle of Chapter 84?
+@work
+In the early universe $B + L$ was changed all the time, and only $B - L$ was safe. So:
+
+- An excess of matter with $B - L = 0$ that was made earlier was washed out.
+- On the other hand a surplus of *leptons* is partly turned into baryons. If heavy neutrinos $N$ from the seesaw made more leptons of one kind when they decayed, we could be what is left of it.
+
+This is called leptogenesis. It is an idea and not a proven fact.
+@marks
+- 2 Washed out
+- 3 Turned over
+@plain
+Two bank accounts, and a rule: whatever leaves the one leaves the other. Today nothing moves, because the counter is closed. In the heat of the beginning it was open day and night.
+
+@long Is there a fourth family? | 45
+Three families of matter are known. Why not four? For a long time a fourth, heavier one was quite possible. The Higgs boson closed the question.
+@part 4 The books
+Would a fourth family disturb the balance of Derivation 2?
+@work
+No. The sums cancel within *each* family. You may add as many complete families as you like. An incomplete one, with quarks but no leptons, would be forbidden. That is why people were sure of the top quark long before 1995: the bottom quark and the tau already needed it.
+@marks
+- 2 Within a family
+- 2 The top quark
+@part 5 Ask the Z
+Each light kind of neutrino takes the same share of the Z's decays. The Z vanishes without a trace 5.97 times as often as it goes to electrons. Theory gives 1.99 for one kind of neutrino. How many kinds are there? What escape is left for a fourth family?
+@answer kinds | 3.00 | 0.01 |
+@verify 5.97/1.99
+@work
+$5.97/1.99 = 3.00$, with an error below 0.01.
+
+The way out: a fourth neutrino heavier than half a Z, about 45 GeV. It would be strange, with the others below 1 eV. But it was not forbidden.
+@marks
+- 2 The number
+- 3 The way out
+@part 6 Heavy but not hidden
+At the LHC two gluons make a Higgs boson through a loop of a heavy quark. The loop contains the Higgs coupling $m/v$. For a very heavy quark the rest of the loop goes as $1/m$. By what factor would *two* more heavy quarks raise the rate?
+@answer factor | 9 | 0.1 |
+@verify 3**2
+@work
+$\dfrac mv\cdot\dfrac1m = \dfrac1v$: the mass drops out. Each heavy quark gives the *same* amplitude, however heavy it is. This is unusual: normally heavy particles fade from view. Here they do not, because their mass itself comes from the Higgs field.
+
+With the top, two more make the amplitude three times as large, and the rate $3^2 = 9$ times.
+@marks
+- 3 The mass drops out
+- 3 The factor
+@part 5 The verdict
+Measured, the rate is that of the Standard Model within about 10%. What is ruled out? What is not?
+@work
+A factor of 9 is far off. A fourth family that gets its mass from the *same* Higgs field in the same way is ruled out, however heavy it is.
+
+Not ruled out: heavy quarks whose left and right hands have the *same* charges. They may have a mass without the Higgs field, they do not disturb the books, and in the loop they do fade as $1/m^2$. They are still being looked for.
+@marks
+- 2 Ruled out
+- 3 Still possible
+@plain
+You can hide behind a curtain by being small. A fourth family would have to be large, and the Higgs boson is a scale that shows everybody who gets their weight from it.
+
+@sources C. P. Burgess and G. D. Moore, The Standard Model: A Primer. M. D. Schwartz, Quantum Field Theory and the Standard Model, ch. 29 and 30. Limit on the charge of atoms: Particle Data Group. G. 't Hooft, Phys. Rev. Lett. 37, 8 (1976).

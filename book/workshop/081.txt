@@ -173,4 +173,204 @@ Leptons: $0.750+0.377 = 1.127$. So $\dfrac{2.524}{3.651} = 0.691$.
 @plain
 The measured value is 0.699, a little more because of gluons. One angle and some school arithmetic describe millions of Z decays.
 
-@sources C. S. Wu et al., Phys. Rev. 105, 1413 (1957). S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967). Particle Data Group, reviews of the electroweak model and of the Z boson.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Two clocks with one spring | 45
+A muon lives two millionths of a second and a tau three tenths of a millionth of a millionth. One formula covers both. ($\hbar = c = 1$)
+@part 5 Units nearly do it
+The rate of $\mu\to e\,\nu\bar\nu$ comes from Fermi's constant $G_F$, with units 1/energy². The electron's mass may be left out. Show that $\Gamma\propto G_F^2m^5$. Why is the power so high?
+@work
+The amplitude is proportional to $G_F$, so the rate to $G_F^2$, with units 1/energy⁴. A rate has the units of an energy. The only other energy is $m$: it must be $m^5$.
+
+Two of the powers make up for $G_F$ itself. The others come from the room for three particles to share the energy: more energy means many more ways.
+@marks
+- 3 The units
+- 2 The room
+@part 5 The muon
+The exact factor is $\dfrac1{192\pi^3}$. Find the life of the muon in µs with $G_F = 1.1664\times10^{-5}$ GeV⁻² and $m = 0.10566$ GeV. ($\hbar = 6.582\times10^{-25}$ GeV s)
+@answer $\tau =$ | 2.187 | 0.005 | µs
+@verify 6.582119569e-25*192*PI**3/(1.1663788e-5**2*0.1056583755**5)*1e6
+@work
+$m^5 = 1.3168\times10^{-5}$ and $G_F^2 = 1.3605\times10^{-10}$, and $192\pi^3 = 5953$:
+
+$$\frac{6.582\times10^{-25}\times5953}{1.3605\times10^{-10}\times1.3168\times10^{-5}} = 2.187\times10^{-6}\ \text{s}$$
+
+Measured: 2.197 µs. The small rest of 0.4% comes from photons in the loops. In practice one turns it round: the muon's life is the best measurement of $G_F$.
+@marks
+- 3 The number
+- 2 The rest
+@part 6 The tau
+A tau has 1.7769 GeV, and it goes to $e\nu\bar\nu$ in 17.82% of all cases. Predict its life in units of $10^{-15}$ s.
+@answer $\tau =$ | 291 | 2 | fs
+@verify 2.1969811e-6*(0.1056583755/1.77693)**5*0.1782*1e15
+@work
+If the weak force treats both alike, the *partial* rate to electrons grows by the fifth power of the mass. The full rate is larger by $1/0.1782$:
+
+$$\tau_\tau = \tau_\mu\left(\frac{m_\mu}{m_\tau}\right)^5\times0.1782$$
+
+$$2.197\times10^{-6}\times7.43\times10^{-7}\times0.1782 = 2.91\times10^{-13}\ \text{s}$$
+@marks
+- 3 The rule
+- 3 The number
+@part 4 What was tested?
+Measured: 290.3 ± 0.5 fs. What does the agreement say?
+@work
+The rates contain the couplings of the muon, the tau and the electron to the W. That the prediction is right to a few parts in a thousand shows that the W does not care about the family: the couplings of μ and τ are equal to about 0.1–0.2%.
+
+The masses differ by a factor of 17, the lives by seven million, and the force is the same.
+@marks
+- 2 Equal couplings
+- 2 How well
+@plain
+Two hourglasses, one large and one tiny, are filled with the same sand and have the same hole. If you know the size, you know the time. The sand is the weak force.
+
+@long How long does a neutron live? | 50
+A free neutron lives about a quarter of an hour. That decides how much helium the universe has. Calculate it. ($\hbar = c = 1$)
+@part 6 Share the energy
+The neutron gives $\Delta = 1.293$ MeV to electron and antineutrino. The heavy proton takes momentum but almost no energy. Show that the number of ways to give the electron the energy $E$ goes as $pE(\Delta - E)^2$.
+@work
+Each light particle has $4\pi p^2dp$ states. For the electron $p\,dp = E\,dE$, which gives $pE\,dE$. The antineutrino has practically no mass and the energy that is left: $p_\nu = \Delta - E$. So it gives $(\Delta - E)^2$. The proton takes any momentum that is needed, so nothing more is fixed.
+@marks
+- 3 The electron
+- 3 The antineutrino
+@part 5 Four ways to do it
+The weak force acts on a nucleon in two ways: it may leave the spin alone (strength 1) or act on it (strength $\lambda = 1.275$). Explain the factor $1 + 3\lambda^2$. How large is it?
+@answer factor | 5.88 | 0.02 |
+@verify 1+3*1.2754**2
+@work
+The second way has three directions, $\sigma_x$, $\sigma_y$ and $\sigma_z$. For a neutron with a given spin, summed over the proton's spin, each gives $\langle\sigma_i^2\rangle = 1$. Averaged over all directions of the light particles the two ways do not mix. So the squares add up:
+
+$$1 + 3\lambda^2 = 1 + 3\times1.627 = 5.88$$
+@marks
+- 3 Three directions
+- 2 The number
+@part 5 The first estimate
+The full formula is $\tau = \dfrac{8611\ \text{s}}{f\,|V_{ud}|^2\,(1 + 3\lambda^2)}$, where $f = 1.636$ is the area under $pE(\Delta - E)^2$ in units of the electron's mass. Take $|V_{ud}| = 0.9737$. What is $\tau$, in s?
+@answer $\tau =$ | 944 | 4 | s
+@verify 8611.25/(1.6361*0.97367**2*(1+3*1.2754**2))
+@work
+$$\frac{8611}{1.636\times0.9481\times5.88} = 944\ \text{s}$$
+
+(8611 s is $2\pi^3\hbar/(G_F^2m_e^5)$.)
+@marks
+- 3 Putting in
+- 2 The number
+@part 4 Two corrections and a puzzle
+The proton pulls the electron, which raises $f$ to 1.689. Photons in loops add 3.9%. What do you get? Neutrons kept in bottles give 878 s, and counting decays in a beam gives 888 s.
+@answer $\tau =$ | 880 | 4 | s
+@verify 8611.25/(1.6887*1.039*0.97367**2*(1+3*1.2754**2))
+@work
+$944\times\dfrac{1.636}{1.689\times1.039} = 880$ s.
+
+The calculation fits the bottles better, if the best value of $\lambda$ is right. The two kinds of experiment differ by about ten seconds, more than their errors allow. Most likely one of them has an error that has not been found. In the first minutes of the universe these ten seconds change the amount of helium slightly.
+@marks
+- 2 The value
+- 2 The puzzle
+@plain
+From the muon you take the strength of the force, from strange particles the angle, from the spin of the neutron one more number. Out comes the average life of a neutron: not quite fifteen minutes. Three quite different experiments and one area under a curve are enough.
+
+@long Left meets left | 45
+Neutrinos are left-handed, and they feel only the left hand of a quark. Fire neutrinos and antineutrinos at the same block of iron, and the difference tells you a great deal.
+@part 6 One direction is forbidden
+Look at the collision from the centre of mass, all masses zero. A left-handed neutrino meets a left-handed quark. Then a right-handed *antineutrino* meets the same quark. Which of the two cannot bounce straight back?
+@work
+Neutrino and quark run against each other, both with the spin against the motion. So the two spins point in *opposite* directions, and the total along the line is 0. Every direction is allowed equally.
+
+For an antineutrino the spin is along its motion. Now both spins point the *same* way: total 1 along the line. If both turned round, their spins would turn too, and the total would be −1. Forbidden.
+@marks
+- 3 Neutrinos
+- 3 Antineutrinos
+@part 5 One third
+Let $y$ be the share of energy that the quark gets. In the second case the rate goes as $(1 - y)^2$, with $y$ from 0 to 1. Find the ratio of the two total rates.
+@answer ratio | 0.333 | 0.003 |
+@verify 1/3
+@work
+$y = \tfrac12(1 - \cos\theta)$, so straight back means $y = 1$, and there the rate is zero.
+
+$$\int_0^1(1 - y)^2dy = \tfrac13$$
+
+against 1 for neutrinos. Antineutrinos should hit matter only a third as often.
+@marks
+- 2 What $y$ means
+- 3 The integral
+@part 5 It is not a third
+Experiments find a ratio of about 0.50. The reason is a few antiquarks in the proton. For them the roles are swapped. How much momentum do they carry, compared with the quarks?
+@answer share | 0.20 | 0.005 |
+@verify (0.5-1/3)/(1-0.5/3)
+@work
+Let quarks carry 1 and antiquarks $\epsilon$:
+
+$$\frac{\tfrac13 + \epsilon}{1 + \tfrac13\epsilon} = 0.50 \;\Rightarrow\; \epsilon = \frac{0.5 - \tfrac13}{1 - \tfrac16} = 0.20$$
+
+So there is one part of antimatter for five parts of quarks. Your body contains antiquarks, made and destroyed all the time by gluons.
+@marks
+- 3 The equation
+- 2 The meaning
+@part 4 Through the Earth
+The cross section grows with the energy: $0.68\times10^{-42}$ m² per GeV and nucleon. A neutrino of 100 GeV flies through the centre of the Earth and meets $6.6\times10^{37}$ nucleons per m². What is the chance that it hits one, in percent?
+@answer chance | 0.45 | 0.01 | %
+@verify 0.68e-42*100*6.6e37*100
+@work
+$$0.68\times10^{-42}\times100\times6.6\times10^{37} = 0.0045$$
+
+One in 220. At some 40,000 GeV the Earth begins to be opaque. There the growth is already slower, because the W has to be made with its full mass.
+@marks
+- 3 The chance
+- 1 Higher energies
+@plain
+Two dancers who turn the same way can part in any direction. Two who turn against each other in the wrong way get tangled when they step back. Counting tangles tells you which way each one turns.
+
+@long An atom that knows left from right | 45
+You need no accelerator to see the Z boson. Some cesium atoms and a laser will do. The electron in an atom is pulled by the Z too, very weakly, and this pull is not the same in a mirror.
+@part 5 The weak charge of a nucleus
+The Z pulls on a quark with $T_3 - 2Q\sin^2\theta_W$ (left and right hand added). Find the pull on a proton ($uud$) and a neutron ($udd$), times 2.
+@work
+u: $\tfrac12 - \tfrac43s^2$, d: $-\tfrac12 + \tfrac23s^2$, with $s^2 = \sin^2\theta_W$.
+
+- proton: $2\left[1 - \tfrac83s^2 - \tfrac12 + \tfrac23s^2\right] = 1 - 4s^2$
+- neutron: $2\left[\tfrac12 - \tfrac43s^2 - 1 + \tfrac43s^2\right] = -1$
+
+Since $s^2$ is close to $\tfrac14$, the proton is almost blind to it. For the Z the neutrons are the "charged" ones.
+@marks
+- 2 The quarks
+- 2 Proton and neutron
+- 1 Who counts
+@part 5 Cesium
+Cesium has 55 protons and 78 neutrons. What is its weak charge with $s^2 = 0.2387$, the value at low energy?
+@answer $Q_W =$ | -75.5 | 0.2 |
+@verify 55*(1-4*0.2387)-78
+@work
+$$55\times(1 - 0.9548) - 78 = 2.5 - 78 = -75.5$$
+
+With all loops the theory gives $-73.2$. The best experiment, in Boulder in 1997, needs a hard calculation of the atom besides. The published results lie between about $-72$ and $-73$, with errors of about 0.5.
+@marks
+- 3 The number
+- 2 The comparison
+@part 5 Why a heavy atom?
+The Z reaches only $10^{-3}$ fm, so the electron must be *inside* the nucleus. The effect also needs its speed there. Show that it grows roughly as $Z^3$. By how much is it larger in cesium than in hydrogen, roughly?
+@work
+- Near the nucleus the outer electron sees the full charge. Its chance to be there grows as $Z$.
+- Its speed there grows as $Z$.
+- The weak charge is about $-N$, which grows roughly as $Z$.
+
+Together $Z^3$: $55^3\approx170{,}000$. Claude and Marie-Anne Bouchiat pointed this out in 1974, and it made the experiment possible. (Hydrogen is even worse, since its weak charge $1 - 4s^2$ is nearly zero.)
+@marks
+- 3 Three factors
+- 2 The size
+@part 5 How do you see it?
+The weak pull mixes a tiny bit of a p state, about $10^{-11}$, into each s state. Between two s states light may then be absorbed where it should not be. How can one see something so small?
+@work
+Its *square*, $10^{-22}$, would be hopeless. So one lets it interfere. An electric field from outside also mixes s and p, much more strongly, by $E$. The rate is
+
+$$(E\pm\epsilon)^2\approx E^2\pm2E\epsilon$$
+
+The second term is linear in $\epsilon$. Now turn the apparatus into its mirror image, by reversing fields and the polarization of the light. The sign of the second term changes, and only that part belongs to the weak force. In Boulder it was a few parts in a million of the signal, and it was measured to 0.35%.
+@marks
+- 3 Interference
+- 2 The mirror
+@plain
+You cannot hear a whisper in a factory. But if someone whispers in step with the hum of a machine, first with it and then against it, a careful listener notices that the hum changes a little.
+
+@sources C. S. Wu et al., Phys. Rev. 105, 1413 (1957). S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967). Particle Data Group, reviews of the electroweak model and of the Z boson. C. S. Wood et al., Science 275, 1759 (1997).

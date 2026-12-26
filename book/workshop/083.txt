@@ -184,4 +184,198 @@ So $m_c\approx1.6$ GeV.
 @plain
 The formula leaves out strong-force effects, so it is only an estimate. Gaillard and Lee made one of this kind in 1974 and said about 1.5 GeV. Months later charm was found, with a mass in that range.
 
-@sources S. L. Glashow, J. Iliopoulos and L. Maiani, Phys. Rev. D 2, 1285 (1970). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). Particle Data Group, review of the CKM matrix.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The quark that lives too long | 45
+A bottom quark is 45 times as heavy as a muon. By the fifth-power rule it should be gone at once. It lives far longer than that, and this long life is one of the most useful gifts to physicists.
+@part 5 Count the doors
+A b quark turns into a c quark and a virtual W. The W becomes $e\nu$, $\mu\nu$, $\tau\nu$, $\bar ud$ or $\bar cs$. In how many equal ways, with colour? How does the rate compare with that of a muon?
+@work
+$3 + 3 + 3 = 9$ ways. The muon has just one. Besides, the coupling contains $|V_{cb}|^2$:
+
+$$\Gamma_b = 9\,|V_{cb}|^2\left(\frac{m_b}{m_\mu}\right)^5\Gamma_\mu\times F$$
+
+$F$ is about one half, since the c quark is heavy and takes room away.
+@marks
+- 2 Nine ways
+- 3 The formula
+@part 6 From the life to the angle
+B mesons live about 1.52 ps. Find $|V_{cb}|$ with $m_b = 4.7$ GeV, $F = 0.5$ and $\tau_\mu = 2.197$ µs.
+@answer $V_{cb}$ (size) | 0.043 | 0.001 |
+@verify sqrt(2.197e-6*(0.10566/4.7)**5/(9*0.5*1.52e-12))
+@work
+$$\left(\frac{0.10566}{4.7}\right)^5 = 5.74\times10^{-9}$$
+
+$$|V_{cb}|^2 = \frac{2.197\times10^{-6}\times5.74\times10^{-9}}{4.5\times1.52\times10^{-12}} = 1.84\times10^{-3}$$
+
+$|V_{cb}| = 0.043$. Careful analyses give 0.041 to 0.042. Our weak point is $m_b$, because of the fifth power.
+@marks
+- 2 The mass ratio
+- 3 The value
+- 1 The weak point
+@part 4 A surprise in 1983
+Before the measurement many expected $|V_{cb}|$ to be about as large as $\sin\theta_C = 0.225$. How long would B mesons then live, in ps?
+@answer life | 0.055 | 0.002 | ps
+@verify 1.52*(0.043/0.225)**2
+@work
+$1.52\times\left(\dfrac{0.043}{0.225}\right)^2 = 0.055$ ps, nearly thirty times shorter.
+
+So the third family is almost cut off from the others. The size of $V_{cb}$ is roughly $\theta_C^2$ and that of $V_{ub}$ roughly $\theta_C^3$. Nobody knows why.
+@marks
+- 2 The number
+- 2 The pattern
+@part 5 A gift
+How far does a B meson of mass 5.28 GeV with a momentum of 50 GeV fly on average, in mm? What can one do with this?
+@answer distance | 4.3 | 0.05 | mm
+@verify 50/5.28*0.299792*1.52
+@work
+$c\tau = 0.2998\times1.52 = 0.456$ mm, stretched by $p/m = 9.47$:
+
+$$0.456\times9.47 = 4.3\ \text{mm}$$
+
+A silicon detector sees that some tracks start a few millimetres away from the collision. So one can pick out b quarks. This helped to find the top quark, and later the most frequent decay of the Higgs boson (Chapter 87).
+@marks
+- 3 The distance
+- 2 The use
+@plain
+A guest who should have left at once stays for hours, only because the one door that is open is very narrow. From the time they stay you can measure the width of the door.
+
+@long Two clocks, one fast and one slow | 45
+A neutral B meson turns into its own antiparticle and back, like the kaon in Chapter 84. There are two kinds: $B_d$ with a d quark and $B_s$ with an s quark. One swings 35 times faster than the other.
+@part 5 Who sets the pace?
+The change happens through a loop with two W bosons. In the loop sits an up-type quark. Why does the top quark rule? Which elements of $V$ appear?
+@work
+As in Derivation 3, the three paths would cancel if all masses were equal. What is left grows roughly with $m_i^2$. The top is a hundred times heavier than charm, so it wins, even though it is badly connected.
+
+On each side of the loop b goes to t and t to d (or s): $(V_{tb}^*V_{td})^2$ for $B_d$ and $(V_{tb}^*V_{ts})^2$ for $B_s$.
+@marks
+- 3 The top quark
+- 2 The elements
+@part 6 Divide
+$$\frac{\Delta m_s}{\Delta m_d} = \frac{m_{B_s}}{m_{B_d}}\,\xi^2\left|\frac{V_{ts}}{V_{td}}\right|^2$$
+
+$\xi = 1.21$ is the only thing taken from a computer. The measured values are 17.77 and 0.507 per ps, and the mass ratio is 1.016. Find $|V_{td}/V_{ts}|$. Why is the ratio better than each one alone?
+@answer ratio | 0.206 | 0.002 |
+@verify 1.21*sqrt(0.507/17.77*1.016)
+@work
+$$1.21\times\sqrt{\frac{0.507}{17.77}\times1.016} = 0.206$$
+
+The strong force between the quarks in the meson is hard to calculate. It is nearly the same for both, so most of it drops out. Only the small difference, $\xi$, is needed.
+@marks
+- 3 The number
+- 3 Why divide
+@part 5 The fast clock
+How long does one full swing of the $B_s$ take, in fs? How many does it make in its average life of 1.52 ps?
+@answer swing | 354 | 2 | fs
+@verify 2*PI/17.77*1000
+@work
+$$\frac{2\pi}{17.77\ \text{ps}^{-1}} = 0.354\ \text{ps}$$
+
+$1.52/0.354 = 4.3$ swings. The $B_d$ has not even made one eighth of a swing in the same time ($0.507\times1.52/2\pi = 0.12$).
+@marks
+- 3 The swing
+- 2 The count
+@part 4 How is it seen?
+To see such a swing you need to know what the meson was at the start and at the end, and *when* it decayed. How precisely in space, if it flies with $\beta\gamma = 20$?
+@answer length of one swing | 2.12 | 0.03 | mm
+@verify 20*0.299792*0.3536
+@work
+$20\times0.2998\times0.354 = 2.1$ mm for a full swing. So the place of the decay must be known to a few tenths of a millimetre. The experiment CDF near Chicago first saw it clearly in 2006.
+@marks
+- 2 The length
+- 2 The accuracy
+@plain
+Two pendulums hang in the same clockmaker's shop. You do not know the thickness of the air or the friction. But it is the same for both, and so the ratio of their swings tells you the ratio of their lengths.
+
+@long Six triangles with one area | 45
+One phase in the matrix $V$ makes all the difference between matter and antimatter. It can be put into many places of the matrix. So which number is *real*?
+@part 5 What cannot be real
+You may multiply each quark field by a phase. Show that $V_{ud}$ alone then changes, but that $V_{us}V_{cb}V_{ub}^*V_{cs}^*$ does not.
+@work
+With phases $a_i$ for up-type and $b_j$ for down-type quarks, $V_{ij}\to e^{-ia_i}V_{ij}\,e^{ib_j}$.
+
+In the product, u appears once with and once without a star, and so do c, s and b. All phases cancel. Such a product has a meaning, and so has its imaginary part $J$. If $J = 0$, there is no difference between matter and antimatter.
+@marks
+- 2 One element
+- 3 Four elements
+@part 6 The area
+The three arrows of a triangle are $a = V_{ud}V_{ub}^*$, $b = V_{cd}V_{cb}^*$ and $c = V_{td}V_{tb}^*$. Show that its area is $\tfrac12|J|$ and that any two of the three arrows give the same value.
+@work
+The area between two arrows is $\tfrac12|\text{Im}(a^*b)|$. And $a^*b = V_{ud}^*V_{ub}V_{cd}V_{cb}^*$ is just such a product of four.
+
+Since $a + b + c = 0$:
+
+$$\text{Im}(a^*c) = -\text{Im}(a^*a) - \text{Im}(a^*b) = -\text{Im}(a^*b)$$
+
+The sign changes but not the size.
+@marks
+- 3 The area
+- 3 Any two
+@part 4 All the same
+Rows and columns give six triangles in all. Why do they all have the same area?
+@work
+The triangle for d and s shares pairs of rows with the one for d and b. For a fixed pair of rows, say u and c, put $z_j = V_{uj}V_{cj}^*$. These three also add to zero, for $j = d, s, b$. By the same argument all pairs of them have the same imaginary part up to sign. So one can walk from each triangle to each other one, and the size $|J|$ never changes.
+@marks
+- 4 From one to the next
+@part 5 One wide, one like a needle
+For d and b the sides are 0.0036, 0.0094 and 0.0086. For d and s they are 0.219, 0.219 and 0.00035. $J = 3.1\times10^{-5}$. How high is the second triangle over its long side, in units of $10^{-4}$? What does this say about experiments?
+@answer height | 1.42 | 0.02 | × 10⁻⁴
+@verify 3.117e-5/0.2192*1e4
+@work
+The area is $\tfrac12J = \tfrac12\times0.219\times h$:
+
+$$h = \frac{3.1\times10^{-5}}{0.219} = 1.4\times10^{-4}$$
+
+A needle 0.219 long and 0.00014 high. This is why the difference is so tiny for kaons: about two in a thousand. For B mesons the triangle has large angles, and the asymmetries can be as large as 70%. But the sides are short, so the decays are rare. One needs very many B mesons.
+@marks
+- 3 The height
+- 2 Kaons and B mesons
+@plain
+Six photographs of the same thing: one shows a wide triangle, others a line as thin as a hair. Measure the area on each and you find the same number. That number is in the world and not in the camera.
+
+@long An angle made of two masses | 40
+Why is $\sin\theta_C = 0.225$? The Standard Model does not answer. In 1968 somebody noticed that the ratio of two masses gives nearly the same number.
+@part 5 A matrix with a hole
+Assume that the mass matrix of d and s is $\begin{pmatrix}0&a\\a&b\end{pmatrix}$: the first family has no mass of its own, only a link to the second. Find $a$ and $b$ from the masses $m_d$ and $m_s$.
+@work
+The product of the two eigenvalues is $-a^2$ and their sum is $b$. One of them is negative. Its sign can be taken into the definition of the field: $-m_d$ and $m_s$. So
+
+$$a = \sqrt{m_dm_s}, \qquad b = m_s - m_d$$
+@marks
+- 3 Product and sum
+- 2 Solving
+@part 6 The angle
+Show that the matrix is made diagonal by an angle with $\tan\theta = \sqrt{m_d/m_s}$.
+@work
+For the eigenvalue $m_s$ the first line says $a\,y = m_s\,x$. So the two parts have the ratio
+
+$$\frac xy = \frac a{m_s} = \sqrt{\frac{m_d}{m_s}}$$
+
+This is the tangent of the angle by which the heavy state is tilted.
+@marks
+- 3 The state
+- 3 The ratio
+@part 5 Compare
+$m_d = 4.7$ MeV and $m_s = 93.5$ MeV. Find $\sin\theta$. Measured: 0.225.
+@answer $\sin\theta =$ | 0.219 | 0.002 |
+@verify sin(atan(sqrt(4.7/93.5)))
+@work
+$\tan\theta = \sqrt{0.0503} = 0.224$, so $\theta = 12.6^\circ$ and $\sin\theta = 0.219$. Only 3% off!
+@marks
+- 3 The number
+- 2 The comparison
+@part 4 Do not celebrate too soon
+The up-type quarks may be tilted as well, with $\sqrt{m_u/m_c} = 0.041$ and an unknown phase. What does this do to the prediction? Is the idea proved?
+@work
+The Cabibbo angle is the *difference* of two tilts. With an unknown phase the result lies anywhere between about $0.224 - 0.041$ and $0.224 + 0.041$, that is 0.18 to 0.27. The measured value lies inside. So the idea is allowed, but its success is less sharp than it seemed.
+
+It is also only an assumption that the hole is there. A good guess is not an explanation. But if somebody one day explains the masses, the angles will probably come with them.
+@marks
+- 2 The range
+- 2 The judgement
+@plain
+You notice that the height of a table follows from two other lengths in the room by a simple formula. It may be chance. Or the carpenter had a plan, and you have seen the first line of it.
+
+@sources S. L. Glashow, J. Iliopoulos and L. Maiani, Phys. Rev. D 2, 1285 (1970). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). Particle Data Group, review of the CKM matrix. C. Jarlskog, Phys. Rev. Lett. 55, 1039 (1985). A. Abulencia et al., Phys. Rev. Lett. 97, 242003 (2006). R. Gatto, G. Sartori and M. Tonin, Phys. Lett. B 28, 128 (1968). C. Jarlskog, Phys. Rev. Lett. 55, 1039 (1985). A. Abulencia et al., Phys. Rev. Lett. 97, 242003 (2006).

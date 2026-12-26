@@ -163,4 +163,196 @@ $0.56\times0.2998\times3.098 = 0.520$ mm.
 @plain
 Half a millimetre decides whether you see the difference between matter and antimatter. That is why these experiments have silicon sensors close to the collision point.
 
-@sources J. H. Christenson et al., Phys. Rev. Lett. 13, 138 (1964). A. D. Sakharov, JETP Lett. 5, 24 (1967). BaBar Collaboration, Phys. Rev. Lett. 87, 091801 (2001). Particle Data Group for kaon and B meson data.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Kaons brought back to life | 45
+Let a beam of neutral kaons fly for a while and only the long-lived kind is left. Now send it through a plate of matter, and suddenly the short-lived kind is there again. You have seen something like this before, with polarized light.
+@part 5 Two ways to describe one beam
+Take $K_L = \dfrac{K^0 - \bar K^0}{\sqrt2}$ and $K_S = \dfrac{K^0 + \bar K^0}{\sqrt2}$. Which pair of states counts for flight and decay, and which one for a collision with a nucleus?
+@work
+For life and decay it is $K_S$ and $K_L$: each has a definite mass and lifetime.
+
+The strong force cares about strangeness. $K^0$ and $\bar K^0$ have opposite strangeness, so in a collision *they* count. It is the same two-dimensional space with two sets of axes.
+@marks
+- 2 Flight
+- 3 Collision
+@part 6 Through the plate
+$\bar K^0$ is stopped more easily, because it can turn into a hyperon in a nucleus, and a $K^0$ cannot. Let the amplitudes behind the plate be reduced by $f$ and $\bar f$. Show that $K_L$ becomes
+
+$$\frac{f + \bar f}2K_L + \frac{f - \bar f}2K_S$$
+@work
+After the plate: $\dfrac{f\,K^0 - \bar f\,\bar K^0}{\sqrt2}$. Put in $K^0 = \dfrac{K_S + K_L}{\sqrt2}$ and $\bar K^0 = \dfrac{K_S - K_L}{\sqrt2}$:
+
+$$\tfrac12\left[f(K_S + K_L) - \bar f(K_S - K_L)\right]$$
+
+Collect the terms.
+@marks
+- 2 The plate
+- 4 Going back
+@part 5 Numbers
+Let $f = 0.90$ and $\bar f = 0.70$. Which share of the particles behind the plate is $K_S$, in percent? How do you see them?
+@answer share | 1.54 | 0.02 | %
+@verify 100*0.1**2/(0.1**2+0.8**2)
+@work
+Amplitudes 0.80 and 0.10, chances 0.64 and 0.01:
+
+$$\frac{0.01}{0.65} = 1.5\%$$
+
+Right behind the plate pairs of pions appear, and after a few centimetres they are gone again. (The rest of the beam, 35%, has been lost in the plate.)
+@marks
+- 3 The share
+- 2 The pions
+@part 4 A trap for a great discovery
+Cronin and Fitch looked for $K_L$ that turn into two pions. Why did they fill the space where the decays were watched with helium and not with air?
+@work
+In matter $K_S$ come back, and these make two pions the normal way. That would look just like a broken CP symmetry. Helium is so thin that this effect was far too small to explain what they saw. With this, the simplest objection was answered.
+@marks
+- 2 The false signal
+- 2 Helium
+@plain
+Two crossed polarizers let no light through. Put a third one between them at an angle, and light comes back. The kaon does the same with being and not being strange.
+
+@long What would be left without a winner? | 45
+Suppose there had been exactly as many protons as antiprotons at the start. Would all have annihilated? Not quite. Work out how lonely the universe would be. ($\hbar = c = k_B = 1$)
+@part 5 The race
+While the universe is hot, protons and antiprotons meet, annihilate and are made anew. When does it end? Explain the condition $n\,\langle\sigma v\rangle = H$.
+@work
+$n\langle\sigma v\rangle$ is how often one proton meets its end per second. $H$ is the rate at which the universe expands. As long as the first is larger, annihilation keeps up with the cooling, and the number falls as $e^{-m/T}$. When it drops below $H$, a proton does not find a partner any more. What is left then stays.
+@marks
+- 2 Two rates
+- 3 Freezing
+@part 6 Test a temperature
+Try $T = 20$ MeV, with $m = 939$ MeV. Both spins of p and n give $n = 4\left(\dfrac{mT}{2\pi}\right)^{3/2}e^{-m/T}$. Take $\langle\sigma v\rangle = 1/m_\pi^2$ with $m_\pi = 0.1396$ GeV. Compare $n\langle\sigma v\rangle$ with $H = 1.8\times10^{-22}$ GeV. Give $n\langle\sigma v\rangle$ in units of $10^{-22}$ GeV.
+@answer rate | 1.36 | 0.04 | × 10⁻²² GeV
+@verify 4*(0.939*0.02/(2*PI))**1.5*exp(-0.939/0.02)/0.13957**2*1e22
+@work
+- $0.939\times0.020/6.283 = 0.00299$, and to the power $\tfrac32$: $1.63\times10^{-4}$
+- $e^{-46.95} = 4.1\times10^{-21}$
+- $n = 2.7\times10^{-24}$ GeV³, and $\dfrac1{m_\pi^2} = 51.3$ GeV⁻²
+
+The product is $1.4\times10^{-22}$ GeV, just about $H$. So the race ends at 20 MeV. A small change of $T$ changes $n$ a lot, so the answer hardly depends on details.
+@marks
+- 3 The number
+- 2 The rate
+- 1 The verdict
+@part 5 How many are left?
+There were $0.244\,T^3$ photons per volume. How many protons are left for each photon, in units of $10^{-18}$? Compare with the true value, $6\times10^{-10}$.
+@answer ratio | 1.36 | 0.05 | × 10⁻¹⁸
+@verify 4*(0.939*0.02/(2*PI))**1.5*exp(-0.939/0.02)/(0.24359*0.02**3)*1e18
+@work
+$$\frac{2.65\times10^{-24}}{0.244\times8\times10^{-6}} = 1.4\times10^{-18}$$
+
+The true number is some four hundred million times larger. There would be just as many antiprotons, too thinly spread to find each other. No stars and nobody to count.
+@marks
+- 3 The ratio
+- 2 The comparison
+@part 4 So there was a winner
+What follows for the time before? How large was the surplus?
+@work
+Long before 20 MeV there must have been more matter than antimatter. When it was hot, there were about as many quarks and antiquarks as photons. The surplus was of the size of a few in $10^{10}$, up to factors of ten: for about a thousand million antiquarks there were a thousand million and one quarks. All the pairs are gone. We are the one.
+@marks
+- 2 A surplus
+- 2 Its size
+@plain
+At a dance with equal numbers everyone finds a partner, except for a very few who were in the wrong corner when the music stopped. A full room after the dance means that the numbers were not equal.
+
+@long The golden decay | 50
+In 2001 two experiments, in California and Japan, saw matter and antimatter behave quite differently for the second time. They used one decay that is so clean that the strong force cannot spoil it.
+@part 5 Two paths by one clock
+A $B^0$ and a $\bar B^0$ can both turn into $J/\psi\,K_S$. So a $B^0$ has two paths: directly, or after it has changed into a $\bar B^0$. Why does this satisfy the rule of Derivation 3 ("it takes two")? What plays the part of the phase $\delta$?
+@work
+There are two paths to the same end, so they interfere. The weak phase comes from the mixing: it contains $V_{td}^2$ and has the size $2\beta$ (Chapter 83).
+
+The second phase, which must *not* flip for antiparticles, comes from the clock. The amplitude for changing is $i\sin\tfrac{\Delta m\,t}2$ and for staying $\cos\tfrac{\Delta m\,t}2$. The factor $i$ is a phase of 90°, the best possible value, and nobody has to calculate it.
+@marks
+- 2 Two paths
+- 3 The factor $i$
+@part 6 Square it
+With $x = \tfrac12\Delta m\,t$ the amplitude is $\cos x + i\,e^{\pm2i\beta}\sin x$, with one sign for $B^0$ and the other for $\bar B^0$. Show that the rates are $1\mp\sin2\beta\,\sin\Delta m\,t$.
+@work
+$i\,e^{2i\beta} = -\sin2\beta + i\cos2\beta$. So
+
+$$\begin{aligned}&(\cos x - \sin2\beta\sin x)^2 + \cos^22\beta\,\sin^2x\\ &= 1 - 2\sin2\beta\,\sin x\cos x\end{aligned}$$
+
+and $2\sin x\cos x = \sin\Delta m\,t$. For the other sign of $\beta$ the term changes its sign.
+@marks
+- 2 Real and imaginary
+- 3 The square
+- 1 The other sign
+@part 4 The size
+The asymmetry is $\sin2\beta\,\sin\Delta m\,t$. At what time is it largest, in ps ($\Delta m = 0.507$ per ps)? How large is it with $\beta = 22.6^\circ$?
+@answer largest value | 0.710 | 0.004 |
+@verify sin(2*22.6*PI/180)
+@work
+$t = \dfrac\pi{2\times0.507} = 3.1$ ps, about two lifetimes.
+
+$\sin45.2^\circ = 0.71$. For kaons the effect was two in a thousand. Here it is 71%.
+@marks
+- 2 The time
+- 2 The size
+@part 5 How many events?
+One must know whether the meson was a $B^0$ or a $\bar B^0$ at the start. This is guessed right only partly, so the visible asymmetry shrinks by a factor of 0.55. The error of $\sin2\beta$ from $N$ events is about $\sqrt2/(0.55\sqrt N)$. How many events give an error of 0.05? Such a decay with visible products happens to about one B in 30,000. What follows?
+@answer events | 2640 | 30 |
+@verify 2/(0.55*0.05)**2
+@work
+$$N = \frac2{(0.55\times0.05)^2} = 2640$$
+
+With one in 30,000, and not all of them caught, one needs some hundred million B mesons. This is why "B factories" were built. Today the value is known to about 0.01, and it fits the triangle of Chapter 83.
+@marks
+- 3 The number
+- 2 The factory
+@plain
+Two roads lead to one house, and the length of one of them changes with the time of day. Twins, one the mirror image of the other, set out together. At a certain hour one of them nearly always gets there and the other nearly never.
+
+@long The roundest thing in the world | 45
+If a neutron had a positive and a negative side, the laws of nature would not be the same when a film runs backwards. The search for this has gone on for seventy years. So far: nothing.
+@part 5 Why it would be a scandal
+A neutron has a spin. If it also had an electric dipole $\mathbf d$, this would have to point along the spin. Let time run backwards. What happens to each? What follows?
+@work
+There is no other direction in a neutron than its spin, so $\mathbf d$ lies along or against it.
+
+With the film running backwards the spin turns over, because it is a turning motion. The dipole is only charges at places, and it does not turn over. A neutron with $\mathbf d$ along the spin becomes one with $\mathbf d$ against it. No such neutron exists. So time symmetry would be broken, and by the CPT theorem CP as well.
+@marks
+- 2 One direction
+- 3 The film
+@part 6 How to look
+In a magnetic field the spin turns with a certain frequency. Add an electric field $\mathcal E$ along it, then against it. Show that the frequency changes by $\Delta\nu = \dfrac{4d\mathcal E}h$. How large is this for $d = 1.8\times10^{-26}$ e cm and $\mathcal E = 11$ kV/cm, in µHz?
+@answer $\Delta\nu =$ | 0.1915 | 0.003 | µHz
+@verify 4*1.8e-26*1.1e4/4.135667696e-15*1e6
+@work
+Flipping the spin costs $h\nu = 2\mu B\pm2d\mathcal E$. The difference of the two is $4d\mathcal E$.
+
+$$\frac{4\times1.8\times10^{-26}\times1.1\times10^4\ \text{eV}}{4.136\times10^{-15}\ \text{eV s}} = 1.9\times10^{-7}\ \text{Hz}$$
+
+One turn more or less in two months. The magnetic field must therefore be watched extremely well.
+@marks
+- 3 The formula
+- 3 The number
+@part 5 How round?
+This is the present limit. The neutron has a radius of about $10^{-13}$ cm. If it were as large as the Earth (6,400 km), how far apart could the centres of plus and minus be, in µm?
+@answer distance | 1.15 | 0.06 | µm
+@verify 1.8e-26/1e-13*6.4e6*1e6
+@work
+$$\frac{1.8\times10^{-26}}{10^{-13}} = 1.8\times10^{-13}$$
+
+$1.8\times10^{-13}\times6.4\times10^6$ m $= 1.2\times10^{-6}$ m. About a hundredth of the width of a hair, on the whole Earth.
+@marks
+- 3 The ratio
+- 2 The picture
+@part 4 A new puzzle
+The strong force has a dial of its own, $\theta$, that would break CP. It would give $d\approx2.4\times10^{-16}\,\theta$ e cm. How large may $\theta$ be, in units of $10^{-11}$? Why is this strange?
+@answer $\theta<$ | 7.5 | 0.1 | × 10⁻¹¹
+@verify 1.8e-26/2.4e-16*1e11
+@work
+$$\theta<\frac{1.8\times10^{-26}}{2.4\times10^{-16}} = 7.5\times10^{-11}$$
+
+$\theta$ is an angle and could be anything up to $2\pi$. Nothing in the Standard Model says why it should be so small. One idea is that $\theta$ is a field that rolled to zero by itself. Its waves would be a new particle, the *axion*, which might also be the dark matter.
+@marks
+- 2 The limit
+- 2 The puzzle
+@plain
+Somebody has built a dial into the machine that may point anywhere. You look closely and it points at zero, to ten decimal places. Either it is a very great accident or a spring pulls it there.
+
+@sources J. H. Christenson et al., Phys. Rev. Lett. 13, 138 (1964). A. D. Sakharov, JETP Lett. 5, 24 (1967). BaBar Collaboration, Phys. Rev. Lett. 87, 091801 (2001). Particle Data Group for kaon and B meson data. C. Abel et al., Phys. Rev. Lett. 124, 081803 (2020), for the neutron.

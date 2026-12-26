@@ -161,4 +161,224 @@ $195.3\times(1-0.659) = 66.6$ MeV.
 @plain
 The measured difference is 77 MeV. The model gets the sign and the size. Without the spin force the two would weigh the same.
 
-@sources A. De Rújula, H. Georgi and S. L. Glashow, Phys. Rev. D 12, 147 (1975). D. Griffiths, Introduction to Elementary Particles, ch. 5. Masses and moments: Particle Data Group.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Fifty-six | 40
+Why are there just eight light particles with spin ½ and ten with spin 3/2? Count.
+@part 5 One box of six
+A quark in the lowest state can be u, d or s with spin up or down. That makes six kinds. Three quarks have a colour part that changes its sign, so the rest must not change if you swap quarks. How many such states are there?
+@answer states | 56 | 0.1 |
+@verify 6*7*8/6
+@work
+If swapping does nothing, only the *numbers* of each kind matter. How many ways are there to choose 3 things out of 6 kinds, with repeats?
+
+$$\frac{6\times7\times8}{1\times2\times3} = 56$$
+@marks
+- 3 What matters
+- 2 The number
+@part 6 Sort them
+Take the flavours one by one: $uuu$, then $uud$, then $uds$. How many spin states does each allow, and which total spins?
+@work
+- $uuu$: all flavours equal, so the spins must be symmetric. Three spins ½ do this only with $J = \tfrac32$: 4 states.
+- $uud$: the two u have spin 1, the d is free: $3\times2 = 6$ states. That is $J = \tfrac32$ (4) and $J = \tfrac12$ (2).
+- $uds$: all different, no condition. $2^3 = 8$ states: $J = \tfrac32$ once (4) and $J = \tfrac12$ *twice* (2 + 2).
+@marks
+- 2 Three equal
+- 2 Two equal
+- 2 All different
+@part 5 Add up
+How often does each type occur? Show that the 56 states are ten particles with spin 3/2 and eight with spin ½.
+@work
+$uuu, ddd, sss$: 3. Two equal and one different: $3\times2 = 6$. All different: 1.
+
+- Spin 3/2: $3 + 6 + 1 = 10$ particles with 4 states: 40.
+- Spin ½: $0 + 6 + 2 = 8$ particles with 2 states: 16.
+
+$40 + 16 = 56$. The three corners of the big triangle have no partner with spin ½. And in the middle there are two: Λ and Σ⁰.
+@marks
+- 2 How often
+- 3 The families
+@part 4 What if there were no colour?
+Then the 56 would be forbidden. How many states would there be, and which spin would $uuu$ have?
+@answer states | 20 | 0.1 |
+@verify 6*5*4/6
+@work
+All three kinds would have to be different: $\dfrac{6\times5\times4}6 = 20$. But with $uuu$ there are only two kinds, spin up and down. So $uuu$ could not exist in the lowest state at all. The Δ⁺⁺, found in 1952, says that it does.
+@marks
+- 2 The number
+- 2 No $uuu$
+@plain
+If you know how many sorts of ice cream there are and that three scoops make a cup, you can say how many cups are possible. The table of the particles is no deeper than that. But somebody had to find the sorts.
+
+@long Small magnets weigh big quarks | 45
+A meson with parallel spins is heavier than its twin with opposite spins. How much heavier depends on how heavy the quarks are. It is the same effect as the 21 cm line of hydrogen, with some $10^{13}$ times more energy.
+@part 5 The spin force
+Let $M = m_1 + m_2 + \dfrac k{m_1m_2}\,\mathbf S_1\cdot\mathbf S_2$. Why the masses in the bottom? Find the difference between spin 1 and spin 0.
+@work
+A quark's magnetism goes as $1/m$, and the force between two magnets contains both.
+
+$\mathbf S_1\cdot\mathbf S_2$ is $+\tfrac14$ for spin 1 and $-\tfrac34$ for spin 0. So the difference is $\dfrac k{m_1m_2}$.
+@marks
+- 2 Two magnets
+- 3 The difference
+@part 5 From charm to bottom
+The mesons D (with a charm quark) differ by 142.0 MeV: 2006.9 and 1864.8. Predict the difference for B (with a bottom quark), in MeV. Take 1.5 and 4.7 GeV. Measured: 45.0.
+@answer difference | 45.3 | 0.3 | MeV
+@verify 142.0*1.5/4.7
+@work
+The light quark is the same in both. Only the heavy mass changes:
+
+$$142.0\times\frac{1.5}{4.7} = 45.3\ \text{MeV}$$
+@marks
+- 2 The ratio
+- 3 The number
+@part 5 A strange constant
+Compute $M_1^2 - M_0^2$ for B (5324.8 and 5279.7), D, K (895.6 and 497.6) and ρ and π (775.3 and 138.0). What do you see? Explain it for heavy quarks.
+@answer for D | 0.550 | 0.003 | GeV²
+@verify 2.00685**2-1.86484**2
+@work
+0.48, 0.55, 0.55 and 0.58 GeV². Nearly the same, from the pion to the B!
+
+For a heavy quark $M_1 + M_0\approx2m_2$, so
+
+$$M_1^2 - M_0^2\approx\frac k{m_1m_2}\cdot2m_2 = \frac{2k}{m_1}$$
+
+The heavy mass drops out.
+
+For the pion this argument does not hold, and its small mass has another reason (Chapter 76). That it still fits is not fully explained.
+@marks
+- 2 Four numbers
+- 2 Heavy quarks
+- 1 The pion
+@part 5 A narrow door
+The heavier D (2006.9 MeV) turns into the lighter one (1864.8) and a neutral pion (135.0 MeV). How much energy is left? Can the heavier B do the same? And can the neutral heavier D turn into a charged D (1869.7) and a charged pion (139.6)?
+@answer energy left | 7.0 | 0.15 | MeV
+@verify 2006.85-1864.84-134.98
+@work
+$2006.9 - 1864.8 - 135.0 = 7.0$ MeV. It just fits through.
+
+B: only 45 MeV, too little for a pion. It can send out only a photon.
+
+Charged: $1869.7 + 139.6 = 2009.2$ MeV. More than 2006.9: forbidden by 2.4 MeV.
+
+Such tiny margins let physicists recognize D mesons among thousands of tracks: the slow pion always flies along with them.
+@marks
+- 2 It fits
+- 2 Two that do not
+- 1 The use
+@plain
+A heavy top is hard to turn over, a light one easy. The energy between "parallel" and "opposite" tells you the weight of a quark that nobody will ever put on a scale.
+
+@long Half of the proton is missing | 45
+In the 1970s electrons and neutrinos counted how the momentum of a fast proton is shared among the quarks. The sum did not reach 100%.
+@part 5 What an electron counts
+An electron hits a quark with a strength that goes as its charge squared. So experiments measure $F_2(x) = x\sum e_q^2\,q(x)$, where $q(x)$ is the number of quarks (and antiquarks) with the share $x$. Let $u$ and $d$ be the total momentum shares of the two flavours in the proton. What are the areas under $F_2$ for proton and neutron, if you leave out strange quarks?
+@work
+$x\,q(x)$ is the momentum carried at $x$. So the area adds up momentum, weighted with the charge squared:
+
+$$\int F_2^p\,dx = \tfrac49u + \tfrac19d$$
+
+In the neutron u and d change places:
+
+$$\int F_2^n\,dx = \tfrac49d + \tfrac19u$$
+@marks
+- 3 The proton
+- 2 The neutron
+@part 5 Solve it
+Measured: about 0.18 and 0.12. Find $u$ and $d$. How much of the momentum is missing, in percent?
+@answer missing | 46 | 0.5 | %
+@verify 100*(1-0.36-0.18)
+@work
+Add both: $\tfrac59(u + d) = 0.30$, so $u + d = 0.54$. Subtract: $\tfrac13(u - d) = 0.06$, so $u - d = 0.18$.
+
+$$u = 0.36, \qquad d = 0.18$$
+
+46% are missing. Something carries almost half of the momentum and has no electric charge. This was the first sign of gluons, years before three jets were seen.
+@marks
+- 3 Two equations
+- 2 What is missing
+@part 5 Two walls
+Show that at every $x$ the ratio $F_2^n/F_2^p$ must lie between $\tfrac14$ and 4. What would one quarter mean?
+@work
+$$\frac{F_2^n}{F_2^p} = \frac{4d + u}{4u + d}$$
+
+plus the same sea quarks above and below, which push it towards 1. With $d = 0$ it is $\tfrac14$, with $u = 0$ it is 4. All else lies between.
+
+One quarter would mean that only u quarks have such a large $x$. In experiments the ratio is close to 1 at small $x$ and falls below $\tfrac12$ at large $x$. So a quark that carries most of the proton is nearly always a u.
+@marks
+- 3 The limits
+- 2 The meaning
+@part 5 Ask a neutrino
+A neutrino hits d quarks and an antineutrino u quarks, *without* the charge squared. Why was the comparison of electrons and neutrinos so important? For matter with as many protons as neutrons, what should the ratio of the electron's $F_2$ to the neutrino's be?
+@answer ratio | 0.2778 | 0.002 |
+@verify 5/18
+@work
+For such matter the electron sees the average of $\tfrac49$ and $\tfrac19$, which is $\tfrac5{18}$, for each quark. The neutrino sees each quark with the full weight 1 (with the usual definition of its $F_2$). So the ratio is
+
+$$\tfrac5{18} = 0.28$$
+
+It was found. The charges $\tfrac23$ and $-\tfrac13$ had been measured inside the proton, though no single quark was ever seen alone.
+@marks
+- 3 The ratio
+- 2 The charges
+@plain
+A cashier counts only coins, and half of the money is missing. The rest is in notes, which nobody asked for. Electrons count charge, and gluons pay without charge.
+
+@long Who carries the spin? | 45
+The proton has spin ½. For twenty years everybody believed that this comes simply from the spins of three quarks. In 1988 an experiment showed that this is wrong.
+@part 5 The simple answer
+From the state of the proton in Derivation 1 find how much of the spin sits on u quarks ($\Delta u$) and on d quarks ($\Delta d$), in units where all three parallel would give 3. What is the sum?
+@work
+The formula $\mu_p = \tfrac43\mu_u - \tfrac13\mu_d$ already says it: the numbers in front are the average spin directions.
+
+$$\Delta u = \tfrac43, \qquad \Delta d = -\tfrac13, \qquad \Delta u + \Delta d = 1$$
+
+So the quarks would carry the whole spin.
+@marks
+- 3 Two numbers
+- 2 The sum
+@part 5 Test it with radioactivity
+When a neutron decays, a d becomes a u. The part of the weak force that acts on spin has the strength $g_A = \Delta u - \Delta d$. What does the simple model give? Measured: 1.275.
+@answer $g_A =$ | 1.667 | 0.01 |
+@verify 4/3+1/3
+@work
+$\tfrac43 + \tfrac13 = \tfrac53$. That is 30% too large.
+
+A first reason: the quarks in a proton move almost at the speed of light. Then part of the angular momentum sits in the motion and not in the spin. In the bubble model of Chapter 79 this lowers $\tfrac53$ to 1.09.
+@marks
+- 3 The number
+- 2 A reason
+@part 6 Measure it directly
+Polarized electrons or muons hit polarized protons. They give the sum over u, d and s: about 0.33. The decays of strange baryons give $\Delta u + \Delta d - 2\Delta s = 0.585$. Together with $g_A$ find $\Delta u$, $\Delta d$ and $\Delta s$.
+@answer $\Delta u =$ | 0.845 | 0.004 |
+@verify ((2*0.33+0.585)/3+1.2754)/2
+@work
+Subtract the first two: $3\Delta s = 0.33 - 0.585$, so $\Delta s = -0.085$.
+
+Then $\Delta u + \Delta d = 0.415$, and with $\Delta u - \Delta d = 1.275$:
+
+$$\Delta u = 0.845, \qquad \Delta d = -0.43$$
+
+The strange part depends on how exactly SU(3) holds, and other methods find a smaller one.
+@marks
+- 2 Strange
+- 3 Up and down
+- 1 The caution
+@part 4 Where is the rest?
+The spins of the quarks give only a third. What else can carry angular momentum?
+@work
+$$\tfrac12 = \tfrac12\,\Delta\Sigma + \Delta G + L$$
+
+- the spin of the gluons, $\Delta G$. Collisions of polarized protons in Brookhaven show that it is positive for gluons with a large share of the momentum.
+- the motion of quarks and gluons around each other, $L$.
+
+How large each part is, is still being measured. A new collider for electrons and polarized protons is planned for this question.
+@marks
+- 2 Gluons
+- 2 Motion
+@plain
+You ask who paid the bill of a dinner. Everybody points at the three guests in front. But they paid only a third. The rest came from people in the kitchen whom nobody had asked.
+
+@sources A. De Rújula, H. Georgi and S. L. Glashow, Phys. Rev. D 12, 147 (1975). D. Griffiths, Introduction to Elementary Particles, ch. 5. Masses and moments: Particle Data Group. J. Ashman et al., Phys. Lett. B 206, 364 (1988).
