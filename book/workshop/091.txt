@@ -223,7 +223,7 @@ This is one of the strongest arguments that dark matter is a *substance*.
 Look at a candle through the foot of a wine glass and you see a ring of light. From the size of the ring you could work out the shape of the glass. Galaxies are such glasses, and they are fuller than they look.
 
 @long A swarm that should fly apart | 45
-In 1933 Fritz Zwicky measured how fast the galaxies in the Coma cluster move. They were far too fast. He wrote of "dunkle Materie", dark matter. Repeat his argument, and then check it with a thermometer.
+In 1933 Fritz Zwicky looked at the speeds that Hubble and Humason had measured for galaxies in the Coma cluster. They were far too fast. He wrote of "dunkle Materie", dark matter. Repeat his argument, and then check it with a thermometer.
 @part 5 The virial theorem
 For a swarm that is held together by gravity and keeps its size, show that $2T + V = 0$ on average. Hint: look at $Q = \sum_i\mathbf p_i\cdot\mathbf r_i$.
 @work
@@ -249,7 +249,7 @@ Take $\sigma = 1000$ km/s and $R = 2.0$ Mpc. Find $M$ in units of $10^{15}$ Suns
 @work
 $$M = \frac{5\times10^{12}\times6.17\times10^{22}}{6.67\times10^{-11}} = 4.6\times10^{45}\ \text{kg}$$
 
-That is $2.3\times10^{15}$ Suns, some seventy times more than the stars. (This is a rough model: the cluster is not a uniform ball. Careful studies find a somewhat smaller mass, but still far more than the stars.)
+That is $2.3\times10^{15}$ Suns, some seventy times more than the stars. (This is a rough model: the cluster is not a uniform ball. Careful studies find a somewhat smaller mass, but still far more than the stars. Zwicky himself found at least 400 times more than the light suggests. In his day galaxies were thought to be much nearer than they are, and that made his number too large.)
 @marks
 - 3 The mass
 - 3 The comparison

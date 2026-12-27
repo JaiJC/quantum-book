@@ -363,7 +363,7 @@ Both halves have the same polarization $a$ at the end, so they interfere. But th
 
 Between two polarizers with the squared overlap ½ half of the light gets lost each time. So one eighth gets through. The *phase* does not care.
 
-S. Pancharatnam in Bangalore found this with crystals in 1956, as a student in his early twenties.
+S. Pancharatnam in Bangalore found this with crystals in 1956, at the age of 22.
 @marks
 - 3 Shifted stripes
 - 2 What gets through

@@ -368,7 +368,7 @@ The friction slowly takes energy from the swing. Averaged over a swing, the ener
 - 2 Stuck, then swinging
 - 3 Like matter
 @part 6 Particles or a wave?
-Near us there are about 0.30 GeV per cm³. How many axions of 5.7 µeV is that? Their speed is some 230 km/s. How many sit in one cube with the side of their wavelength $h/mv$, in units of $10^{27}$?
+Near us there are some 0.3 to 0.6 GeV of dark matter per cm³. Take 0.30. How many axions of 5.7 µeV is that? Their speed is some 230 km/s. How many sit in one cube with the side of their wavelength $h/mv$, in units of $10^{27}$?
 @answer number | 1.20 | 0.03 | × 10²⁷
 @verify 0.3e9/5.7e-6*(1.23984198e-4/5.7e-6/(230e3/299792458))**3/1e27
 @work

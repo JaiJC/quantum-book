@@ -369,7 +369,7 @@ Why is this game important for quantum computers?
 @work
 A quantum computer may not leave garbage, or the interference is lost (Derivation 4). So each helper result must be *uncomputed*. And qubits are rare and dear. So one has to choose between more qubits and more time.
 
-Today's best plans for breaking codes with a quantum computer (Chapter 114) are to a good part clever pebble games. Charles Bennett described the game in 1989.
+Plans for breaking codes with a quantum computer (Chapter 114) must weigh this at every step. They also use a trick that this game does not know: some garbage can be measured away and the damage repaired afterwards. Charles Bennett described the pebble game in 1989.
 @marks
 - 2 No garbage
 - 2 Qubits against time
