@@ -365,11 +365,11 @@ The factor 2 is there because either one may be the photon one:
 
 $$2\times0.58\times0.00227\times31\times3000\approx245$$
 
-Only a part of them is caught, under a large background. And 3,000 fb⁻¹ is the goal for the *whole* life of the LHC. So one combines many kinds of decay. So far one knows only that $\kappa$ is not many times larger than 1.
+Only a part of them is caught, under a large background. And 3,000 fb⁻¹ is the goal for the *whole* life of the LHC. So one combines many kinds of decay. So far one knows only roughly where $\kappa$ lies: ATLAS gave the range from $-1.2$ to 7.2 in 2024.
 @marks
 - 2 The number
 - 2 The outlook
 @plain
 You know the bottom of a valley very well. Whether the slopes get steeper or flatter further up you learn only by climbing. Two Higgs bosons at once are the first step up the slope.
 
-@sources ATLAS Collaboration, Phys. Lett. B 716, 1 (2012). CMS Collaboration, Phys. Lett. B 716, 30 (2012). Particle Data Group, review of Higgs boson physics. C. N. Yang, Phys. Rev. 77, 242 (1950).
+@sources ATLAS Collaboration, Phys. Lett. B 716, 1 (2012). CMS Collaboration, Phys. Lett. B 716, 30 (2012). Particle Data Group, review of Higgs boson physics. C. N. Yang, Phys. Rev. 77, 242 (1950). ATLAS Collaboration, arXiv:2406.09971 (2024), for pairs.

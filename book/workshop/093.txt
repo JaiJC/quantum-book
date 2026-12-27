@@ -357,7 +357,7 @@ $S(1)$ to $S(4)$ are 1, 6, 21 and 107. In 2024 it was proved that $S(5) = 47{,}1
 @work
 $47\,176\,870/107 = 4.4\times10^5$.
 
-For $S(5)$ a group of volunteers from all over the world had to settle the fate of every single machine, and a computer checked the proof. For six states one already knows machines that run so long that the number of steps could not be written out in any book. Some of them do the same as open problems of mathematics. So nobody expects to know $S(6)$ soon, perhaps never.
+For $S(5)$ a group of volunteers from all over the world had to settle the fate of every single machine, and a computer checked the proof. For six states one already knows machines that run so long that the number of steps could not be written out in any book. And whether one of them, called Antihydra, ever stops is itself an open problem of mathematics. So nobody expects to know $S(6)$ soon, perhaps never.
 @marks
 - 2 The factor
 - 2 The wall
