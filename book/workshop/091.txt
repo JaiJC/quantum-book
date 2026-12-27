@@ -165,4 +165,208 @@ This is the number per second. In a year of $3.156\times10^7$ s that is 6.0.
 @plain
 Not all of them would be loud enough to be noticed. LZ watched for more than four tonne-years and heard nothing. So the true cross section must be smaller, or the particle is something else.
 
-@sources V. C. Rubin and W. K. Ford, Astrophys. J. 159, 379 (1970). A. G. Riess et al., Astron. J. 116, 1009 (1998). S. Perlmutter et al., Astrophys. J. 517, 565 (1999). Planck Collaboration, Astron. Astrophys. 641, A6 (2020). LZ Collaboration, Phys. Rev. Lett. 135, 011802 (2025).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Light that goes round a corner | 45
+Mass bends light. So a galaxy in front can turn the picture of one behind it into a ring. From the size of the ring you can weigh the galaxy in front, with all that is dark in it.
+@part 5 How much is the bend?
+Light that passes a mass $M$ at the distance $b$ is bent by $\alpha = \dfrac{4GM}{c^2b}$ (quoted from Einstein's theory; Newton's gives half). How large is this at the edge of the Sun, in arc seconds? ($GM/c^2 = 1.477$ km, $b = 695{,}700$ km. One arc second is $4.848\times10^{-6}$.)
+@answer $\alpha =$ | 1.75 | 0.01 | ″
+@verify 4*1.47662/695700/(PI/648000)
+@work
+$$\alpha = \frac{4\times1.477}{695\,700} = 8.49\times10^{-6}$$
+
+Divide by $4.848\times10^{-6}$: 1.75 arc seconds. In 1919 expeditions to an eclipse measured this, and Einstein became famous overnight.
+@marks
+- 3 The number
+- 2 A test
+@part 6 A ring
+A source lies exactly behind the mass. $D_L$ is the distance to the mass, $D_S$ to the source and $D_{LS}$ between the two. Show that we see a ring with the radius
+
+$$\theta = \sqrt{\frac{4GM}{c^2}\,\frac{D_{LS}}{D_LD_S}}$$
+
+@work
+All angles are tiny. We see the light under the angle $\theta$, so it passes at $b = \theta D_L$. Without a bend it would miss the source by $\theta D_S$. The bend makes up for this over the distance $D_{LS}$:
+
+$$\theta D_S = \alpha D_{LS} = \frac{4GM}{c^2\,\theta D_L}\,D_{LS}$$
+
+Solve for $\theta$. By symmetry this happens on all sides at once: a ring. If the source is a little off the line, the ring breaks into arcs.
+@marks
+- 3 The geometry
+- 2 Solving
+- 1 Why a ring
+@part 5 Weigh a galaxy
+A ring has the radius 1.0″. The distances are $D_L = 1000$, $D_S = 2000$ and $D_{LS} = 1200$ Mpc. (In an expanding universe such distances do not simply add.) How large is the mass inside the ring, in units of $10^{11}$ Suns? ($1\ \text{Mpc} = 3.086\times10^{19}$ km)
+@answer mass | 2.05 | 0.02 | × 10¹¹ Suns
+@verify (PI/648000)**2*(1000*2000/1200)*3.0856776e19/4/1.47662/1e11
+@work
+$\dfrac{D_LD_S}{D_{LS}} = 1667$ Mpc $= 5.14\times10^{22}$ km:
+
+$$\frac{\theta^2}4\times5.14\times10^{22} = 3.02\times10^{11}\ \text{km}$$
+
+Each Sun has 1.477 km, so there are $2.05\times10^{11}$ of them. The light does not ask what the mass is made of. Usually one finds more than the stars can explain.
+@marks
+- 3 The mass
+- 2 Dark or not
+@part 4 Two clusters collide
+In the "Bullet Cluster" two clusters of galaxies have flown through each other. The hot gas, which is most of the normal matter, was slowed down and lies in the middle. Lensing shows that most of the mass lies further out, with the galaxies. What does this say?
+@work
+If there were only normal matter with a strange law of gravity, the mass should sit where the gas is. It does not. So there is something that has mass, does not shine, and flew through the collision almost undisturbed. Dark matter hits itself and gas rarely or not at all.
+
+This is one of the strongest arguments that dark matter is a *substance*.
+@marks
+- 2 Where the mass is
+- 2 A substance
+@plain
+Look at a candle through the foot of a wine glass and you see a ring of light. From the size of the ring you could work out the shape of the glass. Galaxies are such glasses, and they are fuller than they look.
+
+@long A swarm that should fly apart | 45
+In 1933 Fritz Zwicky measured how fast the galaxies in the Coma cluster move. They were far too fast. He wrote of "dunkle Materie", dark matter. Repeat his argument, and then check it with a thermometer.
+@part 5 The virial theorem
+For a swarm that is held together by gravity and keeps its size, show that $2T + V = 0$ on average. Hint: look at $Q = \sum_i\mathbf p_i\cdot\mathbf r_i$.
+@work
+$$\frac{dQ}{dt} = \sum_i\mathbf p_i\cdot\mathbf v_i + \sum_i\mathbf F_i\cdot\mathbf r_i$$
+
+The first sum is $2T$. In the second, each pair gives $-\dfrac{Gmm'}{r}$, so it is $V$. If the swarm keeps its size and speeds, $Q$ does not grow for ever, and its average slope is zero. So $2T + V = 0$.
+@marks
+- 3 Two sums
+- 2 The average
+@part 5 Weigh the swarm
+We see only the speed along our line of sight, with the spread $\sigma$. For a uniform ball $V = -\dfrac{3GM^2}{5R}$. Show that $M = \dfrac{5\sigma^2R}G$.
+@work
+All three directions are alike, so $\langle v^2\rangle = 3\sigma^2$ and $T = \tfrac32M\sigma^2$:
+
+$$3M\sigma^2 = \frac{3GM^2}{5R} \;\Rightarrow\; M = \frac{5\sigma^2R}G$$
+@marks
+- 2 Three directions
+- 3 The mass
+@part 6 Numbers for Coma
+Take $\sigma = 1000$ km/s and $R = 2.0$ Mpc. Find $M$ in units of $10^{15}$ Suns. All the starlight together belongs to about $10^{13.5}$ Suns of stars. What do you conclude? ($1\ \text{Mpc} = 3.086\times10^{22}$ m)
+@answer $M =$ | 2.33 | 0.03 | × 10¹⁵ Suns
+@verify 5e12*2*3.0856776e22/6.6743e-11/1.98841e30/1e15
+@work
+$$M = \frac{5\times10^{12}\times6.17\times10^{22}}{6.67\times10^{-11}} = 4.6\times10^{45}\ \text{kg}$$
+
+That is $2.3\times10^{15}$ Suns, some seventy times more than the stars. (This is a rough model: the cluster is not a uniform ball. Careful studies find a somewhat smaller mass, but still far more than the stars.)
+@marks
+- 3 The mass
+- 3 The comparison
+@part 4 Ask the gas
+Between the galaxies there is thin hot gas, held by the same gravity. Its particles, with an average mass of 0.6 protons, move as fast as the galaxies. Which $k_BT = 0.6\,m_p\sigma^2$ do you expect, in keV?
+@answer $k_BT =$ | 6.3 | 0.1 | keV
+@verify 0.6*mp*1e12/1.602176634e-19/1000
+@work
+$$0.6\times1.67\times10^{-27}\times10^{12} = 1.0\times10^{-15}\ \text{J}$$
+
+That is 6.3 keV, some 70 million degrees. Such gas shines in X-rays, and X-ray telescopes measure about 8 keV for Coma. Two quite different thermometers agree. The gas also holds several times more matter than the stars, but still far too little.
+@marks
+- 2 The temperature
+- 2 A second witness
+@plain
+Bees buzz round a hive in a tight swarm. If you see them fly that fast and still stay together, there must be something in the middle that they do not want to leave, even if it is too dark to see.
+
+@long The oldest sound | 50
+For 380,000 years the universe was a glowing gas in which sound ran to and fro. Then it became clear, and the sound froze. Its pattern is still in the sky. It tells us what the universe is made of.
+@part 5 How fast is sound in light?
+In a gas the speed of sound follows from $c_s^2 = c^2\,\dfrac{dp}{du}$, with the pressure $p$ and the energy density $u$. For light $p = u/3$. What is $c_s$? With normal matter that is dragged along it becomes $\dfrac c{\sqrt{3(1 + R)}}$. What is $c_s/c$ for $R = 0.62$?
+@answer $c_s/c =$ | 0.454 | 0.002 |
+@verify 1/sqrt(3*1.62)
+@work
+$dp/du = \tfrac13$, so $c_s = c/\sqrt3 = 0.58\,c$ for pure light.
+
+Matter adds weight but almost no pressure. Heavier things swing more slowly:
+
+$$\frac1{\sqrt{3\times1.62}} = 0.454$$
+@marks
+- 3 Pure light
+- 2 With matter
+@part 6 A ruler in the sky
+Sound could travel only a certain distance before the gas became clear. Stretched to today's size this is 144 Mpc. The light that we see from there has come 13,870 Mpc (also in today's size). Under which angle do we see the ruler, in degrees?
+@answer angle | 0.597 | 0.003 | °
+@verify 144.4/13870*180/PI
+@work
+$$\frac{144.4}{13\,870} = 0.01041\ \text{rad} = 0.60^\circ$$
+
+Slightly more than the full Moon. The Planck satellite measured this angle to 0.03%. It is one of the best known numbers in cosmology.
+@marks
+- 3 The angle
+- 3 What it means
+@part 5 Is space curved?
+How would the angle change if space were curved like a ball, or like a saddle? What was found?
+@work
+In a ball-like space lines that start side by side bend towards each other. The ruler then looks *larger* than 0.6°. In a saddle they bend apart, and it looks smaller.
+
+The length of the ruler can be worked out from the physics of the gas. So one can compare. Space is flat to within less than one percent. This also says that the densities of all things together have the special value $\Omega = 1$, although matter alone reaches only 0.3.
+@marks
+- 3 Ball and saddle
+- 2 Flat
+@part 4 Loud and soft
+The first loud tone had just been squeezed together once when the gas became clear, the second had swung back, and the third was squeezed again. Normal matter falls into valleys of gravity and pulls the gas with it. Which tones does it make louder? What would be missing without dark matter?
+@work
+It helps the squeezing and hinders the swinging back. So tones 1 and 3 get louder than 2. From this one finds that normal matter has only 5% of the total.
+
+Light holds no valley open: without dark matter the valleys would fade during the swings, and the third tone would be much weaker. It is nearly as loud as the second. So dark matter was there when the universe was 380,000 years old, long before any galaxy.
+@marks
+- 2 Odd tones
+- 2 Dark matter
+@plain
+You find an old bell and strike it. From its tones you can tell its size, its metal and its thickness. The universe was struck once, at the start, and we are still listening.
+
+@long What was left in the pot | 50
+In the hot beginning particles of dark matter could have been made and destroyed all the time. When it cooled they lost touch. A short calculation tells you how many remain, and the result gave physicists hope for forty years. ($\hbar = c = k_B = 1$)
+@part 5 Who annihilates better, remains less
+The process stops when $n\langle\sigma v\rangle = H$ (Chapter 84). The entropy density $s$ thins out just as $n$ does, so $Y = n/s$ stays the same afterwards. With $H = \dfrac{1.66\sqrt g\,T^2}{M_\text{Pl}}$ and $s = 0.439\,g\,T^3$ find $Y$.
+@work
+$$Y = \frac H{s\,\langle\sigma v\rangle} = \frac{1.66}{0.439}\cdot\frac1{\sqrt g\;T\,M_\text{Pl}\,\langle\sigma v\rangle}$$
+
+The *stronger* the particles annihilate, the fewer are left. They stay in touch longer.
+@marks
+- 3 The ratio
+- 2 Its meaning
+@part 5 The mass drops out
+Particles of mass $m$ lose touch at $T\approx m/25$. Show that the mass density today, $m\,Y\,s_0$, does not depend on $m$, if $\langle\sigma v\rangle$ is given.
+@work
+Put $T = m/25$:
+
+$$mY = \frac{25\times3.78}{\sqrt g\;M_\text{Pl}\,\langle\sigma v\rangle}$$
+
+$m$ has cancelled. So the amount of dark matter tells you directly *how strongly* it annihilates, whatever its mass. ($s_0$ is the entropy density today.)
+@marks
+- 3 Cancelling
+- 2 What it tells
+@part 6 Put in the numbers
+Let $\langle\sigma v\rangle = 2.2\times10^{-26}$ cm³/s, which is $1.88\times10^{-9}$ GeV⁻². Take $g = 86$, $M_\text{Pl} = 1.22\times10^{19}$ GeV and $s_0 = 2891$ per cm³. What is the mass density today, in units of $10^{-6}$ GeV/cm³? Measured: 1.26.
+@answer density | 1.28 | 0.02 | × 10⁻⁶ GeV/cm³
+@verify 25*1.66/(0.439*sqrt(86)*1.22e19*1.884e-9)*2891/1e-6
+@work
+The bottom is
+
+$$9.27\times1.22\times10^{19}\times1.88\times10^{-9} = 2.13\times10^{11}$$
+
+and so
+
+$$mY = \frac{94.5}{2.13\times10^{11}} = 4.4\times10^{-10}\ \text{GeV}$$
+
+Times 2891 per cm³ this is $1.28\times10^{-6}$ GeV/cm³. That fits what is measured. (A careful calculation gives nearly the same $\langle\sigma v\rangle$.)
+@marks
+- 3 One particle's share
+- 3 The density
+@part 4 A miracle?
+A particle with the strength $\alpha\approx\tfrac1{30}$ of the weak force has roughly $\langle\sigma v\rangle\approx\alpha^2/m^2$. For which $m$ does this give $1.88\times10^{-9}$ GeV⁻², in GeV? Why were people excited? How does it stand today?
+@answer $m =$ | 769 | 5 | GeV
+@verify 1/30/sqrt(1.88e-9)
+@work
+$$m = \frac{1/30}{\sqrt{1.88\times10^{-9}}} = 770\ \text{GeV}$$
+
+So a particle with the weak force and a mass near the Higgs boson's would come out with about the right amount *by itself*. For quite other reasons people expected new particles there. This was called the "WIMP miracle".
+
+Since then ever larger detectors have looked for them, and the LHC too. None has been found, and the simplest candidates are ruled out. The sum is right. The particle may still be another.
+@marks
+- 2 The mass
+- 2 Hope and state
+@plain
+At the end of a party the couples who were quick to leave together are gone. Those who are left are the ones who found nobody in the emptying hall. From how many are left you can tell how sociable the guests were.
+
+@sources V. C. Rubin and W. K. Ford, Astrophys. J. 159, 379 (1970). A. G. Riess et al., Astron. J. 116, 1009 (1998). S. Perlmutter et al., Astrophys. J. 517, 565 (1999). Planck Collaboration, Astron. Astrophys. 641, A6 (2020). LZ Collaboration, Phys. Rev. Lett. 135, 011802 (2025). F. Zwicky, Helv. Phys. Acta 6, 110 (1933). D. Clowe et al., Astrophys. J. 648, L109 (2006). B. W. Lee and S. Weinberg, Phys. Rev. Lett. 39, 165 (1977). G. Steigman, B. Dasgupta and J. F. Beacom, Phys. Rev. D 86, 023506 (2012).

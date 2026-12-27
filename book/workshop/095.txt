@@ -151,4 +151,216 @@ $1-0.93207-0.06590 = 0.00203$.
 @plain
 Without the code, 4 bits would go wrong in 3.9% of cases. This code sends at more than half speed and is about twenty times safer. A quantum version of it, Steane's code, will come in Chapter 137.
 
-@sources C. E. Shannon, Bell Syst. Tech. J. 27, 379 and 623 (1948). D. A. Huffman, Proc. IRE 40, 1098 (1952). R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). T. M. Cover and J. A. Thomas, Elements of Information Theory.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long When can a secret be read? | 45
+A secret message can be read by a stranger because language is full of repetitions. Claude Shannon turned this into a number: how many letters must you catch before only *one* meaning is left?
+@part 5 How much do letters say?
+A random letter out of 26 carries $\log_226$ bits. In real English a letter carries only about 1.5 bits or less. Why? How large is the waste, in bits per letter?
+@answer waste | 3.20 | 0.01 | bits
+@verify log(26)/log(2)-1.5
+@work
+$\log_226 = 4.70$, so the waste is $4.7 - 1.5 = 3.2$ bits.
+
+After "q" comes "u". After "th" most often "e". Whole words are fixed by what was said before. That is why you can stll rd a txt wth mst vwls mssng. Shannon let people guess the next letter in 1951 and measured how often they were right.
+@marks
+- 2 The number
+- 3 The reason
+@part 5 How many keys?
+In the simplest cipher each letter is replaced by another, following a secret table. How many bits has the key?
+@answer key | 88.4 | 0.1 | bits
+@verify (()=>{let s=0;for(let i=2;i<=26;i++)s+=log(i);return s/log(2)})()
+@work
+There are $26! = 4.0\times10^{26}$ tables, and $\log_226! = 88.4$ bits.
+
+At $10^9$ tables per second, it would take ten thousand million years to try all of them. So it sounds safe.
+@marks
+- 3 The count
+- 2 It sounds safe
+@part 6 How many letters give it away?
+You catch $n$ letters. For each key you get some text. How many of these texts make sense by chance? Show that only one is left after $n = \dfrac{\text{bits of the key}}{\text{waste per letter}}$.
+@answer letters | 27.6 | 0.3 |
+@verify 88.3820/(log(26)/log(2)-1.5)
+@work
+Of all $2^{4.7n}$ strings only $2^{1.5n}$ make sense. So a wrong key gives sense with the chance $2^{-3.2n}$. With $2^{88.4}$ keys you expect
+
+$$2^{88.4 - 3.2n}$$
+
+false solutions. This falls below 1 at $n = \dfrac{88.4}{3.2} = 28$.
+
+So in principle one line of text gives the secret away. And the way to it is not to try all keys, but to count: the most frequent sign is probably "e".
+@marks
+- 3 False solutions
+- 3 The length
+@part 4 A cipher that is never broken
+What happens if the key is as long as the message, random, and used only once?
+@work
+Then each new letter brings 4.7 new bits of key but only 3.2 bits of waste. The number of false solutions *grows*. Every message of the same length is possible, and the stranger learns nothing, with any computer.
+
+This is the one-time pad. Its only weakness is that both sides need the long key beforehand. Quantum physics can help just there (Chapter 132).
+@marks
+- 2 It never gets less
+- 2 The price
+@plain
+A crossword can be solved because the words cross. If every square could hold any letter, no clue would help. Order is what gives a secret away.
+
+@long A letter that arrives or does not | 45
+On the internet most data are not changed on the way. They simply get lost. This kind of noise is milder than flips, and one can defeat it with sums.
+@part 5 Lost is better than wrong
+A line *loses* each bit with the chance $p$, and you see which ones are missing. Show that at most $1 - p$ bits per bit sent can get through. Compare with flips for $p = 0.10$.
+@answer capacity (lost) | 0.90 | 0.002 |
+@verify 1-0.1
+@work
+Of $n$ bits about $(1-p)n$ arrive. They cannot tell more than themselves. So at most $1 - p = 0.90$.
+
+With 10% *flips* the capacity is $1 - H(0.1) = 0.53$. There you do not know which bits are wrong, and to find out costs almost half of the line.
+@marks
+- 3 The limit
+- 2 The comparison
+@part 5 One lost disk
+Four disks hold data. A fifth holds the sum (without carry, bit by bit) of the four. Show that any *one* disk may break. What does it cost?
+@work
+$e = a\oplus b\oplus c\oplus d$. Add all the others to both sides: $c = a\oplus b\oplus d\oplus e$. The same works for each of the five.
+
+It costs one fifth of the room. For two copies of everything you would pay one half. This is how large data stores survive broken disks.
+@marks
+- 3 Solve for one
+- 2 The price
+@part 6 Random sums reach the limit
+Cut a file into $k$ blocks. Send random sums of them: each block goes into a sum with the chance ½. Somebody has caught $k + \delta$ sums, no matter which. Show that they can find the file except with a chance below $2^{-\delta}$.
+@work
+The file can be found if no *other* file gives the same sums. Take the difference of two files, some blocks not all zero. A random sum of it is zero with the chance ½, since one block that is not zero is in or out like a coin.
+
+All $k + \delta$ sums are zero with $2^{-(k+\delta)}$. There are fewer than $2^k$ patterns of differences:
+
+$$2^k\times2^{-(k+\delta)} = 2^{-\delta}$$
+
+(Here each block counts as one bit. For larger blocks the same sums work for each bit place.)
+@marks
+- 2 When it fails
+- 2 One difference
+- 2 All of them
+@part 4 How many spare ones?
+A film has $k = 10{,}000$ blocks. How many extra sums are enough for an error below one in a million? How much is that in percent?
+@answer extra sums | 20 | 0.1 |
+@verify ceil(log(1e6)/log(2))
+@work
+$2^{20}\approx10^6$: 20 extra sums, or 0.2%.
+
+So a sender can throw out sums without end, like a fountain, and never needs to know what got lost. Whoever has held the cup long enough has the film. Practical versions use sums of few blocks, so that they can be solved quickly.
+@marks
+- 2 The number
+- 2 The fountain
+@plain
+To learn a poem of ten lines from a forgetful friend, do not ask for line seven. Ask for *anything new* until you have ten different things. It does not matter which.
+
+@long The most honest guess | 50
+You know only the average of something. What should you assume about the rest? Not more than you know. This modest rule leads straight to Boltzmann's law of heat.
+@part 6 Admit what you do not know
+Find the chances $p_i$ with the largest entropy $-\sum p_i\ln p_i$, if $\sum p_i = 1$ and the average $\sum p_iE_i = U$ are given.
+@work
+Use one multiplier for each condition:
+
+$$\frac\partial{\partial p_i}\left[-\sum p\ln p - a\sum p - \beta\sum pE\right] = 0$$
+
+$$-\ln p_i - 1 - a - \beta E_i = 0 \;\Rightarrow\; p_i = \frac{e^{-\beta E_i}}Z$$
+
+with $Z = \sum e^{-\beta E_i}$. That is Boltzmann's law (Chapter 19). Here nothing was said about atoms. It is simply the guess that pretends nothing.
+@marks
+- 3 The conditions
+- 3 The result
+@part 5 A strange dice
+A dice has shown 4.5 on average in very many throws, where 3.5 would be fair. The most honest guess is $p_i\propto x^i$ with $x = 1.449$. What is the chance of a six?
+@answer six | 0.347 | 0.002 |
+@verify (()=>{const x=1.4492540;let z=0;for(let i=1;i<7;i++)z+=x**i;return x**6/z})()
+@work
+The powers of 1.449 are 1.45, 2.10, 3.04, 4.41, 6.39 and 9.27. Their sum is 26.66:
+
+$$\frac{9.27}{26.66} = 0.347$$
+
+The others are 0.054, 0.079, 0.114, 0.165 and 0.240. You can check that the average is 4.5. Edwin Jaynes used this example to explain the method.
+@marks
+- 3 The number
+- 2 The check
+@part 5 How much did you learn?
+The entropy of these chances is 2.328 bits. How many bits has the message "the average is 4.5" given you about each throw?
+@answer learned | 0.257 | 0.003 | bits
+@verify log(6)/log(2)-2.3279
+@work
+A fair dice has $\log_26 = 2.585$ bits. The difference is 0.257 bits per throw.
+
+So the results of many throws of this dice could be stored in 10% less room.
+@marks
+- 3 The difference
+- 2 What it is good for
+@part 4 When the guess fails
+In truth the dice shows only 4 and 5. Then the guess is wrong. Was the method wrong too?
+@work
+No. It says what follows from what you *know*. If the true dice behaves differently, there is a rule that you had not been told. The mismatch is a hint: look for it.
+
+Physics has done this. Hot light did not follow the guess of the old theory. What was missing was that light comes in lumps (Chapter 22).
+@marks
+- 2 Only from what you know
+- 2 A mismatch teaches
+@plain
+A good witness says what they saw and adds: "more I do not know". The curve of heat is the testimony of such a witness.
+
+@long How fast can a whisper be? | 50
+Radio, telephone and space probes send smooth waves and not zeros and ones. Shannon found out how much such a wave can carry. At the end you will meet an old friend.
+@part 6 Balls in a box
+You send $n$ numbers with the average square $P$. Noise adds to each a random part with the average square $N$. Think of the $n$ numbers as one point in $n$ dimensions. How many messages can be told apart?
+@work
+A point that you send arrives somewhere in a ball of radius $\sqrt{nN}$ around it. All points that can arrive lie in a ball of radius $\sqrt{n(P + N)}$. A volume in $n$ dimensions goes as the $n$th power of the radius. So at most
+
+$$\left(\frac{P + N}N\right)^{n/2}$$
+
+small balls fit into the large one. Per number that is $\tfrac12\log_2\left(1 + \dfrac PN\right)$ bits. That one can really get so close was shown by Shannon.
+@marks
+- 2 The small ball
+- 2 The large ball
+- 2 The bits
+@part 5 A telephone line
+A line with the bandwidth $B$ can carry $2B$ independent numbers per second. So $C = B\log_2\left(1 + \dfrac PN\right)$. How much is this for $B = 3100$ Hz and $P/N = 1000$, in thousands of bits per second?
+@answer $C =$ | 30.9 | 0.2 | kbit/s
+@verify 3100*log(1001)/log(2)/1000
+@work
+$\log_21001 = 9.97$:
+
+$$3100\times9.97 = 30\,900\ \text{bits per second}$$
+
+The last modems for normal telephone lines reached 33.6 thousand on good lines. For more, one had to use the wire in another way.
+
+Notice: twice the bandwidth gives twice as much, but twice the power gives only one bit more per hertz.
+@marks
+- 3 The number
+- 2 Power against bandwidth
+@part 5 A very weak voice
+Now let the bandwidth be as large as you like. The noise grows with it, $N = N_0B$. Show that $C$ does not grow for ever but reaches $\dfrac P{N_0\ln2}$.
+@work
+$$C = B\log_2\left(1 + \frac P{N_0B}\right)\to\frac B{\ln2}\cdot\frac P{N_0B} = \frac P{N_0\ln2}$$
+
+since $\ln(1 + x)\approx x$ for small $x$.
+
+So each bit needs at least the energy $\dfrac PC = N_0\ln2$. No trick and no patience gets below it.
+@marks
+- 3 The limit
+- 2 The energy per bit
+@part 4 An old friend
+Heat alone gives a radio receiver the noise $N_0 = k_BT$. What is the smallest energy per bit? How many bits per second at most does a signal of $10^{-18}$ W carry, if the receiver is as cold as 20 K, in thousands?
+@answer rate | 5.22 | 0.03 | kbit/s
+@verify 1e-18/(kB*20*log(2))/1000
+@work
+$k_BT\ln2$ per bit! That is Landauer's number from Chapter 94, found here by a quite different way.
+
+$$\frac{10^{-18}}{1.381\times10^{-23}\times20\times0.693} = 5.2\times10^3$$
+
+Real links to far space probes come within a factor of about two of this. (The rule $N_0 = k_BT$ holds for radio waves. For light the lumps of energy matter.)
+@marks
+- 2 The same number
+- 2 The rate
+@plain
+You whisper across a wide valley. Speak slowly, and choose words that differ as much as possible. There is a smallest amount of breath for each word, and it depends only on how warm the valley is.
+
+@sources C. E. Shannon, Bell Syst. Tech. J. 27, 379 and 623 (1948). D. A. Huffman, Proc. IRE 40, 1098 (1952). R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). T. M. Cover and J. A. Thomas, Elements of Information Theory. C. E. Shannon, Bell Syst. Tech. J. 28, 656 (1949); Proc. IRE 37, 10 (1949); Bell Syst. Tech. J. 30, 50 (1951). E. T. Jaynes, Phys. Rev. 106, 620 (1957).

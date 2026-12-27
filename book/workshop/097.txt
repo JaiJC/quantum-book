@@ -152,4 +152,225 @@ $\tfrac\gamma2 = 31.40^\circ$, so $\gamma = 62.80^\circ$.
 @plain
 It looks like an innocent number. But no matter how often you repeat it, you never land exactly where you began. From this one fact comes the power to build every gate.
 
-@sources M. A. Nielsen and I. L. Chuang, §4.2 and §4.5. A. Barenco et al., Phys. Rev. A 52, 3457 (1995).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Every turn from two knobs | 45
+A real quantum computer can often do only two things well: one fixed pulse, and a shift of the clock. Show that this is enough for *every* gate on one qubit.
+@part 6 Three turns make all
+Multiply $R_z(a)\,R_y(b)\,R_z(c)$. Show that every turn of the ball can be written in this way.
+@work
+$R_z(a) = \text{diag}\left(e^{-ia/2}, e^{ia/2}\right)$, and $R_y(b)$ has $\cos\tfrac b2$ on the diagonal and $\mp\sin\tfrac b2$ beside it. The first column of the product is
+
+$$\begin{pmatrix}e^{-i(a+c)/2}\cos\tfrac b2\\ e^{i(a-c)/2}\sin\tfrac b2\end{pmatrix}$$
+
+A turn is a unitary matrix with determinant 1. It is fixed by its first column, two complex numbers whose squares add up to 1. Their sizes give $b$, and their two phases give $a + c$ and $a - c$. So $a, b, c$ can always be found.
+
+As on a globe: turn, tilt, turn.
+@marks
+- 3 The product
+- 3 Always possible
+@part 5 Take one apart
+A turn by 60° about the axis halfway between x and z has the first entry $\cos30^\circ - \dfrac i{\sqrt2}\sin30^\circ$. Which $b$ does it need, in degrees?
+@answer $b =$ | 41.4 | 0.2 | °
+@verify 2*acos(sqrt(0.75+0.125))*180/PI
+@work
+$$\cos\frac b2 = \sqrt{0.75 + 0.125} = 0.9354 \;\Rightarrow\; b = 41.4^\circ$$
+
+The phase of the entry gives $a + c$.
+
+For the Hadamard gate the same method gives $b = 90^\circ$, $a = 0$ and $c = 180^\circ$.
+@marks
+- 3 The size
+- 2 The angle
+@part 5 Only one kind of pulse
+You have only $R_x(\pm90^\circ)$ and all $R_z$. Build $R_y(b)$. How many pulses does a general gate need?
+@work
+A quarter turn about x carries the z axis to the y axis (in one of the two senses). So turn y to z, turn by $b$ about z, and turn back:
+
+$$R_y(b) = R_x(-90^\circ)\,R_z(b)\,R_x(90^\circ)$$
+
+Together with the two outer $R_z$ every gate needs just *two* fixed quarter pulses. Only the angles about z are different. So one has to tune only one pulse very well.
+@marks
+- 3 The trick
+- 2 Two pulses
+@part 4 A gate that takes no time
+Why can $R_z$ be done without any pulse at all?
+@work
+What x and y are is decided by the phase of the microwave that makes the pulses. A turn of the qubit about z is the same as turning all *later* pulses the other way. So the computer only adds a number to the phase of the next pulses. This takes no time and makes almost no error.
+
+At the end you measure along z, and there the last $R_z$ does not matter anyway. Many of today's machines with superconducting qubits work in this way.
+@marks
+- 2 Turn the pulses
+- 2 No error
+@plain
+To face a new direction you may turn yourself, or you may agree that north is somewhere else from now on. The second is free, as long as all maps after this are drawn anew.
+
+@long A crooked hammer that hits straight | 45
+Your pulses are all 10% too strong, and you do not know it. Three crooked pulses in the right order give a better half turn than one. ($\delta$ is the error of a quarter turn: 10% of 90° is $\delta = 9^\circ$.)
+@part 4 One pulse
+A half turn should take $|0\rangle$ to $|1\rangle$. With the error it turns by $180^\circ + 2\delta$. How large is the chance to fail, in percent?
+@answer failure | 2.45 | 0.03 | %
+@verify 100*sin(9*PI/180)**2
+@work
+$$P(0) = \cos^2\left(90^\circ + \delta\right) = \sin^2\delta = \sin^29^\circ = 0.0245$$
+@marks
+- 2 The formula
+- 2 The number
+@part 6 A quarter, a half, a quarter
+Now do a quarter turn about x, a half turn about y, and a quarter turn about x again. Suppose first that only the *quarter* turns are wrong, each by $\delta$. Show that the errors cancel completely.
+@work
+A half turn about y turns the x axis into its opposite. So
+
+$$R_x(\alpha)\,R_y(180^\circ) = R_y(180^\circ)\,R_x(-\alpha)$$
+
+With $\alpha = 90^\circ + \delta$ on both sides:
+
+$$R_x(\alpha)R_y(180^\circ)R_x(\alpha) = R_y(180^\circ)R_x(-\alpha)R_x(\alpha)$$
+
+and this is $R_y(180^\circ)$, exactly. Whatever the first pulse does wrong, the last one takes back.
+@marks
+- 3 The swap
+- 3 They cancel
+@part 6 The middle one is wrong too
+The half turn is $R_y(180^\circ + 2\delta) = R_y(180^\circ)\,R_y(2\delta)$. Show that the chance to fail is now $\sin^4\delta$.
+@work
+Do the same as before. What is left besides the perfect half turn is
+
+$$R_x(-\alpha)\,R_y(2\delta)\,R_x(\alpha)$$
+
+This is a turn by $2\delta$ about the y axis *carried along* by a turn of $-\alpha$ about x. A turn by $-90^\circ$ would carry y to the pole (up to the sign), and there it does nothing to $|0\rangle$. The extra $\delta$ tilts it away from the pole by just $\delta$.
+
+By Derivation 3 the chance to leave $|0\rangle$ is $\sin^2\beta\,\sin^2\tfrac\theta2$ with $\beta = \delta$ and $\theta = 2\delta$:
+
+$$P_\text{fail} = \sin^2\delta\,\sin^2\delta = \sin^4\delta$$
+@marks
+- 3 What is left
+- 3 The tilt
+@part 4 Compare
+How large is it for $\delta = 9^\circ$, in units of $10^{-4}$? What does the trick cost?
+@answer failure | 5.99 | 0.05 | × 10⁻⁴
+@verify 1e4*sin(9*PI/180)**4
+@work
+$0.0245^2 = 6.0\times10^{-4}$: forty times better, without knowing how large the error is.
+
+It costs twice the time, in which other disturbances can act. It helps only if *all* pulses are wrong by the same share. Malcolm Levitt and Ray Freeman found it in 1979 for magnetic resonance. Today it is used in medicine and in quantum computers.
+@marks
+- 2 The number
+- 2 The price
+@plain
+Your watch runs too fast, and you do not know it. Walk an hour out and an hour back by this watch, and you are home all the same. An error that is always the same can be turned against itself.
+
+@long Parking sideways | 45
+A car cannot move sideways. And yet you can get it into a gap at the kerb: forwards, turn, back, turn. Qubits do the same. If you can turn about x and about y, you can also turn about z.
+@part 5 There, across, back, back
+Do four small turns by $\varepsilon$: $R_x(\varepsilon)\,R_y(\varepsilon)\,R_x(-\varepsilon)\,R_y(-\varepsilon)$. If order did not matter, what would come out? Expand to second order, with $R_x(\varepsilon)\approx1 - \tfrac i2\varepsilon X - \tfrac18\varepsilon^2$.
+@work
+If order did not matter, all would cancel.
+
+In first order it does cancel. In second order the only terms that do not cancel come from the *order* of X and Y:
+
+$$1 + \left(-\tfrac i2\varepsilon\right)^2(XY - YX) = 1 - \tfrac14\varepsilon^2\,(2iZ)$$
+
+$$= 1 - \tfrac i2\varepsilon^2Z\approx R_z\left(\varepsilon^2\right)$$
+
+A turn about z, by the angle $\varepsilon^2$.
+@marks
+- 2 First order
+- 3 Second order
+@part 5 A number
+How large is this turn for $\varepsilon = 0.10$, in degrees? What does the small size tell you?
+@answer turn | 0.573 | 0.002 | °
+@verify 0.01*180/PI
+@work
+$\varepsilon = 0.10$ is 5.7°, and $\varepsilon^2 = 0.010$ is 0.57°.
+
+Four turns by 5.7° give only a tenth of one of them. For a quarter turn about z you would have to repeat this some 157 times. Parking sideways is hard work, for cars too.
+@marks
+- 3 The number
+- 2 The effort
+@part 6 Is it exact?
+Show that the four turns together turn by the angle $\gamma$ with $\cos\dfrac\gamma2 = 1 - 2\sin^4\dfrac\varepsilon2$. Hint: $R_y(\varepsilon)R_x(-\varepsilon)R_y(-\varepsilon)$ is a turn about a tilted axis.
+@work
+The hint gives a turn by $-\varepsilon$ about the axis that you get when x is turned by $\varepsilon$ about y. It makes the angle $\varepsilon$ with x.
+
+Now use Derivation 4 for the turns $\varepsilon$ and $-\varepsilon$ with $\hat n\cdot\hat m = \cos\varepsilon$:
+
+$$\cos\frac\gamma2 = \cos^2\frac\varepsilon2 + \sin^2\frac\varepsilon2\cos\varepsilon$$
+
+With $\cos\varepsilon = 1 - 2\sin^2\tfrac\varepsilon2$ this is $1 - 2\sin^4\tfrac\varepsilon2$. For small angles both sides give $\gamma = \varepsilon^2$.
+@marks
+- 3 The tilted axis
+- 3 The formula
+@part 4 What is it good for?
+Which general lesson do you draw? Why is it useful in the other direction, for *small* corrections?
+@work
+- If you can turn about two different axes, you can turn about all of them. The difference between "first A, then B" and "first B, then A" is something new.
+- Two rough tools with an error of size $\varepsilon$ give a correction of size $\varepsilon^2$. Do this again and again and you get as fine as you like, with few tools. Solovay and Kitaev built their method on this (Chapter 100).
+@marks
+- 2 Two axes are enough
+- 2 Fine from coarse
+@plain
+Left, forward, right, back: four steps that seem to lead nowhere, and yet the car stands closer to the kerb. What does not cancel is the order of things.
+
+@long The cube inside the ball | 45
+From the gates H and S you can build only 24 different turns, however long you go on. They are exactly the turns that carry a cube into itself. This makes them easy to follow, and too weak to compute with.
+@part 5 Count the turns of a cube
+How many turns carry a cube into itself? Count in two ways.
+@answer turns | 24 | 0.1 |
+@verify 6*4
+@work
+Bring any of the 6 faces to the top. Then you can still choose which of 4 sides points to you: $6\times4 = 24$.
+
+By axes:
+
+- through the faces: 3 axes with 90°, 180°, 270°: 9
+- through the corners: 4 axes with 120°, 240°: 8
+- through the edges: 6 axes with 180°: 6
+- no turn: 1
+
+Together 24.
+@marks
+- 2 Faces and sides
+- 3 By axes
+@part 5 Where are H and S?
+Which turns of the cube are S and H? By which angle does S followed by H turn the ball, in degrees (the smaller of the two ways round)?
+@answer angle | 120 | 0.5 | °
+@verify 360-2*acos(-0.5)*180/PI
+@work
+S is 90° about z: through a face. H is 180° about the axis between x and z: through an edge.
+
+By Derivation 4 with $\hat n\cdot\hat m = \tfrac1{\sqrt2}$:
+
+$$\cos\frac\gamma2 = \cos45^\circ\cos90^\circ - \sin45^\circ\sin90^\circ\cdot\tfrac1{\sqrt2} = -\tfrac12$$
+
+So $\gamma = 240^\circ$, or 120° the other way round: an axis through a corner. It carries x to y to z and back to x, in one of the two orders. Do it three times and everything is as before.
+@marks
+- 2 Two axes
+- 3 The angle
+@part 6 Why you get all 24, and no more
+Explain why H and S reach all 24 turns but nothing else. Which states can you make from $|0\rangle$?
+@work
+No more: S and H each carry the cube into itself, so everything built from them does too.
+
+All: with S and the 120° turn you can bring any face to the top, and then turn it by S as you like.
+
+$|0\rangle$ is the middle of the top face. So it can go only to the middles of the 6 faces: $|0\rangle, |1\rangle, |{+}\rangle, |{-}\rangle, |{+}i\rangle, |{-}i\rangle$. Out of endlessly many states just six.
+@marks
+- 2 No more
+- 2 All of them
+- 2 Six states
+@part 4 One small step out of the cage
+What does the T gate do to the cube? What follows for a computer that has only H, S and the CNOT?
+@work
+T turns by 45° about z. The cube does not fit onto itself: its corners stick out where edges were. So T leads out of the cage, and with H and T together you come close to every turn (Chapter 100).
+
+With only H, S and CNOT a normal computer can follow every step quickly, even for thousands of qubits, because it only has to note which axis went where (Chapter 108). So the whole power of a quantum computer needs a gate like T. That is why so much work goes into making good T gates.
+@marks
+- 2 Out of the cage
+- 2 Easy to follow
+@plain
+A dice on the table can be rolled as often as you like. It always lies flat, on one of six faces. Only if you put it down slightly twisted do you leave the squares of the board.
+
+@sources M. A. Nielsen and I. L. Chuang, §4.2 and §4.5. A. Barenco et al., Phys. Rev. A 52, 3457 (1995). D. C. McKay et al., Phys. Rev. A 96, 022330 (2017). M. H. Levitt and R. Freeman, J. Magn. Reson. 33, 473 (1979).

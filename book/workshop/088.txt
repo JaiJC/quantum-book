@@ -155,4 +155,231 @@ $100/59.2 = 1.69$ and not $3.16$. With unlimited data it could reach only $\dfra
 @plain
 Random errors shrink with patience. Errors in your understanding do not. That is why most of the work in physics goes into the background.
 
-@sources G. Cowan, K. Cranmer, E. Gross and O. Vitells, Eur. Phys. J. C 71, 1554 (2011). E. Gross and O. Vitells, Eur. Phys. J. C 70, 525 (2010). Particle Data Group, review of statistics.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Two scales that disagree | 45
+Two teams weigh the same thing. Their results do not agree. How do you make one number out of two, and when should you refuse? The example is real: the mass of the W boson.
+@part 6 The fairest average
+Two independent measurements $x_1$ and $x_2$ have the errors $\sigma_1$ and $\sigma_2$. Take $x = wx_1 + (1-w)x_2$. Which $w$ gives the smallest error? How large is that error?
+@work
+Independent errors add as squares:
+
+$$\sigma^2 = w^2\sigma_1^2 + (1-w)^2\sigma_2^2$$
+
+Set the slope to zero: $w\sigma_1^2 = (1-w)\sigma_2^2$. So
+
+$$w = \frac{1/\sigma_1^2}{1/\sigma_1^2 + 1/\sigma_2^2}, \qquad \frac1{\sigma^2} = \frac1{\sigma_1^2} + \frac1{\sigma_2^2}$$
+
+Each result counts with $1/\sigma^2$. One that is twice as exact counts four times.
+@marks
+- 2 Errors add as squares
+- 2 The weight
+- 2 The new error
+@part 5 Do it
+In 2022 the CDF team at Fermilab found $80\,433.5\pm9.4$ MeV. The average of the other experiments is $80\,369.2\pm13.3$ MeV. What do you get if you simply combine them?
+@answer average | 80412.1 | 0.3 | MeV
+@verify (80433.5/9.4**2+80369.2/13.3**2)/(1/9.4**2+1/13.3**2)
+@work
+The weights are $1/88.4 = 0.01132$ and $1/176.9 = 0.00565$, so $w = 0.667$:
+
+$$80\,369.2 + 0.667\times64.3 = 80\,412.1$$
+
+The error is $1/\sqrt{0.01697} = 7.7$ MeV.
+@marks
+- 3 The average
+- 2 The error
+@part 5 Do they fit together?
+How many standard deviations are the two apart? How often would chance alone do that?
+@answer distance | 3.95 | 0.03 | σ
+@verify 64.3/sqrt(9.4**2+13.3**2)
+@work
+The difference is 64.3 and its error is $\sqrt{9.4^2 + 13.3^2} = 16.3$:
+
+$$\frac{64.3}{16.29} = 3.95$$
+
+By chance this happens less than once in 10,000 times (both signs counted).
+@marks
+- 3 The distance
+- 2 The chance
+@part 4 What now?
+The formula of part (a) gives a proud small error of 7.7 MeV. Why is it wrong to publish it? What did the Particle Data Group do?
+@work
+The formula assumes that both errors are honest and have no hidden mistake. The two results say that this is not so. Then the average is a compromise between a right and a wrong number, and it is most likely wrong itself.
+
+The Particle Data Group gives the average *without* CDF and says so. That does not prove that CDF is wrong. It says: we do not understand this yet. A later result of the CMS team agrees with the others.
+@marks
+- 2 The hidden assumption
+- 2 The decision
+@plain
+Two watches show 3:00 and 3:20. You could say "ten past three". But that is the one time that neither of them believes in.
+
+@long What silence can prove | 45
+A detector waits for years and sees nothing. That is a result too. But how much does silence say, and what if there should have been some noise?
+@part 5 Nothing seen, nothing expected
+If $s$ events are expected on average, the chance of none is $e^{-s}$. Which $s$ can you rule out with 90% confidence, if you see none and expect no background?
+@answer $s<$ | 2.30 | 0.01 |
+@verify log(10)
+@work
+Rule out every $s$ for which such silence would happen in less than 10% of all cases:
+
+$$e^{-s}<0.10 \;\Rightarrow\; s>\ln10 = 2.30$$
+
+So with 90% confidence $s$ is below 2.30. For 95% it is 3.00.
+@marks
+- 3 The rule
+- 2 The number
+@part 5 Too much luck
+Now you expect 3.0 events of background and see none. Use the same rule for $s + b$. What does it say about $s$? What has gone wrong?
+@work
+$e^{-(s+3)}<0.10$ rules out $s + 3>2.30$, that is, every $s>-0.70$. So it would rule out even $s = 0$!
+
+Nothing is broken. You were lucky: no event at all, though three were expected. That happens in $e^{-3} = 5\%$ of cases. The rule turns this luck into a claim about the signal, and that is absurd. An experiment must not win by a lucky day.
+@marks
+- 3 The strange limit
+- 2 Luck
+@part 6 A cautious rule
+At CERN people divide by the chance that the *background alone* would give so few events: rule out $s$ if $\dfrac{P(\le n;\,s+b)}{P(\le n;\,b)}<0.05$. Show what this gives for $n = 0$. Then find the limit for $n = 1$ and $b = 1$.
+@answer limit for $n=1$ | 4.11 | 0.02 |
+@verify (()=>{let a=1,b=9;for(let i=0;i<60;i++){const m=(a+b)/2;(2+m)/2*exp(-m)>0.05?a=m:b=m}return a})()
+@work
+$n = 0$: $\dfrac{e^{-(s+b)}}{e^{-b}} = e^{-s}$. The background drops out, and the limit is always 3.00. Luck does not help any more.
+
+$n = 1$, $b = 1$: none or one event has the chance $(1 + x)e^{-x}$ for the average $x$:
+
+$$\frac{(2 + s)\,e^{-(1+s)}}{2\,e^{-1}} = \frac{2+s}2\,e^{-s} = 0.05$$
+
+Try $s = 4$: 0.055. Try 4.2: 0.046. The answer is 4.11.
+@marks
+- 2 No background left
+- 2 The equation
+- 2 The number
+@part 4 From silence to a lifetime
+You watch $1.0\times10^{33}$ protons for 5 years and would notice half of the decays. You see none and expect none. What is the 95% limit on the lifetime, in units of $10^{32}$ years?
+@answer lifetime | 8.35 | 0.05 | × 10³² years
+@verify 1e33*5*0.5/(-log(0.05))/1e32
+@work
+You expect $s = \dfrac{N\,t\,\epsilon}\tau$ and know that $s<3.00$:
+
+$$\tau>\frac{10^{33}\times5\times0.5}{3.00} = 8.3\times10^{32}\ \text{years}$$
+
+To say more you need more protons or more time. With no background the limit grows in step with both.
+@marks
+- 2 The number expected
+- 2 The limit
+@plain
+You listen at the door and hear nothing. If your friend always snores, the room is empty. If your friend snores only now and then, you know much less. And if the street is unusually quiet tonight, do not take the credit for it.
+
+@long Stop when you like the result | 45
+A team looks at its data every month. As soon as the effect passes "95% sure", it stops and publishes. Each single step looks honest. Together they are a machine that makes discoveries out of nothing.
+@part 5 Two looks at one pile
+There is no effect. $Z_1$ is the significance after half of the data and $Z_2$ after all. The two halves $A$ and $B$ are independent bell curves of width 1. Write $Z_2$ with them. How strongly are $Z_1$ and $Z_2$ linked?
+@answer correlation | 0.707 | 0.003 |
+@verify 1/sqrt(2)
+@work
+The sums add and the noise grows as the square root:
+
+$$Z_1 = A, \qquad Z_2 = \frac{A + B}{\sqrt2}$$
+
+The average of $Z_1Z_2$ is $\dfrac{\langle A^2\rangle}{\sqrt2} = 0.707$. They are linked, since the second look contains the first half, but they are not the same.
+@marks
+- 3 Adding halves
+- 2 The link
+@part 5 Two chances to be wrong
+One look has a 5% chance to pass $|Z|>1.96$ by luck. Why must two looks lie between 5% and 9.75%? (A computer gives 8.3%.)
+@work
+If the two looks were the same, the second would add nothing: 5%. If they were independent, the chance to pass at least once would be
+
+$$1 - 0.95^2 = 9.75\%$$
+
+They are partly linked, so the truth lies between. With 5 looks it is 14%, with 10 looks 19%.
+@marks
+- 2 The lower end
+- 3 The upper end
+@part 6 If you never give up
+Suppose you go on for ever and look after each doubling of the data. Show that you will pass any mark in the end, although nothing is there.
+@work
+After a doubling, half of the data is new:
+
+$$Z_\text{new} = \frac{Z_\text{old} + B}{\sqrt2}$$
+
+Whatever happened before, a fresh large $B$ can lift you over the mark. As long as you stand somewhere between $-1.96$ and 1.96, this has a chance of at least some fixed size $q>0$ each time. The chance to stay below for $k$ doublings is at most $(1-q)^k$, and that goes to zero.
+
+So a patient team *always* gets its "95%".
+@marks
+- 3 A fresh chance each time
+- 3 It adds up to one
+@part 4 The cure
+Give two honest ways to look early.
+@work
+- Decide *before* the start when to stop, and keep to it.
+- Or ask for more at each look. For two looks the mark 2.18 in place of 1.96 brings the total back to 5%. Medical trials work like this. They must be able to stop early if a drug clearly helps or harms.
+
+Many physics teams hide the result from themselves until the method is fixed. That is a "blind analysis".
+@marks
+- 2 Fixed in advance
+- 2 A higher mark
+@plain
+Toss a coin, and stop as soon as heads is well ahead. You will be able to stop one day, with any coin. What you have measured is your patience.
+
+@long A lifetime from five deaths | 45
+You see only five unstable particles die. How well do you know their lifetime? The answer teaches the most useful method in all of data analysis: ask which value makes your data *least surprising*.
+@part 5 The likelihood
+A particle with lifetime $\tau$ dies at the time $t$ with the chance density $\dfrac1\tau e^{-t/\tau}$. You saw the times $t_1,\dots,t_N$. Which $\tau$ makes this most likely?
+@work
+Multiply the chances and take the logarithm:
+
+$$\ln L = -N\ln\tau - \frac1\tau\sum_it_i$$
+
+$$\frac{d\ln L}{d\tau} = -\frac N\tau + \frac{\sum t_i}{\tau^2} = 0 \;\Rightarrow\; \hat\tau = \frac1N\sum_it_i$$
+
+It is simply the average.
+@marks
+- 2 The logarithm
+- 3 The maximum
+@part 5 How sharp is the top?
+Near its top a curve is a parabola, and a bell curve of width $\sigma$ has $\ln L = -\dfrac{(\tau - \hat\tau)^2}{2\sigma^2}$. Find $\sigma$ from the second derivative.
+@work
+$$\frac{d^2\ln L}{d\tau^2} = \frac N{\tau^2} - \frac{2\sum t_i}{\tau^3} = -\frac N{\hat\tau^2}\quad\text{at the top}$$
+
+For the bell curve it is $-1/\sigma^2$. So
+
+$$\sigma = \frac{\hat\tau}{\sqrt N}$$
+
+A sharp top means a small error.
+@marks
+- 3 The second derivative
+- 2 The error
+@part 6 Five times
+The times are 0.4, 1.1, 1.9, 2.6 and 5.0 µs. Find $\hat\tau$ and its simple error. With so few events the curve is lopsided. A better range is where $\ln L$ has fallen by ½. Find its upper end, in µs. (With $r = \tau/\hat\tau$ this means $\ln r + \tfrac1r - 1 = 0.1$.)
+@answer upper end | 3.57 | 0.03 | µs
+@verify (()=>{let a=1,b=3;for(let i=0;i<60;i++){const m=(a+b)/2;log(m)+1/m-1.1<0?a=m:b=m}return 2.2*a})()
+@work
+The sum is 11.0, so $\hat\tau = 2.2$ µs, and $2.2/\sqrt5 = 0.98$ µs.
+
+$\ln L$ falls by $N\left(\ln r + \tfrac1r - 1\right)$. For ½ and $N = 5$ the bracket is 0.1:
+
+- $r = 1.62$: $0.482 + 0.617 - 1 = 0.100$
+- $r = 0.66$: $-0.416 + 1.515 - 1 = 0.100$
+
+So the range is 1.45 to 3.57 µs. A long life is harder to rule out than a short one.
+@marks
+- 2 Average and error
+- 2 The equation
+- 2 The range
+@part 4 One in a million
+How many decays do you need for an error of one part in a million?
+@answer decays | 1.00 | 0.01 | × 10¹²
+@verify (1e6)**2/1e12
+@work
+$\dfrac\sigma\tau = \dfrac1{\sqrt N} = 10^{-6}$ gives $N = 10^{12}$.
+
+This has been done. The MuLan experiment in Switzerland watched some $2\times10^{12}$ muons and found 2.197 µs to one part in a million. From this comes the strength of the weak force (Chapter 81).
+@marks
+- 2 The number
+- 2 The square root
+@plain
+You find five candle ends and want to know how long such candles burn. Take the average. But remember that one candle more could change your mind, and that it can surprise you more by burning long than by burning short.
+
+@sources G. Cowan, K. Cranmer, E. Gross and O. Vitells, Eur. Phys. J. C 71, 1554 (2011). E. Gross and O. Vitells, Eur. Phys. J. C 70, 525 (2010). Particle Data Group, review of statistics. S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), and CDF Collaboration, Science 376, 170 (2022). A. L. Read, J. Phys. G 28, 2693 (2002). P. Armitage, C. K. McPherson and B. C. Rowe, J. R. Stat. Soc. A 132, 235 (1969). D. M. Webber et al. (MuLan), Phys. Rev. Lett. 106, 041803 (2011).

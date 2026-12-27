@@ -162,4 +162,206 @@ $e^{26.85} = 4.58\times10^{11}$ steps, so 458 s or 7.6 minutes. The simple metho
 @plain
 It is still exponential, and for $n = 200$ it is hopeless again. But a smaller base can change what is possible today. Quantum search (Chapter 115) is of this kind.
 
-@sources A. M. Turing, Proc. London Math. Soc. 42, 230 (1936). R. M. Karp, in Complexity of Computer Computations (1972). M. Sipser, Introduction to the Theory of Computation. T. Hertli, SIAM J. Comput. 43, 718 (2014), for 3-SAT.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The traveller and the shortcut | 45
+A salesperson wants to visit $n$ cities once each and come home by the shortest tour. It sounds like a task for an afternoon. It is one of the most famous hard problems there is. But hard does not mean that cleverness is useless.
+@part 5 Try them all
+How many different tours are there? How long does it take for 20 cities at $10^9$ tours per second, in years?
+@answer time | 1.93 | 0.02 | years
+@verify 121645100408832000/2/1e9/3.156e7
+@work
+Start at home. The other $n - 1$ cities can come in $(n-1)!$ orders, and each tour can be run in two directions:
+
+$$\frac{(n-1)!}2$$
+
+$\dfrac{19!}2 = 6.1\times10^{16}$, so $6.1\times10^7$ s, almost two years. For 25 cities it is ten million years.
+@marks
+- 3 Counting tours
+- 2 The time
+@part 6 Remember what you have done
+Let $B(S, j)$ be the shortest way that starts at home, visits all cities of the set $S$ and ends in $j$. Find a rule that builds $B$ from smaller sets. Why does this save so much?
+@work
+Before $j$ the way was in some other city $i$ of $S$. Up to there it must itself be the best way:
+
+$$B(S, j) = \min_{i\in S,\,i\ne j}\left[B(S\setminus j,\,i) + d_{ij}\right]$$
+
+If ten cities have been visited, it no longer matters *in which order*, only which ones and where you stand. The $10!$ orders shrink to one line in a table.
+@marks
+- 3 The rule
+- 3 Forget the order
+@part 5 Count the work
+The table has about $n\,2^n$ lines, and each needs up to $n$ looks. How long for 20 cities, in seconds? And for 40?
+@answer 20 cities | 0.42 | 0.005 | s
+@verify 400*2**20/1e9
+@work
+$n^22^n = 400\times1.05\times10^6 = 4.2\times10^8$ looks: 0.42 s in place of two years.
+
+For 40 cities: $1600\times1.1\times10^{12} = 1.8\times10^{15}$, or 20 days. Worse, the table has $4\times10^{13}$ lines, hundreds of terabytes. So now memory is the limit.
+
+It is still exponential. The wall has not gone, it has moved.
+@marks
+- 3 Two numbers
+- 2 Memory
+@part 4 And yet it is done
+In 2006 the shortest tour through 85,900 places was found *and proved*. How does that fit with "hard"?
+@work
+"Hard" speaks about the *worst* case and about *every* size. Many real cases have structure. Then one can prove that whole regions of tours are too long without looking at them, and cut them off.
+
+Nobody promises that this works for the next case. Also, a tour that is only a few percent too long is easy to find.
+@marks
+- 2 The worst case
+- 2 Structure, or good enough
+@plain
+You need not remember every way you have ever walked through town. It is enough to know the best way to each corner. Forgetting the right things is half of all clever computing.
+
+@long Two colours are easy, three are hard | 50
+Colour the points of a network so that neighbours always differ. With two colours a child can do it. With three nobody knows a quick way. Why should one colour more make such a difference?
+@part 5 Two colours
+Give a quick method for two colours. When does it fail?
+@work
+Colour any point red. Then all its neighbours *must* be blue, their neighbours red, and so on. You never have a choice. Either it works, or two neighbours get the same colour.
+
+It fails exactly if there is a closed way with an odd number of steps, since the colours change at each step. The work grows only with the number of lines.
+@marks
+- 3 No choice
+- 2 Odd rings
+@part 6 Build a logic gate from colours
+Take the colours T (true), F (false) and N (neither). Three points $x, y, z$ are all joined with each other. $x$ is also joined to a point $a$, and $y$ to a point $b$. $a$ and $b$ have the colours T or F. Show that $z$ can be T if at least one of $a, b$ is T, and must be F if both are F.
+@work
+The three points $x, y, z$ have three different colours.
+
+- $a = b = $ F: neither $x$ nor $y$ may be F. So they are T and N, and $z$ must be F.
+- $a = $ T: choose $x = $ F and $y = $ N. This is allowed whatever $b$ is, and $z = $ T.
+- $b = $ T: the same with $x$ and $y$ exchanged.
+
+So $z$ behaves like "$a$ or $b$".
+@marks
+- 3 Both false
+- 3 One true
+@part 5 From logic to colours
+Use this to turn every 3-SAT puzzle into a network that can be coloured with three colours exactly if the puzzle has a solution.
+@work
+- Three joined points fix the colours T, F, N.
+- For each variable $x$ take two points, $x$ and "not $x$". Join them with each other and both with N. So one is T and the other F.
+- For each clause "$a$ or $b$ or $c$" use the gate twice: first for $a, b$, then for the result and $c$. Join the last point to F and N. Then it must be T.
+
+A good colouring gives a solution, and a solution gives a good colouring. The network is only a few times larger than the puzzle. So whoever can colour quickly can solve 3-SAT quickly.
+@marks
+- 2 The variables
+- 3 The clauses
+@part 4 How hard in numbers?
+Trying all colours needs $3^n$ steps. The best proven method that is often quoted needs about $1.3289^n$. How many steps is that for $n = 100$, in units of $10^{12}$?
+@answer steps | 2.23 | 0.02 | × 10¹²
+@verify 1.3289**100/1e12
+@work
+$100\ln1.3289 = 28.44$ and $e^{28.44} = 2.2\times10^{12}$: about 40 minutes at $10^9$ steps per second.
+
+$3^{100}$ would be $5\times10^{47}$. Both are exponential, but one of them is lunch time.
+@marks
+- 3 The number
+- 1 The comparison
+@plain
+With two colours each step is forced, like a row of dominoes. With three you must choose, and a wrong choice may show itself only much later. Where choices begin, trouble begins.
+
+@long Is this number a prime? | 50
+To multiply two large primes is easy, and to split the product is hard (Chapter 114). Lucky for us, one can tell whether a number is prime *without* splitting it. The method uses dice and is almost never wrong.
+@part 5 Large powers quickly
+Fermat's little theorem says: if $p$ is prime and does not divide $a$, then $a^{p-1}$ leaves the remainder 1 when divided by $p$. How can you compute the remainder of $a^{p-1}$ for a $p$ with 600 digits? About how many multiplications are needed for a number of 2048 bits?
+@work
+Square again and again: $a, a^2, a^4, a^8, \dots$, and keep only the remainder each time. Multiply together those powers that occur in the binary form of $p - 1$.
+
+That takes about 2048 squarings and at most as many multiplications, some 4,000 in all. To multiply $p - 1$ times one after the other would need more steps than there are atoms.
+@marks
+- 3 Squaring
+- 2 The count
+@part 6 A liar
+Take $N = 341$ and $a = 2$. Show that 341 passes Fermat's test. (Hint: $2^{10} = 1024$.) Is it prime?
+@work
+$1024 = 3\times341 + 1$. So $2^{10}$ leaves the remainder 1, and so does $2^{340} = \left(2^{10}\right)^{34}$. The test is passed.
+
+But $341 = 11\times31$. It is not prime! Such a number is called a pseudoprime for the base 2. Some numbers, such as $561 = 3\times11\times17$, even pass for *every* base that has no factor in common with them. So a better test is needed.
+@marks
+- 3 The remainder
+- 3 Not prime
+@part 5 Catch the liar
+For a prime $p$ only $1$ and $-1$ have the square 1. Look at the way to $2^{340}$: find the remainders of $2^{85}$ and $2^{170}$. What follows?
+@answer remainder of $2^{85}$ | 32 | 0.1 |
+@verify (()=>{let r=1;for(let i=0;i<85;i++)r=r*2%341;return r})()
+@work
+$2^{85} = \left(2^{10}\right)^8\times2^5$ leaves 32. Its square is 1024, which leaves 1.
+
+So 32 has the square 1 but is neither 1 nor $-1$ (that is, 340). This cannot happen for a prime: $32^2 - 1 = 31\times33$ would have to contain $p$. So 341 is caught. Here you even get the factors 31 and 11 for free.
+@marks
+- 3 The remainder
+- 2 The proof
+@part 4 How sure?
+For a number that is not prime, at most a quarter of all bases let it pass this better test. How many random bases do you need so that the error is below $10^{-12}$? One in how many odd numbers near $2^{2048}$ is prime?
+@answer bases | 20 | 0.1 |
+@verify ceil(log(1e12)/log(4))
+@work
+$4^{-k}<10^{-12}$ gives $k>19.9$, so 20.
+
+Near $N$ about one number in $\ln N$ is prime, and $2048\ln2 = 1420$. Without the even ones it is one in 710. So you guess, test, and guess again. In less than a second your computer has a prime that nobody has ever seen.
+
+In 2002 Agrawal, Kayal and Saxena showed that it also works quickly without dice. In practice the dice are still faster.
+@marks
+- 2 The number of bases
+- 2 How many primes
+@plain
+You can find out that somebody is lying without knowing the truth. Ask them twenty questions at random. An honest person passes all. A liar gets through each one with luck at best one time in four.
+
+@long Numbers that no program can find | 45
+There are clearly defined numbers that no computer will ever print, however long it runs. You can prove that they exist by counting, and then meet one of them in person.
+@part 5 More questions than programs
+Write down all programs in a list, $P_1, P_2, \dots$ (they are only texts). A yes-or-no question about whole numbers has an answer for each $n$. Find a question that no program in the list answers correctly.
+@work
+Let the answer for $n$ be the *opposite* of what $P_n$ says about $n$. (If $P_n$ says nothing, take "yes".)
+
+Then $P_1$ is wrong about 1, $P_2$ about 2, and so on. So no program in the list answers the question, and the list held all of them. There are more questions than programs. This is Cantor's diagonal argument.
+@marks
+- 3 Turn the diagonal round
+- 2 The conclusion
+@part 5 Most texts cannot be shortened
+Show that fewer than one in 1,000 of all strings of $n$ bits can be made by a program that is more than 10 bits shorter.
+@answer share below | 0.000977 | 0.000005 |
+@verify 2**-10
+@work
+Such programs have at most $n - 11$ bits. There are
+
+$$1 + 2 + 4 + \dots + 2^{n-11}<2^{n-10}$$
+
+of them, and each makes at most one string. So the share is below $\dfrac{2^{n-10}}{2^n} = \dfrac1{1024}$.
+
+Nearly every string is its own shortest description. That is one meaning of "random".
+@marks
+- 3 Count the programs
+- 2 The share
+@part 6 The busy beaver
+Let $S(n)$ be the largest number of steps that a Turing machine with $n$ states and two symbols can make on an empty tape *before it stops* (those that never stop do not count). Show that no program can compute $S(n)$ for all $n$.
+@work
+Suppose one could. Then you could decide for any machine with $n$ states whether it stops on an empty tape: compute $S(n)$ and let the machine run for so many steps. If it has not stopped by then, it never will.
+
+But this is the halting problem, and Derivation 4 shows that no program solves it. (Any input can be written on the tape by some extra states, so the empty tape is no real restriction.)
+
+More than that: $S$ grows faster than every function that a program can compute.
+@marks
+- 3 Use it as a clock
+- 3 The contradiction
+@part 4 How far have people come?
+$S(1)$ to $S(4)$ are 1, 6, 21 and 107. In 2024 it was proved that $S(5) = 47{,}176{,}870$. By what factor does it grow from 4 to 5, in units of $10^5$? What will happen with $S(6)$?
+@answer factor | 4.41 | 0.02 | × 10⁵
+@verify 47176870/107/1e5
+@work
+$47\,176\,870/107 = 4.4\times10^5$.
+
+For $S(5)$ a group of volunteers from all over the world had to settle the fate of every single machine, and a computer checked the proof. For six states one already knows machines that run so long that the number of steps could not be written out in any book. Some of them do the same as open problems of mathematics. So nobody expects to know $S(6)$ soon, perhaps never.
+@marks
+- 2 The factor
+- 2 The wall
+@plain
+A list of all books that are not mentioned in themselves cannot be finished. A machine that knows about all machines has the same trouble as soon as somebody asks it about itself.
+
+@sources A. M. Turing, Proc. London Math. Soc. 42, 230 (1936). R. M. Karp, in Complexity of Computer Computations (1972). M. Sipser, Introduction to the Theory of Computation. T. Hertli, SIAM J. Comput. 43, 718 (2014), for 3-SAT. R. Beigel and D. Eppstein, J. Algorithms 54, 168 (2005). M. O. Rabin, J. Number Theory 12, 128 (1980). T. Radó, Bell Syst. Tech. J. 41, 877 (1962). The bbchallenge Collaboration, arXiv:2509.12337 (2025).

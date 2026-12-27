@@ -165,4 +165,236 @@ There are $7.53\times10^{33}$ protons. In 10 years $\dfrac{7.53\times10^{33}\tim
 @plain
 You cannot wait $10^{34}$ years. But you can watch $10^{34}$ protons. None has been caught so far.
 
-@sources H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974). N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B 429, 263 (1998). J. G. Lee et al., Phys. Rev. Lett. 124, 101101 (2020) (gravity at 52 µm). Super-Kamiokande, Phys. Rev. D 102, 112011 (2020).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A trick that worked three times | 50
+If a small number is the difference of large ones, suspect that something is missing. Physicists used this idea three times, and each time a new particle was really there. The fourth time nothing came. ($\hbar = c = 1$)
+@part 5 The charged pion
+The charged pion is heavier than the neutral one, because it carries an electric field. A loop with photons up to the energy $\Lambda$ gives
+
+$$m_{\pi^+}^2 - m_{\pi^0}^2 = \frac{3\alpha}{4\pi}\Lambda^2$$
+
+The masses are 139.57 and 134.98 MeV. Which $\Lambda$ fits, in MeV?
+@answer $\Lambda =$ | 851 | 5 | MeV
+@verify sqrt((139.57039**2-134.9768**2)*4*PI*137.036/3)
+@work
+$139.57^2 - 134.98^2 = 1261$ MeV², and $\dfrac{3\alpha}{4\pi} = 1.742\times10^{-3}$:
+
+$$\Lambda = \sqrt{\frac{1261}{1.742\times10^{-3}}} = 851\ \text{MeV}$$
+
+So something must cut off the loop near 850 MeV. The rho meson has 775 MeV. Above it, a pion no longer looks like a point.
+@marks
+- 3 The number
+- 2 The rho meson
+@part 6 The kaon
+The two neutral kaons differ in mass by only $\dfrac{\Delta m}m = 7.0\times10^{-15}$. A loop with W bosons and an up quark gives $\dfrac{\Delta m}m = \dfrac{G_F^2f_K^2\sin^2\theta_C}{6\pi^2}\,\Lambda^2$. Take $G_F = 1.166\times10^{-5}$ GeV⁻², $f_K = 0.114$ GeV and $\sin\theta_C = 0.225$. Which $\Lambda$ fits, in GeV?
+@answer $\Lambda =$ | 2.15 | 0.03 | GeV
+@verify sqrt(7.0e-15*6*PI**2)/(1.1663788e-5*0.114*0.225)
+@work
+$$\Lambda = \frac{\sqrt{6\pi^2\times7.0\times10^{-15}}}{G_Ff_K\sin\theta_C}$$
+
+The top is $6.44\times10^{-7}$ and the bottom $2.99\times10^{-7}$ per GeV. So $\Lambda = 2.15$ GeV.
+
+Below this something new had to appear. It was the charm quark, with 1.3 GeV. Its loop has the opposite sign (Chapter 83). In 1974 Mary Gaillard and Benjamin Lee used this difference to say how heavy charm could be, months before it was found.
+@marks
+- 3 Solving
+- 2 The number
+- 1 The charm quark
+@part 5 The Higgs boson
+Now demand that the top loop, $\dfrac{3y_t^2}{8\pi^2}\Lambda^2$, is not larger than $m_h^2$ itself. Take $y_t = 0.94$ and $m_h = 125.2$ GeV. Which $\Lambda$ do you get, in GeV? What was expected?
+@answer $\Lambda =$ | 683 | 5 | GeV
+@verify 125.2*sqrt(8*PI**2/3)/0.94
+@work
+$$\Lambda = \frac{125.2}{0.94}\sqrt{\frac{8\pi^2}3} = 683\ \text{GeV}$$
+
+By the same reasoning new particles should cut off the loop below about 1 TeV. The LHC has searched well above that, and has found none so far.
+@marks
+- 3 The number
+- 2 The expectation
+@part 4 What do you conclude?
+Was the argument wrong? Name three ways out. (The first of the "three times" was the positron, Chapter 69.)
+@work
+- New particles exist but are heavier or hide well. Then some cancelling by chance remains.
+- The small number really is a chance, or it has a reason that we do not see.
+- There is no heavy new physics that touches the Higgs field. Then there is no large number that has to be cancelled.
+
+The argument was never a proof. It is a rule of thumb that worked in cases where we knew the deeper theory afterwards.
+@marks
+- 3 Ways out
+- 1 Not a proof
+@plain
+Three times you heard steps on the stairs, and each time a guest came in. Now you hear steps again and the door stays closed. Either the guest is slow, or this house creaks by itself.
+
+@long Where the slopes come from | 45
+In Derivation 2 the slopes $b_i$ of the three lines were simply given. You can count them yourself from the list of particles. And one ratio decides whether three lines meet.
+@part 6 Count the strong force
+The rule is $b = -\tfrac{11}3N + \tfrac23n_f + \tfrac13n_s$. Here $n_f$ is the sum of $\tfrac12$ for each left-handed fermion multiplet and $n_s$ the same for scalars. Find $b_3$ (three colours) and $b_2$ (weak pairs, $N = 2$). In one family there are four colour triplets and four weak pairs. There is one Higgs pair.
+@answer $b_2 =$ | -3.167 | 0.005 |
+@verify -22/3+4+1/6
+@work
+One family gives $\tfrac23\times4\times\tfrac12 = \tfrac43$, for both forces. (Colour triplets: u and d, each left and right. Weak pairs: quarks in three colours, and leptons.)
+
+- Strong: $-11 + 3\times\tfrac43 = -7$.
+- Weak: $-\tfrac{22}3 + 4 + \tfrac16 = -\tfrac{19}6 = -3.17$.
+
+The gluons and W bosons give the minus sign, all matter works against it.
+@marks
+- 2 One family
+- 2 The strong force
+- 2 The weak force
+@part 5 Families do not matter
+The third slope, with the right normalization, also gets $\tfrac43$ per family. Show that the number of families does not change *whether* the lines meet, nor at which energy.
+@work
+All three slopes change by the same number $b$. So each line gets the same extra piece $-\dfrac b{2\pi}t$. The *differences* of the lines stay as they were, and so does the point where a difference becomes zero. Only the height of the meeting point moves.
+
+What decides is therefore only the gauge bosons, the Higgs pairs and possible partners of them.
+@marks
+- 3 The same for all
+- 2 What decides
+@part 5 One number as a test
+Show that three lines meet in one point only if
+
+$$\frac{b_2 - b_3}{b_1 - b_2} = \frac{1/\alpha_2 - 1/\alpha_3}{1/\alpha_1 - 1/\alpha_2}$$
+
+(values at $M_Z$ on the right). What is the right side for 59.0, 29.6 and 8.47?
+@answer right side | 0.719 | 0.002 |
+@verify (29.6-8.47)/(59.0-29.6)
+@work
+If all lines have the value $1/\alpha_U$ at $t_U$, then going back
+
+$$\frac1{\alpha_i} = \frac1{\alpha_U} + \frac{b_i}{2\pi}\,t_U$$
+
+In differences $1/\alpha_U$ drops out, and in the ratio $t_U/2\pi$ does too.
+
+$$\frac{29.6 - 8.47}{59.0 - 29.6} = \frac{21.13}{29.4} = 0.719$$
+@marks
+- 3 The ratio
+- 2 The number
+@part 4 Two theories take the test
+Compute the left side for the Standard Model, $\left(\tfrac{41}{10}, -\tfrac{19}6, -7\right)$, and with supersymmetry, $\left(\tfrac{33}5, 1, -3\right)$. Judge.
+@answer Standard Model | 0.528 | 0.003 |
+@verify (-19/6+7)/(4.1+19/6)
+@work
+- Standard Model: $\dfrac{3.833}{7.267} = 0.528$. Far off.
+- Supersymmetry: $\dfrac4{5.6} = 0.714$. Within 1% of 0.719.
+
+This is striking. But it is one number, and other sets of new particles can also give about 0.72. And the partners have not been found.
+@marks
+- 2 Two values
+- 2 The judgement
+@plain
+Three people walk home at a steady speed. From where they are now and how fast each walks you can tell if they share a house. You need not follow them all the way.
+
+@long A tower from a tiny circle | 45
+Suppose space has one more direction, rolled up so small that nobody has noticed. How would it show? As a ladder of new particles, each heavier than the last. ($\hbar = c = 1$ where not written)
+@part 5 A wave on a circle
+The extra direction is a circle of radius $R$. Which momenta may a particle have along it?
+@work
+After one turn the wave $e^{ipy}$ must fit onto itself: $e^{ip\cdot2\pi R} = 1$. So
+
+$$p = \frac nR, \qquad n = 0, \pm1, \pm2, \dots$$
+
+This is the electron on a ring of Chapter 42 once more.
+@marks
+- 3 The condition
+- 2 The steps
+@part 5 It looks like mass
+We see only the other three directions. Show that a massless particle then looks like a tower of particles with the masses $n/R$. What is the first step for $R = 10^{-19}$ m, in GeV?
+@answer first step | 1973 | 5 | GeV
+@verify 1.973269804e-16/1e-19
+@work
+$E^2 = p_x^2 + p_y^2 + p_z^2 + \dfrac{n^2}{R^2}$. For somebody who does not see the fifth direction, the last term is the square of a mass.
+
+$$\frac{\hbar c}R = \frac{1.973\times10^{-16}\ \text{GeV m}}{10^{-19}\ \text{m}} = 1973\ \text{GeV}$$
+
+So a second photon with 2 TeV, a third with 4 TeV, and so on. Such ladders are searched for at the LHC.
+@marks
+- 3 Energy becomes mass
+- 2 The number
+@part 6 Many weak voices
+Let only gravity live in two extra directions with $R = 50$ µm. (Tests of gravity at short distances have by now gone a little below this.) How many kinds of graviton are lighter than $E = 1$ TeV, in units of $10^{29}$?
+@answer kinds | 2.02 | 0.03 | × 10²⁹
+@verify PI*(1e12*50e-6/1.973269804e-7)**2/1e29
+@work
+Each pair of whole numbers $(n_1, n_2)$ is one kind. Lighter than $E$ are all points in a circle of radius $ER$:
+
+$$ER = \frac{10^{12}\ \text{eV}\times5\times10^{-5}\ \text{m}}{1.973\times10^{-7}\ \text{eV m}} = 2.53\times10^{14}$$
+
+$$\pi(ER)^2 = 2.0\times10^{29}$$
+@marks
+- 3 Points in a circle
+- 3 The number
+@part 4 A choir
+Each graviton couples with only $(E/M_\text{Pl})^2$. At which $E$ does the whole choir together reach the strength 1, in TeV? ($M_\text{Pl} = 1.22\times10^{19}$ GeV) Compare with Derivation 4.
+@answer $E =$ | 5.2 | 0.1 | TeV
+@verify sqrt(1.2209e19*1.973269804e-16/50e-6/sqrt(PI))/1000
+@work
+$$\pi(ER)^2\frac{E^2}{M_\text{Pl}^2} = 1 \;\Rightarrow\; E = \sqrt{\frac{M_\text{Pl}}{\sqrt\pi\,R}}$$
+
+With $\hbar c/R = 3.95\times10^{-12}$ GeV this is 5,200 GeV.
+
+Derivation 4 gives $M_*\approx\sqrt{M_\text{Pl}/R}$, the same up to a factor near 1. One picture says that field lines leak out, the other counts particles. They are the same physics.
+@marks
+- 2 The strength
+- 2 Two pictures
+@plain
+One person whispering in a stadium is not heard. If the whole stadium whispers the same word, the walls shake. Gravity could be weak only because we have heard too few of its voices.
+
+@long Dark matter as a radio station | 50
+In Chapter 84 a dial $\theta$ of the strong force had to be nearly zero. One idea makes $\theta$ a field that rolls to zero by itself. Its last small swings would still be going on. They could be the dark matter, and one could tune in to them. ($\hbar = c = 1$)
+@part 5 How heavy?
+Theory gives $m_af_a = m_\pi f_\pi\,\dfrac{\sqrt{m_um_d}}{m_u + m_d}$, where $f_a$ is a very high energy that nobody knows. Find $m_a$ for $f_a = 10^{12}$ GeV, in µeV. Take $m_\pi = 135$ MeV, $f_\pi = 92.1$ MeV, $m_u = 2.16$ and $m_d = 4.70$ MeV.
+@answer $m_a =$ | 5.77 | 0.05 | µeV
+@verify 134.98e6*92.1e6*sqrt(2.16*4.70)/6.86/1e21*1e6
+@work
+$\dfrac{\sqrt{2.16\times4.70}}{6.86} = 0.464$:
+
+$$m_a = \frac{135\times92.1\times0.464\ \text{MeV}^2}{10^{15}\ \text{MeV}}$$
+
+That is $5.8\times10^{-12}$ MeV, or 5.8 µeV. A hundred thousand million times lighter than an electron. The higher $f_a$, the lighter the particle and the weaker all its couplings.
+@marks
+- 3 The number
+- 2 High means light
+@part 5 A pendulum in thick honey
+In the expanding universe the field obeys $\ddot\theta + 3H\dot\theta + m_a^2\theta = 0$. What does it do while $H\gg m_a$, and what later? Why does it then behave like matter?
+@work
+- Early: the friction term $3H\dot\theta$ is huge. The field sticks where it happens to be.
+- Later, when $3H$ has fallen to about $m_a$, it begins to swing about zero with the frequency $m_a$.
+
+The friction slowly takes energy from the swing. Averaged over a swing, the energy density falls as $1/a^3$, just like a cloud of particles at rest that is thinned out. So it clumps and pulls like cold matter.
+@marks
+- 2 Stuck, then swinging
+- 3 Like matter
+@part 6 Particles or a wave?
+Near us there are about 0.30 GeV per cm³. How many axions of 5.7 µeV is that? Their speed is some 230 km/s. How many sit in one cube with the side of their wavelength $h/mv$, in units of $10^{27}$?
+@answer number | 1.20 | 0.03 | × 10²⁷
+@verify 0.3e9/5.7e-6*(1.23984198e-4/5.7e-6/(230e3/299792458))**3/1e27
+@work
+$\dfrac{0.30\times10^9}{5.7\times10^{-6}} = 5.3\times10^{13}$ per cm³.
+
+The wavelength is $\dfrac{hc}{mc^2}\cdot\dfrac cv$. With $hc = 1.24\times10^{-4}$ eV cm the first factor is 21.8 cm and the second 1303. So it is $2.84\times10^4$ cm, or 284 m.
+
+$$5.3\times10^{13}\times\left(2.84\times10^4\right)^3 = 1.2\times10^{27}$$
+
+With so many in one state you do not notice single particles. It is a *wave*, like radio.
+@marks
+- 2 The density
+- 2 The wavelength
+- 2 A wave
+@part 4 Tune in
+At which frequency does the field swing for 5.7 µeV, in GHz? How do physicists listen?
+@answer frequency | 1.38 | 0.01 | GHz
+@verify 5.7e-6/4.135667696e-15/1e9
+@work
+$$f = \frac{m_ac^2}h = \frac{5.7\times10^{-6}}{4.136\times10^{-15}} = 1.38\times10^9\ \text{Hz}$$
+
+In a strong magnetic field the axion wave would drive a tiny electric field of the same frequency. One puts a metal box into the magnet, tunes it slowly like a radio, and waits for a faint extra hum. The box is about as large as the radio wave, some 20 cm. Experiments such as ADMX have listened to parts of the band. So far it is silent.
+@marks
+- 2 The frequency
+- 2 The box
+@plain
+The whole galaxy may be humming one single note, too soft for any ear. You turn the dial, one hair's breadth at a time, and hope that you are alive when the right place comes.
+
+@sources H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974). N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B 429, 263 (1998). J. G. Lee et al., Phys. Rev. Lett. 124, 101101 (2020) (gravity at 52 µm). Super-Kamiokande, Phys. Rev. D 102, 112011 (2020). G. F. Giudice, "Naturally speaking", arXiv:0801.2562 (2008). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). R. D. Peccei and H. R. Quinn, Phys. Rev. Lett. 38, 1440 (1977).
