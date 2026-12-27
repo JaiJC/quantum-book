@@ -378,4 +378,4 @@ It is also only an assumption that the hole is there. A good guess is not an exp
 @plain
 You notice that the height of a table follows from two other lengths in the room by a simple formula. It may be chance. Or the carpenter had a plan, and you have seen the first line of it.
 
-@sources S. L. Glashow, J. Iliopoulos and L. Maiani, Phys. Rev. D 2, 1285 (1970). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). Particle Data Group, review of the CKM matrix. C. Jarlskog, Phys. Rev. Lett. 55, 1039 (1985). A. Abulencia et al., Phys. Rev. Lett. 97, 242003 (2006). R. Gatto, G. Sartori and M. Tonin, Phys. Lett. B 28, 128 (1968). C. Jarlskog, Phys. Rev. Lett. 55, 1039 (1985). A. Abulencia et al., Phys. Rev. Lett. 97, 242003 (2006).
+@sources S. L. Glashow, J. Iliopoulos and L. Maiani, Phys. Rev. D 2, 1285 (1970). M. K. Gaillard and B. W. Lee, Phys. Rev. D 10, 897 (1974). Particle Data Group, review of the CKM matrix. R. Gatto, G. Sartori and M. Tonin, Phys. Lett. B 28, 128 (1968). C. Jarlskog, Phys. Rev. Lett. 55, 1039 (1985). A. Abulencia et al., Phys. Rev. Lett. 97, 242003 (2006).

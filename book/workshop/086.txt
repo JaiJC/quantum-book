@@ -347,7 +347,7 @@ What happens to the number of collisions and to the width in the lens, if $\beta
 @work
 The area is $4\pi\varepsilon\beta^*$, so there are twice as many collisions. In the lens the width $\approx s\sqrt{\varepsilon/\beta^*}$ grows by $\sqrt2$.
 
-The first limit is the opening of the lens: the beam needs room for more than ten widths, and strong magnets with a wide opening are hard to build. For the next stage of the LHC such magnets were developed from a new superconductor.
+The first limit is the opening of the lens: the beam needs room for more than ten widths, and strong magnets with a wide opening are hard to build. For the next stage of the LHC such magnets are made with another superconductor, niobium-tin, which stands stronger fields.
 
 The second limit: a bunch is about 7.5 cm long. If $\beta^*$ is smaller than that, only its middle is narrow when the bunches cross.
 @marks

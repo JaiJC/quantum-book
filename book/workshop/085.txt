@@ -308,7 +308,7 @@ Suppose the half-life is $10^{26}$ years. How many decays per year happen in 100
 
 $$\frac{0.693\times7.9\times10^{26}}{10^{26}} = 5.5$$
 
-The universe is $1.4\times10^{10}$ years old. One can see such rare decays only because there are so many atoms. The best limits today are a little above $10^{26}$ years.
+The universe is $1.4\times10^{10}$ years old. One can see such rare decays only because there are so many atoms. In 2025 the best limit for germanium was $1.9\times10^{26}$ years. So in nature there are at most about half as many decays as in this example.
 @marks
 - 2 The atoms
 - 3 The decays

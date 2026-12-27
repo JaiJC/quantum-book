@@ -308,7 +308,7 @@ The ratio is 2. On both sides $\chi$ blows up as $1/|t|$: near $T_c$ a breath of
 - 2 Below
 - 1 The ratio
 @part 5 Hold it against nature
-In real magnets and fluids in three dimensions $\beta = 0.326$. By what factor does $m$ shrink when $|t|$ goes from 1% to 0.01%, in Landau's theory and in nature?
+In real fluids, and in magnets whose spins can only point up or down, $\beta = 0.326$ in three dimensions. By what factor does $m$ shrink when $|t|$ goes from 1% to 0.01%, in Landau's theory and in nature?
 @answer in nature | 4.50 | 0.05 |
 @verify 100**0.3264
 @work
