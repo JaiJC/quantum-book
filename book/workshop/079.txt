@@ -363,7 +363,7 @@ $\alpha_s = 0.125$.
 - 3 The sum
 - 1 The value
 @part 4 Compare
-The direct measurement at the Z gives about 0.119. With more loops the tau result runs to about 0.118. Why does the error of $\alpha_s$ *shrink* on the way up?
+The direct measurement at the Z gives about 0.120. With more loops the tau result runs to about 0.118. Why does the error of $\alpha_s$ *shrink* on the way up?
 @work
 $1/\alpha_s$ is only shifted, so its error stays the same: $\delta(1/\alpha) = \delta\alpha/\alpha^2$. Therefore $\delta\alpha\propto\alpha^2$. From 0.325 to 0.12 it shrinks by a factor of 7.
 

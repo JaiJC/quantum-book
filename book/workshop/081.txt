@@ -344,7 +344,7 @@ Cesium has 55 protons and 78 neutrons. What is its weak charge with $s^2 = 0.238
 @work
 $$55\times(1 - 0.9548) - 78 = 2.5 - 78 = -75.5$$
 
-With all loops the theory gives $-73.2$. The best experiment, in Boulder in 1997, needs a hard calculation of the atom besides. The published results lie between about $-72$ and $-73$, with errors of about 0.5.
+With all loops the theory gives $-73.2$. The best experiment, in Boulder in 1997, needs a hard calculation of the atom besides. The published results lie between about $-72$ and $-73.2$, with errors of about 0.4. The most recent ones agree with the theory.
 @marks
 - 3 The number
 - 2 The comparison

@@ -200,7 +200,7 @@ Amplitudes 0.80 and 0.10, chances 0.64 and 0.01:
 
 $$\frac{0.01}{0.65} = 1.5\%$$
 
-Right behind the plate pairs of pions appear, and after a few centimetres they are gone again. (The rest of the beam, 35%, has been lost in the plate.)
+Right behind the plate pairs of pions appear, and after a short flight they are gone again. (The rest of the beam, 35%, has been lost in the plate.)
 @marks
 - 3 The share
 - 2 The pions
@@ -238,13 +238,13 @@ The product is $1.4\times10^{-22}$ GeV, just about $H$. So the race ends at 20 M
 - 2 The rate
 - 1 The verdict
 @part 5 How many are left?
-There were $0.244\,T^3$ photons per volume. How many protons are left for each photon, in units of $10^{-18}$? Compare with the true value, $6\times10^{-10}$.
+There were $0.244\,T^3$ photons per volume. How many nucleons are left for each photon, in units of $10^{-18}$? Compare with the true value, $6\times10^{-10}$.
 @answer ratio | 1.36 | 0.05 | × 10⁻¹⁸
 @verify 4*(0.939*0.02/(2*PI))**1.5*exp(-0.939/0.02)/(0.24359*0.02**3)*1e18
 @work
 $$\frac{2.65\times10^{-24}}{0.244\times8\times10^{-6}} = 1.4\times10^{-18}$$
 
-The true number is some four hundred million times larger. There would be just as many antiprotons, too thinly spread to find each other. No stars and nobody to count.
+Later the electrons and positrons annihilate too, and that makes 2.75 times more photons. So today the ratio would be $5\times10^{-19}$. The true number is about a thousand million times larger. There would be just as many antiprotons, too thinly spread to find each other. No stars and nobody to count.
 @marks
 - 3 The ratio
 - 2 The comparison

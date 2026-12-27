@@ -240,7 +240,7 @@ Find the ratio of the string tensions of two gluon-like charges (the family of e
 - eight (1,1): $1 + 2 = 3$
 - six (2,0): $\tfrac43 + 2 = \tfrac{10}3$
 
-The ratios are $3 : \tfrac43 = \tfrac94$ and $\tfrac{10}3 : \tfrac43 = \tfrac52$. Computers find nearly the same ratios for the real strong force in three dimensions, at distances that are not too large. Nobody expected such a simple rule to work so well there.
+The ratios are $3 : \tfrac43 = \tfrac94$ and $\tfrac{10}3 : \tfrac43 = \tfrac52$. Computers find the same ratios to within about 5% for the strong force in three dimensions (with gluons only), up to distances of about 1 fm. Why such a simple rule works so well there is not fully understood.
 @marks
 - 3 Three numbers
 - 2 The ratios

@@ -257,7 +257,7 @@ The formula above belongs to spin 1. A gluon with spin 0 would give a different 
 You find three groups of footprints that lead away from one spot in the snow. From their directions alone you can tell how hard each one ran. And there were only two people at the start.
 
 @long Counting the ways to be white | 45
-Only colourless things exist on their own. How many ways are there to put quarks and gluons together without colour? The answer explains why one famous particle lives a thousand times too long.
+Only colourless things exist on their own. How many ways are there to put quarks and gluons together without colour? The answer explains why one famous particle lives hundreds of times too long.
 @part 5 Pairs and fours
 $3\otimes\bar3 = 1\oplus8$. How large is the chance that a quark and an antiquark with random colours are colourless? In how many ways can two quarks and two antiquarks be colourless?
 @answer ways for four | 2 | 0.05 |
@@ -359,4 +359,4 @@ For the next step it is $\tfrac12(5.86 - 3.80) = 1.03$. This is the same slope a
 @plain
 Three children hold three equal ropes that are tied together. If all pull with the same force, the knot comes to rest where the ropes make a perfect star.
 
-@sources O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964). M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). Particle Data Group for R, the W and tau decay fractions, and the pion width. J. Ellis, M. K. Gaillard and G. G. Ross, Nucl. Phys. B 111, 253 (1976). D. P. Barber et al., Phys. Rev. Lett. 43, 830 (1979). C. Quigg and J. L. Rosner, Phys. Lett. B 71, 153 (1977). J. Ellis, M. K. Gaillard and G. G. Ross, Nucl. Phys. B 111, 253 (1976). D. P. Barber et al., Phys. Rev. Lett. 43, 830 (1979).
+@sources O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964). M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). Particle Data Group for R, the W and tau decay fractions, and the pion width. C. Quigg and J. L. Rosner, Phys. Lett. B 71, 153 (1977). J. Ellis, M. K. Gaillard and G. G. Ross, Nucl. Phys. B 111, 253 (1976). D. P. Barber et al., Phys. Rev. Lett. 43, 830 (1979).
