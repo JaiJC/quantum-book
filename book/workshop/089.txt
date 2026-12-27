@@ -146,4 +146,230 @@ $E = \tfrac12\times160.2 = 80.1$ GeV. $\sin\tfrac\theta2 = \dfrac{125.2}{160.2} 
 @plain
 The faster the Higgs moves, the closer the two flashes are together, like the beams of a headlight that point forwards.
 
-@sources ATLAS Collaboration, Phys. Lett. B 716, 1 (2012). CMS Collaboration, Phys. Lett. B 716, 30 (2012). Particle Data Group, review of Higgs boson physics.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A particle that must not spin once | 45
+In July 2012 a new particle was seen to turn into two photons. From this fact alone one could say at once: its spin is not 1. No calculation of forces is needed, only a mirror and a swap.
+@part 6 Write down everything that is possible
+A particle with spin 1 at rest has a direction $\mathbf e$. It turns into photons with the momenta $\mathbf k$ and $-\mathbf k$ and the polarizations $\boldsymbol\epsilon_1$ and $\boldsymbol\epsilon_2$, both at right angles to $\mathbf k$. The amplitude is $\mathbf e\cdot\mathbf V$, with $\mathbf V$ linear in $\boldsymbol\epsilon_1$ and in $\boldsymbol\epsilon_2$. Which $\mathbf V$ can you build?
+@work
+You have three arrows. Products with $\mathbf k\cdot\boldsymbol\epsilon = 0$ drop out. What is left:
+
+- $(\boldsymbol\epsilon_1\cdot\boldsymbol\epsilon_2)\,\mathbf k$
+- $\boldsymbol\epsilon_1\times\boldsymbol\epsilon_2$
+
+Both $\boldsymbol\epsilon$ lie in the plane at right angles to $\mathbf k$, so the second one points along $\mathbf k$ as well. (Each may still be multiplied by a number that depends on the energy.)
+@marks
+- 3 The scalar product
+- 3 The cross product
+@part 5 Swap the photons
+Photons are bosons. If you swap them, the amplitude must stay the same. What happens to the two terms?
+@work
+Swapping means $\boldsymbol\epsilon_1\leftrightarrow\boldsymbol\epsilon_2$ and $\mathbf k\to-\mathbf k$.
+
+- $(\boldsymbol\epsilon_1\cdot\boldsymbol\epsilon_2)\,\mathbf k$ changes its sign, because of $\mathbf k$.
+- $\boldsymbol\epsilon_1\times\boldsymbol\epsilon_2$ changes its sign, because of the order.
+
+Both are forbidden. So a particle with spin 1 can *never* turn into two photons. Lev Landau and Chen Ning Yang found this around 1950.
+@marks
+- 2 The swap
+- 3 Both forbidden
+@part 5 And spin 0?
+Without a direction $\mathbf e$ the amplitude is a plain number. Which two can you build? Are they allowed? How do they differ in a mirror?
+@work
+- $\boldsymbol\epsilon_1\cdot\boldsymbol\epsilon_2$: stays the same under the swap. Allowed.
+- $\mathbf k\cdot(\boldsymbol\epsilon_1\times\boldsymbol\epsilon_2)$: two changes of sign, so it stays the same too. Allowed.
+
+In a mirror all three arrows turn round. The first keeps its sign and the second, with three arrows, does not. So the first belongs to a particle of even parity, with the photons polarized alike. The second belongs to odd parity, with the polarizations crossed.
+
+The Higgs boson of the Standard Model is of the first kind.
+@marks
+- 3 Two numbers
+- 2 The mirror
+@part 4 Which way do they fly?
+A particle without spin has no direction. Let $\theta$ be the angle of the photons to the beam, in the frame of the particle. In what share of all decays is $|\cos\theta|<0.5$? What was found?
+@answer share | 0.5 | 0.005 |
+@verify 0.5
+@work
+All directions are equally likely, and equal steps of $\cos\theta$ have equal areas on the sphere (Archimedes). So the share is one half.
+
+The photons, and even more the four leptons from two Z bosons, fit spin 0 and even parity. Spin 2 and odd parity were ruled out by 2013 in the simplest versions.
+@marks
+- 2 The share
+- 2 The verdict
+@plain
+A parcel arrives in two halves. You do not know the sender. But the two halves are so alike that you can swap them, and this rules out a whole class of senders.
+
+@long How sharp is a flash? | 45
+The mass of the Higgs boson is known to one part in a thousand. A single pair of photons gives it ten times worse. Follow the errors from the crystal to the final number.
+@part 5 Errors of a product
+For two photons $m^2 = 2E_1E_2(1-\cos\theta)$. Show that small errors of the energies give
+
+$$\frac{\delta m}m = \frac12\sqrt{\left(\frac{\delta E_1}{E_1}\right)^2 + \left(\frac{\delta E_2}{E_2}\right)^2}$$
+
+@work
+Take the logarithm: $2\ln m = \ln E_1 + \ln E_2 + \dots$ A small change gives
+
+$$2\,\frac{\delta m}m = \frac{\delta E_1}{E_1} + \frac{\delta E_2}{E_2}$$
+
+The two errors are independent, so their squares add. Divide by 2.
+@marks
+- 3 The logarithm
+- 2 The squares
+@part 6 Put in a detector
+In a good calorimeter $\dfrac{\delta E}E$ has two parts, $\dfrac{10\%}{\sqrt{E}}$ (with $E$ in GeV) and a constant 0.7%, which add as squares. How wide is the peak for two photons of 62.6 GeV, in GeV?
+@answer $\delta m =$ | 1.28 | 0.01 | GeV
+@verify 125.2*sqrt(0.01/62.6+0.007**2)/sqrt(2)
+@work
+The first part is $10\%/7.91 = 1.26\%$. Together:
+
+$$\sqrt{1.26^2 + 0.70^2} = 1.44\%$$
+
+For two equal photons $\dfrac{\delta m}m = \dfrac{1.44\%}{\sqrt2} = 1.02\%$, and 1.02% of 125.2 GeV is 1.28 GeV.
+
+The first part comes from counting: the shower has a random number of particles, which grows with $E$. The second comes from crystals that are not all alike.
+@marks
+- 3 One photon
+- 2 Two photons
+- 1 Where it comes from
+@part 5 Do not forget the angle
+Show that an error of the angle gives $\dfrac{\delta m}m = \tfrac12\cot\dfrac\theta2\;\delta\theta$. Photons leave no track. Why is this a problem when 50 collisions happen at once?
+@work
+With $1 - \cos\theta = 2\sin^2\tfrac\theta2$ you have $m\propto\sin\tfrac\theta2$. Its logarithm has the derivative $\tfrac12\cot\tfrac\theta2$.
+
+You see where a photon hits the calorimeter, but not where it started. The collisions are spread over many centimetres along the beam (Chapter 87). With the wrong starting point the angle is wrong. So one uses the direction of the shower and the other tracks to guess the right one.
+@marks
+- 3 The formula
+- 2 The starting point
+@part 4 Many flashes
+Suppose 7,000 pairs were found, without any background. How well would you know the centre of the peak, in MeV? The real error is about 110 MeV. Why?
+@answer error | 15.3 | 0.2 | MeV
+@verify 1000*125.2*sqrt(0.01/62.6+0.007**2)/sqrt(2)/sqrt(7000)
+@work
+$1.28\ \text{GeV}/\sqrt{7000} = 0.015$ GeV, or 15 MeV.
+
+In truth there is a large background under the peak, and it adds noise. Also, the *scale* of the energies must be known. If all energies are read 0.1% too high, the mass is 125 MeV too high, however many pairs you have. The scale is set with electrons from the Z boson, whose mass is known very well.
+@marks
+- 2 The square root
+- 2 Background and scale
+@plain
+A thousand people guess the weight of an ox, and the average is very good. But if the ox stands on a box that nobody mentioned, all of them are wrong together.
+
+@long See the Higgs without looking at it | 45
+At an electron–positron collider you can find a Higgs boson without seeing one single piece of it. You only look at what flies away on the other side.
+@part 6 The mass of what is missing
+An electron and a positron meet with the total energy $W$ and no total momentum. They make a Z and something else. You measure the Z. Show that the mass $M$ of the "something" is given by $M^2 = W^2 - 2WE_Z + m_Z^2$.
+@work
+The rest has the energy $W - E_Z$ and the momentum $-\mathbf p_Z$:
+
+$$M^2 = (W - E_Z)^2 - p_Z^2 = W^2 - 2WE_Z + E_Z^2 - p_Z^2$$
+
+and $E_Z^2 - p_Z^2 = m_Z^2$. Nothing about the Higgs boson went in. You do not even have to know that it is there.
+@marks
+- 3 Energy and momentum
+- 3 The mass
+@part 5 What to look for
+Let $W = 240$ GeV. At which energy of the Z do you expect a peak, if the rest is a Higgs boson of 125.2 GeV? ($m_Z = 91.19$ GeV)
+@answer $E_Z =$ | 104.7 | 0.2 | GeV
+@verify (240**2+91.188**2-125.2**2)/480
+@work
+$$E_Z = \frac{W^2 + m_Z^2 - M^2}{2W} = \frac{57\,600 + 8315 - 15\,675}{480}$$
+
+This is 104.7 GeV. The momentum is $\sqrt{104.7^2 - 91.2^2} = 51$ GeV.
+
+Use Z bosons that turn into two muons, whose tracks are measured best.
+@marks
+- 3 Solve for the energy
+- 2 The number
+@part 4 Not at the LHC
+Why does this trick not work with protons? What is the lowest $W$ for making a Z and a Higgs boson, in GeV?
+@answer lowest $W$ | 216.4 | 0.2 | GeV
+@verify 91.188+125.2
+@work
+In a proton collision two *parts* of the protons meet, and nobody knows how much energy each of them had. So $W$ is unknown.
+
+At least the two masses are needed: $91.2 + 125.2 = 216.4$ GeV. A little above, at 240 GeV, most of these pairs are made.
+@marks
+- 2 Unknown energy
+- 2 The threshold
+@part 5 Why it is worth a new machine
+With $10^6$ such Higgs bosons, what could you learn that the LHC cannot tell directly?
+@work
+You count *all* Higgs bosons, whatever they do afterwards. So you learn
+
+- how strongly the Higgs boson couples to the Z, without assuming anything else;
+- the true share of each decay, since you know the total;
+- decays into nothing visible, for example dark matter: a Z on one side, silence on the other, and the right mass.
+
+At the LHC you see only products of "how often made" and "how often it decays so".
+
+Such machines are planned in Europe and in China, with rings of 90 to 100 km. Whether they will be built is a decision about money as much as about physics.
+@marks
+- 3 Counting all
+- 2 Invisible decays
+@plain
+A cake is cut in two, and you may look at only one piece. If you know how large the whole cake was, you know the other piece exactly, even if someone has already eaten it.
+
+@long Does the Higgs feel itself? | 50
+All other particles get their mass by touching the Higgs field. The field also touches itself. This last link has not been measured yet. It decides the shape of the hat (Chapter 77). ($\hbar = c = 1$)
+@part 5 Read it off the hat
+The hat is $V = \tfrac\lambda4(\phi^2 - v^2)^2$. Put $\phi = v + h$. Find the terms $h^2$, $h^3$ and $h^4$, and $\lambda$ for $m_h = 125.2$ GeV and $v = 246.2$ GeV.
+@answer $\lambda =$ | 0.129 | 0.001 |
+@verify 125.2**2/2/246.22**2
+@work
+$\phi^2 - v^2 = 2vh + h^2$, so
+
+$$V = \lambda v^2h^2 + \lambda v\,h^3 + \tfrac\lambda4h^4$$
+
+The first is $\tfrac12m_h^2h^2$, so $m_h^2 = 2\lambda v^2$ and
+
+$$\lambda = \frac{125.2^2}{2\times246.2^2} = 0.129$$
+
+So the theory says exactly how strong $h^3$ must be. If it is different, the hat has another shape.
+@marks
+- 3 The three terms
+- 2 The number
+@part 5 Two at once
+To see $h^3$ one needs one Higgs boson that turns into two. Why is this so rare? At the LHC (13 TeV) single ones are made with about 55,000 fb and pairs with about 31 fb. In how many cases is there a pair?
+@answer one in | 1770 | 20 |
+@verify 55000/31
+@work
+$55\,000/31\approx1770$.
+
+There must be energy for two of them, at least 250 GeV, and such gluons are rarer. The rate also contains one more power of a small coupling squared.
+@marks
+- 3 The ratio
+- 2 Why so rare
+@part 6 Two paths against each other
+A pair can also be made without $h^3$, when the loop of top quarks sends out both. Let $\kappa$ be the strength of $h^3$ compared with theory. Then (in fb) $\sigma\approx70 - 50\,\kappa + 11\,\kappa^2$. What does the minus sign mean? For which $\kappa$ are pairs rarest? What would $\kappa = 0$ give?
+@answer rarest at $\kappa =$ | 2.27 | 0.02 |
+@verify 50/22
+@work
+The two paths have opposite signs and partly cancel. The mixed term $-50\,\kappa$ is their interference.
+
+$$\frac{d\sigma}{d\kappa} = -50 + 22\,\kappa = 0 \;\Rightarrow\; \kappa = 2.27$$
+
+There only 13 fb are left. With $\kappa = 0$ there would be 70 fb, more than twice as many as with $\kappa = 1$. So a Higgs boson that does *not* feel itself would be easier to notice.
+@marks
+- 2 Interference
+- 2 The lowest point
+- 2 Without $h^3$
+@part 4 How long do we have to wait?
+A clean sign is one Higgs into two b quarks (58%) and the other into two photons (0.227%). How many such pairs are made in 3,000 fb⁻¹ with 31 fb? What does that mean?
+@answer pairs | 245 | 2 |
+@verify 2*0.58*0.00227*31*3000
+@work
+The factor 2 is there because either one may be the photon one:
+
+$$2\times0.58\times0.00227\times31\times3000\approx245$$
+
+Only a part of them is caught, under a large background. And 3,000 fb⁻¹ is the goal for the *whole* life of the LHC. So one combines many kinds of decay. So far one knows only that $\kappa$ is not many times larger than 1.
+@marks
+- 2 The number
+- 2 The outlook
+@plain
+You know the bottom of a valley very well. Whether the slopes get steeper or flatter further up you learn only by climbing. Two Higgs bosons at once are the first step up the slope.
+
+@sources ATLAS Collaboration, Phys. Lett. B 716, 1 (2012). CMS Collaboration, Phys. Lett. B 716, 30 (2012). Particle Data Group, review of Higgs boson physics. C. N. Yang, Phys. Rev. 77, 242 (1950).

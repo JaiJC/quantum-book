@@ -160,4 +160,225 @@ $1-0.7071 = 0.293$.
 @plain
 Often wrong or often silent: you can choose, but you cannot escape. The overlap of the two states sets the price either way.
 
-@sources A. S. Holevo, Problems Inf. Transm. 9, 177 (1973). C. W. Helstrom, Quantum Detection and Estimation Theory (1976). M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 9. The silent measurement: I. D. Ivanovic, Phys. Lett. A 123, 257 (1987).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Three questions to a stranger | 45
+Somebody makes many copies of one unknown qubit state and gives them to you. You may ask each copy only one question. How do you find the state, and how do you notice that something is wrong?
+@part 5 Three numbers are enough
+Show that every state of a qubit, also a mixed one, can be written as $\rho = \tfrac12\left(1 + \mathbf r\cdot\boldsymbol\sigma\right)$, and that $r_x$ is the average of $X$.
+@work
+A Hermitian 2×2 matrix has four real numbers, and $1, X, Y, Z$ are four independent ones. The trace 1 fixes the part with 1 as $\tfrac12$.
+
+$$\text{Tr}(\rho X) = \tfrac12\left(\text{Tr}X + r_x\text{Tr}X^2 + \dots\right) = r_x$$
+
+since all products of two different Pauli matrices have trace 0.
+@marks
+- 3 Four numbers
+- 2 The average
+@part 6 Read the answers
+You measure 1000 copies along each axis. "+" comes 800 times along x, 520 times along y and 880 times along z. Find $\mathbf r$ and its length.
+@answer length | 0.969 | 0.003 |
+@verify sqrt(0.6**2+0.04**2+0.76**2)
+@work
+$r = \dfrac{\text{plus} - \text{minus}}{1000}$ along each axis:
+
+- x: $0.80 - 0.20 = 0.60$
+- y: $0.52 - 0.48 = 0.04$
+- z: $0.88 - 0.12 = 0.76$
+
+$$|\mathbf r| = \sqrt{0.360 + 0.002 + 0.578} = 0.969$$
+
+The state lies just inside the ball: almost pure.
+@marks
+- 3 Three numbers
+- 3 The length
+@part 5 How sure?
+What is the error of $r_x$? Is $r_y$ different from zero? The eigenvalues of $\rho$ are $\tfrac12(1\pm|\mathbf r|)$. What are they?
+@answer error of $r_x$ | 0.0253 | 0.0004 |
+@verify sqrt((1-0.36)/1000)
+@work
+$X$ gives $\pm1$, so its spread is $\sqrt{1 - r_x^2} = 0.8$. Divide by $\sqrt{1000}$: 0.025.
+
+For y the error is 0.032. So 0.04 is nothing special.
+
+The eigenvalues are 0.985 and 0.015: in about 1.5% of cases some disturbance has spoiled the state, or the instrument errs.
+@marks
+- 2 The error
+- 1 The value for y
+- 2 The eigenvalues
+@part 4 Outside the ball
+With few copies of a pure state you will often get $|\mathbf r|>1$. What does that mean? What does one do?
+@work
+Then one eigenvalue would be negative, a chance below zero. Such a state does not exist. It is only the scatter of the three results, which do not know of each other.
+
+One takes the state *inside* the ball that makes the data most likely, as in Chapter 88. For many qubits the work explodes: $n$ qubits have $4^n - 1$ numbers, for ten already more than a million.
+@marks
+- 2 Scatter
+- 2 The likely state
+@plain
+To draw a statue you walk round it and look from three sides. But here each look breaks the statue. So you need a workshop that makes many of the same.
+
+@long Four arrows and one measurement | 50
+You need three different settings to learn a state. Or one single setting with *four* answers that treats all directions alike. The four answers sit at the corners of a tetrahedron.
+@part 5 Four arrows that cancel
+The unit arrows $\mathbf n_1,\dots,\mathbf n_4$ point to the corners of a regular tetrahedron. Show that $\mathbf n_i\cdot\mathbf n_j = -\tfrac13$ for $i\ne j$.
+@work
+By symmetry the four add up to zero, since no direction is special. So
+
+$$0 = \mathbf n_1\cdot(\mathbf n_1 + \mathbf n_2 + \mathbf n_3 + \mathbf n_4) = 1 + 3\,\mathbf n_1\cdot\mathbf n_2$$
+
+and $\mathbf n_1\cdot\mathbf n_2 = -\tfrac13$, an angle of 109.5°. Chemists know it from the bonds of carbon.
+@marks
+- 2 The sum
+- 3 The angle
+@part 5 An honest measurement
+Let $E_i = \tfrac14\left(1 + \mathbf n_i\cdot\boldsymbol\sigma\right)$. Show that these four belong to a possible measurement. What is the squared overlap of two of the states?
+@answer overlap | 0.333 | 0.003 |
+@verify 0.5*(1-1/3)
+@work
+Each $E_i$ is half of the projector on the state with the arrow $\mathbf n_i$. So it is never negative. And
+
+$$\sum_iE_i = \tfrac14\cdot4 + \tfrac14\left(\sum\mathbf n_i\right)\cdot\boldsymbol\sigma = 1$$
+
+That is all that is asked of a measurement (Derivation 4). The overlap is $\tfrac12(1 + \mathbf n_i\cdot\mathbf n_j) = \tfrac13$ for every pair.
+
+In practice one adds a second qubit and measures both.
+@marks
+- 3 Positive and complete
+- 2 The overlap
+@part 6 Read the state directly
+Show that $p_i = \tfrac14(1 + \mathbf n_i\cdot\mathbf r)$ and that $\mathbf r = 3\sum_ip_i\mathbf n_i$. What are the four chances if the state points along $\mathbf n_1$?
+@answer first chance | 0.5 | 0.005 |
+@verify 0.25*(1+1)
+@work
+$\text{Tr}(E_i\rho)$ gives $p_i$ at once. Then
+
+$$3\sum_ip_i\mathbf n_i = \tfrac34\sum_i\mathbf n_i(\mathbf n_i\cdot\mathbf r)$$
+
+By symmetry $\sum_i\mathbf n_i(\mathbf n_i\cdot\mathbf r)$ is a multiple of $\mathbf r$. Its size follows from $\mathbf r = \mathbf n_1$ along $\mathbf n_1$: $1 + 3\times\tfrac19 = \tfrac43$. So the result is $\mathbf r$.
+
+Along $\mathbf n_1$: $p_1 = \tfrac12$ and the others $\tfrac14\times\tfrac23 = \tfrac16$ each.
+@marks
+- 2 The chances
+- 2 Turning it round
+- 2 The example
+@part 4 Four messages once more
+Alice sends one of the four tetrahedron states and Bob uses this measurement. How often is he right? Is that a surprise?
+@work
+$p_1 = \tfrac12$, whichever she sends. That is exactly the limit $d/N = \tfrac24$ of Derivation 4. It is no more and no less than with the four states of the problem above.
+
+So for guessing nothing is gained. But for *learning* an unknown state this measurement treats all directions alike and never has to be changed.
+@marks
+- 2 One half
+- 2 What it is good for
+@plain
+A weathercock knows only one line, north or south. Put up four flags like the legs of a tripod with a mast, and one glance at all of them tells you where the wind comes from.
+
+@long Two secrets in one drawer | 50
+One qubit gives out only one bit. But suppose that Bob needs only *one* of Alice's two bits, and Alice does not know which one. Then a qubit is really better than a bit.
+@part 5 With an ordinary bit
+Alice has two random bits and may send only one bit. Bob is asked for the first or the second one, each half of the time. How often can they be right with the simple plan "always send the first"?
+@answer chance | 0.75 | 0.003 |
+@verify 0.5*1+0.5*0.5
+@work
+If the first is asked: always right. If the second: half right by guessing.
+
+$$\tfrac12\times1 + \tfrac12\times\tfrac12 = \tfrac34$$
+
+One can go through all plans and find that none does better.
+@marks
+- 3 Two cases
+- 2 The best
+@part 6 With a qubit
+Alice sends the state with the arrow $\left(\pm\tfrac1{\sqrt2}, 0, \pm\tfrac1{\sqrt2}\right)$. The two signs are her two bits. Bob measures z for one bit and x for the other. How often is he right?
+@answer chance | 0.854 | 0.002 |
+@verify 0.5*(1+1/sqrt(2))
+@work
+Each time the arrow makes 45° with the right end of his axis:
+
+$$P = \tfrac12\left(1 + \cos45^\circ\right) = \cos^222.5^\circ = 0.854$$
+
+This holds for both bits and for all four messages. So 85% in place of 75%.
+
+It does not break the rule of Derivation 4: he can ask only one of the two questions, since the measurement destroys the answer to the other one.
+@marks
+- 2 The angle
+- 2 The chance
+- 2 No contradiction
+@part 5 Three bits
+Now hide *three* bits, with the arrows to the eight corners of a cube. How often is Bob right for the bit that he wants?
+@answer chance | 0.789 | 0.002 |
+@verify 0.5*(1+1/sqrt(3))
+@work
+A corner of the cube has $\left(\pm1, \pm1, \pm1\right)/\sqrt3$. Along each axis its height is $1/\sqrt3$:
+
+$$P = \tfrac12\left(1 + \frac1{\sqrt3}\right) = 0.789$$
+@marks
+- 3 The corner
+- 2 The chance
+@part 4 Four bits never
+For four bits Bob needs four axes, and all 16 messages must sit where each answer is more likely right than wrong. Four planes through the centre cut a sphere into at most 14 pieces. What follows?
+@work
+For each axis the plane at right angles to it divides the sphere into "rather 0" and "rather 1". A message of four bits needs its own piece. But there are 16 messages and only 14 pieces. So for at least two messages one of the bits is wrong more often than right. It cannot work for four bits, whatever states you use. (For lopsided measurements the planes may miss the centre. Then a ball falls into at most 15 pieces, still too few.)
+
+(Mixed states do not help, as they lie inside the ball, on the same side of each plane as some point of the surface.)
+@marks
+- 2 One piece for each message
+- 2 Too few pieces
+@plain
+A drawer has room for one letter. But you may fold two into it so that either one can be read fairly well, if you do not try to read both. Three can be folded in, less clearly. Four will not go.
+
+@long A walk on the ball leaves a mark | 45
+Turn a state along a closed path on the sphere and it comes back to the same point. But it has not forgotten the way. It carries a phase that is as large as half of the area walked round.
+@part 5 A phase that nobody can argue about
+The phase of $\langle a|b\rangle$ alone means nothing. Why? Show that the phase of $\langle a|c\rangle\langle c|b\rangle\langle b|a\rangle$ does mean something.
+@work
+Each state may be multiplied by a phase without changing anything that can be seen. $\langle a|b\rangle$ changes with it.
+
+In the closed product each state occurs once on the left and once on the right. So its phase cancels. What is left belongs to the *path* $a\to b\to c\to a$ and not to our notation.
+@marks
+- 2 Free phases
+- 3 They cancel
+@part 6 One eighth of the ball
+Compute the product for $a = |0\rangle$, $b = |{+}i\rangle = \dfrac{|0\rangle + i|1\rangle}{\sqrt2}$ and $c = |+\rangle$. What is its phase, in degrees? Compare with the area of the triangle on the sphere.
+@answer phase | 45 | 0.3 | °
+@verify atan(1)*180/PI
+@work
+- $\langle b|a\rangle = \tfrac1{\sqrt2}$
+- $\langle c|b\rangle = \tfrac12(1 + i)$
+- $\langle a|c\rangle = \tfrac1{\sqrt2}$
+
+The product is $\tfrac14(1 + i)$, with the phase 45°.
+
+The three points are the ends of the axes z, y and x. Their triangle is one eighth of the sphere: $\dfrac{4\pi}8 = \dfrac\pi2$. Half of it is $\dfrac\pi4 = 45^\circ$. (Walk the other way round and the sign turns.)
+@marks
+- 3 The product
+- 3 Half the area
+@part 5 How do you see it?
+A light beam is split. One half goes through three polarizers that take it from $a$ over $b$ and $c$ back to $a$. The other half goes straight, weakened to the same strength. What do you see when they meet?
+@work
+Both halves have the same polarization $a$ at the end, so they interfere. But the stripes are shifted by 45°, an eighth of a stripe, although no way is longer.
+
+Between two polarizers with the squared overlap ½ half of the light gets lost each time. So one eighth gets through. The *phase* does not care.
+
+S. Pancharatnam in Bangalore found this with crystals in 1956, as a student in his early twenties.
+@marks
+- 3 Shifted stripes
+- 2 What gets through
+@part 4 A round trip at 60°
+A state is led once round a circle at $\theta = 60^\circ$ from the pole. The cap has the area $2\pi(1 - \cos\theta)$. What phase does it bring home, in degrees?
+@answer phase | 90 | 0.5 | °
+@verify 180*(1-0.5)
+@work
+$2\pi\left(1 - \tfrac12\right) = \pi$, and half of it is $\tfrac\pi2$, or 90° (up to the sign).
+
+It depends only on the path and not on how fast you went. So one can build gates from it that forgive small errors in the timing.
+@marks
+- 2 The area
+- 2 Only the path
+@plain
+Carry an arrow along the edge of a triangle on a globe, always pointing it "straight on" as best you can. Back home it points another way. Nobody turned it. The ground was curved.
+
+@sources A. S. Holevo, Problems Inf. Transm. 9, 177 (1973). C. W. Helstrom, Quantum Detection and Estimation Theory (1976). M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 9. The silent measurement: I. D. Ivanovic, Phys. Lett. A 123, 257 (1987). J. M. Renes et al., J. Math. Phys. 45, 2171 (2004). A. Ambainis et al., J. ACM 49, 496 (2002). M. Hayashi et al., New J. Phys. 8, 129 (2006). S. Pancharatnam, Proc. Indian Acad. Sci. A 44, 247 (1956).

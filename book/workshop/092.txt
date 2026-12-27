@@ -179,4 +179,237 @@ Times 86,400 s this is $3.85\times10^{-5}$ s.
 @plain
 Light travels more than 11 km in this time. Without Einstein your map would be useless within a day. General relativity is not only about black holes.
 
-@sources S. W. Hawking, Nature 248, 30 (1974) and Commun. Math. Phys. 43, 199 (1975). G. W. Gibbons and S. W. Hawking, Phys. Rev. D 15, 2752 (1977). D. N. Page, Phys. Rev. D 13, 198 (1976). S. M. Carroll, Spacetime and Geometry, ch. 5 and 9.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A fall into the dark | 45
+What would you notice if you fell into a black hole? For a large one, at first nothing at all. Work out what happens and how long you have. $r_s = 2GM/c^2$ is the horizon.
+@part 5 Torn apart?
+Your feet are nearer to the hole than your head. Show that the difference of the pull over the length $L$ is $\Delta g = \dfrac{2GML}{r^3}$, and that at the horizon it is $\dfrac{c^6L}{4G^2M^2}$.
+@work
+The pull is $GM/r^2$. Its change over a small $L$ is $L$ times its slope, $\dfrac{2GM}{r^3}L$. (Einstein's theory gives the same for somebody who falls straight in.)
+
+Put in $r = 2GM/c^2$:
+
+$$\Delta g = 2GML\cdot\frac{c^6}{8G^3M^3} = \frac{c^6L}{4G^2M^2}$$
+
+The *larger* the hole, the gentler it is at its edge.
+@marks
+- 3 The slope
+- 2 At the horizon
+@part 5 Two holes
+Find $\Delta g$ for $L = 2$ m at the horizon of a hole of 10 Suns, in units of $10^8$ m/s². Then for 4.3 million Suns. ($GM_\odot/c^3 = 4.925\times10^{-6}$ s)
+@answer ten Suns | 2.06 | 0.02 | × 10⁸ m/s²
+@verify 2/4/(4.92549e-5)**2/1e8
+@work
+$\Delta g = \dfrac L{4\,(GM/c^3)^2}$.
+
+- 10 Suns: $\dfrac2{4\times(4.925\times10^{-5})^2} = 2.1\times10^8$ m/s². Twenty million times the pull of the Earth. Nothing survives this.
+- 4.3 million Suns: $GM/c^3 = 21.2$ s, so $\dfrac2{4\times449} = 0.0011$ m/s². You would not feel it.
+@marks
+- 3 The small one
+- 2 The large one
+@part 6 How long do you have?
+Inside, $r$ must fall. The time on your own watch is at most $\tau = \dfrac1c\displaystyle\int_0^{r_s}\frac{dr}{\sqrt{r_s/r - 1}}$. Show that this is $\dfrac{\pi GM}{c^3}$. How many seconds is it for the hole in the middle of our galaxy?
+@answer time | 66.5 | 0.5 | s
+@verify PI*4.92549e-6*4.3e6
+@work
+Put $r = r_s\sin^2u$. Then $\sqrt{r_s/r - 1} = \cot u$ and $dr = 2r_s\sin u\cos u\,du$:
+
+$$\tau = \frac{r_s}c\int_0^{\pi/2}2\sin^2u\,du = \frac{\pi r_s}{2c} = \frac{\pi GM}{c^3}$$
+
+$\pi\times21.2 = 66.5$ s. This is the *longest* possible time. No engine, however strong, can give you one second more, and wild struggling makes it shorter. The centre is not a place in front of you but a moment in your future.
+@marks
+- 3 The integral
+- 2 The time
+- 1 A moment, not a place
+@part 4 What do your friends see?
+They stay far away and watch you fall. Close to the horizon your clock seems to run slower by the factor $\sqrt{1 - r_s/r}$ (for a clock at rest there). What do they see?
+@work
+You seem to slow down, become redder and darker, and stop just above the horizon. They never see you cross it. For a hole of a few Suns this fading takes far less than a second, so in practice you are simply gone.
+
+On your own watch you cross in a finite time and nothing special happens there. Both are right. The light that you send out just before the horizon needs longer and longer to climb out.
+@marks
+- 2 Slower and redder
+- 2 Two views
+@plain
+A river flows faster and faster towards a waterfall. At one place it is as fast as the fastest swimmer. There is no sign there and no splash. But from there on every stroke only changes how you arrive.
+
+@long The first sound of two black holes | 50
+On 14 September 2015 two detectors in America trembled for a fifth of a second. From the way the tone rose one could tell what had happened, and where the energy came from. Do it yourself.
+@part 6 Why the tone rises
+Two masses circle each other at the distance $r$. Their energy is $E = -\dfrac{Gm_1m_2}{2r}$, and with $M = m_1 + m_2$ the circling obeys $\omega^2 = \dfrac{GM}{r^3}$. They radiate $P = \dfrac{32}5\,\dfrac{G^4m_1^2m_2^2M}{c^5r^5}$ (quoted). Show that $\dfrac{d\omega}{dt}\propto\omega^{11/3}$.
+@work
+Losing energy makes $r$ smaller. From $\dfrac{dE}{dt} = \dfrac{Gm_1m_2}{2r^2}\dot r = -P$:
+
+$$\dot r = -\frac{64}5\,\frac{G^3m_1m_2M}{c^5r^3}$$
+
+And $\omega\propto r^{-3/2}$, so $\dfrac{\dot\omega}\omega = -\dfrac32\dfrac{\dot r}r\propto r^{-4}$. With $r\propto\omega^{-2/3}$ this is $\omega^{8/3}$. So
+
+$$\dot\omega\propto\omega^{11/3}$$
+
+The faster they circle, the more they lose, and the faster they circle. That is a *chirp*.
+@marks
+- 2 Energy balance
+- 2 From $r$ to $\omega$
+- 2 The power
+@part 5 One mass from one sound
+With all factors and the frequency $f = \omega/\pi$ of the wave,
+
+$$\dot f = \tfrac{96}5\pi^{8/3}\left(\frac{G\mathcal M}{c^3}\right)^{5/3}f^{11/3}$$
+
+where $\mathcal M = \dfrac{(m_1m_2)^{3/5}}{M^{1/5}}$. At 35 Hz the tone rises by 77 Hz per second. What is $\mathcal M$, in Suns? ($GM_\odot/c^3 = 4.925\times10^{-6}$ s)
+@answer $\mathcal M =$ | 30.0 | 0.3 | Suns
+@verify (77.0*5/96/PI**(8/3)/35**(11/3))**(3/5)/4.92549e-6
+@work
+$$\left(\frac{G\mathcal M}{c^3}\right)^{5/3} = \frac{5\times77}{96\,\pi^{8/3}\times35^{11/3}}$$
+
+$\pi^{8/3} = 21.2$ and $35^{11/3} = 4.59\times10^5$. The right side is $4.13\times10^{-7}$. To the power $\tfrac35$ it is $1.48\times10^{-4}$ s, or 30 Suns.
+
+Why is the wave twice as fast as the circling? After half a turn the two masses have changed places, and the pattern is the same.
+@marks
+- 3 Solving
+- 2 The number
+@part 5 What can it be?
+For two equal masses $M = 2^{6/5}\mathcal M = 69$ Suns. How far apart were they when the wave had 150 Hz, in km? Compare with their size.
+@answer distance | 345 | 4 | km
+@verify (4.92549e-6*2**1.2*30/(PI*150)**2)**(1/3)*299792.458
+@work
+$r^3 = \dfrac{GM}{\omega^2}$ with $\omega = \pi\times150 = 471$ per second. In light seconds, with $GM/c^3 = 3.39\times10^{-4}$ s:
+
+$$\left(\frac{3.39\times10^{-4}}{2.22\times10^5}\right)^{1/3} = 1.15\times10^{-3}\ \text{s}$$
+
+That is 345 km. Two holes of 34 Suns have horizons of 102 km each. So they were almost touching. Ordinary stars are far too large to come so close, and neutron stars are far too light. Only black holes fit.
+
+(On its long way the wave was stretched by the growing universe. So all masses here come out about a tenth too large. The true ones were about 36 and 29 Suns.)
+@marks
+- 3 The distance
+- 2 Only black holes
+@part 4 Three Suns of nothing but waves
+About 3 solar masses were lost as waves. How much energy is that, in units of $10^{47}$ J? On Earth each arm of 4 km changed its length by $10^{-21}$ of itself. How much is that?
+@answer energy | 5.4 | 0.1 | × 10⁴⁷ J
+@verify 3*1.98841e30*c**2/1e47
+@work
+$$3\times1.99\times10^{30}\times(3.00\times10^8)^2 = 5.4\times10^{47}\ \text{J}$$
+
+Most of it went out within a few hundredths of a second. For that moment it was more power than all the stars that we can see give off together.
+
+$4000\times10^{-21} = 4\times10^{-18}$ m, about 200 times smaller than the radius of a proton. The waves had travelled for more than a billion years.
+@marks
+- 2 The energy
+- 2 The tiny length
+@plain
+Two skaters hold hands and spin, closer and faster, until they become one. You did not see it. But the ice trembled under your feet, and from the rising rhythm you know how heavy they were.
+
+@long How much fits into a box? | 50
+How many bits can you store in a box? Not as many as you like. Black holes set a limit, and it does not depend on the volume but on the *wall*. ($\kappa = c^3/4GM$ as in Derivation 3)
+@part 6 Lower a box into a black hole
+A box of size $R$ holds the energy $E$ and the entropy $S$. Let it down on a rope to the horizon and drop it. Close to the horizon, at the distance $\rho$, energy is worth less by the factor $\kappa\rho/c$. Show that the second law can hold only if $S\le\dfrac{2\pi k_BER}{\hbar c}$.
+@work
+The box can come no closer than about $\rho = R$. There its energy counts only $E\,\dfrac{\kappa R}c$. So this is what the hole gains. With $k_BT = \dfrac{\hbar\kappa}{2\pi}$ its entropy grows by
+
+$$\Delta S = \frac{E\kappa R/c}T = \frac{2\pi k_BER}{\hbar c}$$
+
+$\kappa$ has dropped out. The entropy $S$ of the box is gone from the world. If the total must not fall, then $S\le\Delta S$. (This is Jacob Bekenstein's argument of 1981. Its details were debated for a long time, but the bound has since been shown in quantum field theory in a careful form.)
+@marks
+- 2 The energy that arrives
+- 2 The gain of the hole
+- 2 The second law
+@part 5 A kilogram of memory
+How many bits fit at most into 1 kg within a radius of 10 cm, in units of $10^{42}$? Compare with a disk of $10^{14}$ bits.
+@answer bits | 2.58 | 0.03 | × 10⁴²
+@verify 2*PI*c*0.1/hbar/log(2)/1e42
+@work
+With $E = mc^2$ and $S = k_B\ln2$ for each bit:
+
+$$\frac{2\pi mcR}{\hbar\ln2} = \frac{2\pi\times3.00\times10^8\times0.1}{1.055\times10^{-34}\times0.693}$$
+
+That is $2.6\times10^{42}$ bits. The disk is $10^{28}$ times below it. There is plenty of room at the bottom, but not without end.
+@marks
+- 3 The number
+- 2 The comparison
+@part 5 The fullest box
+If you put more and more into the box, it becomes a black hole. So the most disordered thing of radius $R$ is a hole of that size, with $S = \dfrac{k_BA}{4\ell^2}$ and $\ell^2 = \dfrac{G\hbar}{c^3} = 2.61\times10^{-70}$ m². How many bits are that for $R = 10$ cm, in units of $10^{68}$? What is strange about it?
+@answer bits | 1.74 | 0.02 | × 10⁶⁸
+@verify PI*0.01/(6.6743e-11*hbar/c**3)/log(2)/1e68
+@work
+$A = 4\pi R^2 = 0.126$ m²:
+
+$$\frac{0.126}{4\times2.61\times10^{-70}\times0.693} = 1.7\times10^{68}$$
+
+It grows with the *area* and not with the volume. A library twice as wide has eight times the room, but could hold only four times as many bits. It is as if all that happens inside a room could be written on its walls. Many think that this is a deep hint about quantum gravity. It is called the holographic principle.
+@marks
+- 3 The number
+- 2 Area, not volume
+@part 4 Half-time
+A black hole evaporates with $\dot M\propto-1/M^2$. After what share of its life has it lost half of its entropy? Why is this moment important?
+@answer share | 0.646 | 0.003 |
+@verify 1-0.5**1.5
+@work
+The time left goes as $M^3$, and $S\propto M^2$. Half the entropy means $M^2 = \tfrac12M_0^2$. The share that is left is $\left(\tfrac12\right)^{3/2} = 0.354$, so 0.646 of the life is over.
+
+If nothing gets lost in quantum physics, the radiation must at last carry out all that fell in. Don Page showed in 1993 that this has to begin at about this moment. The hole is then still large, and ordinary physics should hold at its edge. How the news gets out is not fully understood.
+@marks
+- 2 The share
+- 2 Why it matters
+@plain
+A suitcase has a rule that no traveller expected: what counts is not how much room there is inside but how large the leather is. And if you break the rule, the suitcase turns into a black hole.
+
+@long A thermometer that is pushed | 45
+Accelerate a thermometer through empty space and it shows more than zero. This follows from the same circle as the temperature of a black hole.
+@part 5 Always the same distance
+Somebody with the constant acceleration $a$ moves in flat space on the curve $x^2 - c^2t^2 = \rho^2$, with $\rho = c^2/a$. Show that light from $x<0$ sent out at $t = 0$ never reaches them. How far behind them is this edge for $a = g = 9.81$ m/s², in light years?
+@answer distance | 0.969 | 0.005 | light years
+@verify c**2/9.80665/9.4607e15
+@work
+Light sent from $x = 0$ at $t = 0$ is at $x = ct$. The traveller is at $\sqrt{\rho^2 + c^2t^2}$, which is always larger. So the light comes closer and closer but never arrives. Anything from further behind arrives even less. This edge is a *horizon*.
+
+$$\rho = \frac{c^2}g = \frac{8.99\times10^{16}}{9.81} = 9.2\times10^{15}\ \text{m}$$
+
+That is 0.97 light years, as long as the engine runs.
+@marks
+- 3 The light loses
+- 2 The distance
+@part 6 The same circle again
+Put $t = -i\tau$. What does the curve become? How long is one round on the traveller's own watch? What temperature does this give?
+@work
+$x^2 + c^2\tau^2 = \rho^2$: a circle of radius $\rho$. Its length is $2\pi\rho$, and on the traveller's watch one round takes $\dfrac{2\pi\rho}c = \dfrac{2\pi c}a$ of imaginary time.
+
+As in Derivation 3, what repeats after the imaginary time $\hbar/k_BT$ has the temperature $T$:
+
+$$k_BT = \frac{\hbar a}{2\pi c}$$
+
+William Unruh found this in 1976. What is empty for somebody at rest is a warm bath for somebody who is pushed.
+@marks
+- 2 A circle
+- 2 One round
+- 2 The temperature
+@part 5 Try to measure it
+Which acceleration gives 1 K, in units of $10^{20}$ m/s²? Which electric field would push an electron like that, in V/m?
+@answer acceleration | 2.47 | 0.02 | × 10²⁰ m/s²
+@verify 2*PI*c*kB/hbar/1e20
+@work
+$$a = \frac{2\pi ck_BT}\hbar = \frac{2\pi\times3.00\times10^8\times1.381\times10^{-23}}{1.055\times10^{-34}}$$
+
+This is $2.5\times10^{20}$ m/s². The field is $\dfrac{ma}e = 1.4\times10^9$ V/m.
+
+Strong lasers reach far more than this, but only for a tiny moment, and the electron also shines for ordinary reasons. The effect itself has not been seen beyond doubt. On Earth, with $g$, the temperature is $4\times10^{-20}$ K.
+@marks
+- 3 The acceleration
+- 2 The difficulty
+@part 4 Back to the black hole
+To hover at a small distance $\rho$ above a horizon one needs $a = c^2/\rho$. Which temperature does one feel there? Light that climbs out loses energy by the factor $\kappa\rho/c$. What arrives far away?
+@work
+There: $k_BT = \dfrac{\hbar c}{2\pi\rho}$, very hot close to the horizon.
+
+$$\frac{\hbar c}{2\pi\rho}\cdot\frac{\kappa\rho}c = \frac{\hbar\kappa}{2\pi}$$
+
+$\rho$ drops out, and what is left is Hawking's temperature. Somebody who simply falls in is not pushed and feels hardly anything. The two effects are one.
+@marks
+- 2 Close by
+- 2 Far away
+@plain
+Sit still in a calm lake and the water is flat. Speed through it and you are shaken. The lake has not changed, but you are asking it a different question.
+
+@sources S. W. Hawking, Nature 248, 30 (1974) and Commun. Math. Phys. 43, 199 (1975). G. W. Gibbons and S. W. Hawking, Phys. Rev. D 15, 2752 (1977). D. N. Page, Phys. Rev. D 13, 198 (1976). S. M. Carroll, Spacetime and Geometry, ch. 5 and 9. B. P. Abbott et al., Phys. Rev. Lett. 116, 061102 (2016). J. D. Bekenstein, Phys. Rev. D 23, 287 (1981). D. N. Page, Phys. Rev. Lett. 71, 3743 (1993). W. G. Unruh, Phys. Rev. D 14, 870 (1976).

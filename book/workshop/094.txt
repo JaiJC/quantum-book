@@ -169,4 +169,211 @@ $34.54/0.6931 = 49.8$.
 @plain
 A bit that must be reliable needs a wall, and if you throw the energy of the wall away in each step, you are fifty times above the limit. Reliability has its own price.
 
-@sources R. Landauer, IBM J. Res. Dev. 5, 183 (1961). C. H. Bennett, IBM J. Res. Dev. 17, 525 (1973). A. Bérut et al., Nature 483, 187 (2012). T. Toffoli, MIT/LCS/TM-151 (1980).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A demon with bad eyes | 45
+In Derivation 1 you knew for certain on which side the molecule was. Now your measurement is wrong with the chance $\varepsilon$. How much work can you still win?
+@part 5 Do not bet everything
+If you push the wall all the way and were wrong, the molecule is squeezed to nothing and that costs without limit. So let the side where you *think* it is grow only from one half to the share $v$. How much work do you get if you are right, and how much if you are wrong?
+@work
+$W = \displaystyle\int\frac{k_BT}{V}\,dV$ gives the logarithm of the ratio of volumes.
+
+- Right: from $\tfrac12$ to $v$, so $k_BT\ln2v$.
+- Wrong: from $\tfrac12$ to $1 - v$, so $k_BT\ln2(1-v)$. This is negative for $v>\tfrac12$.
+@marks
+- 3 Right
+- 2 Wrong
+@part 6 The best share
+Find the average work and the best $v$.
+@work
+$$\frac{\langle W\rangle}{k_BT} = \ln2 + (1-\varepsilon)\ln v + \varepsilon\ln(1-v)$$
+
+$$\frac{1-\varepsilon}v = \frac\varepsilon{1-v} \;\Rightarrow\; v = 1 - \varepsilon$$
+
+So give the molecule just the share of the room that fits your trust. Put it in:
+
+$$\langle W\rangle = k_BT\ln2\,\left[1 - H(\varepsilon)\right]$$
+
+Here $H$ is the entropy of Chapter 95:
+
+$$H(\varepsilon) = -\varepsilon\log_2\varepsilon - (1-\varepsilon)\log_2(1-\varepsilon)$$
+@marks
+- 2 The average
+- 2 The best $v$
+- 2 The result
+@part 5 A number
+How much is this at 300 K for $\varepsilon = 0.10$, in zeptojoules ($10^{-21}$ J)? What is the bracket?
+@answer work | 1.52 | 0.01 | zJ
+@verify kB*300*(log(2)+0.1*log(0.1)+0.9*log(0.9))*1e21
+@work
+$H(0.1) = 0.469$, so the bracket is 0.531:
+
+$$2.871\times0.531 = 1.52\ \text{zJ}$$
+
+The bracket is exactly the number of bits that a line with 10% errors carries (Chapter 95). Work is paid by *information*, not by the mere act of looking.
+@marks
+- 3 The number
+- 2 Its meaning
+@part 4 Does the second law hold?
+Now reset the memory. It holds a random bit. What does that cost? What is the balance of the whole round?
+@work
+The memory is "left" or "right" with equal chance: $k_BT\ln2$. You won only 0.531 of this. So you *lose* 0.469 $k_BT\ln2$ per round. With perfect eyes you would just break even.
+
+Nobody gets around it. Such engines have been built with single particles and single electrons, and they confirm the count.
+@marks
+- 2 The price
+- 2 The balance
+@plain
+You bet on horses with a tip that is right nine times out of ten. Never put all your money on it. If you spread it nine to one, your money grows fastest, and it grows by exactly as much as the tip is worth.
+
+@long Slowly, or pay | 45
+Landauer's price is the price for somebody with endless patience. If you are in a hurry you pay more. How much more?
+@part 5 A bead in water
+Pull a small bead with the radius $r = 1.0$ µm through water over the distance $L$ in the time $t$. The drag is $6\pi\eta r\,v$. Show that the heat is $Q = \dfrac{\gamma L^2}t$ with $\gamma = 6\pi\eta r$, and that steady speed is best.
+@work
+Force times distance: $\gamma v\cdot L = \gamma\dfrac Lt\,L$.
+
+In general $Q = \gamma\displaystyle\int v^2dt$. For a given distance the average of $v$ is fixed, and the average of $v^2$ is never smaller than the square of the average. Equal holds only for a steady speed.
+@marks
+- 3 The heat
+- 2 Steady is best
+@part 5 In units of heat
+How large is $Q$ for $L = 1.0$ µm in $t = 1.0$ s, in units of $k_BT$ at 300 K? ($\eta = 1.0\times10^{-3}$ Pa s)
+@answer $Q/k_BT =$ | 4.55 | 0.05 |
+@verify 6*PI*1e-3*1e-6*1e-12/(kB*300)
+@work
+$\gamma = 1.885\times10^{-8}$ kg/s:
+
+$$Q = 1.885\times10^{-8}\times10^{-12} = 1.9\times10^{-20}\ \text{J}$$
+
+$k_BT = 4.14\times10^{-21}$ J, so 4.6. That is already more than six times $k_BT\ln2$.
+@marks
+- 3 The heat
+- 2 The ratio
+@part 6 How patient must you be?
+Wiping a bit costs at least $k_BT\ln2 + \dfrac{\gamma L^2}t$ in this simple picture. How long must it take so that the extra cost is only 10% of Landauer's price, in s? What follows for the product of extra energy and time?
+@answer time | 65.7 | 0.6 | s
+@verify 6*PI*1e-3*1e-6*1e-12/(0.1*kB*300*log(2))
+@work
+$$t = \frac{\gamma L^2}{0.1\,k_BT\ln2} = \frac{1.885\times10^{-20}}{2.87\times10^{-22}} = 66\ \text{s}$$
+
+The product $Q_\text{extra}\,t = \gamma L^2$ is fixed. Half the time costs twice the extra energy.
+
+In 2012 a team in Lyon wiped a bit that was stored in such a bead held by light. With patience of about half a minute and more they came close to Landauer's limit, just in this way.
+@marks
+- 3 The time
+- 3 The fixed product
+@part 4 And your phone?
+A switch in a chip has a tiny capacitor of about $10^{-16}$ F at 0.7 V. The energy $\tfrac12CU^2$ is thrown away each time. How many times Landauer's price is that?
+@answer factor | 8534 | 60 |
+@verify 0.5*1e-16*0.49/(kB*300*log(2))
+@work
+$\tfrac12\times10^{-16}\times0.49 = 2.45\times10^{-17}$ J, divided by $2.87\times10^{-21}$ J: about 8,500.
+
+It switches in a few millionths of a millionth of a second. A chip pays mostly for speed and for safety against errors, not for forgetting.
+@marks
+- 2 The factor
+- 2 The reason
+@plain
+If you carry a full bowl of soup slowly, you spill nothing. If you run, you spill. Nature charges a small fee for wiping and a large one for haste.
+
+@long A computer made of billiard balls | 45
+In 1982 Edward Fredkin and Tommaso Toffoli designed a computer from perfect billiard balls. It would need no energy at all. It shows at once why the idea is right and why nobody builds it.
+@part 5 A gate that only swaps
+The Fredkin gate has three wires. If the first is 1, the other two are swapped. If it is 0, nothing happens. Show that it can be undone, and that the number of ones never changes. Why does that suit balls?
+@work
+Do it twice: swapping twice is no change. So it is its own inverse.
+
+It only moves bits around, so the number of ones stays the same. If "1" means "a ball is there", then no ball is ever made or destroyed.
+@marks
+- 2 Undone
+- 3 Ones are kept
+@part 5 Build AND and NOT
+Which inputs give you $a$ AND $b$? Which give NOT $a$?
+@work
+Put $a$ on the first wire.
+
+- Second wire $b$, third wire 0: for $a = 1$ the third wire gets $b$, for $a = 0$ it stays 0. So the third is $a$ AND $b$.
+- Second wire 0, third wire 1: for $a = 1$ the second becomes 1, for $a = 0$ it stays 0. So the second is a copy of $a$, and the third is NOT $a$.
+
+With these you can build everything, as in Derivation 3.
+@marks
+- 3 AND
+- 2 NOT
+@part 5 Would two wires be enough?
+How many gates on two bits can be undone? All of them have the form "each output is a sum (without carry) of inputs, perhaps plus 1". Check that the count fits, and explain why they can never give AND.
+@answer gates | 24 | 0.1 |
+@verify 4*3*2*1
+@work
+Such a gate only shuffles the four strings 00, 01, 10, 11: $4! = 24$ ways.
+
+Sums: the first output may be any of 3 sums ($a$, $b$, $a\oplus b$), the second one of the other 2, and each may get plus 1 or not: $3\times2\times4 = 24$. So these are all.
+
+Sums of sums are sums again. But $ab$ is not a sum of $a$ and $b$. So no circuit of two-bit gates, however long, gives AND. Without quantum physics you need *three* wires. (Quantum gates on two qubits can do it: Chapter 100.)
+@marks
+- 2 The count
+- 3 Never AND
+@part 5 The trouble with perfection
+Two balls hit each other. A small error of the direction grows about tenfold at each collision. Suppose even quantum physics allowed no better start than $10^{-15}$ of the size of a ball. After how many collisions is the computer lost? What saves real computers?
+@answer collisions | 15 | 0.1 |
+@verify log(1e15)/log(10)
+@work
+$10^{-15}\times10^n = 1$ gives $n = 15$. Even the pull of people who walk by would spoil it soon.
+
+Real computers push every bit back to "clean 0" or "clean 1" after each step. But that means to forget the small errors, and forgetting costs heat. So a machine that lasts must pay. The same holds for quantum computers, where this is called error correction (Chapter 137).
+@marks
+- 3 The number
+- 2 Repair costs
+@plain
+On perfect ice you glide for ever without a push. But you also never get rid of the smallest mistake in your direction. A little friction is what keeps us on the path.
+
+@long Walk back without paper | 50
+A computation that forgets nothing fills its memory with garbage. Derivation 4 cleaned it up, but only at the end. Is there a way with little memory *and* no forgetting? It is a game with pebbles.
+@part 5 The rules
+A computation has $N$ steps in a row, like stones across a river. A pebble on stone $i$ means: "result number $i$ is in memory". Why may you put *or take away* a pebble on stone $i$ only if there is one on stone $i - 1$? What does the simple way "all forward, then back" need for $N = 1024$?
+@work
+To compute result $i$ you need result $i - 1$. To remove it *without forgetting* you compute it once more and subtract, and for that you need result $i - 1$ as well. (Stone 1 can always be changed, since the input is kept.)
+
+Forward: 1024 moves with 1024 pebbles. Back: 1023 moves to remove all but the last one. Together 2047 moves. Quick, but with a lot of memory.
+@marks
+- 3 The rule
+- 2 The simple way
+@part 6 Half and half
+Let $T(N)$ be the moves needed to get from an empty river to a single pebble on stone $N$. Show that $T(2N) = 3\,T(N)$. How many pebbles are needed?
+@work
+- Get one pebble to the middle: $T(N)$.
+- From there get one to the far end: $T(N)$.
+- Take the middle one away by doing the first part backwards: $T(N)$.
+
+Together $3\,T(N)$. During the second and third part one extra pebble lies on the river. So each doubling needs just one pebble more: $k + 1$ for $N = 2^k$.
+@marks
+- 4 Three parts
+- 2 The pebbles
+@part 5 Compare
+How many moves and how many pebbles for $N = 1024$?
+@answer moves | 59049 | 5 |
+@verify 3**10
+@work
+$1024 = 2^{10}$: $3^{10} = 59\,049$ moves with only 11 pebbles.
+
+So 29 times as many moves, but 93 times less memory.
+
+In general the number of moves is $3^{\log_2N} = N^{\log_23} = N^{1.585}$. With more parts than two in each round the power comes as near to 1 as you like, at the price of more pebbles.
+@marks
+- 3 Two numbers
+- 2 The power
+@part 4 Who needs this?
+Why is this game important for quantum computers?
+@work
+A quantum computer may not leave garbage, or the interference is lost (Derivation 4). So each helper result must be *uncomputed*. And qubits are rare and dear. So one has to choose between more qubits and more time.
+
+Today's best plans for breaking codes with a quantum computer (Chapter 114) are to a good part clever pebble games. Charles Bennett described the game in 1989.
+@marks
+- 2 No garbage
+- 2 Qubits against time
+@plain
+Cross a desert where no water may be left behind. You can carry little. So you build depots, walk back, and clear them up again. It takes three times as long for each doubling of the way. But you arrive with a small bag and leave no trace.
+
+@sources R. Landauer, IBM J. Res. Dev. 5, 183 (1961). C. H. Bennett, IBM J. Res. Dev. 17, 525 (1973). A. Bérut et al., Nature 483, 187 (2012). T. Toffoli, MIT/LCS/TM-151 (1980). E. Fredkin and T. Toffoli, Int. J. Theor. Phys. 21, 219 (1982). C. H. Bennett, SIAM J. Comput. 18, 766 (1989). T. Sagawa and M. Ueda, Phys. Rev. Lett. 100, 080403 (2008).
