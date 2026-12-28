@@ -169,4 +169,235 @@ $0.99^{50} = 0.605$.
 @plain
 A hundred soft questions are together almost as harsh as one hard one. The environment works in the same way: it never measures sharply, but it never stops.
 
-@sources I. D. Ivanovic, Phys. Lett. A 123, 257 (1987); D. Dieks, Phys. Lett. A 126, 303 (1988); A. Peres, Phys. Lett. A 128, 19 (1988). Y. Aharonov, D. Z. Albert and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). M. A. Nielsen and I. L. Chuang, §2.2.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Take the question back | 45
+A measurement cannot be undone, says the textbook. That holds for a sharp one. A soft question can be taken back, with some luck. If you succeed, the state is as before, *and you have forgotten the answer*.
+@part 5 The opposite result
+Take the soft question of Derivation 3 with $K_+$ and $K_-$. You got "+". Now you ask once more and get "−". Show that the state is exactly as it was.
+@work
+$$K_-K_+ = \begin{pmatrix}\sqrt{\frac{1-g}2\cdot\frac{1+g}2}&0\\0&\sqrt{\frac{1+g}2\cdot\frac{1-g}2}\end{pmatrix}$$
+
+Both entries are $\tfrac12\sqrt{1-g^2}$. So $K_-K_+$ is a plain number times 1. It changes only the length, which is scaled back anyway. The state is untouched, whatever it was.
+@marks
+- 3 The product
+- 2 The state
+@part 5 How often does that work?
+What is the chance to get two different results in a row, for $g = 0.60$? Does it depend on the state?
+@answer chance | 0.32 | 0.002 |
+@verify (1-0.36)/2
+@work
+"+ then −" has the chance $\tfrac14(1 - g^2)$, the squared number from part (a). "− then +" has the same:
+
+$$\tfrac12\left(1 - g^2\right) = \tfrac12\times0.64 = 0.32$$
+
+It does not depend on the state. If it did, success would tell you something about the state, and then it could not be unharmed.
+@marks
+- 3 The chance
+- 2 No trace of the state
+@part 6 A better eraser
+After "+" you may use another question, made to measure: $K_u = \begin{pmatrix}\sqrt{\frac{1-g}{1+g}}&0\\0&1\end{pmatrix}$. Show that it also undoes "+". What is the total chance now, if you do the mirror image after "−"?
+@answer chance for $g = 0.60$ | 0.40 | 0.003 |
+@verify 1-0.6
+@work
+$$K_uK_+ = \sqrt{\tfrac{1-g}2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$$
+
+So "+ and then success" has the chance $\tfrac{1-g}2$. With the mirror image together: $1 - g = 0.40$.
+
+$K_u$ is allowed, since no entry is above 1. A larger one would not be, so this is the best.
+@marks
+- 3 It undoes
+- 3 The chance
+@part 4 What was the answer?
+After a successful undoing, what do you know about $\langle Z\rangle$? What happens for $g = 1$? Has this been done?
+@work
+You know nothing at all. "+" spoke for $|0\rangle$ and the undoing spoke just as strongly for $|1\rangle$. The two cancel.
+
+For $g = 1$ the chance is 0. $K_+$ then wipes out one amplitude completely, and nothing brings it back.
+
+It has been done with superconducting qubits and with photons. A measurement is not a magic act that happens at one instant. It is a process, and you can stop halfway.
+@marks
+- 2 Nothing is known
+- 2 The sharp case
+@plain
+Somebody whispers a rumour in your ear, and a second person whispers the opposite just as convincingly. You are back where you began. But this works only if the first was a whisper and not a proof.
+
+@long A drunken walk to the truth | 50
+Ask a qubit softly again and again. The state staggers up and down between the poles and at last stops at one of them. How often it stops at the top is just Born's rule. You can prove it with an argument from gambling.
+@part 5 One step
+The height of the arrow is $z = \langle Z\rangle$. Show that after the result ± (strength $g$) it becomes
+
+$$z' = \frac{z\pm g}{1\pm gz}$$
+
+@work
+The chances of $|0\rangle$ and $|1\rangle$ are $\tfrac{1+z}2$ and $\tfrac{1-z}2$. The result "+" multiplies them by $\tfrac{1+g}2$ and $\tfrac{1-g}2$. Then you scale up:
+
+$$z' = \frac{(1+z)(1+g) - (1-z)(1-g)}{(1+z)(1+g) + (1-z)(1-g)} = \frac{2z + 2g}{2 + 2gz}$$
+
+For "−" replace $g$ by $-g$. (It is also Bayes' rule for a guess about a coin.)
+@marks
+- 3 New chances
+- 2 The formula
+@part 5 A fair game
+"+" comes with the chance $\tfrac12(1 + gz)$. Show that $z$ stays the same *on average*.
+@work
+$$\tfrac{1+gz}2\cdot\frac{z+g}{1+gz} + \tfrac{1-gz}2\cdot\frac{z-g}{1-gz} = \tfrac{z+g}2 + \tfrac{z-g}2 = z$$
+
+In gambling this is called a fair game: whatever you have now, you expect to have the same after the next round.
+@marks
+- 3 The sum
+- 2 A fair game
+@part 5 Where does it end?
+The walk goes on until it is as good as at $+1$ or $-1$. Use the fair game to find the chance $P$ to end at the top, if you start at $z = 0.60$.
+@answer $P =$ | 0.80 | 0.005 |
+@verify (1+0.6)/2
+@work
+At the end the average must still be $z$:
+
+$$P\cdot(+1) + (1-P)\cdot(-1) = z \;\Rightarrow\; P = \frac{1+z}2 = 0.80$$
+
+This is Born's rule $|\alpha|^2$, for the sharp measurement as the end of many soft ones. (We put in Born's rule for the *soft* steps. So it is no proof from nothing, but it shows that all fits together.)
+@marks
+- 3 The average
+- 2 Born's rule
+@part 5 How long does it take?
+Look at $\ln\dfrac{1+z}{1-z}$. Show that each result moves it by the same step. How many "+" more than "−" do you need from $z = 0$ to be 99.9% sure of $|0\rangle$, if $g = 0.10$?
+@answer surplus | 35 | 0.1 |
+@verify ceil(log(999)/log(1.1/0.9))
+@work
+$\dfrac{1+z}{1-z}$ is the ratio of the two chances. By part (a) "+" multiplies it by $\dfrac{1+g}{1-g}$. So the logarithm moves by
+
+$$\pm\ln\frac{1.1}{0.9} = \pm0.2007$$
+
+You need $\ln999 = 6.91$, so $34.4$, or 35.
+
+If the truth is $|0\rangle$, "+" comes in 55% of cases, a surplus of 0.10 per question. So it takes about 350 soft questions.
+@marks
+- 3 Equal steps
+- 2 The number
+@plain
+A drunk walks on a street with a ditch on either side. Each step is as likely to the left as to the right. Nobody can say where they will be in a minute. But it is certain that they will end in a ditch, and the nearer one is the more likely.
+
+@long Learn from the first, then ask the second | 50
+You have two copies of an unknown state, which is $|a\rangle$ or $|b\rangle$. Is it better to measure both together with an entangling machine? Here you prove that you can do without, if you are ready to change your mind in between.
+@part 6 A guess with a prejudice
+Somebody has told you that it is $|a\rangle$ with the chance $p$ and $|b\rangle$ with $q = 1 - p$. The best measurement is right with $\tfrac12\left(1 + d\right)$, where $d$ is the difference of the two eigenvalues of $p|a\rangle\langle a| - q|b\rangle\langle b|$ (quoted). Show that
+
+$$P = \tfrac12\left(1 + \sqrt{1 - 4pq\,c^2}\right), \qquad c = |\langle a|b\rangle|$$
+
+@work
+A 2×2 matrix has eigenvalues with the sum $\text{Tr} = p - q$ and the product det. In a basis with $|a\rangle = (1, 0)$ and $|b\rangle = (c, s)$, where $s^2 = 1 - c^2$:
+
+$$\det = (p - qc^2)(-qs^2) - q^2c^2s^2 = -pq\,s^2$$
+
+$$d^2 = (p-q)^2 + 4pq\left(1 - c^2\right) = 1 - 4pq\,c^2$$
+
+since $(p-q)^2 + 4pq = (p+q)^2 = 1$.
+@marks
+- 2 Trace
+- 2 Determinant
+- 2 The result
+@part 4 Two examples
+Let $c = 0.80$. How often are you right without a prejudice, $p = \tfrac12$? And with $p = 0.90$?
+@answer for $p = 0.90$ | 0.939 | 0.002 |
+@verify 0.5*(1+sqrt(1-4*0.09*0.64))
+@work
+- $p = \tfrac12$: $\tfrac12\left(1 + \sqrt{1 - 0.64}\right) = 0.80$.
+- $p = 0.90$: $\tfrac12\left(1 + \sqrt{1 - 0.2304}\right) = 0.939$.
+
+Without measuring you would have 0.90. So the measurement helps only a little when you are nearly sure already.
+@marks
+- 2 Without
+- 2 With
+@part 6 One after the other
+Measure the first copy as well as you can, starting from ½. Take the result as your new prejudice and measure the second copy as in part (a). Show that you end with exactly $\tfrac12\left(1 + \sqrt{1 - c^4}\right)$.
+@work
+After the first copy you believe your guess with $P_1 = \tfrac12\left(1 + \sqrt{1 - c^2}\right)$. Then
+
+$$P_1(1 - P_1) = \tfrac14\left[1 - (1 - c^2)\right] = \tfrac{c^2}4$$
+
+Put this into (a) as $pq$:
+
+$$P_2 = \tfrac12\left(1 + \sqrt{1 - 4\cdot\tfrac{c^2}4\cdot c^2}\right) = \tfrac12\left(1 + \sqrt{1 - c^4}\right)$$
+@marks
+- 2 The new prejudice
+- 2 The product
+- 2 The result
+@part 4 Compare
+Two copies have the overlap $c^2$. So the best *joint* measurement has $\tfrac12\left(1 + \sqrt{1 - c^4}\right)$ (Chapter 105). What follows? How large is it for $c = 0.80$?
+@answer chance | 0.884 | 0.002 |
+@verify 0.5*(1+sqrt(1-0.8**4))
+@work
+It is the same! For two pure states you lose nothing if you measure one copy after the other, as long as the second question depends on the first answer. The same trick works for any number of copies.
+
+$\tfrac12\left(1 + \sqrt{0.5904}\right) = 0.884$.
+
+For blurred states this no longer holds in general. There a joint measurement can really do better.
+@marks
+- 2 No loss
+- 2 The number
+@plain
+A good doctor does not order all tests at once. They look at the first result, and only then decide what to look for next.
+
+@long Say what it is not | 45
+Three states that overlap cannot be told apart. But you can always name one that it is *not*, and never be wrong. And in this way you even learn more.
+@part 6 Never wrong
+Three states $|1\rangle, |2\rangle, |3\rangle$ lie 120° apart on a circle of the sphere. Let $|\bar i\rangle$ be the opposite of $|i\rangle$. Show that $E_i = \tfrac23|\bar i\rangle\langle\bar i|$ is a possible measurement. Result $i$ means: "it is not $i$". How often is that wrong?
+@answer error | 0 | 0.001 |
+@verify 0
+@work
+The arrows of the opposites are also 120° apart, so they add up to zero:
+
+$$\sum_iE_i = \tfrac23\cdot\tfrac12\left(3 + 0\right) = 1$$
+
+No element is negative. So it is allowed.
+
+Result $i$ has the chance $\tfrac23|\langle\bar i|i\rangle|^2 = 0$ if the state was $|i\rangle$. So it is *never* wrong. (Pure guessing would be wrong in one third of cases.)
+@marks
+- 3 It is allowed
+- 3 Never wrong
+@part 4 With an ordinary measurement
+Suppose you may only ask "$|1\rangle$ or $|\bar1\rangle$?". After $|\bar1\rangle$ you say "not 1". After $|1\rangle$ you say "not 2". How often are you right?
+@answer right | 0.917 | 0.002 |
+@verify 1-0.25/3
+@work
+"Not 1" is always right. "Not 2" is wrong if it *was* 2 and the result was $|1\rangle$. That has the chance
+
+$$\tfrac13\cos^260^\circ = \tfrac13\times\tfrac14 = 0.083$$
+
+So you are right in 91.7%. Good, but not perfect.
+@marks
+- 2 When it fails
+- 2 The number
+@part 5 Three from two
+How can something with two dimensions give three results that exclude each other? Give the vectors $\sqrt{\tfrac23}\,|\bar i\rangle$ a third component $\tfrac1{\sqrt3}$ and show that they become three perpendicular unit vectors. (With the right signs $\langle\bar i|\bar j\rangle = -\tfrac12$.)
+@work
+Length: $\tfrac23 + \tfrac13 = 1$.
+
+Between two of them: $\tfrac23\times\left(-\tfrac12\right) + \tfrac13 = 0$.
+
+So the three are the edges of a cube corner in *three* dimensions, and what we have are their shadows on a plane. In the laboratory the third dimension is another level of the atom, or another path of the photon. There one does an ordinary sharp measurement.
+@marks
+- 3 The sums
+- 2 The shadow
+@part 5 How much do you learn?
+Before, you have $\log_23$ bits of doubt. How many bits do you gain by "not $i$"? Compare with the measurement of the text that names a state and is right in ⅔ of cases. (After it the chances are $\tfrac23, \tfrac16, \tfrac16$.)
+@answer gain by "not" | 0.585 | 0.003 | bits
+@verify log(3)/log(2)-1
+@work
+After "not $i$" two equally likely states are left, one bit of doubt:
+
+$$1.585 - 1 = 0.585$$
+
+After naming, the doubt is $\tfrac23\times0.585 + \tfrac13\times2.585 = 1.252$, so the gain is only 0.333.
+
+To be right as often as possible and to learn as much as possible are two different goals.
+@marks
+- 3 By "not"
+- 2 By naming
+@plain
+"Who broke the window?" "I do not know. But it was not Tom." A sure *no* is often worth more than a shaky *yes*.
+
+@sources I. D. Ivanovic, Phys. Lett. A 123, 257 (1987); D. Dieks, Phys. Lett. A 126, 303 (1988); A. Peres, Phys. Lett. A 128, 19 (1988). Y. Aharonov, D. Z. Albert and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). M. A. Nielsen and I. L. Chuang, §2.2. M. Koashi and M. Ueda, Phys. Rev. Lett. 82, 2598 (1999). N. Katz et al., Phys. Rev. Lett. 101, 200401 (2008). A. Acín et al., Phys. Rev. A 71, 032338 (2005).

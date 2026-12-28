@@ -152,4 +152,228 @@ $S = 0.104+0.399 = 0.503$, so 1.50 bits.
 @plain
 Half a bit is lost to 10% of noise. But 1.5 is still more than one qubit alone could ever carry.
 
-@sources C. H. Bennett and S. J. Wiesner, Phys. Rev. Lett. 69, 2881 (1992). C. H. Bennett et al., Phys. Rev. Lett. 70, 1895 (1993). J.-G. Ren et al., Nature 549, 70 (2017). S. Massar and S. Popescu, Phys. Rev. Lett. 74, 1259 (1995). R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long If you know what you send | 45
+Teleportation needs two bits per qubit, because Alice does not know her state. But what if she *does* know it? Then one bit can be enough, though not always.
+@part 5 Look at the pair from another side
+Let $|\varphi\rangle = \dfrac{|0\rangle + e^{i\varphi}|1\rangle}{\sqrt2}$ be a state on the equator and $|{-}\varphi\rangle$ the one with the angle $-\varphi$. The states opposite to them have the angle increased by 180°. Show that Alice and Bob's Bell pair can be written as
+
+$$|\Phi^+\rangle = \tfrac1{\sqrt2}\left(|{-}\varphi\rangle|\varphi\rangle + |{-}\varphi^\perp\rangle|\varphi^\perp\rangle\right)$$
+
+@work
+Multiply out. Twice the first product is
+
+$$|00\rangle + e^{i\varphi}|01\rangle + e^{-i\varphi}|10\rangle + |11\rangle$$
+
+For the opposite states both phases change their sign: the two middle terms get a minus. In the sum the middle terms cancel and $|00\rangle + |11\rangle$ is left.
+@marks
+- 3 The product
+- 2 The sum
+@part 5 One bit is enough
+Alice knows $\varphi$ and wants Bob to have $|\varphi\rangle$. What does she measure? What does she tell him? What does he do?
+@work
+She measures whether her qubit is $|{-}\varphi\rangle$ or its opposite.
+
+- First case (½): Bob has $|\varphi\rangle$. Nothing to do.
+- Second case (½): Bob has the opposite. A Z adds 180° to the angle, and all is well.
+
+So one bit is enough. And Bob's Z does not depend on $\varphi$, so he learns nothing about the angle.
+@marks
+- 3 The measurement
+- 2 The repair
+@part 5 Why not for all states?
+Let Alice's known state be anywhere on the ball. What happens in the second case? How often does it work?
+@work
+In the second case Bob has the opposite point of the ball. To turn it round he would need a gate that takes *every* state to its opposite. That does not exist (Chapter 102). For the equator Z does it, but for the pole Z does nothing.
+
+So in half of the cases it fails, and then Bob knows it. With *two* bits teleportation always works.
+@marks
+- 3 The missing mirror
+- 2 One half
+@part 5 Compare with a letter
+How many bits would Alice need to *write* the angle to Bob to within 0.001 rad? Why is one bit plus a pair so much less?
+@answer bits | 12.6 | 0.05 | bits
+@verify log(2*PI/0.001)/log(2)
+@work
+$$\log_2\frac{2\pi}{0.001} = \log_26283 = 12.6$$
+
+With the pair Bob gets the *state*, but he cannot read the angle from it. A measurement would give him one bit at most. He has it as one has a sealed letter: he can use it once and pass it on, but not open it.
+@marks
+- 3 The number
+- 2 State and knowledge
+@plain
+If you know which cake your friend should get, you need not send the recipe. One word, "turn it over" or "leave it", is enough, as long as you both have the same oven at home.
+
+@long Teleport with light, half of the time | 50
+Photons hardly notice each other. How can one then ask two of them the question "which Bell state are you?" With a half-silvered mirror. But the mirror knows only half of the answers.
+@part 6 Two photons at a mirror
+Two photons come from two sides to a half-silvered mirror. For bosons the *whole* state is unchanged by a swap. Show: if their polarizations are in $|\Psi^-\rangle$, they leave by different exits. For the other three Bell states they leave together. (Hint: one photon turns from $l$ to $\tfrac{l+r}{\sqrt2}$, and from $r$ to $\tfrac{l-r}{\sqrt2}$.)
+@work
+$|\Psi^-\rangle$ changes its sign under a swap. So the paths must do so too: $lr - rl$. After the mirror
+
+$$\tfrac12\left[(l+r)(l-r) - (l-r)(l+r)\right] = rl - lr$$
+
+One photon at each exit.
+
+The other three are symmetric, so the paths are $lr + rl$:
+
+$$\tfrac12\left[(l+r)(l-r) + (l-r)(l+r)\right] = ll - rr$$
+
+Both leave by the same exit.
+@marks
+- 2 The symmetry
+- 2 Apart
+- 2 Together
+@part 5 Which ones can you tell apart?
+Behind each exit the polarization is sorted into H and V. Which Bell states can now be recognized? How often does it work?
+@work
+- $|\Psi^-\rangle$: two exits. Recognized.
+- $|\Psi^+\rangle$: one exit, but one H and one V. Recognized.
+- $|\Phi^\pm\rangle$: one exit, both H or both V. The two look the same.
+
+All four come with ¼. So it works in half of the cases. It has been proved that mirrors and lenses alone cannot do better.
+@marks
+- 3 Three groups
+- 2 One half
+@part 5 Patience
+A laser gives 80 million pulses per second. Each of two crystals makes a pair with the chance 0.01 per pulse. All four photons must be caught, each with 20%, and the Bell measurement works half of the time. How many teleportations are there per second?
+@answer rate | 6.4 | 0.05 | per second
+@verify 80e6*0.01**2*0.2**4*0.5
+@work
+$$8\times10^7\times10^{-4}\times0.0016\times0.5 = 6.4$$
+
+Of 80 million tries, six succeed. If one needs eight photons in place of four, it is only about one in a million seconds. So one must find better sources and detectors.
+@marks
+- 3 The product
+- 2 What it means
+@part 4 How to get round it
+In the experiment in Innsbruck in 1997 only $|\Psi^-\rangle$ was recognized. What share of all cases is that? Name two ways to reach nearly 100%.
+@answer share | 0.25 | 0.003 |
+@verify 1/4
+@work
+One quarter.
+
+- Use matter: ions or atoms in a trap really act on each other. There one does a CNOT and gets all four answers. That was done in 2004.
+- Add more photons as helpers. Then the share grows step by step from ½ towards 1.
+@marks
+- 2 One quarter
+- 2 Two ways
+@plain
+Four sisters come to the door. The porter can tell two of them by their voices. The other two sound exactly alike. If one of those comes, the porter says: "I'm sorry, try again tomorrow."
+
+@long A lopsided pair | 50
+Alice and Bob's pair is pure but not balanced: $\cos\alpha\,|00\rangle + \sin\alpha\,|11\rangle$. They teleport with it as if nothing were wrong. How well does it work?
+@part 6 Do the sorting again
+Alice teleports $a|0\rangle + b|1\rangle$. Find Bob's (unscaled) state for the four results, after his repair. ($c = \cos\alpha$, $s = \sin\alpha$)
+@work
+All together:
+
+$$ac\,|000\rangle + as\,|011\rangle + bc\,|100\rangle + bs\,|111\rangle$$
+
+Sort as in Derivation 2:
+
+- $\Phi^\pm$: $\tfrac1{\sqrt2}\left(ac\,|0\rangle\pm bs\,|1\rangle\right)$, repaired: $\tfrac1{\sqrt2}\left(ac\,|0\rangle + bs\,|1\rangle\right)$
+- $\Psi^\pm$: $\tfrac1{\sqrt2}\left(as\,|1\rangle\pm bc\,|0\rangle\right)$, repaired: $\tfrac1{\sqrt2}\left(as\,|0\rangle + bc\,|1\rangle\right)$
+
+The pair's lopsidedness has moved into Bob's state, in one direction or in the other.
+@marks
+- 3 The first two
+- 3 The other two
+@part 6 How well does it fit?
+Show that for a state with the height $u = \cos\theta$ on the ball
+
+$$F = \tfrac12\left[(1 + \sin2\alpha) + u^2(1 - \sin2\alpha)\right]$$
+
+Then average over the ball ($u^2\to\tfrac13$).
+@work
+The overlaps with the true state are $|a|^2c + |b|^2s$ and $|a|^2s + |b|^2c$. Each result occurs twice with the factor ½, so $F$ is the sum of their squares.
+
+With $|a|^2 = \tfrac{1+u}2$ and $|b|^2 = \tfrac{1-u}2$ they are
+
+$$\tfrac12\left[(c+s)\pm u(c-s)\right]$$
+
+The squares add to $\tfrac12\left[(c+s)^2 + u^2(c-s)^2\right]$, and $(c\pm s)^2 = 1\pm\sin2\alpha$. The average is
+
+$$F = \tfrac12\left[\tfrac43 + \tfrac23\sin2\alpha\right] = \frac{2 + \sin2\alpha}3$$
+@marks
+- 3 One state
+- 3 The average
+@part 4 Two numbers
+What is $F$ for $\alpha = 22.5^\circ$? What for $\alpha = 0$, and why is that no surprise?
+@answer $F =$ | 0.902 | 0.002 |
+@verify (2+sin(PI/4))/3
+@work
+$$\frac{2 + 0.707}3 = 0.902$$
+
+For $\alpha = 0$ there is no entanglement, and $F = \tfrac23$: just what one gets by measuring and phoning. *Every* bit of entanglement in such a pair is worth something.
+@marks
+- 2 The number
+- 2 No pair
+@part 4 Or first make it better
+Alice can filter the pair first (Chapter 99). It is then perfect with the chance $2\sin^2\alpha$. How large is this here? When is it better to filter?
+@answer chance | 0.293 | 0.002 |
+@verify 2*sin(PI/8)**2
+@work
+$2\times0.1464 = 0.293$.
+
+If the state to be sent is precious and exists only once, filter first. The filter acts on the *pair*, not on the state. If it fails, take a new pair. Teleport only when the pair is perfect. If pairs are scarce and a fidelity of 90% is good enough, use them as they are.
+@marks
+- 2 The chance
+- 2 What to do
+@plain
+A bent pipe still carries water, only with some loss. You can use it as it is. Or you can throw away bent pipes until you find a straight one, as long as you do it before you turn on the tap.
+
+@long A lock for qubits | 45
+A letter can be locked with random bits so that nobody can read it, whatever computer they own. The same works for qubits. But each qubit needs *two* bits of key, and this has to do with teleportation.
+@part 6 Lock and unlock
+Alice throws two coins for each qubit. According to the result she does nothing, X, Z or both. Bob knows the coins. Show that for anybody else the qubit is pure noise, whatever state it was in.
+@work
+Look at the arrow $(x, y, z)$:
+
+- nothing: $(x, y, z)$
+- X: $(x, -y, -z)$
+- Z: $(-x, -y, z)$
+- both: $(-x, y, -z)$
+
+In each place the four add up to zero. Without the coins the state is the centre of the ball: $\tfrac12\cdot1$. Bob does the same steps backwards and has the qubit.
+@marks
+- 4 Four arrows
+- 2 The centre
+@part 4 One coin is too few
+What if Alice uses only "nothing or X"? Give a state that everybody can then read.
+@work
+The average of $(x, y, z)$ and $(x, -y, -z)$ is $(x, 0, 0)$. So the x part stays open. If Alice sends $|+\rangle$ or $|-\rangle$, X does not change them (up to a sign), and anybody who measures along x reads them.
+
+For 0 and 1 it is good enough: that is the ordinary one-time pad (Chapter 95).
+@marks
+- 2 What is left
+- 2 The example
+@part 5 The same as teleportation
+What does Bob's qubit look like in teleportation *before* the call? Compare. How many bits of key are needed to lock 1,000 qubits?
+@answer bits | 2000 | 1 |
+@verify 2*1000
+@work
+Before the call he has the state with one of the four changes, and nobody has told him which. That is exactly a locked qubit. Alice's measurement has thrown the coins, and the phone call is the key.
+
+So 2,000 bits. And they cannot be fewer: if less key were enough for *any* state, then less than two bits on the phone would be enough for teleportation. With dense coding (Derivation 1) one would then gain something from nothing.
+@marks
+- 3 The comparison
+- 2 The number
+@part 5 Work on a locked state
+Somebody else shall do a Hadamard on the locked qubit without knowing the state or the key. Why does this work? What must Alice change afterwards? For which gate does it not go so easily?
+@work
+$HX = ZH$ and $HZ = XH$. So H on the locked state is the locked version of H on the state, only with another key: the two coins change places. Alice notes that. The helper learns nothing.
+
+The same works for S and the CNOT. For T it does not: $TX$ is $XT$ times an extra S (up to a phase). So the helper would have to do an S or not, depending on the *key*. There one needs extra tricks with helper qubits.
+
+In this way one can one day let a computer compute that one does not trust.
+@marks
+- 3 The Hadamard
+- 2 The T gate
+@plain
+You put a piece of jewellery into a locked box with gloves built into it. The goldsmith can work on it through the gloves, but can neither see it nor take it. Only you have the key.
+
+@sources C. H. Bennett and S. J. Wiesner, Phys. Rev. Lett. 69, 2881 (1992). C. H. Bennett et al., Phys. Rev. Lett. 70, 1895 (1993). J.-G. Ren et al., Nature 549, 70 (2017). S. Massar and S. Popescu, Phys. Rev. Lett. 74, 1259 (1995). R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). A. K. Pati, Phys. Rev. A 63, 014302 (2000). D. Bouwmeester et al., Nature 390, 575 (1997). J. Calsamiglia and N. Lütkenhaus, Appl. Phys. B 72, 67 (2001). P. O. Boykin and V. Roychowdhury, Phys. Rev. A 67, 042317 (2003).

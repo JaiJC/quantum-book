@@ -159,4 +159,213 @@ $-0.497$.
 @plain
 In daily life you can never know more about the whole than about each part. Here you can. A negative value is a sure sign of entanglement, and its size is a number of perfect pairs per noisy pair that you can always gain (sometimes even more).
 
-@sources B. Schumacher, Phys. Rev. A 51, 2738 (1995). C. A. Fuchs and J. van de Graaf, IEEE Trans. Inf. Theory 45, 1216 (1999). M. M. Wilde, Quantum Information Theory. J. Watrous, The Theory of Quantum Information.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A thousand small mistakes | 50
+Each gate is almost perfect. How bad is it after many gates? It depends on whether the mistakes pull in the same direction. The difference is enormous, and you can turn the bad case into the good one.
+@part 5 The ruler is an angle
+For pure states define the angle $A$ by $\cos A = \sqrt F$. Show that on the ball this is half the angle between the two arrows. Why can such angles never do worse than add?
+@work
+$F = \cos^2\tfrac\Theta2$ (Derivation 4), so $A = \tfrac\Theta2$.
+
+The angle between two arrows is the shortest way on the ball. If you go from 1 to 2 and from 2 to 3, the direct way from 1 to 3 is not longer. So
+
+$$A_{13}\le A_{12} + A_{23}$$
+
+Fidelity itself has no such simple rule.
+@marks
+- 3 Half the angle
+- 2 The shortest way
+@part 5 All in one direction
+Each gate has $F = 1 - \varepsilon$. How large can the error $1 - F$ be after $N$ gates, if all mistakes push the same way?
+@work
+One gate: $\sin A = \sqrt\varepsilon$, so $A\approx\sqrt\varepsilon$. After $N$ gates the angle is $N\sqrt\varepsilon$ and
+
+$$1 - F = \sin^2\left(N\sqrt\varepsilon\right)\approx N^2\varepsilon$$
+
+The error grows as the *square* of the length.
+@marks
+- 3 Angles add
+- 2 The square
+@part 6 Without order
+Suppose instead that each gate makes a random flip with the chance $\varepsilon$. Then the error is about $N\varepsilon$. Compare both for $\varepsilon = 10^{-4}$ and $N = 50$. What is the error in the ordered case?
+@answer ordered error | 0.230 | 0.002 |
+@verify sin(50*0.01)**2
+@work
+- In one direction: $\sin^2(50\times0.01) = 0.230$.
+- At random: $50\times10^{-4} = 0.005$.
+
+The same data sheet, "99.99% per gate", and a difference of a factor of 46. The average fidelity of a gate does not tell you which of the two you have.
+@marks
+- 3 In one direction
+- 2 At random
+- 1 The lesson
+@part 4 Make order into chance
+Before and after each step you apply random X, Y, Z that would cancel if all were perfect. Why does this help?
+@work
+A turn that is always a bit too far about z becomes, between two X gates, a bit too *short*. With random flips the mistakes push now this way, now that way. They add up like a random walk: $\sqrt N$ steps in place of $N$. So the angle squared grows like $N\varepsilon$.
+
+It costs almost nothing, since the extra gates can be merged with the ones that are there anyway. The method is called randomized compiling.
+@marks
+- 2 Too far and too short
+- 2 The random walk
+@plain
+If your compass is wrong by one degree, a day's march takes you far off the path. If it is wrong by one degree now to the left and now to the right, you arrive almost where you wanted to.
+
+@long Squeeze three qubits into two | 50
+Derivation 2 says that a thousand qubits fit into 601. How does one do that in practice? Try the smallest example: three signals, two qubits.
+@part 5 Look along the arrow
+A source sends $|0\rangle$ or $|+\rangle$ at random. The average arrow points halfway between them, along the state $|m\rangle$. Show that *both* signals have the same overlap $\lambda = \cos^222.5^\circ$ with $|m\rangle$. How large is it?
+@answer $\lambda =$ | 0.854 | 0.002 |
+@verify cos(PI/8)**2
+@work
+$|0\rangle$ points along z and $|+\rangle$ along x, 90° apart. The middle is 45° from each on the ball. So
+
+$$\lambda = \cos^2\frac{45^\circ}2 = 0.854$$
+
+For both signals the qubit looks like "mostly $m$, a bit of the opposite $\bar m$".
+@marks
+- 3 The middle
+- 2 The number
+@part 6 The likely corner
+Three signals in a row are measured with the question: "is at most one of the three $\bar m$?" How many dimensions has this corner? How likely is the answer yes?
+@answer yes | 0.942 | 0.002 |
+@verify (()=>{const l=cos(PI/8)**2;return l*l*(3-2*l)})()
+@work
+$mmm$, $mm\bar m$, $m\bar mm$, $\bar mmm$: four dimensions of eight.
+
+$$P = \lambda^3 + 3\lambda^2(1-\lambda) = \lambda^2(3 - 2\lambda) = 0.942$$
+
+It is the same for all eight messages, since both signals have the same $\lambda$.
+@marks
+- 2 Four dimensions
+- 2 The formula
+- 2 The number
+@part 5 Pack it
+Four dimensions are just two qubits. Describe how to send the message with two qubits and how to unpack it. How good is it, if the answer was yes?
+@work
+A gate on three qubits takes the four likely states to $|ab\rangle|0\rangle$. Then the third qubit is always 0 and need not be sent. Bob adds a fresh $|0\rangle$ and does the gate backwards.
+
+The state after "yes" is the message without its small part outside the corner. Its fidelity with the true message is again $P = 0.942$: the squared overlap of a vector with its shadow, scaled to length 1.
+@marks
+- 3 Packing
+- 2 The fidelity
+@part 4 Was it worth it?
+Compare with a lazy way: send two qubits as they are, and let Bob put $|m\rangle$ for the third. What does one gain with more signals?
+@work
+Lazy: the third fits with 0.854. The clever way has at least $0.942\times0.942 = 0.887$, even if the case "no" is a total loss.
+
+Here we have $\tfrac23 = 0.667$ qubits per signal and still some loss. With more and more signals one can go down to 0.601, and the loss goes to zero. Good packing needs long messages, as with ordinary files.
+@marks
+- 2 The comparison
+- 2 Long messages
+@plain
+Three people pack for a journey, with only two suitcases. They almost never need all three umbrellas at once. So they leave out the unlikely cases, and only now and then does somebody get wet.
+
+@long How much are two things tied together? | 45
+Two coins that always agree share one bit. A Bell pair shares *two*. Where does the second one sit? You find it by destroying it piece by piece.
+@part 5 The common share
+$I = S(A) + S(B) - S(AB)$ says how much two systems have in common. Find it for two coins that always agree and for a Bell pair.
+@answer Bell pair | 2 | 0.01 | bits
+@verify 1+1-0
+@work
+- Coins: each has 1 bit, together also 1: $I = 1$.
+- Bell pair: each half alone is pure noise, 1 bit. Together they are in *one* known state, 0 bits: $I = 2$.
+
+For classical things $I$ is never larger than the content of one of them. Here it is twice as large.
+@marks
+- 2 Coins
+- 3 The pair
+@part 6 Destroy it in two steps
+With a coin, Alice does a Z on her half or not, and forgets the result. What is the state now, and what is $I$? Then she does the same with X. How many random bits were needed to cut all ties?
+@work
+After the first step: half $|\Phi^+\rangle$, half $|\Phi^-\rangle$. The link between 00 and 11 cancels. What is left are two coins that agree: $I = 1$.
+
+After the second step: 00, 11, 01, 10, all with ¼. $S(AB) = 2$ and $I = 0$.
+
+Two random bits. The first broke the agreement along x, the second that along z. The common share of a state is just the amount of randomness you need to wipe it out.
+@marks
+- 2 The first step
+- 2 The second step
+- 2 Two bits
+@part 5 A noisy pair
+A noisy Bell pair with $p = 0.90$ has $S(AB) = 0.503$ (Chapter 103). What is $I$? What else is this number good for?
+@answer $I =$ | 1.497 | 0.005 | bits
+@verify 2+(0.925*log(0.925)+0.075*log(0.025))/log(2)
+@work
+$1 + 1 - 0.503 = 1.497$ bits.
+
+It is exactly the number of bits that dense coding sends with such a pair (Chapter 103). A small loss of 10% costs a quarter of the common share.
+@marks
+- 3 The number
+- 2 Dense coding
+@part 4 Who has the rest?
+Suppose the noise comes from a third party $E$ that holds all that was lost, so that $ABE$ together is pure. Show that $I(A{:}B) + I(A{:}E) = 2S(A)$. What does it say for a perfect pair?
+@work
+If all together is pure, each part is as blurred as the rest: $S(AB) = S(E)$ and $S(AE) = S(B)$. Add:
+
+$$\begin{aligned}&S(A) + S(B) - S(E)\\&+ S(A) + S(E) - S(B) = 2S(A)\end{aligned}$$
+
+$S(A) = 1$: there are two bits to share, no more. If B has both, nobody else has anything. With $p = 0.90$ the third party has 0.503. That is how one estimates what a spy can know.
+@marks
+- 3 The sum
+- 1 The perfect pair
+@plain
+Two dancers are tied together by two ribbons, one at the hand and one at the foot. Cut one, and they can still dance, a little worse. Cut both, and each is alone. Ordinary coins have only one ribbon.
+
+@long How many throws until you are sure? | 50
+Is this coin fair, or does it fall on heads in 90% of cases? You throw it again and again. The error falls exponentially. With quantum states that give *the same* chances, you need far fewer.
+@part 6 A useful inequality
+Two sources give the results $x$ with the chances $p_x$ or $q_x$. After $n$ throws you choose the likelier one. Show that you are wrong with at most $\tfrac12Q^n$, where $Q = \sum_x\sqrt{p_xq_x}$. (Hint: the smaller of two numbers is never above $\sqrt{ab}$.)
+@work
+For one series of results with the chances $a$ and $b$ you are wrong with $\tfrac12\min(a, b)$. So the total is
+
+$$\tfrac12\sum\min(a, b)\le\tfrac12\sum\sqrt{ab}$$
+
+The throws are independent. So $a$ and $b$ are products, and the sum over all series falls apart into $n$ equal factors: $Q^n$.
+@marks
+- 3 The smaller one
+- 3 The product
+@part 5 The coin
+How many throws make sure that you are wrong in less than one case in a thousand, by this rule? (0.5 and 0.5 against 0.9 and 0.1)
+@answer throws | 56 | 0.1 |
+@verify ceil(log(500)/-log(sqrt(0.45)+sqrt(0.05)))
+@work
+$$Q = \sqrt{0.45} + \sqrt{0.05} = 0.671 + 0.224 = 0.894$$
+
+$$\tfrac12Q^n<0.001 \;\Rightarrow\; n>\frac{\ln500}{0.1116} = 55.7$$
+
+So 56 throws are enough for certain. The rule is careful: an exact count on a computer gives 43.
+@marks
+- 2 The factor
+- 3 The number
+@part 5 The same chances, but quantum
+Now the sources send $|+\rangle$ or $\sqrt{0.9}\,|0\rangle + \sqrt{0.1}\,|1\rangle$. Measured along z they look just like the two coins. How many copies are needed with the *best* measurement, $\tfrac12\left(1 - \sqrt{1-F^n}\right)<0.001$?
+@answer copies | 25 | 0.1 |
+@verify (()=>{const F=(sqrt(0.45)+sqrt(0.05))**2;let n=1;while(0.5*(1-sqrt(1-F**n))>=0.001)n++;return n})()
+@work
+The overlap is $\sqrt{0.45} + \sqrt{0.05} = 0.894$, the same number $Q$. So $F = Q^2 = 0.80$.
+
+For small $F^n$ the error is $\tfrac14F^n$:
+
+$$0.80^n<0.004 \;\Rightarrow\; n>\frac{5.52}{0.2231} = 24.7$$
+
+25 copies.
+@marks
+- 2 The overlap
+- 3 The number
+@part 4 Where does the gain come from?
+The error falls like $Q^n$ for the coins and like $Q^{2n}$ for the states. Explain. Is a machine needed that takes all copies at once?
+@work
+A measurement along z throws away the phases. In the states there is more to see than in the coins, and a tilted measurement uses it. The exponent is twice as large. So if you want to be very sure, about half of the copies are enough.
+
+A joint machine is not needed. One can measure one copy after the other and turn the axis each time according to what one has seen (Chapter 101).
+@marks
+- 2 The phases
+- 2 One after the other
+@plain
+Two singers look alike from behind. If you may only look, you need many evenings to know who is who. If you may also listen, far fewer are enough.
+
+@sources B. Schumacher, Phys. Rev. A 51, 2738 (1995). C. A. Fuchs and J. van de Graaf, IEEE Trans. Inf. Theory 45, 1216 (1999). M. M. Wilde, Quantum Information Theory. J. Watrous, The Theory of Quantum Information. J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016). B. Groisman, S. Popescu and A. Winter, Phys. Rev. A 72, 032317 (2005). K. M. R. Audenaert et al., Phys. Rev. Lett. 98, 160501 (2007).
