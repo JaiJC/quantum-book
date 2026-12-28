@@ -122,6 +122,60 @@ $$\frac{d\langle p\rangle}{dt} = \frac{i}{\hbar}\,i\hbar\,\langle V'\rangle = -\
 
 ? When does the average follow Newton exactly? || When the force at the average position equals the average force. That is true if the force is constant or proportional to x. Otherwise it is only a good approximation for a narrow packet.
 
+## Derivation 5: the same equation, seen from momentum
+
+You may describe a particle by the amplitudes $\phi(p)$ for its momenta (Chapter 28). Some hard problems then become easy.
+
+### Translate the operators
+
+In this language $p$ is just a number to multiply by. And $x$ becomes a derivative. Start from
+
+$$\psi(x) = \frac1{\sqrt{2\pi\hbar}}\int\phi(p)\,e^{ipx/\hbar}\,dp$$
+
+Multiply by $x$. Since $x\,e^{ipx/\hbar} = -i\hbar\,\dfrac{d}{dp}e^{ipx/\hbar}$, integrate by parts:
+
+$$x \to i\hbar\frac\partial{\partial p}$$
+
+Compare $p\to-i\hbar\,\partial/\partial x$. The two are partners, only the sign differs.
+
+### Let a steady force act
+
+$V = -Fx$. In space this needs unusual functions. In momentum only a first derivative appears:
+
+$$i\hbar\frac{\partial\phi}{\partial t} = \frac{p^2}{2m}\phi-i\hbar F\frac{\partial\phi}{\partial p}$$
+
+Put the last term on the left. $\dfrac{\partial\phi}{\partial t}+F\dfrac{\partial\phi}{\partial p}$ is the change that you see if you move along with $p = p_0+Ft$. On this path only the phase changes. So
+
+$$|\phi(p,t)|^2 = |\phi(p-Ft,0)|^2$$
+
+The whole cloud of momenta moves by $Ft$ and does not change its shape at all. That is Newton's $\dot p = F$, not only on average but for each part.
+
+> A train of many cars, all accelerated alike. The gaps between their speeds stay as they are.
+
+### A deep narrow hole in two lines
+
+For $V = -\alpha\,\delta(x)$ and $E = -|E|$ the equation in momentum is
+
+$$\left(\frac{p^2}{2m}+|E|\right)\phi(p) = \frac{\alpha\,\psi(0)}{\sqrt{2\pi\hbar}}$$
+
+Solve for $\phi$, which is a simple hill. Then demand that the sum of all $\phi$ gives $\psi(0)$ again. It drops out:
+
+$$1 = \frac\alpha{2\pi\hbar}\int_{-\infty}^\infty\frac{dp}{\frac{p^2}{2m}+|E|} = \frac\alpha{2\hbar}\sqrt{\frac{2m}{|E|}}$$
+
+$$|E| = \frac{m\alpha^2}{2\hbar^2}$$
+
+One bound state, whatever the strength.
+
+### An electron in a crystal goes in circles
+
+In a crystal the phase $K$ of Chapter 33 plays the part of the momentum: $\hbar\dot K = F$. But $K$ and $K+\tfrac{2\pi}a$ are the same state. So after the time
+
+$$T = \frac{2\pi\hbar}{Fa} = \frac h{Fa}$$
+
+the electron is back where it was. A steady force makes it swing to and fro! In ordinary metals it bumps into something long before. In very clean layered crystals and with cold atoms in a lattice of light these *Bloch oscillations* have been seen.
+
+? Which description is the true one, place or momentum? || Both hold the same information, like a piece of music as a recording or as a score. Choose the one in which the problem is easy.
+
 ## Problems
 
 @problem warm From wavelength to energy
@@ -241,3 +295,29 @@ We need $3E_1T/h$, $8E_1T/h$, $15E_1T/h$ and so on all to be whole numbers. The 
 $$T = \frac{h}{E_1} = \frac{4.136}{0.376} = 11.0\ \text{fs}$$
 @plain
 However complicated the starting shape, a box has a perfect memory. Everything falls apart and then reassembles on schedule. This is called a quantum revival.
+
+@problem warm A pull for a nanosecond
+An electron is pulled by a field of 100 V/m for 1.0 ns. By how much does its cloud of wave numbers $p/\hbar$ move, in units of $10^8$ per metre?
+@answer shift | 1.52 | 0.01 | $10^8$/m
+@verify e*100*1e-9/hbar/1e8
+@hint
+$\Delta p = Ft$ with $F = eE$.
+@solution
+$$\Delta p = 1.602\times10^{-19}\times100\times10^{-9} = 1.60\times10^{-26}$$
+
+in kg m/s. Divide by $\hbar$: $1.52\times10^8$ per metre.
+@plain
+The spread of the cloud does not matter for this answer. Sharp or fuzzy, all of it moves by the same amount.
+
+@problem core How fast does it swing?
+In a layered crystal with $a = 10$ nm an electron feels a field of $1.0\times10^6$ V/m. How long does one Bloch oscillation take, in picoseconds?
+@answer $T =$ | 0.414 | 0.003 | ps
+@verify h/(e*1e6*1e-8)*1e12
+@hint
+$Fa$ is the energy gained over one layer: 0.010 eV.
+@solution
+$$T = \frac h{Fa} = \frac{4.136\times10^{-15}\ \text{eV s}}{0.010\ \text{eV}} = 0.41\ \text{ps}$$
+@plain
+That is more than two million million swings per second. An electron that swings sends out waves, here in the range between radio and infrared.
+
+@sources C. Waschke et al., Phys. Rev. Lett. 70, 3319 (1993), and M. Ben Dahan et al., Phys. Rev. Lett. 76, 4508 (1996), for Bloch oscillations.

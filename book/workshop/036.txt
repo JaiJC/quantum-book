@@ -126,6 +126,62 @@ $$\phi_1 = \frac{1}{\sqrt2}\left(X + X\right)\phi_0 = \sqrt2\,X\,\phi_0$$
 
 Differentiation alone builds every higher state. There is no new equation to solve.
 
+## Derivation 5: the state that swings
+
+The rungs of the ladder stand still. A real pendulum swings. Which quantum state is most like it? The answer is also the light of a laser.
+
+### Ask for a state that does not mind losing one
+
+Look for a state that $a$ only multiplies by a number:
+
+$$a|\alpha\rangle = \alpha|\alpha\rangle$$
+
+Write it as a sum over the rungs, $\sum c_n|n\rangle$. As $a|n\rangle = \sqrt n\,|n-1\rangle$, compare the rungs on both sides:
+
+$$c_{n+1}\sqrt{n+1} = \alpha\,c_n \;\Rightarrow\; c_n = \frac{\alpha^n}{\sqrt{n!}}\,c_0$$
+
+All chances must add up to one: $|c_0|^2\sum\dfrac{|\alpha|^{2n}}{n!} = |c_0|^2e^{|\alpha|^2} = 1$. So
+
+$$|\alpha\rangle = e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle$$
+
+### Count the quanta
+
+The chance for $n$ quanta is
+
+$$P(n) = e^{-\bar n}\,\frac{\bar n^n}{n!}, \qquad \bar n = |\alpha|^2$$
+
+This is the Poisson rule of Chapter 10: that of raindrops on a tile, independent of each other. Its spread is $\sqrt{\bar n}$.
+
+### Let time run
+
+Each rung turns with $e^{-in\omega t}$ (and all with a common phase). But $\alpha^ne^{-in\omega t} = (\alpha e^{-i\omega t})^n$. So the state stays of the same kind, and only its number turns:
+
+$$\alpha(t) = \alpha\,e^{-i\omega t}$$
+
+With $x = \sqrt{\dfrac\hbar{2m\omega}}\,(a+a^\dagger)$ the average place is
+
+$$\langle x\rangle = \sqrt{\frac{2\hbar}{m\omega}}\;|\alpha|\cos(\omega t-\varphi)$$
+
+It swings just as a pendulum does.
+
+### Check the width
+
+$(a+a^\dagger)^2 = a^2+a^{\dagger2}+2a^\dagger a+1$, where the 1 comes from the commutator. In our state this is $(\alpha+\alpha^*)^2+1$. Subtract the square of the average, and only the 1 is left:
+
+$$\Delta x = \sqrt{\frac\hbar{2m\omega}}$$
+
+That is the width of the lowest state. It does not grow, and it does not depend on $\alpha$. In the same way for $p$, and the product is $\tfrac\hbar2$, the smallest possible. So a coherent state is the lowest state, pushed aside and let go.
+
+> Carry a glass of water very smoothly. The glass swings with your step, but the water in it keeps its shape.
+
+### Two of them are never fully different
+
+$$|\langle\alpha|\beta\rangle|^2 = e^{-|\alpha-\beta|^2}$$
+
+(Put in both sums and use the series of the exponential.) They are never exactly perpendicular, but very soon nearly so.
+
+? Does a laser beam hold a definite number of photons? || No. The number is as random as raindrops, but the wave has a definite rhythm. A state with exactly n photons is the reverse: a sure number and no rhythm at all.
+
 ## Problems
 
 @problem warm Up one rung
@@ -238,6 +294,29 @@ $$P_4 = e^{-4}\,\frac{4^4}{4!} = 0.01832\times10.67 = 0.195$$
 To see where the formula comes from, write $|\alpha\rangle = \sum c_n|n\rangle$ and apply $a$. Matching coefficients gives $c_{n+1}\sqrt{n+1} = \alpha c_n$, so $c_n = c_0\,\alpha^n/\sqrt{n!}$. Normalizing gives $|c_0|^2 = e^{-|\alpha|^2}$.
 @plain
 Even a perfectly steady laser delivers photons at random. With an average of 4, you see exactly 4 only about a fifth of the time.
+
+@problem core Three on average
+A weak pulse of laser light holds 3.0 photons on average. What is the chance that it is empty?
+@answer chance | 0.0498 | 0.0003 |
+@verify Math.exp(-3)
+@hint
+$P(0) = e^{-\bar n}$.
+@solution
+$e^{-3} = 0.0498$, about one pulse in twenty.
+@plain
+Secret keys are sent with even weaker pulses (Chapter 132). There most pulses are empty, so that hardly any holds two photons.
+
+@problem core Push and let go
+A spring in its lowest state is pushed aside by 5 times its width $\Delta x$ and let go. How many quanta does it hold on average?
+@answer $\bar n =$ | 6.25 | 0.05 |
+@verify (5/2)**2
+@alt 25~The largest place is 2|α| times the width.
+@hint
+$\langle x\rangle_{\max} = 2|\alpha|\,\Delta x$. Check it with the two formulas above.
+@solution
+$|\alpha| = \tfrac52$ and $\bar n = |\alpha|^2 = 6.25$.
+@plain
+Few quanta are enough to make a spring swing visibly. Between 6 and 10⁶ quanta there is no border at which it becomes "classical". It just becomes less and less fuzzy in proportion.
 
 ## Long problems
 
@@ -496,4 +575,4 @@ In general the two positions cannot both be known exactly. The first look kicks 
 @plain
 In this picture Newton's equation is still true, word for word. Quantum physics sits only in the starting values, which refuse to commute. The trick of looking at just the right moments is used to measure tiny forces more gently than seems possible.
 
-@sources Shells at 2, 6 and 12 electrons: S. Tarucha et al., Phys. Rev. Lett. 77, 3613 (1996).
+@sources Shells at 2, 6 and 12 electrons: S. Tarucha et al., Phys. Rev. Lett. 77, 3613 (1996). R. J. Glauber, Phys. Rev. 131, 2766 (1963), for coherent states.

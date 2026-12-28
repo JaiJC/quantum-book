@@ -70,6 +70,58 @@ There are 4 states with $j = \tfrac32$ and 2 with $j = \tfrac12$: $4\times\tfrac
 
 ? Why must the weighted average be zero? || L·S treats every direction alike, so averaged over all the ways the two arrows can be arranged, positive and negative cases cancel.
 
+## Derivation 4: one number for a whole table
+
+An atom can jump from any of its states $m$ to any state $m'$, and light can have three polarisations. That is a big table of strengths. The Wigner–Eckart theorem says that you need to calculate only *one* of them.
+
+### See what an arrow operator is
+
+Position, momentum and the electric dipole are arrows. If you turn the atom, they turn along. Take the three mixtures
+
+$$V_0 = V_z, \qquad V_{\pm1} = \mp\frac{V_x\pm iV_y}{\sqrt2}$$
+
+Under a turn they mix with each other in just the same way as the three states $|1,0\rangle$ and $|1,\pm1\rangle$ of a spin 1. So an arrow operator behaves like a spin 1 that is handed over.
+
+### Add the spins
+
+So $V_q$ acting on $|j,m\rangle$ behaves like the two spins $|1,q\rangle$ and $|j,m\rangle$ side by side. You know how to add those (Derivations 1 and 2). The part with the total $j'$ and $m'$ is fixed by the table of Clebsch–Gordan numbers:
+
+$$\langle j',m'|V_q|j,m\rangle = C\;\langle1,q;\,j,m|j',m'\rangle$$
+
+The number $C$ does not depend on $m$, $m'$ or $q$. All that is special about the atom sits in $C$. Everything else is geometry.
+
+### Why C cannot depend on m
+
+Let the step-down operator act on both sides. On the left it changes $m$ and $q$ by known roots, since $V_q$ steps down like a spin 1. For the Clebsch–Gordan numbers the *same* equations hold, with the same roots. These equations link each entry of the table to its neighbours. So if one entry is known, all others follow. Two tables that obey the same rules can differ only by one common factor.
+
+### Read off what is forbidden
+
+Where the Clebsch–Gordan number is zero, there is no jump:
+
+- $m' = m+q$, so $m$ changes by 0 or $\pm1$.
+- $j'$ is $j-1$, $j$ or $j+1$.
+- From $j = 0$ to $j' = 0$ there is nothing at all, since $0$ and $1$ only make $1$.
+
+> A dress pattern in all sizes. The shape is the same for each size. You need to measure one sleeve, and you know the whole dress.
+
+### Use it: every arrow follows J
+
+Inside one level (fixed $j$) *all* arrow operators have the same table, up to a factor. So each is proportional to $\mathbf J$ itself:
+
+$$\mathbf V = \frac{\langle\mathbf V\cdot\mathbf J\rangle}{\hbar^2j(j+1)}\,\mathbf J$$
+
+(Multiply by $\mathbf J$ on both sides to check the factor.) An arrow in an atom counts only by its shadow on $\mathbf J$. The rest averages out.
+
+### The magnet of an atom
+
+The magnet is $-\dfrac{\mu_B}\hbar(\mathbf L+2\mathbf S) = -\dfrac{\mu_B}\hbar(\mathbf J+\mathbf S)$. Its shadow on $\mathbf J$ needs $\mathbf S\cdot\mathbf J$. From $\mathbf L = \mathbf J-\mathbf S$, squared: $\mathbf S\cdot\mathbf J = \tfrac12(J^2+S^2-L^2)$. So the magnet is $-g\,\mu_B\mathbf J/\hbar$ with
+
+$$g = 1+\frac{j(j+1)+s(s+1)-\ell(\ell+1)}{2j(j+1)}$$
+
+This is Landé's formula. It explains the crooked patterns of lines in a weak magnetic field, which puzzled everybody before spin was known.
+
+? Is the theorem only for arrows? || No. An operator that behaves like a spin k obeys it with k in place of 1. For the electric quadrupole k is 2.
+
 ## Problems
 
 @problem warm Two and a half
@@ -154,6 +206,30 @@ $1\otimes\tfrac12$ gives $\tfrac32$ and $\tfrac12$. $0\otimes\tfrac12$ gives $\t
 Count: $4 + 2 + 2 = 8 = 2^3$.
 @plain
 Three quarks in a proton have to choose among these. The two different ways of making ½ are the reason the proton's structure is subtle.
+
+@problem core Landé's number
+What is $g$ for the level $p_{3/2}$ of one electron ($\ell = 1$, $s = \tfrac12$, $j = \tfrac32$)?
+@answer $g =$ | 1.333 | 0.005 |
+@verify 1+(1.5*2.5+0.75-2)/(2*1.5*2.5)
+@alt 0.667~That is the value for j = 1/2.
+@hint
+$j(j+1) = 3.75$, $s(s+1) = 0.75$, $\ell(\ell+1) = 2$.
+@solution
+$$g = 1+\frac{3.75+0.75-2}{7.5} = 1+\frac13 = \frac43$$
+@plain
+For $p_{1/2}$ it is $\tfrac23$, half as large. So the two yellow lines of sodium split in different ways in a magnetic field.
+
+@problem stretch Which nuclei can be egg-shaped?
+A quadrupole (the measure of an egg shape) is an operator with $k = 2$. What is the smallest spin $j$ for which its average can be different from zero?
+@answer $j =$ | 1 | 0.02 |
+@verify 2/2
+@alt 0.5~Two halves make at most 1, and you need 2 and j to make j again.
+@hint
+Adding 2 and $j$ must be able to give $j$ again. What is the smallest total of 2 and $j$?
+@solution
+The smallest total is $|2-j|$. It must be no larger than $j$: $2-j\le j$, so $j\ge1$.
+@plain
+Hydrogen's nucleus has spin ½ and shows no quadrupole. Heavy hydrogen has spin 1 and has one. This is why nuclei with spin ½ give the sharpest lines in magnetic resonance.
 
 ## Long problems
 

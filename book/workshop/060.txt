@@ -98,6 +98,54 @@ Inside the cone the time order is real, the two terms differ, and the answer is 
 
 > The particle leaks, and the antiparticle leaks by the same amount with the opposite sign. For this field the particle is its own antiparticle, so it seals its own leak.
 
+## Derivation 5: sound comes in lumps
+
+The same steps work for something you can hold in your hand. A crystal is a field of springs as well. Its particles are called phonons, and they explain why cold things are so easy to warm.
+
+### A row of masses
+
+Masses $m$ at the distance $a$, joined by springs of strength $\kappa$. The mass $n$ is pulled by both neighbours:
+
+$$m\,\ddot u_n = \kappa\,(u_{n+1}-2u_n+u_{n-1})$$
+
+Try a wave $u_n = e^{i(kan-\omega t)}$:
+
+$$m\,\omega^2 = 2\kappa\,(1-\cos ka)$$
+
+$$\omega = 2\sqrt{\frac\kappa m}\;\left|\sin\frac{ka}2\right|$$
+
+### Look at both ends
+
+For long waves $\omega = ck$ with $c = a\sqrt{\kappa/m}$. That is ordinary sound. For short waves the curve bends over and ends at $\omega_{\max} = \tfrac{2c}a$. There is no shorter wave than two atoms per wave, so there is a highest note.
+
+### Quantize it
+
+Each $k$ is one spring. So its energy comes in steps of $\hbar\omega_k$. One step is one phonon. Everything from Derivation 2 can be used again, with one difference: here nobody doubts that there is something that vibrates.
+
+### Heat it
+
+At the temperature $T$ each spring holds on average
+
+$$\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$
+
+(Chapter 22). At low temperature only the long waves count, with $\omega = ck$ (now $k$ is the length of an arrow in three dimensions). Per volume there are $\dfrac{4\pi k^2dk}{(2\pi)^3}$ of them, and three kinds: one along and two across. So, with $x = \hbar ck/k_BT$,
+
+$$\frac EV = \frac{3\,(k_BT)^4}{2\pi^2(\hbar c)^3}\int_0^\infty\frac{x^3dx}{e^x-1}$$
+
+The integral is $\tfrac{\pi^4}{15}$. The energy grows like $T^4$, just as for light. Its derivative, the heat needed for one degree, grows like $T^3$.
+
+### Count honestly (Debye)
+
+$N$ atoms have only $3N$ ways to vibrate. So stop the sum at a largest $k_D$ that gives just this number: $\dfrac{k_D^3}{6\pi^2} = \dfrac NV$. Call $\hbar ck_D/k_B = \Theta$, the Debye temperature. Then at low temperature
+
+$$C = \frac{12\pi^4}5\,Nk_B\left(\frac T\Theta\right)^3$$
+
+and at high temperature $C = 3Nk_B$, the old rule for all solids. In between, one simple curve fits very many materials.
+
+> A piano in a cold room. The heat can play only the deep notes, as the high ones cost too much for a single stroke.
+
+? Is a phonon a real particle? || It has an energy and it can be counted, and neutrons that hit a crystal give away or take up whole phonons. But it exists only inside the crystal. Its momentum is counted only up to multiples of 2πħ/a.
+
 ## Problems
 
 @problem warm One quantum
@@ -183,6 +231,31 @@ To get the damped sum, use this with $u = \epsilon\pi/d$:
 $$\begin{aligned}\sum_n ne^{-nu} &= \frac{1}{4\sinh^2(u/2)}\\[4pt] &= \frac1{u^2} - \frac1{12} + \cdots\end{aligned}$$
 @plain
 The energy goes down as the walls come closer, so they attract. The infinite part was the same with or without walls, and a finite, measurable force was hiding behind it. Chapter 66 does this for real metal plates.
+
+@problem core The heat of cold copper
+Copper has $\Theta = 343$ K. How much heat does one mole of it take per kelvin at 10 K, from its vibrations, in millijoule? ($12\pi^4/5 = 233.8$, $N_Ak_B = 8.314$ J/K.)
+@answer heat | 48.2 | 0.4 | mJ/K
+@verify 12*PI**4/5*8.314463*(10/343)**3*1000
+@hint
+Put the numbers into the $T^3$ law.
+@solution
+$$233.8\times8.314\times\left(\frac{10}{343}\right)^3 = 1944\times2.48\times10^{-5} = 0.0482$$
+
+So 48 mJ/K, against 24.9 J/K at high temperature: five hundred times less.
+@plain
+This is why a small leak of heat quickly warms a cold experiment. (The electrons of the metal add a little, about 7 mJ/K here.)
+
+@problem core The highest note
+Sound runs at 4,000 m/s through a crystal with the distance 0.25 nm between its atoms. What is the highest frequency in the row of masses, in THz?
+@answer $f =$ | 5.09 | 0.03 | THz
+@verify 4000/(PI*0.25e-9)/1e12
+@alt 32~That is ω. Divide by 2π.
+@hint
+$\omega_{\max} = 2c/a$ and $f = \omega/2\pi$.
+@solution
+$$f = \frac c{\pi a} = \frac{4000}{\pi\times2.5\times10^{-10}} = 5.1\times10^{12}\ \text{Hz}$$
+@plain
+That is some 250 million times higher than the highest note you can hear. Above it, a crystal of this kind simply cannot vibrate.
 
 ## Long problems
 
@@ -382,4 +455,4 @@ Space is the same everywhere, so the total momentum stays zero. A particle with 
 @plain
 Pull a tablecloth quickly and the glasses jump. Pull it slowly and they stay calm. "Empty" means "calm with respect to the springs you have now". Change the springs, and the old calm is no longer calm.
 
-@sources D. Tong, Lectures on Quantum Field Theory, ch. 2. M. E. Peskin and D. V. Schroeder, ch. 2. S. Weinberg, Rev. Mod. Phys. 61, 1 (1989). Dark-energy density from the Planck 2018 results. L. Parker, Phys. Rev. 183, 1057 (1969).
+@sources D. Tong, Lectures on Quantum Field Theory, ch. 2. M. E. Peskin and D. V. Schroeder, ch. 2. S. Weinberg, Rev. Mod. Phys. 61, 1 (1989). Dark-energy density from the Planck 2018 results. L. Parker, Phys. Rev. 183, 1057 (1969). P. Debye, Ann. Phys. 344, 789 (1912).

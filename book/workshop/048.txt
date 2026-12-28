@@ -80,6 +80,60 @@ Four times the area of the shadow. A long wave feels the whole surface of the ba
 
 ? Why do only ℓ = 0 waves matter at low energy? || A particle with angular momentum ℓħ passes at a distance of about ℓ/k. When k is small, that is far outside the target, so it misses.
 
+## Derivation 4: where the Born series comes from
+
+Born's formula is only the first step of an endless series. Here you find the whole series, and see in a case that can be solved exactly when it works and when it fails.
+
+### Turn the equation round
+
+Write the Schrödinger equation with the potential on the right:
+
+$$\left(\nabla^2+k^2\right)\psi = \frac{2m}{\hbar^2}\,V\psi$$
+
+If the right side were a single point source, you would know the answer. An outgoing ripple obeys
+
+$$\left(\nabla^2+k^2\right)\frac{e^{ikr}}r = -4\pi\,\delta^3(\mathbf r)$$
+
+(Away from $r = 0$ it is zero, as you can check with $\nabla^2f = \tfrac1r(rf)''$. At $r = 0$ it is the known result for $\tfrac1r$.)
+
+### Add up all sources
+
+Each point $\mathbf r'$ is a source of the strength $V\psi$ there. Add the wave that came in:
+
+$$\psi(\mathbf r) = e^{i\mathbf k\cdot\mathbf r}-\frac m{2\pi\hbar^2}\int\frac{e^{ikR}}R\,V(\mathbf r')\,\psi(\mathbf r')\,d^3r'$$
+
+with $R = |\mathbf r-\mathbf r'|$. This is the Lippmann–Schwinger equation. It is exact, and it already contains the condition that the scattered wave runs *outwards*.
+
+### Look at it from far away
+
+There $R\approx r-\hat{\mathbf r}\cdot\mathbf r'$. The wave takes the form $e^{ikz}+f\,\dfrac{e^{ikr}}r$ with
+
+$$f = -\frac m{2\pi\hbar^2}\int e^{-i\mathbf k'\cdot\mathbf r'}\,V(\mathbf r')\,\psi(\mathbf r')\,d^3r'$$
+
+Also exact. But the unknown $\psi$ stands inside.
+
+### Go round and round
+
+Put the incoming wave in for $\psi$: that is Born's formula. Put the result in again: now the wave is scattered twice. And so on. In short, with $G$ for the ripple from point to point:
+
+$$\psi = \phi+GV\phi+GVGV\phi+\ldots$$
+
+Each term is one more bounce.
+
+> A call in the mountains. First you hear the echo from the nearest wall, then the echo of the echo. If the walls swallow much, the first is enough.
+
+### Test it where you know the answer
+
+In one dimension the ripple is $\dfrac{e^{ik|x|}}{2ik}$. Let $V$ be a spike $\alpha\,\delta(x)$. Then the integral takes only the value at 0. With $\beta = \dfrac{m\alpha}{\hbar^2k}$:
+
+$$\psi(0) = 1-i\beta\,\psi(0) \;\Rightarrow\; \psi(0) = \frac1{1+i\beta}$$
+
+So the share that passes is $\dfrac1{1+\beta^2}$, the same as from joining the pieces by hand.
+
+The series gives $1-i\beta-\beta^2+\ldots$ This is a geometric series. It adds up to the right answer only if $\beta<1$: for a weak spike or a fast particle. For $\beta>1$ each bounce is larger than the one before, and the series is worthless, though the exact answer is perfectly harmless.
+
+? Why can the series never show a bound state? || A bound state appears where the exact answer becomes infinite, at some value of the potential. A sum of a few powers is never infinite. Only the whole series knows about it.
+
 ## Problems
 
 @problem warm How many hit?
@@ -163,6 +217,29 @@ $$V_0 = 0.0381\times\left(\frac{4.493}{0.2}\right)^2 = 19.2\ \text{eV}$$
 Where the condition comes from: at the edge, the wave outside is $\sin(kr + \delta)\approx k(r - a_s)$, a straight line crossing zero at $a_s$. Matching slope over value gives $a_s = a - \dfrac{\tan Ka}{K}$, and nothing is scattered when $a_s = 0$.
 @plain
 The well pulls in exactly enough extra wave that the outside looks untouched. The same idea lies behind argon gas letting slow electrons through.
+
+@problem core Exact and approximate
+A spike has $\beta = 0.50$. What share of the particles is thrown back, exactly?
+@answer share | 0.20 | 0.002 |
+@verify 0.25/1.25
+@alt 0.25~That is Born's first step, β². The exact value is a little smaller.
+@hint
+What does not pass is thrown back.
+@solution
+$1-\dfrac1{1+0.25} = 0.20$. Born's first step says $\beta^2 = 0.25$.
+@plain
+One quarter too much, for a spike that is not even weak. For $\beta = 0.1$ the error would be only 1%.
+
+@problem stretch A few more bounces
+For the same spike, take the first four terms of $\psi(0) = 1-i\beta+(i\beta)^2-(i\beta)^3$. What is $|\psi(0)|^2$? (Exact: 0.800.)
+@answer value | 0.703 | 0.003 |
+@verify (1-0.25)**2+(0.5-0.125)**2
+@hint
+Collect the real part $1-\beta^2$ and the imaginary part $-\beta+\beta^3$.
+@solution
+Real: $0.75$. Imaginary: $-0.375$. The sum of the squares is $0.5625+0.1406 = 0.703$.
+@plain
+The values swing around 0.8 and come closer, by a factor of about four with each two further terms. That is what a series looks like that works.
 
 ## Long problems
 
@@ -396,4 +473,4 @@ The measured peak for $\pi^+p$ is about 200 mb. With $J = \tfrac12$ it could be 
 @plain
 A resonance has three facts written on it: where it is (the mass), how wide it is (the lifetime) and how high it is (the spin). Most known particles have never been seen in any other way.
 
-@sources H. Geiger and E. Marsden (1913). High-energy electron scattering from carbon-12 and oxygen-16, Phys. Rev. 113, 666 (1959), and Phys. Rev. 188, 1590 (1969), which gives a root-mean-square radius of 2.7 fm. Neutron–proton scattering lengths: H. A. Bethe, Phys. Rev. 76, 38 (1949).
+@sources H. Geiger and E. Marsden (1913). High-energy electron scattering from carbon-12 and oxygen-16, Phys. Rev. 113, 666 (1959), and Phys. Rev. 188, 1590 (1969), which gives a root-mean-square radius of 2.7 fm. Neutron–proton scattering lengths: H. A. Bethe, Phys. Rev. 76, 38 (1949). B. A. Lippmann and J. Schwinger, Phys. Rev. 79, 469 (1950).

@@ -89,6 +89,58 @@ $$i\mathcal M = -i\lambda, \qquad \mathcal M = -\lambda$$
 
 > The interaction happens at one point. A point has no direction, so the particles fly out equally in all directions. The number λ is the only thing to know.
 
+## Derivation 4: how to cut off the legs
+
+The S-matrix speaks of particles that come from far away. A field theory gives averages of fields. How does one get from the one to the other? The answer of Lehmann, Symanzik and Zimmermann is a trick with a derivative.
+
+### Pick one particle out of a field
+
+For a free field the operator that takes away a particle with momentum $\mathbf p$ is
+
+$$a_{\mathbf p} = i\int d^3x\left(e^{ip\cdot x}\,\dot\phi-\phi\,\partial_te^{ip\cdot x}\right)$$
+
+(up to a factor for the length). For a free field this does not depend on time. That is what "a free particle" means.
+
+### Let the field interact
+
+Now use the same formula at an early and at a late time. The difference is the integral of the derivative:
+
+$$a_{\mathbf p}(\text{late})-a_{\mathbf p}(\text{early}) = \int dt\,\partial_t\,a_{\mathbf p}(t)$$
+
+When you differentiate, the terms with $\dot\phi\,\partial_te^{ip\cdot x}$ cancel:
+
+$$\partial_t\,a_{\mathbf p} = i\int d^3x\left(e^{ip\cdot x}\,\ddot\phi-\phi\,\partial_t^2e^{ip\cdot x}\right)$$
+
+For the wave itself, two time derivatives bring
+
+$$\partial_t^2e^{ip\cdot x} = -(\mathbf p^2+m^2)\,e^{ip\cdot x} = (\nabla^2-m^2)\,e^{ip\cdot x}$$
+
+Move $\nabla^2$ to the field (integrate by parts twice):
+
+$$a_{\mathbf p}(\text{late})-a_{\mathbf p}(\text{early}) = i\int d^4x\,e^{ip\cdot x}\left(\partial_t^2-\nabla^2+m^2\right)\phi$$
+
+For a free field the bracket is zero. So particles change *only* where the field does not obey the free equation. That is where something happens.
+
+### Do it for every particle
+
+Each particle that goes in or out is made by such an operator. Replace each one by the formula. In the middle a time-ordered product of the fields is left, one field for each particle. The parts where a particle flies through without doing anything drop out.
+
+### Say it with diagrams
+
+In a diagram each outer particle is joined to the rest by a leg with the propagator $\dfrac i{p^2-m^2}$. The bracket becomes $-(p^2-m^2)$. The two cancel. So the rule is simply:
+
+*Draw all connected diagrams, cut off the outer legs, and set $p^2 = m^2$.*
+
+This is what "read off the amplitude" in the last derivation meant.
+
+### Do not forget the coat
+
+An interacting field does not only make single particles. It also makes groups. Let $\sqrt Z$ be the amplitude to make just one. Then each leg brings $\sqrt Z$ in place of 1, and the full propagator has $\dfrac{iZ}{p^2-m^2}$ near its peak. One corrects for it by multiplying the cut diagram with $\sqrt Z$ for each outer particle.
+
+> To know what happened in a room you ask only those who went in and those who came out. The corridor to the door is the same for all, and you leave it out.
+
+? What if a particle cannot be seen alone, like a quark? || Then the propagator has no such peak, and the rule gives nothing to detect. For what one really sees in the detector, hadrons, one must use fields that make hadrons.
+
 ## Problems
 
 @problem warm Hand out more jobs
@@ -177,6 +229,29 @@ $$P_1 = 0.50\times e^{-0.50} = 0.50\times0.6065 = 0.303$$
 First order gives $\beta^2 = 0.5$. The factor $e^{-\beta^2}$ comes from all the higher terms. It makes the chances add up to one.
 @plain
 This is how a radio aerial makes photons. The lowest order is a good guide for a weak push, and the full sum repairs the odds for a strong one.
+
+@problem warm Four legs in a coat
+A field makes a single particle with $Z = 0.90$. Two particles collide and two come out. By which factor must the cut diagram be multiplied?
+@answer factor | 0.81 | 0.003 |
+@verify 0.9**2
+@alt 0.656~Each leg brings the square root of Z, not Z.
+@hint
+There are four outer particles, with $\sqrt Z$ each.
+@solution
+$(\sqrt{0.90})^4 = 0.90^2 = 0.81$.
+@plain
+To lowest order $Z = 1$, and you can forget it. With the first loops it matters (Chapter 70).
+
+@problem core How sharp is the peak?
+Near the mass the propagator is $\dfrac1{p^2-m^2}$. A leg has $m = 1.000$ and $p^2 = 1.010$. How large is the factor that the cut takes away?
+@answer factor | 100 | 0.5 |
+@verify 1/(1.01-1)
+@hint
+$p^2-m^2$ is 0.010.
+@solution
+$\dfrac1{0.010} = 100$. At $p^2 = m^2$ it would be infinite. The zero of $(p^2-m^2)$ cancels it exactly, and a finite number is left.
+@plain
+A real outgoing particle flies as far as it likes. That is why its leg has an infinite peak, and why it must be cut off before one reads the number.
 
 ## Long problems
 
@@ -375,4 +450,4 @@ We did not need the strong force, nor the size of $\mathcal M$, nor how a deuter
 @plain
 Count the doors into a room and the doors out of it. If you know that the traffic is fair, you can learn the number of doors from the traffic alone, without ever seeing the house.
 
-@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. Spin of the pion: R. Durbin, H. Loar and J. Steinberger, Phys. Rev. 83, 646 (1951).
+@sources F. J. Dyson, Phys. Rev. 75, 486 (1949). M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory, ch. 4. Spin of the pion: R. Durbin, H. Loar and J. Steinberger, Phys. Rev. 83, 646 (1951). H. Lehmann, K. Symanzik and W. Zimmermann, Nuovo Cimento 1, 205 (1955).

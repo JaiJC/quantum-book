@@ -81,6 +81,52 @@ A fast $k$ gives at most $\tfrac1{1.2} = 83\%$. If $k$ is small, the loss wins.
 
 ? Is this how plants do it? || Partly, perhaps. The warmth of the protein does make mismatched pigments talk to each other. But this is not a sign of long-lasting quantum waves. On the contrary, it works *because* the coherence is short (Chapter 167).
 
+## Derivation 4: the general equation for an open system
+
+In Derivation 1 the noise was put in by hand. But which kinds of noise are allowed at all? There is a general answer. Every honest noise without a memory has the same form.
+
+### Take a short step
+
+In Chapter 104 every honest process was written with Kraus operators: $\rho\to\sum_kM_k\,\rho\,M_k^\dagger$ with $\sum_kM_k^\dagger M_k = 1$. Let the step last only a short time $dt$. Then almost nothing happens. So one of the operators is nearly 1, and the others are small:
+
+$$M_0 = 1+A\,dt, \qquad M_k = L_k\sqrt{dt}$$
+
+The root is needed: the *chance* of a jump, $M_k^\dagger M_k$, must grow in proportion to the time.
+
+### Demand that all chances add up to 1
+
+$$1 = \sum_kM_k^\dagger M_k = 1+dt\left(A+A^\dagger+\sum_kL_k^\dagger L_k\right)$$
+
+So the bracket is zero. Split $A$ into two parts, $A = -\tfrac i\hbar H+B$ with $H$ and $B$ Hermitian. The first drops out of $A+A^\dagger$, and so
+
+$$B = -\tfrac12\sum_kL_k^\dagger L_k$$
+
+### Put it together
+
+Insert this and keep the terms with $dt$:
+
+$$\dot\rho = -\frac i\hbar[H,\rho]+\sum_k\mathcal D_k$$
+
+$$\mathcal D_k = L_k\,\rho\,L_k^\dagger-\tfrac12L_k^\dagger L_k\,\rho-\tfrac12\rho\,L_k^\dagger L_k$$
+
+This is the equation of Lindblad and of Gorini, Kossakowski and Sudarshan (1976). The first part is Schrödinger. In the second each $L_k$ is one way in which something can happen: a jump.
+
+### Read the two parts of a jump
+
+$L\rho L^\dagger$ is the jump itself. The two terms with $-\tfrac12$ belong to the case that *nothing* happened. That also changes the state: if an atom has not sent out light for a long time, it is more likely that it was never excited.
+
+### Try the leak
+
+Take $L = \sqrt\gamma\,|0\rangle\langle1|$. Then $L^\dagger L = \gamma|1\rangle\langle1|$, and
+
+$$\dot\rho_{11} = -\gamma\,\rho_{11}, \qquad \dot\rho_{01} = -\tfrac\gamma2\,\rho_{01}$$
+
+The chance falls with $\gamma$ and the coherence with half of it. So $T_2 = 2T_1$, just as in Chapter 135, and now it comes out by itself.
+
+> A bank account with standing orders. You know the rules for each short day. From them the balance follows for all time.
+
+? When does this equation fail? || When the surroundings remember. If what flowed out can flow back soon, the next step depends on the past. In leaves and proteins this is often so, and then one needs better methods.
+
 ## Problems
 
 @problem warm The rate
@@ -160,4 +206,30 @@ $0.0625/0.185 = 0.338$.
 @plain
 The full calculation of the chapter gave 0.336. So a page of algebra catches nearly all of it. In silence it was 0.14.
 
-@sources H. Haken and G. Strobl, Z. Phys. 262, 135 (1973). M. B. Plenio and S. F. Huelga, New J. Phys. 10, 113019 (2008). P. Rebentrost et al., New J. Phys. 11, 033003 (2009). H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (OUP, 2002).
+@problem core Two leaks and a wobble
+A qubit has $L_1 = \sqrt\gamma\,|0\rangle\langle1|$ with $\gamma = 0.010$ per µs, and $L_2 = \sqrt{\kappa/2}\;\sigma_z$ with $\kappa = 0.005$ per µs, which makes the coherence fall with the rate $\kappa$. What is $T_2$, in µs?
+@answer $T_2 =$ | 100 | 0.5 | µs
+@verify 1/(0.01/2+0.005)
+@alt 66.7~The leak harms the coherence with only half its rate.
+@hint
+The rates for the coherence add: $\tfrac\gamma2+\kappa$.
+@solution
+$\tfrac{0.010}2+0.005 = 0.010$ per µs, so $T_2 = 100$ µs. And $T_1 = 100$ µs.
+@plain
+These are the numbers of the first problem of Chapter 135. There they came from a rule of thumb, here from the general law.
+
+@problem stretch Nothing happened
+An atom is in an equal superposition of $|0\rangle$ and $|1\rangle$. It leaks with $\gamma$. You watch until $\gamma t = 2$ and see no light. What is the chance that it is in $|1\rangle$ now?
+@answer chance | 0.119 | 0.001 |
+@verify Math.exp(-2)/(1+Math.exp(-2))
+@alt 0.0677~You must divide by the chance that no light was seen.
+@hint
+Without a jump the amplitude of $|1\rangle$ shrinks with $e^{-\gamma t/2}$. Then scale the state to 1.
+@solution
+The weights are $1$ for $|0\rangle$ and $e^{-2} = 0.135$ for $|1\rangle$:
+
+$$\frac{0.135}{1.135} = 0.119$$
+@plain
+The dog that did not bark in the night. That nothing happened is also news, and it changes the state.
+
+@sources H. Haken and G. Strobl, Z. Phys. 262, 135 (1973). M. B. Plenio and S. F. Huelga, New J. Phys. 10, 113019 (2008). P. Rebentrost et al., New J. Phys. 11, 033003 (2009). H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (OUP, 2002). G. Lindblad, Commun. Math. Phys. 48, 119 (1976). V. Gorini, A. Kossakowski and E. C. G. Sudarshan, J. Math. Phys. 17, 821 (1976).

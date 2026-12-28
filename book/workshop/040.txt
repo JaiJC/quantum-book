@@ -74,6 +74,48 @@ $$P_\downarrow = \frac{\Omega^2}{\Omega^2 + \Delta^2}\,\sin^2\frac{\sqrt{\Omega^
 
 ? What does a pulse do that stops exactly half-way, at Ωt = π/2? || It leaves the spin on the equator, an equal superposition of up and down. This is the "π/2 pulse" used in MRI and in atomic clocks.
 
+## Derivation 4: run the film backwards
+
+What happens to a spin if time runs backwards? The answer contains a minus sign that nobody expects, and this sign makes sure that levels come in pairs.
+
+### Say what must turn round
+
+In a film that runs backwards places stay the same and speeds turn round. A spin is something that turns, so it turns round as well: $\mathbf S\to-\mathbf S$.
+
+### Find the operation
+
+Reversing time also changes $i$ into $-i$ (in $e^{-iEt/\hbar}$ a change of sign of $t$ is a change of sign of $i$). So take all numbers to their complex conjugates. Then a spin state $\begin{pmatrix}a\\b\end{pmatrix}$ must still be turned to the opposite direction. This does it:
+
+$$\Theta\begin{pmatrix}a\\b\end{pmatrix} = \begin{pmatrix}-b^*\\a^*\end{pmatrix}$$
+
+Try it: up becomes down, and "along x", $\begin{pmatrix}1\\1\end{pmatrix}$, becomes $\begin{pmatrix}-1\\1\end{pmatrix}$, which is "against x".
+
+### Do it twice
+
+$$\Theta^2\begin{pmatrix}a\\b\end{pmatrix} = \begin{pmatrix}-a\\-b\end{pmatrix}$$
+
+Turn the film round twice, and you should be back. But the state has a minus sign! For one spin ½, $\Theta^2 = -1$. For $n$ of them each gives a factor $-1$, so $\Theta^2 = (-1)^n$.
+
+### Show that the partner is a new state
+
+Compare the state with its partner:
+
+$$\langle\psi|\Theta\psi\rangle = a^*(-b^*)+b^*a^* = 0$$
+
+They are perpendicular, always. So the partner is never the same state again.
+
+This holds for every system with $\Theta^2 = -1$. The rule for reversed states is $\langle\Theta\phi|\Theta\psi\rangle = \langle\psi|\phi\rangle$. Put in $\phi = \Theta\psi$. The left side is $\langle\Theta^2\psi|\Theta\psi\rangle = -\langle\psi|\Theta\psi\rangle$, and the right side is $\langle\psi|\Theta\psi\rangle$. A number that equals its own negative is zero.
+
+### Conclude
+
+If the forces do not care about the direction of time, $\psi$ and $\Theta\psi$ have the same energy. So with an *odd* number of electrons **every level is at least double**, however crooked the surroundings are. This is Kramers' theorem.
+
+Only something that itself turns round with time can split such a pair: a magnetic field from outside.
+
+> A glove and its mirror image are never the same glove. As long as nothing in the room prefers left or right, both cost the same.
+
+? Electric fields in a crystal can split nearly everything. Why not these pairs? || An electric field comes from charges at rest. In a film that runs backwards they are still at rest, so the field is the same. It cannot tell the two partners apart.
+
 ## Problems
 
 @problem warm Reading the arrow
@@ -159,6 +201,29 @@ $$\Delta = \frac\pi T = 2\pi\ \text{rad/s} \;\Rightarrow\; \frac{\Delta}{2\pi} =
 A caesium clock ticks at 9,192,631,770 Hz, so this fringe is already one part in ten billion wide.
 @plain
 The longer you wait, the sharper the clock. Fountains toss atoms upwards to win half a second, and that is how the second is kept.
+
+@problem warm How many at least?
+An ion in a crooked crystal has 11 electrons and no magnetic field acts on it. How many states does each level have at least?
+@answer states | 2 | 0.02 |
+@verify 1+(11%2)
+@hint
+Is 11 odd or even?
+@solution
+11 is odd, so $\Theta^2 = -1$ and each level is at least double. With 10 electrons there would be no such promise, and single levels would be allowed.
+@plain
+Many qubits made from rare atoms in crystals use such a pair. It is a two-state system that the crystal cannot spoil.
+
+@problem core Split the pair
+A pair of a free electron spin ($g = 2.0023$) is put into 1.00 T. How large is the splitting as a frequency, in GHz? ($\mu_B/h = 13.996$ GHz/T.)
+@answer $f =$ | 28.0 | 0.1 | GHz
+@verify 2.00232*13.99625
+@alt 14.0~Up moves by half of gμB and down by the other half in the opposite direction.
+@hint
+The splitting is $g\mu_BB$.
+@solution
+$2.0023\times13.996 = 28.02$ GHz.
+@plain
+This is what an electron spin resonance machine measures. The frequency lies in the range of microwaves.
 
 ## Long problems
 
@@ -393,4 +458,4 @@ The first term is the usual phase $-ET/\hbar$ with $E = \tfrac12\hbar\omega_0$. 
 @plain
 Walk from the North Pole to the equator, a quarter of the way round, and back to the pole, always holding a stick in the same direction as you go. At the end the stick has turned, though you never turned it. The globe's shape did it. The spin's extra phase is of this kind. Today such phases explain why some materials carry current only along their edges.
 
-@sources NIST papers on the NIST-F1 caesium fountain, which list a drift time of about half a second. E. L. Hahn, Phys. Rev. 80, 580 (1950). M. V. Berry, Proc. R. Soc. Lond. A 392, 45 (1984).
+@sources NIST papers on the NIST-F1 caesium fountain, which list a drift time of about half a second. E. L. Hahn, Phys. Rev. 80, 580 (1950). M. V. Berry, Proc. R. Soc. Lond. A 392, 45 (1984). H. A. Kramers, Proc. Amsterdam Acad. 33, 959 (1930), for the pairs.

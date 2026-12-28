@@ -208,11 +208,11 @@ The simple way: $256\times1{,}152 = 294{,}912$ bytes. (There are tricks that mak
 - 3 The size of $b$
 - 2 The simple lock
 @part 4 The price of order
-The numbers in the big table are no longer all independent: each row is the one before it, moved by one place. What is the danger? What do the makers of the lock say about it?
+The numbers in the big table are no longer all independent: each row is the one before it, moved by one place (with a minus sign where a number goes round the end). What is the danger? What do the makers of the lock say about it?
 @work
 Order can help an attacker. In Chapter 130 you saw that quantum computers are strong where there is hidden order. So it could be that this lock is weaker than the one without order.
 
-After many years of searching nobody has found a way to use it against these locks. But this is experience, not proof. Those who want to be more careful use a lock without this order and pay with longer keys.
+For a few other locks with a similar order such attacks have been found. Against these ones nobody has found a way, after many years of searching. But this is experience, not proof. Those who want to be more careful use a lock without this order and pay with longer keys.
 @marks
 - 2 The danger
 - 2 Experience, not proof
@@ -251,13 +251,15 @@ Taking one arrow away from the other moves the tile sideways, but does not chang
 - 3 The areas
 - 2 The reason
 @part 5 A thousand dimensions
-In a typical grid from such a lock, with 1,024 dimensions, the shortest arrow is about 450 long. The best known fast method (LLL) finds one that is about $1.022^{1024}\times58$ long (rule of thumb, quoted). How large is $1.022^{1024}$, in units of $10^9$?
+In a typical grid from such a lock, with 1,024 dimensions, the shortest arrow is about 450 long. The classic fast method (LLL) finds one that is about $1.022^{1024}\times58$ long (rule of thumb, quoted). How large is $1.022^{1024}$, in units of $10^9$?
 @answer factor | 4.76 | 0.03 | ×10⁹
 @verify 1.022**1024/1e9
 @work
 $$1024\times\ln1.022 = 22.28, \qquad e^{22.28} = 4.8\times10^9$$
 
 So the arrow that one finds is hundreds of billions long, in place of 450. That is useless: the numbers themselves go only up to 3,329, so there are far shorter arrows that everybody knows.
+
+(Stronger methods get closer, but they take far longer.)
 
 In two dimensions the method finds the best one. In a thousand each step spoils a little of what the others had won.
 @marks
@@ -266,9 +268,9 @@ In two dimensions the method finds the best one. In a thousand each step spoils 
 @part 4 Slow methods
 There are methods that find the shortest arrow. But their time grows like $2^{cn}$ with the dimension $n$. What does Grover's trick change? How does one choose $n$?
 @work
-Grover and similar tricks make $c$ smaller, for example from 0.292 to 0.257 in the best known estimates (quoted). The growth stays exponential.
+Grover and similar tricks make $c$ smaller, for example from 0.292 to 0.257 in the best estimates quoted here, and only with very large quantum memories (quoted). The growth stays exponential.
 
-So one takes $n$ large enough that even the smaller $c$ leaves the attacker no chance, and adds a reserve for ideas that nobody has had yet. This is why the keys are longer than those used before.
+So one takes $n$ large enough that even the smaller $c$ leaves the attacker no chance, and adds a reserve for ideas that nobody has had yet. This reserve is one reason why the keys are so long.
 @marks
 - 2 Still exponential
 - 2 The reserve

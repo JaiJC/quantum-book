@@ -102,6 +102,56 @@ $$G(t) = \frac{e^{-iE|t|}}{2E}$$
 
 > Whichever event is later, the wave turns the right way, with positive energy. The tiny $i\epsilon$ is a traffic sign that says "forward in time".
 
+## Derivation 5: numbers that anticommute
+
+For electrons Wick's theorem has a minus sign at each exchange. There is a way to have this sign done by the numbers themselves. It sounds mad, but it takes only two lines to learn, and with it one can add up paths for fermions too.
+
+### Make up new numbers
+
+Let $\theta_1$ and $\theta_2$ be symbols with
+
+$$\theta_1\theta_2 = -\theta_2\theta_1$$
+
+Then $\theta_1\theta_1 = -\theta_1\theta_1$, so $\theta^2 = 0$. A place that is taken cannot be taken again: that is Pauli's rule.
+
+So every function of $\theta$ ends after two terms: $f(\theta) = a+b\,\theta$.
+
+### Integrate them
+
+An integral over the whole line does not change if one shifts it: $\int f(\theta+\eta) = \int f(\theta)$. Demand the same here. $\int(a+b\,\theta+b\,\eta)$ must equal $\int(a+b\,\theta)$, for every $\eta$. So $\int1 = 0$. And one is free to choose $\int\theta\,d\theta = 1$. That is all:
+
+$$\int d\theta\,(a+b\,\theta) = b$$
+
+Integrating is the same as differentiating!
+
+### The bell curve of fermions
+
+Take two independent symbols $\bar\theta$ and $\theta$, and a number $M$. The series of the exponential stops at once:
+
+$$\int d\bar\theta\,d\theta\;e^{-\bar\theta M\theta} = \int d\bar\theta\,d\theta\,(1-\bar\theta M\theta) = M$$
+
+(In the last step $-\bar\theta\,\theta = \theta\,\bar\theta$, and one integrates from the inside out.) With many symbols and a matrix $M$ each pair gives one factor for each eigenvalue. So
+
+$$\int e^{-\bar\theta M\theta} = \det M$$
+
+Compare this with ordinary complex numbers, where the bell curve gives $\dfrac{\pi^n}{\det M}$. For fermions the determinant stands *above*, for bosons *below*.
+
+### Where the minus of the loop comes from
+
+A particle in a weak outer field has $M = 1+K$. For small $K$
+
+$$\ln\det(1+K) = \text{tr}\,K-\tfrac12\,\text{tr}\,K^2+\ldots$$
+
+Each trace is a closed loop: the particle goes round and comes back. For bosons one has $-\ln\det$, for fermions $+\ln\det$. So each closed loop of fermions has an additional factor $-1$. This is the well-known rule for diagrams with electron loops.
+
+### What it is good for
+
+With these numbers one can write a sum over all paths for electrons and quarks. In computers one integrates them away first, and what is left is the determinant. If this becomes negative or complex, it can no longer be used as a chance. That is the sign problem from Chapter 126.
+
+> Minus one was once thought absurd, since nobody can hold minus one apple. It is allowed because the rules fit together and the results are right. With these numbers it is the same.
+
+? Can one measure a Grassmann number? || No. It never appears in a result. Every quantity one measures contains them in pairs, and after the integral only ordinary numbers are left.
+
 ## Problems
 
 @problem warm Ten fields
@@ -187,6 +237,28 @@ $$c = \frac{105}{2\times576} = \frac{35}{384} = 0.0911$$
 The $\tfrac18$ is the figure-eight diagram of Chapter 63, and $c$ is the sum of all diagrams with two vertices.
 @plain
 Later terms grow faster than any power, so the series never settles down. It is still superb for small $g$ if you stop in time. The series of quantum electrodynamics is believed to behave in the same way.
+
+@problem warm A small determinant
+What is $\int e^{-\bar\theta M\theta}$ over two pairs of such numbers, for $M = \begin{pmatrix}3&1\\1&2\end{pmatrix}$?
+@answer value | 5 | 0.03 |
+@verify 3*2-1*1
+@hint
+It is the determinant.
+@solution
+$3\times2-1\times1 = 5$. For ordinary complex numbers it would be $\pi^2/5$.
+@plain
+Upstairs for fermions, downstairs for bosons. In theories with a symmetry between the two, both would cancel.
+
+@problem core Loops, one after the other
+$K$ has the eigenvalues 0.1 and 0.2. What do the first two terms, $\text{tr}\,K-\tfrac12\,\text{tr}\,K^2$, give for $\ln\det(1+K)$? (Exact: 0.2776.)
+@answer value | 0.275 | 0.001 |
+@verify 0.3-0.5*(0.01+0.04)
+@hint
+The trace is the sum of the eigenvalues. For $K^2$ square them first.
+@solution
+$0.3-\tfrac12(0.01+0.04) = 0.275$. The exact value is $\ln(1.1\times1.2) = 0.2776$.
+@plain
+One loop with one touch, one loop with two touches: that is how close a few diagrams already come.
 
 ## Long problems
 

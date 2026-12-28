@@ -324,7 +324,7 @@ Every second qubit turns at $\tfrac12t$ (and once more at the end). The others t
 
 The signs in the four quarters are $++--$ and $+--+$. Each row has the sum 0, so its own error disappears. The product is $+-+-$, also with the sum 0. So the neighbours are separated as well.
 
-This costs only turns while one waits anyway. It is done in this way on real chips.
+This costs only turns while one waits anyway. It has been shown to work on real chips.
 @marks
 - 2 The times
 - 2 The check
@@ -392,4 +392,4 @@ But it needs many good qubits. As long as one does not have them, calculating at
 @plain
 If you know that your scale always shows 5% too little, you can calculate the right weight. If you weigh fifty things one after the other through fifty such scales, almost nothing arrives that you could still correct.
 
-@sources E. Magesan, J. M. Gambetta and J. Emerson, Phys. Rev. Lett. 106, 180504 (2011). J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016), for randomising errors. P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). E. Magesan et al., Phys. Rev. Lett. 109, 080505 (2012). J. J. Wallman and S. T. Flammia, New J. Phys. 16, 103032 (2014). S. Bravyi et al., Phys. Rev. A 103, 042605 (2021), for errors of reading.
+@sources E. Magesan, J. M. Gambetta and J. Emerson, Phys. Rev. Lett. 106, 180504 (2011). J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016), for randomising errors. P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). E. Magesan et al., Phys. Rev. Lett. 109, 080505 (2012). J. J. Wallman and S. T. Flammia, New J. Phys. 16, 103032 (2014). S. Bravyi et al., Phys. Rev. A 103, 042605 (2021), for errors of reading. V. Tripathi et al., Phys. Rev. Appl. 18, 024068 (2022), for the neighbours.

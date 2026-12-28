@@ -64,6 +64,54 @@ The area does not depend on where the circle *starts*. So it does not matter if 
 
 ? If ions are so good, why are they not used by all? || They are slow. A gate takes some ten or hundred microseconds, a thousand times longer than on a chip. And long chains are hard to control, so the ions must be driven around.
 
+## Derivation 5: cold by light
+
+How does one stop an atom? With light! That sounds wrong, as light makes things warm. The trick is the colour. You calculate how cold it can become.
+
+### One push after another
+
+Each photon that is absorbed gives the atom a push $\hbar k$ in the direction of the beam. When the atom sends the light out again, it goes in a random direction, and these pushes average to zero. The rate of the pushes depends on how far the light is out of tune, $\delta$. For weak light of strength $s$ and a line with the width $\Gamma$:
+
+$$R = \frac\Gamma2\,\frac s{1+4\delta^2/\Gamma^2}$$
+
+### Let the motion choose
+
+Shine light from both sides, tuned a little too *red* ($\delta<0$). An atom moving with the speed $v$ sees the beam it runs towards shifted by $+kv$ (the Doppler effect), so closer to its own colour. The other one is shifted by $-kv$, further away. So it is hit more often by the beam that brakes it.
+
+### Find the friction
+
+The force is $\hbar k\,[R(\delta-kv)-R(\delta+kv)]$, where the first is the beam from behind. For small $v$ this is $-2\hbar k^2v\,\dfrac{dR}{d\delta}$. With $x = 2|\delta|/\Gamma$:
+
+$$F = -\beta v, \qquad \beta = 4\hbar k^2\,s\,\frac x{(1+x^2)^2}$$
+
+A force against the motion and in proportion to it: that is friction, as in honey. This light is called optical molasses.
+
+### Find the heating
+
+The pushes come at random, and that shakes the atom. Each photon taken in and each sent out adds on average the energy $\dfrac{\hbar^2k^2}{2m}$. With two beams there are $2R$ events per second. (To keep it simple, everything happens along one line.) So
+
+$$\text{heating} = 2R\,\frac{\hbar^2k^2}m = \Gamma s\,\frac1{1+x^2}\,\frac{\hbar^2k^2}m$$
+
+### Balance the two
+
+The friction takes away $\beta\langle v^2\rangle = \beta\,\dfrac{k_BT}m$. Set both equal. The strength $s$ and the mass drop out:
+
+$$k_BT = \frac{\hbar\Gamma}4\left(x+\frac1x\right)$$
+
+This is smallest for $x = 1$, that is $\delta = -\tfrac\Gamma2$:
+
+$$k_BT_{\min} = \frac{\hbar\Gamma}2$$
+
+The limit depends only on how sharp the line is. A state that lives long gives a sharp line and a low temperature.
+
+> You ride a bicycle in the rain. More drops hit you from the front than from behind, and that brakes you. But the drops also make you wobble, so you never come to complete rest.
+
+### Below the limit
+
+In 1988 sodium atoms were found to be *colder* than this limit. The atom has several ground states, and light that changes its polarisation from place to place makes the atom climb hills again and again. For ions in a trap one does it differently: one tunes the light exactly to the line that takes away one step of the vibration. So one reaches the lowest state of motion.
+
+? Where does the heat go? || Into the light. The atom takes in slightly red photons and sends out photons that are on average a little bluer. The difference is the energy it loses.
+
 ## Problems
 
 @problem warm The way out
@@ -143,4 +191,27 @@ $\omega\propto\dfrac1\Omega$, so $\tfrac1{1.5} = 0.667$.
 @plain
 Shaking faster holds *less*, since the ion has less time to tremble. But too slow throws it out. The working region lies in between.
 
-@sources W. Paul, Rev. Mod. Phys. 62, 531 (1990). K. Mølmer and A. Sørensen, Phys. Rev. Lett. 82, 1835 (1999). C. D. Bruzewicz et al., Appl. Phys. Rev. 6, 021314 (2019).
+@problem core The limit for sodium
+Sodium's yellow line has $\Gamma/2\pi = 9.79$ MHz. What is the lowest temperature by this method, in microkelvin? ($h/k_B = 48.0$ µK per MHz.)
+@answer $T =$ | 235 | 2 | µK
+@verify hbar*2*PI*9.79e6/2/kB*1e6
+@alt 470~Do not forget the 2 below.
+@hint
+$\dfrac{\hbar\Gamma}{2k_B} = \dfrac{h}{2k_B}\cdot\dfrac\Gamma{2\pi}$.
+@solution
+$\tfrac12\times48.0\times9.79 = 235$ µK.
+@plain
+Two ten-thousandths of a degree above absolute zero, reached with nothing but light. At this temperature sodium atoms still move at some 30 cm per second.
+
+@problem core How many photons?
+A sodium atom flies at 600 m/s. Each photon of the yellow light changes its speed by 2.95 cm/s. How many photons does it take to stop it, in thousands?
+@answer photons | 20.3 | 0.2 | thousand
+@verify 600/0.0295/1000
+@hint
+Divide.
+@solution
+$\dfrac{600}{0.0295} = 20{,}300$. At up to 30 million photons per second it takes less than a millisecond, over about 20 cm.
+@plain
+A stream of ping-pong balls stops a truck, if there are enough of them and all come from the front.
+
+@sources W. Paul, Rev. Mod. Phys. 62, 531 (1990). K. Mølmer and A. Sørensen, Phys. Rev. Lett. 82, 1835 (1999). C. D. Bruzewicz et al., Appl. Phys. Rev. 6, 021314 (2019). D. J. Wineland and W. M. Itano, Phys. Rev. A 20, 1521 (1979). P. D. Lett et al., Phys. Rev. Lett. 61, 169 (1988).

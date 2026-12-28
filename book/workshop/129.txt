@@ -263,7 +263,7 @@ $$100 \to 110$$
 
 on the clock qubits $t-1,\ t,\ t+1$. Three clock qubits and two of the computation: five.
 
-No force has to look at the whole clock. This is Kitaev's construction. Later others showed that forces between three and even between *two* qubits are enough to make the problem just as hard (Kempe, Kitaev and Regev, quoted).
+No force has to look at the whole clock. This is Kitaev's construction. Later it was shown that forces between three qubits (Kempe and Regev) and even between *two* (Kempe, Kitaev and Regev) are enough to make the problem just as hard (quoted).
 @marks
 - 3 Three clock qubits
 - 3 Five in all

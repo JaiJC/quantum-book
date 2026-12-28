@@ -66,6 +66,61 @@ It vanishes at the wall when $\tan ka = ka$. The first solution is $ka = 4.4934$
 
 ? Which has more energy, the lowest ℓ = 1 state or the second ℓ = 0 state? || The second ℓ = 0 state: ka = 2π = 6.28, against 4.49 for ℓ = 1.
 
+## Derivation 4: how a real molecule moves
+
+A molecule of two atoms rotates and vibrates at once. From its lines in the infrared one can read off its length, its stiffness and how strongly it is bound.
+
+### Start with a perfect spring and a perfect rotor
+
+$$E = \hbar\omega\left(n+\tfrac12\right)+B\,J(J+1), \qquad B = \frac{\hbar^2}{2\mu r_0^2}$$
+
+Here $\mu$ is the reduced mass and $r_0$ the length. One quantum of vibration is much larger than $B$: for HCl 2,886 against about 10.6 (in units of cm⁻¹, waves per centimetre).
+
+### Find the lines
+
+Light lifts $n$ from 0 to 1. The photon brings one unit of angular momentum, so $J$ changes by $\pm1$ and *must* change. Starting from $J$:
+
+- $J\to J+1$: the line lies $2B(J+1)$ above the middle.
+- $J\to J-1$: it lies $2BJ$ below the middle.
+
+So there are two combs of lines, both with the distance $2B$. The line in the very middle is missing! There $J$ would have to stay the same.
+
+### A bond can break
+
+A perfect spring never tears. A real bond is steeper when squeezed and softer when stretched, and at the energy $D$ it breaks. Morse's curve does this:
+
+$$V(x) = D\left(1-e^{-ax}\right)^2$$
+
+Expand it for a small stretch $x$:
+
+$$V = Da^2x^2-Da^3x^3+\tfrac7{12}Da^4x^4+\ldots$$
+
+The first term is the spring, with $Da^2 = \tfrac12\mu\omega^2$.
+
+### Add the two corrections
+
+Use perturbation theory (Chapter 44, and the square roots of Chapter 36). Everything can be written with the single small number $\hbar\omega/D$. The fourth power acts in first order:
+
+$$+\frac{(\hbar\omega)^2}{64D}\left(14n^2+14n+7\right)$$
+
+The third power gives nothing in first order, since it is odd. In second order:
+
+$$-\frac{(\hbar\omega)^2}{64D}\left(30n^2+30n+11\right)$$
+
+Add them. $-16n^2-16n-4 = -16\left(n+\tfrac12\right)^2$, a perfect square:
+
+$$E_n = \hbar\omega\left(n+\tfrac12\right)-\frac{(\hbar\omega)^2}{4D}\left(n+\tfrac12\right)^2$$
+
+For Morse's curve this is even the exact answer (quoted). All further corrections cancel.
+
+### Read it
+
+The rungs come closer and closer together. After a finite number they end, and the molecule falls apart. And a photon can now lift $n$ by 2 or 3 as well, only much more rarely. Such overtones give the pale blue of deep water.
+
+> A ladder leaning on a hill: lower down the rungs are evenly spaced, higher up they crowd together, and at the top you step off.
+
+? Why does air let heat rays pass though it is full of molecules? || Nitrogen and oxygen have two equal atoms. When they stretch, no charge moves to one side, so light has nothing to pull at. Water vapour and carbon dioxide can be pulled. That is why they keep the Earth warm.
+
 ## Problems
 
 @problem warm Counting directions
@@ -154,6 +209,43 @@ $$V_0 = \frac14\times\frac{0.376}{0.04} = 2.35\ \text{eV}$$
 Why $\pi/2$: inside, $u = \sin kr$ starts at zero. To join a wave that dies away outside, it must have turned over, so $ka$ must pass $\pi/2$.
 @plain
 The rule u(0) = 0 makes a ball like half of a line well that is allowed only the odd states. A weak attraction in 3D may hold nothing, which is why two neutrons do not stick together.
+
+@problem core The overtone of HCl
+For HCl, $\hbar\omega = 2{,}991$ and $\dfrac{(\hbar\omega)^2}{4D} = 52.8$, both in cm⁻¹. At which wave number does light lift $n$ from 0 to 2?
+@answer wave number | 5665 | 2 | cm⁻¹
+@verify 2*2991-52.8*(2.5**2-0.5**2)
+@alt 5982~That is the perfect spring. The higher rungs are closer.
+@hint
+$\left(\tfrac52\right)^2-\left(\tfrac12\right)^2 = 6$.
+@solution
+$2\times2991-6\times52.8 = 5{,}665$ cm⁻¹. Measured is 5,668.
+@plain
+The first step is $2991-2\times52.8 = 2{,}885$. Twice this would be 5,771. The second rung is about 106 closer than the first.
+
+@problem stretch How strong is the bond?
+Use the same two numbers to estimate $D$ for HCl, in eV. (1 eV = 8,065.5 cm⁻¹.)
+@answer $D =$ | 5.25 | 0.03 | eV
+@verify 2991**2/(4*52.8)/8065.54
+@hint
+Solve $\dfrac{(\hbar\omega)^2}{4D} = 52.8$ for $D$.
+@solution
+$$D = \frac{2991^2}{4\times52.8} = 42{,}360\ \text{cm}^{-1} = 5.25\ \text{eV}$$
+
+The measured depth is 4.62 eV. So Morse's curve is about 14% off.
+@plain
+From two numbers read off near the bottom of the well one gets a fair idea of its height. The rest shows that the real curve is not exactly Morse's.
+
+@problem core The strongest line
+At 300 K, $k_BT = 208.5$ cm⁻¹. HCl has $B = 10.44$ cm⁻¹ in its lowest vibration. Each $J$ has $2J+1$ states. Which $J$ holds the most molecules?
+@answer $J =$ | 3 | 0.02 |
+@verify [0,1,2,3,4,5,6,7].reduce((b,J)=>(2*J+1)*Math.exp(-10.44*J*(J+1)/208.5)>(2*b+1)*Math.exp(-10.44*b*(b+1)/208.5)?J:b,0)
+@alt 0~The lowest level has only one state. The higher ones have more room.
+@hint
+Compare $(2J+1)\,e^{-BJ(J+1)/k_BT}$ for $J = 2, 3, 4$.
+@solution
+$J = 2$: $5e^{-0.300} = 3.70$. $J = 3$: $7e^{-0.601} = 3.84$. $J = 4$: $9e^{-1.001} = 3.31$. So $J = 3$.
+@plain
+From the shape of the two combs one can read off the temperature of a gas that nobody can touch, such as that in a flame or on a planet.
 
 ## Long problems
 
@@ -425,4 +517,4 @@ So $\ell\approx6.9$, and the fullest level is 7. Checking 6 and 8 in the formula
 @plain
 A radio line gives the length of a molecule to a fraction of a per cent, although nobody can see it. The heights of the lines give the temperature. With this very line of CO, astronomers map the cold clouds in which stars are born.
 
-@sources Magic numbers: M. Goeppert Mayer, Phys. Rev. 75, 1969 (1949); O. Haxel, J. H. D. Jensen and H. E. Suess, Phys. Rev. 75, 1766 (1949). The line of CO: G. Winnewisser et al., J. Mol. Spectrosc. 184, 468 (1997).
+@sources Magic numbers: M. Goeppert Mayer, Phys. Rev. 75, 1969 (1949); O. Haxel, J. H. D. Jensen and H. E. Suess, Phys. Rev. 75, 1766 (1949). The line of CO: G. Winnewisser et al., J. Mol. Spectrosc. 184, 468 (1997). P. M. Morse, Phys. Rev. 34, 57 (1929). NIST Chemistry WebBook, for the constants of HCl.

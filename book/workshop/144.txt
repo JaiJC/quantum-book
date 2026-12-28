@@ -66,6 +66,48 @@ So the resonator's tone moves by about $\dfrac{g^2}\Delta$, up or down, dependin
 
 ? Why does the chip have to be so cold? || At 5 GHz a quantum is as large as the heat at 0.24 kelvin. In a refrigerator at 4 kelvin the qubit would be shaken up and down all the time.
 
+## Derivation 4: one atom, one grain of light
+
+So far the qubit was far out of tune with the resonator. Now let both have exactly the same frequency. Then a single photon can jump to and fro between them. This is the simplest model of light and matter, and it can be solved completely.
+
+### Write down the energy
+
+The resonator is an oscillator with $a$ and $a^\dagger$. The qubit is $|g\rangle$ or $|e\rangle$. The link can do two things: the qubit falls and a photon appears, or the reverse:
+
+$$H = \hbar\omega\,a^\dagger a+\tfrac12\hbar\omega_q\,\sigma_z+\hbar g\left(a^\dagger\sigma_-+a\,\sigma_+\right)$$
+
+(Terms in which both appear or both vanish are left out. They turn very fast and average to nearly nothing if $g$ is much smaller than $\omega$.) This is the model of Jaynes and Cummings.
+
+### See what stays the same
+
+The link changes a photon into an excitation or back. So the total number of both stays the same. The huge matrix falls into small blocks with only two states each:
+
+$$|e,n\rangle \quad\text{and}\quad |g,n+1\rangle$$
+
+### Solve one block
+
+$a^\dagger$ brings the factor $\sqrt{n+1}$ (Chapter 36). In tune, the block is
+
+$$E_0+\hbar g\begin{pmatrix}0&\sqrt{n+1}\\\sqrt{n+1}&0\end{pmatrix}$$
+
+So the energies are $E_0\pm\hbar g\sqrt{n+1}$, and the states are the sum and the difference of the two. Neither atom nor light: both at once.
+
+### Watch the photon
+
+Start with $|e,0\rangle$: the qubit is excited and the resonator empty. As in Chapter 40:
+
+$$P_e(t) = \cos^2gt$$
+
+An excited atom in empty space sends out its light and never gets it back. Here the photon returns, again and again. Even the *empty* resonator does this, since its field is never quite at rest.
+
+### See that light has steps
+
+The splitting $2g\sqrt{n+1}$ does not grow evenly. For 1, 2, 3 quanta it goes like $1:1.41:1.73$. An ordinary spring joined to another spring would always split by the same amount. So the root is a proof that the field comes in whole steps, and it has been measured.
+
+> Two equal pendulums on one rail. Push one, and after a while it rests and the other swings. Then it comes back.
+
+? When can one see this? || Only if the photon jumps faster than it is lost. Then one speaks of strong coupling. With single atoms between mirrors it was seen in 1992, on a superconducting chip in 2004.
+
 ## Problems
 
 @problem warm Tune the note
@@ -145,4 +187,28 @@ $e^{20-12.65} = e^{7.35} = 1{,}558$. (A slowly changing factor in front is left 
 @plain
 And the bend of the steps, compared with the step itself, gets smaller by only $\sqrt{2.5}\approx1.6$. A very good bargain. This idea is called the transmon, and most superconducting chips of today are built on it.
 
-@sources J. Koch et al., Phys. Rev. A 76, 042319 (2007). P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). A. Blais et al., Rev. Mod. Phys. 93, 025005 (2021).
+@problem warm Two lines in place of one
+$g/2\pi = 100$ MHz. How far apart are the two lines with one quantum in the system, in MHz?
+@answer splitting | 200 | 1 | MHz
+@verify 2*100
+@alt 100~The one goes up by g and the other down by g.
+@hint
+$2g\sqrt{n+1}$ with $n = 0$.
+@solution
+$2\times100 = 200$ MHz.
+@plain
+On a chip this is very easy to see. The link is much stronger than in the first experiments with natural atoms between mirrors.
+
+@problem core Hand over the photon
+With the same $g$, after how many nanoseconds has the photon gone completely from the qubit into the resonator?
+@answer time | 2.5 | 0.02 | ns
+@verify 1/(4*0.1)
+@alt 5~After this time it is back in the qubit.
+@hint
+$\cos^2gt = 0$ for $gt = \tfrac\pi2$.
+@solution
+$$t = \frac\pi{2g} = \frac\pi{2\times2\pi\times10^8} = 2.5\times10^{-9}\ \text{s}$$
+@plain
+So one can store the state of a qubit in the resonator and fetch it back later. Bosonic codes (Chapter 141) begin with just this step.
+
+@sources J. Koch et al., Phys. Rev. A 76, 042319 (2007). P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). A. Blais et al., Rev. Mod. Phys. 93, 025005 (2021). E. T. Jaynes and F. W. Cummings, Proc. IEEE 51, 89 (1963). R. J. Thompson, G. Rempe and H. J. Kimble, Phys. Rev. Lett. 68, 1132 (1992). A. Wallraff et al., Nature 431, 162 (2004).
