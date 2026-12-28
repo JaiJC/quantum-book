@@ -284,7 +284,11 @@ $200\times1023 = 204\,600$.
 
 The last hand: $0.1$ rad, so $\varphi$ to $\dfrac{0.1}{2\pi\times512} = 3.1\times10^{-5}$.
 
-With the first hand alone about $\dfrac1{2\pi\sqrt{204\,600}} = 3.5\times10^{-4}$: 11 times worse.
+With the first hand alone you have 102,300 runs of each kind:
+
+$$\frac1{2\pi\sqrt{102\,300}} = 5.0\times10^{-4}$$
+
+That is 16 times worse.
 @marks
 - 2 The uses
 - 2 The accuracy
@@ -294,7 +298,7 @@ With the first hand alone about $\dfrac1{2\pi\sqrt{204\,600}} = 3.5\times10^{-4}
 @work
 Real machines are not only random but also *wrong* in one direction: the start is not perfect, the reading is lopsided. With so much room the method still finds the right turn, even if cosine and sine are off by a third.
 
-So one can measure the errors of a gate with that very gate, although nothing in the machine is exact. This is done every day to set up quantum computers.
+So one can measure the errors of a gate with that very gate, although nothing in the machine is exact. This has been shown with a single trapped ion.
 @marks
 - 2 Room for faults
 - 2 Setting up machines
@@ -321,7 +325,7 @@ At which time is the arrow zero for the first time? How long is that for $\Delta
 @work
 $$\tau = \frac h{2\Delta} = \frac{4.136\times10^{-15}\ \text{eV s}}{2\times10^{-5}\ \text{eV}} = 2.07\times10^{-10}\ \text{s}$$
 
-Then the hand points in no direction at all. For a *single* level it would still have the full length. So one look at this time is a clear test.
+Then the hand points in no direction at all. For a *single* level it would still have the full length. If you look along the middle direction, a single level always gives "+", and the pair gives "+" or "−" with ½ each. So a few runs at this time are a clear test.
 @marks
 - 3 The time
 - 2 The test
@@ -351,4 +355,4 @@ To tell energies apart that differ by $\Delta$ you need about the time $h/\Delta
 @plain
 Two singers hold almost the same tone. For a second it sounds like one. Then it begins to beat: louder, softer, louder. The closer the tones, the longer you must listen until the first silence.
 
-@sources R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998). A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995). M. A. Nielsen and I. L. Chuang, §5.2. A. Luis and J. Peřina, Phys. Rev. A 54, 4564 (1996). W. van Dam et al., Phys. Rev. Lett. 98, 090501 (2007). S. Kimmel, G. H. Low and T. J. Yoder, Phys. Rev. A 92, 062315 (2015).
+@sources R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998). A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995). M. A. Nielsen and I. L. Chuang, §5.2. A. Luis and J. Peřina, Phys. Rev. A 54, 4564 (1996). W. van Dam et al., Phys. Rev. Lett. 98, 090501 (2007). S. Kimmel, G. H. Low and T. J. Yoder, Phys. Rev. A 92, 062315 (2015). K. Rudinger et al., arXiv:1702.01763 (2017). Y. Aharonov, S. Massar and S. Popescu, arXiv:quant-ph/0110004 (2002).

@@ -249,7 +249,7 @@ Such a random state is as entangled as can be. Still, a laptop can follow it. Wh
 @work
 Strong entanglement alone does not make a computation hard. The rules are a short description, however entangled the state is.
 
-Error-correcting codes live on this: if a small part has no private rule at all, nobody can learn anything from it. So the loss of this part cannot have told the surroundings anything, and the message can be repaired.
+Error-correcting codes live on this: if a small part has no private rule at all, whatever message is stored, nobody can learn anything from it. So the loss of this part cannot have told the surroundings anything, and the message can be repaired.
 @marks
 - 2 Entangled but easy
 - 2 Codes
@@ -351,7 +351,7 @@ Do they mean that some chances in nature are negative? Can one do better?
 @work
 No. Every result that one really measures has a positive chance. The negative weights appear only because we insist on describing the state by easy ones. They measure how far it lies outside.
 
-One can do somewhat better by treating several magic states together. Then the work grows a little more slowly, but still exponentially. If a trick worked with *no* growth, all quantum computers would be easy to imitate, and hardly anybody believes that.
+One can do somewhat better by treating several magic states together. Then the work grows a little more slowly, but still exponentially. If a trick worked with no *exponential* growth, all quantum computers would be easy to imitate, and hardly anybody believes that.
 @marks
 - 2 The meaning
 - 2 Better ways

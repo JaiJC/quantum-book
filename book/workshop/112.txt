@@ -292,7 +292,7 @@ A signal with $N = 1000$ places is different from zero at only 3 of them. How ma
 @work
 $1000/3 = 333.3$, so at least 334.
 
-(For places that lie next to each other it is far more in truth. The bound holds for any places.)
+(If the 3 places lie next to each other it is even at least 998: the transform is then a polynomial of degree 2, and that has at most 2 zeros. The bound holds for any places.)
 @marks
 - 3 The number
 - 1 Any places
@@ -366,4 +366,4 @@ Really bad would be a rhythm that slowly runs faster or slower. Then the later t
 @plain
 In a full stadium half of the people clap in time and the others as they like. From far away you hear the beat quite clearly. But if all together get slowly faster, nobody can say what the beat was.
 
-@sources D. Coppersmith, arXiv:quant-ph/0201067 (1994). M. A. Nielsen and I. L. Chuang, §5.1. R. de Wolf, Quantum Computing: Lecture Notes. T. G. Draper, arXiv:quant-ph/0008033 (2000). D. L. Donoho and P. B. Stark, SIAM J. Appl. Math. 49, 906 (1989).
+@sources D. Coppersmith, arXiv:quant-ph/0201067 (1994). M. A. Nielsen and I. L. Chuang, §5.1. R. de Wolf, Quantum Computing: Lecture Notes. T. G. Draper, arXiv:quant-ph/0008033 (2000). D. L. Donoho and P. B. Stark, SIAM J. Appl. Math. 49, 906 (1989). C. Gidney, Quantum 2, 74 (2018).

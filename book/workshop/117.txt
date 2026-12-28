@@ -257,7 +257,7 @@ So one need not be very exact. The more dimensions, the sharper the moment, but 
 @part 5 And the ordinary walker?
 At each corner they choose one of 10 edges at random. On average it takes them 1,187 steps to the opposite corner (quoted). Why so long? Is this then proof of a great quantum advantage?
 @work
-Near the middle, with five bits right and five wrong, most corners lie. To get all ten right they must go against the crowd: with nine right, nine of ten edges lead back. So they visit about as many corners as there are, 1,024, before they hit the right one.
+Near the middle, with five bits right and five wrong, most corners lie. To get all ten right they must go against the crowd: with nine right, nine of ten edges lead back. So they take a little more steps than there are corners, 1,024, before they hit the right one.
 
 It is *no* proof. Anyone who knows that it is a cube just flips each bit once: 10 steps. The quantum walker beats the blind one, not the clever one. For a real advantage one needs a maze in which cleverness does not help, as in Derivation 4.
 @marks

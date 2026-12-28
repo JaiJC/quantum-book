@@ -246,7 +246,7 @@ With states you get finished copies, and their overlaps multiply: $c^n$ is never
 
 With a box *you* decide what goes in. You can let the small differences add up in one direction, as amplitudes. A sum of arrows can be exactly zero, a product of numbers cannot.
 
-This holds for boxes that are perfect turns. If they are noisy, some doubt remains.
+This holds for boxes that are perfect turns. If they are noisy, some doubt usually remains.
 @marks
 - 2 States
 - 2 Boxes
@@ -297,7 +297,7 @@ Show that for *this* $f$ with $n$ bits, $n+1$ classical questions are enough. Wh
 @work
 Multiply out: $g(x)$ is $f(x)$ plus a sum of some of the $x_i$ plus a constant. Which $x_i$ occur tells the bits of $s$ (in $x_1s_2\oplus x_2s_1$ and so on). Ask $g$ at 0 and at the $n$ words with a single 1. So 41.
 
-For $n$ against 1 one would not build a machine. But there are bent functions that are more complicated. For some of them any classical method has been proved to need exponentially many questions, while the quantum way stays the same.
+For $n$ against 1 one would not build a machine. But there are bent functions that are more complicated. For some of them any classical method has been proved to need exponentially many questions. The quantum way still needs only two, if there is also a gate for the partner function that appears after the Hadamards. (Here $f$ is its own partner.)
 @marks
 - 3 Classical questions
 - 1 Harder functions
@@ -346,7 +346,7 @@ Oded Goldreich and Leonid Levin found a cleverer classical method in 1989 that w
 @work
 It guesses the sums for a small set of random words and builds many questions from them. It takes a number of questions that grows with $n$ and with $1/(1-2\eta)^2$. The quantum way needs no factor $n$, because one question already touches all bits.
 
-It is used in cryptography: it shows that *one* bit of a well-made lock is as hard to guess as the whole key. If you could guess the bit only a little better than by chance, you would get the key.
+It is used in cryptography: take the parity of a random choice of the key's bits. If the lock hides the key, it hides this *one* bit too. If you could guess it only a little better than by chance, you would get the whole key.
 @marks
 - 2 The cost
 - 2 The use

@@ -259,7 +259,7 @@ A carpet with a slanted pattern. You need not follow any thread. Look at how the
 @long Why every second try works | 50
 The workshop only quoted that at least half of all bases $a$ lead to the factors. Here you prove it. All depends on how often a number can be halved.
 @part 5 Two rhythms in one
-Let $N = pq$. The rhythm of $a$ modulo $p$ is $r_1$, modulo $q$ it is $r_2$. Show that the rhythm modulo $N$ is the smallest common multiple $r$. Let $2^{v}$ be the largest power of two in a number. Show: the method fails exactly if $r_1$ and $r_2$ contain the *same* power of two.
+Let $N = pq$ with two different odd primes. The rhythm of $a$ modulo $p$ is $r_1$, modulo $q$ it is $r_2$. Show that the rhythm modulo $N$ is the smallest common multiple $r$. Let $2^{v}$ be the largest power of two in a number. Show: the method fails exactly if $r_1$ and $r_2$ contain the *same* power of two.
 @work
 $a^x = 1$ modulo $N$ needs it modulo $p$ *and* modulo $q$: $x$ must be a multiple of both.
 
