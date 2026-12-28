@@ -155,4 +155,234 @@ $\left(\tfrac34\right)^{16} = 0.0100$.
 @plain
 After one signature it would be $2^{-16}$, about one in 65,000. "One-time" means one time.
 
-@sources O. Regev, J. ACM 56, 34 (2009). C. Peikert, Found. Trends Theor. Comput. Sci. 10, 283 (2016). L. Lamport, SRI Tech. Rep. CSL-98 (1979). NIST FIPS 203 (2024). L. Babai, Combinatorica 6, 1 (1986), for rounding in a grid.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Lock four bits at once | 50
+
+The first lock of this chapter needs a whole table of numbers for one bit. Real locks use a clever way of multiplying in which few numbers do the work of many. You do it by hand, in small.
+
+@part 6 A new kind of multiplying
+All numbers are remainders modulo 97. Write four numbers as $a = 10+3x+50x^2+7x^3$. Multiply as usual, but with the rule $x^4 = -1$. The secret is $s = 1-x^2+x^3$, all its numbers small. Calculate the first number of $a\cdot s$, the one without $x$.
+@answer first number | 57 | 0.1 |
+@verify (((10*1-(3*1+50*-1+7*0))%97)+97)%97
+@work
+Without $x$ come first $10\times1$. Then all products with $x^4$ in total, which now count with a minus:
+
+- $3x\cdot x^3$: $3\,x^4\to-3$,
+- $50x^2\cdot(-x^2)$: $-50\,x^4\to+50$,
+- $7x^3$ times the part of $s$ with $x$: that is 0.
+
+$$10 - 3 + 50 = 57$$
+
+In the same way one finds all four: 57, 57, 33, 14.
+@marks
+- 2 The products
+- 2 The rule for $x^4$
+- 2 The result
+@part 5 Publish and unlock
+To this the small mistakes $(0,1,0,-1)$ are added, and $b = (57,58,33,13)$ is published together with $a$. Someone locks four bits with it: for each 1 they add 48. After unlocking you get $48, 1, 50, 49$. Which bits were sent? How many are 1?
+@answer ones | 3 | 0.05 |
+@verify [48,1,50,49].filter(v=>Math.abs(v-48)<24).length
+@work
+Close to 48 means 1, close to 0 (or 97) means 0: the bits are 1, 0, 1, 1.
+
+The deviations 0, 1, 2 and 1 are what is left of all the small mistakes. As long as they stay below about 24, nothing goes wrong.
+@marks
+- 3 The bits
+- 2 The room for mistakes
+@part 5 What one gains
+The real lock ML-KEM-768 uses three blocks of 256 numbers with 12 bits each. How many bytes does $b$ need? If one used the simple lock with 768 secret numbers and wanted to lock 256 bits at once in the same way, one would need such a $b$ for *each* bit. How many bytes would that be?
+@answer size of $b$ | 1152 | 1 | bytes
+@verify 3*256*12/8
+@answer simple lock | 294.9 | 0.5 | thousand bytes
+@verify 256*1152/1000
+@work
+$$\frac{3\times256\times12}8 = 1{,}152\text{ bytes}$$
+
+With 32 bytes from which everybody can calculate $a$, this is the public key: 1,184 bytes.
+
+The simple way: $256\times1{,}152 = 294{,}912$ bytes. (There are tricks that make this smaller, but not nearly as small.)
+@marks
+- 3 The size of $b$
+- 2 The simple lock
+@part 4 The price of order
+The numbers in the big table are no longer all independent: each row is the one before it, moved by one place. What is the danger? What do the makers of the lock say about it?
+@work
+Order can help an attacker. In Chapter 130 you saw that quantum computers are strong where there is hidden order. So it could be that this lock is weaker than the one without order.
+
+After many years of searching nobody has found a way to use it against these locks. But this is experience, not proof. Those who want to be more careful use a lock without this order and pay with longer keys.
+@marks
+- 2 The danger
+- 2 Experience, not proof
+@plain
+A carpet with a repeating pattern can be described in one line. A carpet without a pattern needs a description of each knot. The first is practical, but whoever knows the pattern knows much.
+
+@long Repair the bad arrows | 50
+
+In two dimensions everybody can turn a bad pair of arrows into a good one. The method is more than two hundred years old. Do it, and then see what happens in a thousand dimensions.
+
+@part 6 Make them shorter
+A grid is given by the arrows $(87,38)$ and $(66,29)$. Take the shorter one away from the longer one as often as it makes that one shortest. Then change roles, and go on until nothing gets shorter. How long is the shortest arrow of the grid?
+@answer length | 3.61 | 0.02 |
+@verify sqrt(13)
+@work
+How often? Divide the scalar product by the squared length of the shorter one, and round.
+
+- $(87,38)-1\times(66,29) = (21,9)$
+- $(66,29)-3\times(21,9) = (3,2)$
+- $(21,9)-6\times(3,2) = (3,-3)$
+- $(3,-3)$ and $(3,2)$: $\tfrac{9-6}{13}$ rounds to 0. Done.
+
+The shortest is $(3,2)$ with the length $\sqrt{13} = 3.61$. The two arrows 95 and 72 long have become two of the lengths 3.6 and 4.2. The grid is the same.
+@marks
+- 4 The steps
+- 2 The length
+@part 5 The area stays
+What is the area of the small tile between the two arrows, before and after? Why must a grid with this area have a short arrow?
+@answer area | 15 | 0.05 |
+@verify Math.abs(87*29-38*66)
+@work
+Before: $87\times29-38\times66 = 15$. After: $|3\times(-3)-2\times3| = 15$.
+
+Taking one arrow away from the other moves the tile sideways, but does not change its area. And each tile holds one grid point. If all points were far apart, each would need a lot of room, more than 15. In the plane the shortest arrow is at most $1.075\sqrt{15} = 4.2$ long (quoted).
+@marks
+- 3 The areas
+- 2 The reason
+@part 5 A thousand dimensions
+In a typical grid from such a lock, with 1,024 dimensions, the shortest arrow is about 450 long. The best known fast method (LLL) finds one that is about $1.022^{1024}\times58$ long (rule of thumb, quoted). How large is $1.022^{1024}$, in units of $10^9$?
+@answer factor | 4.76 | 0.03 | ×10⁹
+@verify 1.022**1024/1e9
+@work
+$$1024\times\ln1.022 = 22.28, \qquad e^{22.28} = 4.8\times10^9$$
+
+So the arrow that one finds is hundreds of billions long, in place of 450. That is useless: the numbers themselves go only up to 3,329, so there are far shorter arrows that everybody knows.
+
+In two dimensions the method finds the best one. In a thousand each step spoils a little of what the others had won.
+@marks
+- 3 The number
+- 2 The comparison
+@part 4 Slow methods
+There are methods that find the shortest arrow. But their time grows like $2^{cn}$ with the dimension $n$. What does Grover's trick change? How does one choose $n$?
+@work
+Grover and similar tricks make $c$ smaller, for example from 0.292 to 0.257 in the best known estimates (quoted). The growth stays exponential.
+
+So one takes $n$ large enough that even the smaller $c$ leaves the attacker no chance, and adds a reserve for ideas that nobody has had yet. This is why the keys are longer than those used before.
+@marks
+- 2 Still exponential
+- 2 The reserve
+@plain
+Two crossed sticks can be put straight by hand. A pile of a thousand sticks in which each touches every other cannot be put straight that way: each one you move pushes others out of place.
+
+@long Signatures with chains and trees | 50
+
+The signature of Derivation 4 needs 8,192 bytes and can be used only once. With two beautiful ideas, a chain and a tree, both become better. You need nothing but a one-way function.
+
+@part 5 A chain in place of two words
+Cut the 256 bits into 64 numbers from 0 to 15. For each take a secret word and apply $H$ to it again and again. Publish the word after 15 steps. To sign the number $d$, show the word after $d$ steps. How does one check it? What can a forger do?
+@work
+Check: apply $H$ another $15-d$ times. The published word must come out.
+
+A forger who has seen the word after $d$ steps can go on alone: to $d+1$, $d+2$ and so on. Going back is impossible. So a forger can make each number *larger*, but not smaller.
+@marks
+- 2 The check
+- 3 Only forwards
+@part 5 The brake
+To stop this one also signs the sum $C = \sum(15-d)$ over all 64 numbers. Why does this help? How large can $C$ be, and how many more numbers from 0 to 15 are needed for it?
+@answer extra numbers | 3 | 0.05 |
+@verify Math.ceil(log(64*15+1)/log(16))
+@work
+If a forger makes one number larger, $C$ becomes smaller. Then at least one of its digits must become smaller, and for that one would have to go back in a chain.
+
+The largest value is $64\times15 = 960$. In digits from 0 to 15 this needs three, since $16^2 = 256$ is too small and $16^3 = 4096$ is enough.
+@marks
+- 3 Why it helps
+- 2 Three numbers
+@part 4 The size
+Each word has 32 bytes. How long is the signature now?
+@answer size | 2144 | 1 | bytes
+@verify 67*32
+@work
+$$(64+3)\times32 = 2{,}144\text{ bytes}$$
+
+Nearly four times less than 8,192. The price is time: for signing and checking together 15 steps per chain, about 1,000 in all. That is nothing for a computer.
+@marks
+- 2 The size
+- 2 The price
+@part 6 One key for a thousand signatures
+Prepare 1,024 such one-time keys. Write the $H$ of each in a row, then join neighbours in pairs with $H$, the results again, and so on, until one single word is left. Only this one is published. What must a signature contain in addition? How long is it then? And what must the signer never forget?
+@answer size | 2464 | 1 | bytes
+@verify 2144+10*32
+@work
+Whoever checks calculates the leaf from the one-time signature. To climb up to the top one needs the *neighbour* at each storey. There are $\log_21024 = 10$ storeys:
+
+$$2{,}144+10\times32 = 2{,}464\text{ bytes}$$
+
+And the public key is only 32 bytes for a thousand signatures.
+
+The signer must remember which leaves are used. If a computer is restored from an old copy and uses a leaf twice, the safety is gone. There is a standard that needs no memory (SLH-DSA), but its signatures are longer: at least 7,856 bytes.
+@marks
+- 2 The neighbours
+- 2 The size
+- 2 The memory
+@plain
+A ladder on which one can only climb up, and beside it a second one that sinks when the first rises. Whoever wants to cheat on the one would have to climb down on the other.
+
+@long Not every lock breaks | 45
+
+Quantum computers break the locks made with factoring. What about ordinary secret keys of 128 bits, as your bank uses them? There is only Grover to fear, and here you see how little that is.
+
+@part 5 Search all keys
+There are $2^{128}$ keys. How many rounds does Grover need, in units of $10^{19}$? How many years would that take at a million rounds per second, in thousands?
+@answer rounds | 1.45 | 0.01 | ×10¹⁹
+@verify PI/4*2**64/1e19
+@answer time | 459 | 3 | thousand years
+@verify PI/4*2**64/1e6/3.156e7/1000
+@work
+$$\frac\pi4\times2^{64} = 1.45\times10^{19}$$
+
+At $10^6$ per second: $1.45\times10^{13}$ s, that is 459,000 years. And a million rounds per second is very hopeful. Each round contains the whole cipher, with error correction for every gate.
+@marks
+- 3 The rounds
+- 2 The time
+@part 6 Many machines
+You want the key within one year and use many machines side by side. How many do you need, in units of $10^{11}$? Why is it so much worse than with ordinary computers?
+@answer machines | 2.11 | 0.03 | ×10¹¹
+@verify (PI/4*2**64/1e6/3.156e7)**2/1e11
+@work
+If $k$ machines share the keys, each searches $\tfrac{2^{128}}k$ and needs only $\sqrt k$ times fewer rounds. To be 459,000 times faster takes
+
+$$k = (459{,}000)^2 = 2.1\times10^{11}$$
+
+machines, two hundred billion quantum computers.
+
+With ordinary computers $k$ machines are $k$ times faster. Grover's advantage lies in one long, unbroken interference. If one cuts it into pieces, one loses it.
+@marks
+- 3 The root
+- 2 The number
+- 1 The reason
+@part 5 Twice as long
+What does it change to take keys of 256 bits? Compare it with what one would have to do for the lock made with factoring (Chapter 114).
+@answer more rounds, factor | 1.84 | 0.01 | ×10¹⁹
+@verify 2**64/1e19
+@work
+Grover needs $2^{64} = 1.8\times10^{19}$ times as many rounds. So the key is twice as long, and the attack is hopeless for all time, as far as one can say.
+
+With factoring the time grows only like about the third power of the length. A key that is twice as long costs the attacker about eight times more. There longer keys do not help. One needs a different lock.
+@marks
+- 3 Grover
+- 2 Shor
+@part 4 What should be done?
+Which parts of the internet must be changed because of quantum computers, and which not? Why does the change begin with the exchange of keys?
+@work
+To be changed: the exchange of keys and the signatures, since both rest on factoring or on discrete logarithms. Not to be changed: ordinary ciphers and hash functions with long enough keys.
+
+The exchange comes first because of those who record today and read later. A signature, on the other hand, can only be forged from the day on which the machine exists.
+@marks
+- 2 What must change
+- 2 The order
+@plain
+A lock with a secret trick is worth nothing as soon as the trick is known. A lock with so many keys that nobody can try them all remains good, even if the thief tries twice as cleverly.
+
+@sources O. Regev, J. ACM 56, 34 (2009). C. Peikert, Found. Trends Theor. Comput. Sci. 10, 283 (2016). L. Lamport, SRI Tech. Rep. CSL-98 (1979). NIST FIPS 203 (2024). L. Babai, Combinatorica 6, 1 (1986), for rounding in a grid. N. Gama and P. Q. Nguyen, EUROCRYPT 2008, LNCS 4965, 31. A. Chailloux and J. Loyer, arXiv:2105.05608 (2021). R. C. Merkle, CRYPTO '89, LNCS 435, 218. NIST FIPS 205 (2024).

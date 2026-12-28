@@ -160,4 +160,230 @@ $10^4/10 = 1{,}000$.
 @plain
 Classical counting needs about $\dfrac{Nw}{\Delta^2} = 10^6$ looks. The quantum way needs the square root of that. This is Chapter 116 again, now with the proof that it is the best.
 
-@sources R. Beals et al., J. ACM 48, 778 (2001). A. Ambainis, J. Comput. Syst. Sci. 64, 750 (2002). A. Nayak and F. Wu, Proc. 31st ACM STOC, 384 (1999), for counting. R. de Wolf, Quantum Computing: Lecture Notes, arXiv:1907.09415.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long What if one box had been different? | 50
+
+There is a second proof that Grover's search cannot be beaten. It needs no polynomials, only one honest question: how much attention can a machine give to each box?
+
+@part 5 Attention is limited
+A machine asks $T$ questions to $N$ boxes, all of which are empty. In question $t$ the box $x$ has the weight $w_t(x)$, the chance to find this box if one measured just then. What is the sum of all weights over all boxes and all questions? Show that there is a box that receives at most $T/N$ in all.
+@work
+In each question the weights of all boxes add up to at most 1. So with $T$ questions the sum is at most $T$.
+
+If every one of the $N$ boxes got more than $\tfrac TN$, the sum would be larger than $T$. So at least one gets no more than that. The machine has nearly overlooked it.
+@marks
+- 2 The sum
+- 3 The overlooked box
+@part 6 Hide the prize there
+Now put the prize into this box. One question changes only the sign of the amplitude at this box, so the state moves by at most $2\sqrt{w_t(x)}$. Show that after all questions the state differs by at most $\dfrac{2T}{\sqrt N}$ from the one without a prize.
+@work
+The deviations add up at worst. (The gates in between are the same in both cases and change no distance.)
+
+$$D\le2\sum_t\sqrt{w_t}$$
+
+For a given sum of the $w_t$, the sum of their roots is largest if all are equal. The sum is at most $\tfrac TN$, so each is $\tfrac1N$:
+
+$$D\le2\,T\,\frac1{\sqrt N}$$
+@marks
+- 3 Deviations add up
+- 3 The equal split
+@part 5 The bound
+To say "prize" with a chance of at least $\tfrac23$ in one case and at most $\tfrac13$ in the other, the two states must be at least $\tfrac13$ apart. How many questions are needed at least for a million boxes?
+@answer questions | 167 | 0.5 |
+@verify Math.ceil(1000/6)
+@work
+$$\frac{2T}{\sqrt N}\ge\frac13 \;\Rightarrow\; T\ge\frac{\sqrt N}6 = 167$$
+
+Grover needs 785 for near certainty. The truth lies between them, but both grow like $\sqrt N$. So no machine will ever do it with, say, ten times $\log N$ questions, whatever gates are invented.
+@marks
+- 3 The equation
+- 2 The number
+@part 4 Where does the root come from?
+Repeat the argument for an ordinary computer that opens boxes at random. Why does it give $N$ there, and not $\sqrt N$?
+@work
+There the *chances* themselves add up. The chance ever to have opened the overlooked box is at most $\tfrac TN$. For a difference of $\tfrac13$ one needs $T\ge\tfrac N3$.
+
+A quantum machine looks at a box with the weight $\tfrac1N$, but the state moves by the *amplitude* $\tfrac1{\sqrt N}$. That is much more. The whole gain of Grover lies in this root, and the proof shows that there is nothing more to gain.
+@marks
+- 2 Chances add up
+- 2 Amplitudes add up
+@plain
+A teacher has thirty pupils and ten minutes. At least one gets hardly any attention. If exactly this pupil has forgotten the homework, the teacher will not notice.
+
+@long What is one look worth? | 45
+
+Suppose you may ask only once, or only a few times. How much better than an ordinary computer are you? You will see where the famous square comes from, and that Grover wastes nothing.
+
+@part 4 An ordinary look
+One of 100 boxes holds the prize. You may open one box, and then you must name a box. How often are you right, in percent?
+@answer chance | 2 | 0.01 | %
+@verify 100*(1/100+99/100/99)
+@work
+In 1 of 100 cases you find it. If not, you guess among the other 99:
+
+$$\frac1{100} + \frac{99}{100}\times\frac1{99} = \frac2{100}$$
+
+In general $\dfrac{T+1}N$ with $T$ looks.
+@marks
+- 2 Found
+- 2 Guessed
+@part 5 A quantum look
+Grover's state starts at the angle $\theta$ with $\sin\theta = \tfrac1{\sqrt N}$, and each round turns it by $2\theta$. How often is one right after one round, in percent?
+@answer chance | 8.76 | 0.03 | %
+@verify 100*sin(3*Math.asin(0.1))**2
+@work
+$\theta = 5.74^\circ$, and after one round the angle is $3\theta = 17.2^\circ$:
+
+$$\sin^2(17.2^\circ) = 0.0876$$
+
+The *amplitude* has nearly tripled, from 0.1 to 0.296. So the chance is nearly nine times that of a blind guess.
+@marks
+- 3 The angle
+- 2 The chance
+@part 5 A hundred looks
+Now there are a million boxes and you may ask 100 times. What are the chances, with an ordinary and with a quantum computer? Give the second one in percent.
+@answer quantum | 3.99 | 0.02 | %
+@verify 100*sin(201*Math.asin(0.001))**2
+@work
+Ordinary: $\dfrac{101}{10^6} = 0.01\%$.
+
+Quantum: the angle is $201\times0.001 = 0.201$ rad, so $\sin^2(0.201) = 0.0399$, that is 4%.
+
+About 400 times better. For few looks the one grows like $\tfrac TN$ and the other like $\tfrac{4T^2}N$. So the advantage is about $4T$. It *grows* the longer you work, until the prize is found.
+@marks
+- 3 The two numbers
+- 2 The advantage
+@part 6 Can it be done better?
+Use the last problem: one question moves the state by at most $\tfrac2{\sqrt N}$ for an average box. Why can the chance then grow no faster than about $\tfrac{4T^2}N$? What happens for four boxes and one question?
+@answer chance for four boxes | 100 | 0.1 | %
+@verify 100*sin(3*Math.asin(0.5))**2
+@work
+After $T$ questions the amplitude at the prize can be larger by at most $\tfrac{2T}{\sqrt N}$ than without questions. Its square is about $\tfrac{4T^2}N$. Grover reaches just this. It has even been proved that *no* method has a larger chance for any number of questions (Zalka, quoted).
+
+For $N = 4$: $\sin\theta = \tfrac12$, so $\theta = 30^\circ$ and $3\theta = 90^\circ$. One look finds the prize with certainty. An ordinary computer is right in half of the cases.
+@marks
+- 3 The limit
+- 3 Four boxes
+@plain
+Money in a bank grows evenly if you put in the same amount each day. If you push a swing in time, its height grows with the square of the number of pushes. But nobody can make each push count for more than one push.
+
+@long A light in every street? | 50
+
+"Is there at least one light?" is only the simplest question. Here is a deeper one: is there at least one light in *every* street? You prove how many looks it takes, and meet the question that a chess computer asks.
+
+@part 5 Hard neighbours
+A town has $n$ streets with $n$ houses each, $N = n^2$ houses in all. Take as "yes" towns those with exactly one light in each street. Take as "no" towns those where one street is dark and all others have exactly one light. How many "no" neighbours does each "yes" have, if you change one house? How many "yes" neighbours does each "no" have?
+@work
+From "yes": switch off one of the $n$ lights. So $m = n$ neighbours.
+
+From "no": switch on one of the $n$ houses in the dark street. So $m' = n$ neighbours.
+
+Each single house serves at most one neighbour. So the rule of Derivation 4 may be used.
+@marks
+- 2 From "yes"
+- 2 From "no"
+- 1 Each house once
+@part 5 The bound
+How many questions are needed at least, up to a constant factor, for a town with 10,000 houses? Compare this with the simpler question for one light in the whole town.
+@answer questions | 100 | 0.5 |
+@verify sqrt(100*100)
+@work
+$$\sqrt{m\,m'} = \sqrt{n\times n} = n = \sqrt N = 100$$
+
+That is just the same as for "is there a light at all?". With polynomials it took much longer until this was proved. The method of neighbours finds it at once.
+@marks
+- 3 The rule
+- 2 The comparison
+@part 5 Can it be reached?
+Search for a dark street with Grover, and inside each step search the street for a light, again with Grover. How many looks does this take, roughly? Why does an ordinary computer need about as many looks as there are houses?
+@work
+The outer search needs about $\sqrt n$ steps, each inner search about $\sqrt n$ looks. Together
+
+$$\sqrt n\times\sqrt n = n = \sqrt N$$
+
+(The inner search sometimes errs. That costs a little more. With care it is only a constant factor, quoted.)
+
+An ordinary computer must open about half of the houses of a street until it finds the only light, in *each* street. That is about $\tfrac N2$.
+@marks
+- 3 Search in the search
+- 2 The ordinary computer
+@part 5 The game
+In a game I ask: is there a move for me, so that for *every* answer of yours there is a move for me, so that...? This is the same question with many storeys. For a tree with $N$ leaves and two moves each time, the best ordinary method needs about $N^{0.754}$ looks (with chance), a quantum computer about $N^{0.5}$ (both quoted). How many are that for 20 storeys, $N = 2^{20}$?
+@answer ordinary | 34.5 | 0.2 | thousand
+@verify 2**(20*log((1+sqrt(33))/4)/log(2))/1000
+@answer quantum | 1024 | 1 |
+@verify 2**10
+@work
+The exponent is exactly $\log_2\dfrac{1+\sqrt{33}}4 = 0.7537$.
+
+$$2^{20\times0.7537} = 34{,}500, \qquad 2^{10} = 1{,}024$$
+
+So there is a gain, but it is less than a square. No total question of this kind is known where the gain is exponential. The next problem says why.
+@marks
+- 2 The ordinary number
+- 2 The quantum number
+- 1 The gain
+@plain
+To prove that a street is dark you must ring at every door. To prove that it is not, one lit window is enough. The hardest questions are those where both kinds are mixed.
+
+@long Where the great leaps are possible | 50
+
+Grover gives a root. Shor and Simon give an exponential gain. Why sometimes the one and sometimes the other? The answer lies in what you are promised beforehand.
+
+@part 6 Find two alike
+A list has $N$ entries, and each value appears exactly twice. Find one pair. Look at $r$ entries first and note them. Then search the rest with Grover for a partner of one of them: that takes $\tfrac\pi4\sqrt{N/r}$ looks. For which $r$ is the sum smallest for $N = 10^{12}$? How many looks are it in all, in thousands?
+@answer looks | 16.1 | 0.1 | thousand
+@verify (()=>{const r=(PI*1e6/8)**(2/3);return (r+PI/4*1e6/sqrt(r))/1000})()
+@work
+Among the rest there are $r$ partners. That is why $\sqrt{N/r}$ is enough. The sum is
+
+$$r + \frac\pi4\sqrt{\frac Nr}$$
+
+Set the derivative to zero:
+
+$$r^{3/2} = \frac\pi8\sqrt N \;\Rightarrow\; r = 5{,}360$$
+
+The second part is then twice as large, 10,730. Together 16,100. In general it grows like $N^{1/3}$.
+@marks
+- 3 The sum
+- 3 The best $r$
+@part 4 An ordinary computer
+The birthday paradox says that an ordinary computer finds a pair after about $\sqrt{\pi N/2}$ looks. How many are that, in millions? How large is the gain?
+@answer looks | 1.25 | 0.01 | million
+@verify sqrt(PI*1e12/2)/1e6
+@work
+$$\sqrt{1.57\times10^{12}} = 1.25\times10^6$$
+
+The quantum method is about 80 times faster. It is proved that $N^{1/3}$ cannot be beaten either (Aaronson and Shi, quoted).
+@marks
+- 2 The number
+- 2 The gain
+@part 5 A wall for all questions without a promise
+For every yes-or-no question about $N$ bits that makes sense for *all* inputs, this is proved: if a quantum computer needs $Q$ looks, an ordinary one can do it with about $Q^4$ (quoted). An ordinary computer needs $10^{12}$ looks for some such question. How many does a quantum computer need at least, up to a constant?
+@answer looks | 1000 | 2 |
+@verify (1e12)**0.25
+@work
+$$Q^4\gtrsim10^{12} \;\Rightarrow\; Q\gtrsim1{,}000$$
+
+So the gain is at most a fourth power. An exponential leap is impossible, for every such question at once.
+@marks
+- 3 The fourth root
+- 2 No exponential gain
+@part 5 The way out
+In Simon's problem (Chapter 111) the gain is exponential. Which condition of the last part does it break? What does that tell you about where one should look for good quantum algorithms?
+@work
+There one is *promised* that $f(x) = f(x\oplus s)$ with one and the same $s$ for all $x$. For most lists the question "what is $s$?" makes no sense at all. So the wall does not hold.
+
+The promise is a hidden order that runs through the whole list. A quantum computer can feel this order as a whole, since the amplitudes of all entries interfere. In a list without order there is nothing to feel, and only the root is left.
+
+So look for problems with hidden order: periods, symmetries, waves. "Big and messy" alone is no reason to use a quantum computer.
+@marks
+- 3 The promise
+- 2 The lesson
+@plain
+Whoever looks for a needle in a haystack has to turn over the hay. Whoever looks for the pattern in a carpet should step back and look at all of it.
+
+@sources R. Beals et al., J. ACM 48, 778 (2001). A. Ambainis, J. Comput. Syst. Sci. 64, 750 (2002). A. Nayak and F. Wu, Proc. 31st ACM STOC, 384 (1999), for counting. R. de Wolf, Quantum Computing: Lecture Notes, arXiv:1907.09415. C. H. Bennett et al., SIAM J. Comput. 26, 1510 (1997). C. Zalka, Phys. Rev. A 60, 2746 (1999). G. Brassard, P. Høyer and A. Tapp, arXiv:quant-ph/9705002 (1997). P. Høyer, M. Mosca and R. de Wolf, arXiv:quant-ph/0304052 (2003). S. Aaronson and Y. Shi, J. ACM 51, 595 (2004). M. Saks and A. Wigderson, Proc. 27th IEEE FOCS, 29 (1986). S. Aaronson et al., arXiv:2010.12629 (2020).

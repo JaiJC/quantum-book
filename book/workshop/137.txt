@@ -162,4 +162,252 @@ $(1-5.96\times10^{-4})^{100} = 0.9421$, so $0.0289$.
 @plain
 A bare bit would be wrong with 43% by then, which is as good as lost. Checking often is the key.
 
-@sources P. W. Shor, Phys. Rev. A 52, R2493 (1995). A. M. Steane, Phys. Rev. Lett. 77, 793 (1996). M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (CUP, 2010), ch. 10.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Seven qubits, two times Hamming | 50
+
+From Hamming's code with seven bits you get a quantum code with seven qubits. It is smaller than Shor's nine and in some ways nicer. You find an error with it and count when it fails.
+
+@part 5 Six questions
+Ask the three questions of Hamming once with $Z$ and once with $X$, for example $Z_4Z_5Z_6Z_7$ and $X_4X_5X_6X_7$. How many qubits' worth of information is left? Why do the questions not disturb one another?
+@answer qubits left | 1 | 0.01 |
+@verify 7-6
+@work
+Each question halves the room of states: $2^7/2^6 = 2$. So one qubit is left.
+
+$X$ and $Z$ questions share two or four places (last problem of Chapter 136). With an even number of places the minus signs cancel. So all six can be asked together.
+@marks
+- 2 The count
+- 3 No disturbance
+@part 4 A double hit
+$Y$ strikes the qubit 5. How many of the six questions fail? How does one read the place?
+@answer questions | 4 | 0.05 |
+@verify 2*(5).toString(2).split("").filter(c=>c=="1").length
+@work
+$Y$ is a flip and a phase flip together. The number 5 is 101. So among the $Z$ questions the first and the third fail, and among the $X$ questions too: four.
+
+One reads both halves separately: "flip at 101" and "phase at 101". Both point at the qubit 5.
+@marks
+- 2 The count
+- 2 The place
+@part 6 When does it fail?
+Each qubit is hit with the chance $p$, by $X$, $Y$ or $Z$ equally often. Two hits need not be fatal: an $X$ here and a $Z$ there are repaired separately. How large is the chance of failing for $p = 0.1\%$, in units of $10^{-5}$?
+@answer chance | 1.63 | 0.01 | ×10⁻⁵
+@verify 21*7/9*1e-6*1e5
+@work
+There are 21 pairs of qubits, and each pair can be hit in 9 ways: $XX, XY, XZ$ and so on. Harmless are only $XZ$ and $ZX$. In all other 7 cases two flips or two phase flips come together, and Hamming points at the wrong place.
+
+$$21\times\tfrac79\,p^2 = 16.3\,p^2 = 1.63\times10^{-5}$$
+
+A bare qubit is hit with $10^{-3}$: sixty times more often. It pays as long as $p<\tfrac1{16.3}\approx6\%$, if the questions themselves were perfect. They are not.
+@marks
+- 3 Which pairs
+- 3 The number
+@part 5 Compute while protected
+The states of the code are
+
+$$|0_L\rangle\propto\text{sum of the 8 words with zero or four 1s}$$
+
+and $|1_L\rangle$ is the same with all bits exchanged. What does an $X$ on all seven qubits do? And a Hadamard on all seven? Why is this so valuable?
+@work
+$X$ on all: exchanges the bits, so $|0_L\rangle\leftrightarrow|1_L\rangle$. That is an $X$ on the protected qubit.
+
+$H$ on all: it turns each $Z$ question into the $X$ question with the same places and the other way round. So the code stays the same as a whole. And $X$ on all becomes $Z$ on all. So this is a Hadamard on the protected qubit.
+
+One does the gate on each qubit separately. If one of them goes wrong, only one qubit is spoiled, and this can be repaired. In Shor's nine the Hadamard does not work like this.
+@marks
+- 2 $X$ on all
+- 2 $H$ on all
+- 1 Errors do not spread
+@plain
+Seven people hold a net. If each does the same step at the same moment, the net moves on and nothing falls out, even if one of them stumbles.
+
+@long Why just five? | 50
+
+Nine qubits, seven qubits... What is the smallest number that can heal any single error? You prove that it is five, in two completely different ways.
+
+@part 5 Count the room
+Each different damage must lead to its own room, separate from all others, and each room must hold one qubit, that is two dimensions. How many cases of damage are there with $n$ qubits? Which is the smallest $n$ for which all this fits into $2^n$ dimensions?
+@answer $n =$ | 5 | 0.05 |
+@verify [1,2,3,4,5,6,7].find(n=>2*(1+3*n)<=2**n)
+@work
+No damage, or one of $X, Y, Z$ at one of $n$ places: $1+3n$.
+
+$$2(1+3n)\le2^n$$
+
+- $n = 4$: $26\le16$? No.
+- $n = 5$: $32\le32$. Yes, and *exactly*.
+
+So with five nothing at all would be left over, as in Hamming's code with seven bits. (Shor's nine shows that different damages may share a room. So the count is not yet a full proof.)
+@marks
+- 3 The inequality
+- 2 The number
+@part 6 The five questions of the ring
+The code exists. Its questions are $XZZX1$ and this pattern moved round the ring: $1XZZX$, $X1XZZ$, $ZX1XZ$. $Y$ strikes the third qubit. How many of these four fail?
+@answer questions | 3 | 0.05 |
+@verify ["XZZXI","IXZZX","XIXZZ","ZXIXZ"].filter(s=>s[2]!="I"&&s[2]!="Y").length
+@work
+A question fails if it has at the third place something that does not exchange with $Y$: an $X$ or a $Z$. The third places are
+
+$$Z,\quad Z,\quad X,\quad 1$$
+
+So the first three fail and the fourth does not.
+
+All 15 errors ($X, Y, Z$ at five places) give 15 *different* patterns of four answers, and "no failure" is the sixteenth. You can check it with a list. Nothing is wasted.
+@marks
+- 3 The third place
+- 1 The number
+- 2 All 15 are different
+@part 5 Why four can never be enough
+A code that repairs one *unknown* error can also replace two qubits that are *lost* (quoted, it is the same rule as for bits). Suppose there were such a code with four qubits. Give two of them to Alice and two to Bob. What follows?
+@work
+Alice's two are missing for Bob. But the code can replace two lost qubits. So Bob can restore the whole state from his two. In the same way Alice can do it from hers.
+
+Then both have the state: one has become two. That is a copy, and copies are impossible (Chapter 102). So there is no such code with four qubits, whatever rooms may be shared.
+
+This second proof has no hole.
+@marks
+- 3 Both restore it
+- 2 No copies
+@part 4 Two errors
+Repeat the count of the first part for codes that heal *two* errors. Which is the smallest $n$ that fits?
+@answer $n =$ | 10 | 0.05 |
+@verify [5,6,7,8,9,10,11,12].find(n=>2*(1+3*n+9*n*(n-1)/2)<=2**n)
+@work
+Now there are also $9\cdot\tfrac{n(n-1)}2$ double errors:
+
+- $n = 9$: $2(1+27+324) = 704>512$.
+- $n = 10$: $2(1+30+405) = 872\le1024$.
+
+The room would be enough for 10. But it is known that no such code exists, and the smallest has 11 qubits (quoted). So room is necessary, but not enough.
+@marks
+- 3 The count
+- 1 Room is not enough
+@plain
+If you hide a secret so that any half of the pages is enough to read it, you have hidden two copies. With a quantum secret nature does not allow that. So a little more than half must always be needed.
+
+@long A lost qubit is half as bad | 45
+
+With atoms or photons a qubit sometimes simply disappears, and one sees that it is gone. How much easier is it to repair this? The smallest interesting code has four qubits.
+
+@part 5 Two questions
+Four qubits, and only two questions: $X_1X_2X_3X_4$ and $Z_1Z_2Z_3Z_4$. May one ask both together? How many qubits of information does the code hold?
+@answer qubits | 2 | 0.02 |
+@verify 4-2
+@work
+They share four places, an even number. So yes.
+
+Two questions leave $2^4/2^2 = 4$ states: two qubits. So half of all qubits carry information, much more than with nine or seven.
+@marks
+- 2 They do not disturb each other
+- 3 The count
+@part 5 Notice, but not repair
+Show that every single error is noticed. Why can it not be repaired? What does one do?
+@work
+$X$ on any qubit makes the $Z$ question fail. $Z$ makes the $X$ question fail. $Y$ both. So no single error slips through.
+
+But an $X$ on qubit 1 and an $X$ on qubit 3 give the same answers. One does not know *where*. So one throws the run away and starts again. For short computations that is a good method.
+@marks
+- 3 Noticed
+- 2 The place is unknown
+@part 5 What slips through
+Each qubit is hit with $p = 1\%$, by $X$, $Y$ or $Z$ equally often. Which double errors go unnoticed? How often is that, in units of $10^{-4}$? What share of the runs is thrown away, roughly?
+@answer unnoticed | 2.0 | 0.05 | ×10⁻⁴
+@verify 6*3*(0.01/3)**2*1e4
+@work
+Two equal letters: $XX$, $YY$ or $ZZ$ on any two of the four. Then both questions are "even" again.
+
+$$6\text{ pairs}\times3\times\left(\frac p3\right)^2 = 2p^2 = 2.0\times10^{-4}$$
+
+One throws away about $4p = 4\%$ of the runs. Two bare qubits would be wrong in 2% of cases. So the rest is a hundred times better.
+@marks
+- 2 Which pairs
+- 2 The number
+- 1 The price
+@part 5 A qubit is gone
+Now qubit 2 has disappeared, and you know it. Put a fresh qubit in any state in its place and ask the two questions. Why can you now repair *everything*? What is the general rule?
+@work
+The fresh qubit is wrong in some way, but only at the place 2. Every damage at one place is a mixture of $1, X, Y, Z$. The two questions have four possible answers, and each stands for just one of them:
+
+- even, even: nothing to do
+- only the $Z$ question fails: $X$
+- only the $X$ question fails: $Z$
+- both fail: $Y$
+
+Do this once more at qubit 2, and the state is as before.
+
+The rule: with the distance $d$ one repairs $\tfrac{d-1}2$ unknown errors, but $d-1$ losses. Here $d = 2$: no unknown error, but one loss. That is why some build their qubits on purpose so that errors show themselves as losses.
+@marks
+- 3 Four answers for four cases
+- 2 The rule
+@plain
+If one of four people is lying, you do not know whom to believe. If one of them has gone home, you just ask the other three.
+
+@long A code made for leaks | 50
+
+Most codes heal *every* error. But the commonest one is the leak: 1 falls to 0. If one knows this enemy, four qubits are enough, although you have just proved that in general one needs five.
+
+@part 5 The states
+The code uses
+
+$$|0_L\rangle = \frac{|0000\rangle+|1111\rangle}{\sqrt2}$$
+
+$$|1_L\rangle = \frac{|0011\rangle+|1100\rangle}{\sqrt2}$$
+
+Each 1 falls to 0 with $\gamma = 1\%$. How often does just one qubit fall, in percent, to first order in $\gamma$? What becomes of the two states if it is the first one?
+@answer chance | 2.0 | 0.05 | %
+@verify 4*0.5*1
+@work
+Each qubit is 1 in half of the cases. So $4\times\tfrac12\gamma = 2\gamma = 2\%$.
+
+If the first one falls, only parts that had a 1 there survive:
+
+$$|0_L\rangle\to|0111\rangle, \qquad |1_L\rangle\to|0100\rangle$$
+@marks
+- 2 The chance
+- 3 The two states
+@part 5 Find the place
+Ask "are 1 and 2 equal?" and "are 3 and 4 equal?". What are the answers after this fall? How does one find out which of the two it was, without destroying the message?
+@work
+In both states 1 and 2 are different, and 3 and 4 are equal. So one of the first pair has fallen.
+
+Now simply measure the qubits 1 and 2. In *both* states one finds 0 and 1: so the first has fallen. The measurement tells nothing about the message, as both cases give the same.
+
+The message is now in the qubits 3 and 4: $\alpha|11\rangle+\beta|00\rangle$. From this one can build the code anew.
+@marks
+- 2 The pair
+- 2 The qubit
+- 1 The message is safe
+@part 5 When does it fail?
+If two qubits fall, the code fails. For $|0_L\rangle$ this has the chance $\tfrac12\times6\gamma^2$, for $|1_L\rangle$ it is $\gamma^2$. What is the average for $\gamma = 1\%$, in units of $10^{-4}$? Compare it with a bare qubit.
+@answer chance | 2.0 | 0.05 | ×10⁻⁴
+@verify 0.5*(3+1)*1e-4*1e4
+@work
+$|1111\rangle$ has six pairs, and it is there with ½: $3\gamma^2$. $|0011\rangle$ and $|1100\rangle$ have one pair each: $\gamma^2$. The mean is
+
+$$2\gamma^2 = 2\times10^{-4}$$
+
+A bare qubit falls with $\tfrac12\gamma = 0.5\%$ on average, 25 times more often. (There is another small error of the order $\gamma^2$: even if nobody falls, the parts with more 1s become a little less likely.)
+@marks
+- 3 The mean
+- 2 The comparison
+@part 5 The rule behind it
+Why must $|0_L\rangle$ and $|1_L\rangle$ lose a qubit *equally often*? What would happen with the simple code $|0\rangle$, $|1\rangle$? State the general condition in words.
+@work
+If a loss were more likely for $|1_L\rangle$, then "a qubit has fallen" would tell something about the message. The surroundings would have measured it, and $\alpha$ and $\beta$ would be changed for ever.
+
+With a bare qubit only $|1\rangle$ can fall. Whoever sees a fall knows that it was 1, and the superposition is dead.
+
+The general condition (Knill and Laflamme, quoted): after any damage the two states must still be clearly different from each other, and each damage must happen to both *equally often*. In short: *the surroundings must not learn anything about the message*. Then, and only then, can it be healed.
+
+Here this holds to first order in $\gamma$: 0.485% against 0.495% for the first qubit.
+@marks
+- 2 The surroundings learn nothing
+- 1 The bare qubit
+- 2 The condition
+@plain
+Burglars who take something from every house, and from each just as much, tell the police nothing about who is rich. If they find something only in rich houses, everybody knows afterwards where to look.
+
+@sources P. W. Shor, Phys. Rev. A 52, R2493 (1995). A. M. Steane, Phys. Rev. Lett. 77, 793 (1996). M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information (CUP, 2010), ch. 10. R. Laflamme et al., Phys. Rev. Lett. 77, 198 (1996). E. Knill and R. Laflamme, Phys. Rev. A 55, 900 (1997). M. Grassl, T. Beth and T. Pellizzari, Phys. Rev. A 56, 33 (1997). D. W. Leung et al., Phys. Rev. A 56, 2567 (1997). A. R. Calderbank et al., IEEE Trans. Inf. Theory 44, 1369 (1998).

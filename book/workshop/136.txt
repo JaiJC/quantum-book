@@ -153,4 +153,240 @@ $28\times10^{-4}\times0.9415 = 2.64\times10^{-3}$. Four or more flips add almost
 @plain
 Of the 7.7% of words with an error, one in thirty slips through. Good enough to ring an alarm, not good enough to trust.
 
-@sources R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (CUP, 2003), ch. 1.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Two bits for one, on a bad line | 50
+
+On a line where every tenth bit flips, voting needs nine copies to be fairly safe. Shannon says that two bits for one are enough for any safety. How can that be? You find out, and also what he does not say.
+
+@part 5 Count the likely errors
+A word of $n$ bits goes through the line. With $p = 10\%$ about $\tfrac n{10}$ of them flip, and there are about $2^{nh(p)}$ such patterns (Chapter 95). How large is $1-h(0.1)$? How many bits must one send at least per message bit?
+@answer bits per message bit | 1.88 | 0.01 |
+@verify 1/(1+(0.1*log(0.1)+0.9*log(0.9))/log(2))
+@work
+$h(0.1) = 0.469$. Each code word needs its own room for all its likely wrong versions. All words together have only $2^n$ places:
+
+$$2^k\times2^{0.469n}\le2^n \;\Rightarrow\; \frac kn\le0.531$$
+
+So at least $\tfrac1{0.531} = 1.88$ bits per message bit.
+@marks
+- 3 The room
+- 2 The number
+@part 5 Choose at random!
+Shannon's idea: choose all $2^k$ code words by throwing coins. Bob looks for the code word that fits the likely errors. With what chance does a *wrong* word fit by accident? Why is this small as soon as $\tfrac kn<0.531$?
+@work
+Around the received word lie $2^{0.469n}$ likely places. A wrong word, thrown at random, falls into them with the chance $2^{0.469n-n}$. There are $2^k$ wrong words:
+
+$$2^{k-0.531n}$$
+
+If $k$ is only a little below $0.531n$, this shrinks exponentially with $n$.
+
+So almost every code is good, if the words are long. One does not even have to look for it.
+@marks
+- 3 The accident
+- 2 Exponentially small
+@part 6 How long is long?
+Take two bits for one, $\tfrac kn = \tfrac12$. That works as long as at most 11.0% of the bits flip, since $h(0.110) = \tfrac12$. For $n = 1000$, how many standard deviations lie between the average of 100 errors and this limit of 110? And for $n = 10{,}000$?
+@answer for 1,000 | 1.05 | 0.02 | σ
+@verify 10/sqrt(1000*0.1*0.9)
+@answer for 10,000 | 3.33 | 0.03 | σ
+@verify 100/sqrt(10000*0.1*0.9)
+@work
+$n = 1000$: the scatter is $\sqrt{90} = 9.49$. $\dfrac{10}{9.49} = 1.05$. So about one word in seven fails.
+
+$n = 10{,}000$: the scatter is 30, and the distance is 100: 3.3. About one word in two thousand fails.
+
+$n = 100{,}000$ gives 10.5: never in the life of the universe.
+
+So Shannon is right, but only for *long* words. The closer one comes to the limit, the longer they must be.
+@marks
+- 2 The first
+- 2 The second
+- 2 The meaning
+@part 4 What Shannon does not say
+Why does nobody use a random code of 10,000 bits? What must a useful code have?
+@work
+Bob would have to compare what he receives with $2^{5000}$ words. No computer can do that. And Alice would need a list of all of them.
+
+A useful code needs *order*, so that one can encode and repair quickly. But it must look nearly random. It took almost fifty years until codes were in use that come close to the limit and are still quick to repair. One kind is in the third problem.
+@marks
+- 2 The search
+- 2 Order
+@plain
+If you want to be understood in a loud room, do not repeat each word nine times. Say one long sentence that makes sense only in one way. But the listener must be able to think quickly.
+
+@long A scratch on the disc | 50
+
+A scratch destroys not one bit, but hundreds in a row. Against this helps an idea from school: two points fix a line. You repair a message with it.
+
+@part 5 A message as a line
+All numbers are remainders modulo 7. The message is two numbers $(a,b)$. Send the points of the line $y = a+bx$ for $x = 0,1,2,3,4$. Only two arrive: $y = 5$ at $x = 1$, and $y = 0$ at $x = 4$. What is $b$?
+@answer $b =$ | 3 | 0.05 |
+@verify [0,1,2,3,4,5,6].find(b=>[0,1,2,3,4,5,6].some(a=>(a+b)%7==5&&(a+4*b)%7==0))
+@work
+$$3b = 0-5 = -5 = 2 \pmod 7$$
+
+Which number times 3 gives 2? $3\times3 = 9 = 2$. So $b = 3$, and $a = 5-3 = 2$. The message was $(2,3)$, and the points were 2, 5, 1, 4, 0.
+
+Three of five numbers were lost, and nothing is lost.
+@marks
+- 3 The slope
+- 2 The message
+@part 5 And if a number is wrong?
+Two different lines meet in at most one point. In how many of the five places do two code words differ at least? How many wrong numbers can one repair, if one does not know where they are?
+@answer they differ in at least | 4 | 0.05 | places
+@verify 5-1
+@work
+At most one place is equal, so at least four are different: $d = 4$. From Derivation 4:
+
+$$t = \left\lfloor\tfrac{4-1}2\right\rfloor = 1$$
+
+One wrong number, or three *missing* ones. It is a great help to know where the damage is. For quantum computers this is just as true (Chapter 137).
+@marks
+- 3 The distance
+- 2 One wrong or three missing
+@part 6 The big version
+Space probes such as Voyager and many later devices used words of 255 numbers with 8 bits each, 223 of them message. The points lie on a curve of degree 222. How many wrong numbers can be repaired? How long may a burst of wrong *bits* be so that it always works?
+@answer wrong numbers | 16 | 0.05 |
+@verify Math.floor((255-222-1)/2)
+@answer burst | 121 | 0.1 | bits
+@verify 8*15+1
+@work
+Two curves of degree 222 meet in at most 222 points. So $d = 255-222 = 33$ and $t = 16$.
+
+A burst of bits in a row hits few numbers, but it may begin at the last bit of a number. 16 numbers are then 1 bit in the first and 8 in each of the 15 others: 121 bits. One more could touch 17 numbers.
+
+If these 121 bits were spread, they would spoil up to 121 numbers. So this code likes damage that comes in clumps.
+@marks
+- 3 The distance
+- 3 The burst
+@part 4 Longer scratches
+A scratch on a disc spoils thousands of bits. How can one still use such a code? What is the general idea?
+@work
+Do not write the words one after the other, but mixed: first the first number of each of a hundred words, then all the second ones, and so on. A scratch over 1,600 numbers then takes only 16 from each word.
+
+The general idea: turn one large damage into many small ones, and each can be repaired by itself. On compact discs this is done with two such codes.
+@marks
+- 2 Mix the words
+- 2 The idea
+@plain
+If you tear one page out of a book, a chapter is lost. If each page holds only every hundredth letter of each chapter, one can still read them all.
+
+@long Many small questions | 50
+
+The best codes of today consist of very many tiny parity questions, each about a few bits. Every single one is weak. But they help one another. You follow such a rescue and find the point where it breaks down.
+
+@part 5 One helps the next
+Six bits obey three rules: $x_1+x_2+x_3$, $x_3+x_4+x_5$ and $x_2+x_5+x_6$ are all even. You received $x_1 = 1$, $x_4 = 0$, $x_5 = 1$, $x_6 = 1$. The bits $x_2$ and $x_3$ are missing. What are they? What happens if $x_5$ is missing too?
+@answer $x_3 =$ | 1 | 0.01 |
+@verify (0+1)%2
+@work
+The first rule misses two bits and cannot help yet. The second misses only one: $x_3 = 0+1 = 1$. Now the first one can: $x_2 = 1+1 = 0$ (even). Check with the third: $0+1+1$ is even.
+
+If $x_5$ is missing too, each rule misses two bits. Nobody can begin. Everything stands still.
+@marks
+- 3 The rescue
+- 2 The standstill
+@part 6 A long code
+Now each bit is in three questions, and each question asks for six bits. A share $\varepsilon$ of the bits is missing. Let $x$ be the chance that a bit is still missing when one looks at it from one of its questions. Show that in the next round
+
+$$x' = \varepsilon\left(1-(1-x)^5\right)^2$$
+
+Begin with $x = \varepsilon = 0.40$. How large is $x$ after two rounds?
+@answer $x =$ | 0.306 | 0.001 |
+@verify (f=>f(f(.4)))(x=>.4*(1-(1-x)**5)**2)
+@work
+A question can help if its five *other* bits are all known: $(1-x)^5$. It does not help with $1-(1-x)^5$. A bit has two *other* questions. It stays missing if it was missing at the start and neither of the two helps. That gives the formula. (In a very long random code these chances are independent.)
+
+First round: $1-0.6^5 = 0.922$, so $x = 0.4\times0.922^2 = 0.340$.
+
+Second round: $1-0.660^5 = 0.875$, so $x = 0.4\times0.875^2 = 0.306$.
+@marks
+- 3 The formula
+- 3 The two rounds
+@part 5 Does it come to an end?
+With $\varepsilon = 0.40$ the row goes on: 0.28, 0.26, ... and after some 20 rounds it falls quickly to 0. With $\varepsilon = 0.45$ it stops at $x = 0.355$. What share of all bits then stays missing for ever, if each has *three* questions?
+@answer share | 0.316 | 0.002 |
+@verify .45*(1-(1-.3554)**5)**3
+@work
+At the standstill $1-(1-0.355)^5 = 0.889$. A bit stays missing if none of its three questions helps:
+
+$$0.45\times0.889^3 = 0.316$$
+
+So for 40% missing bits everything is rescued, and for 45% hardly anything. In between, at 42.9%, lies a sharp edge, like water that freezes at one certain temperature.
+@marks
+- 3 The number
+- 2 The edge
+@part 4 Close to the limit
+This code carries half a message bit per bit. What is the largest share of missing bits that *any* such code could bear? Why does one still use this one?
+@work
+If half of the bits are message, one must receive at least half. So the limit is 50%. The simple code reaches 42.9%.
+
+But it is quick: each bit talks only to three questions, and all at the same time. With a cleverer choice (not every bit in the same number of questions) one comes very close to the limit. Such codes are in wireless networks and mobile phones today. Gallager had invented them in the early 1960s, and then they were nearly forgotten for thirty years.
+@marks
+- 2 The limit
+- 2 Quick and close
+@plain
+A crossword puzzle. If enough letters are there, each solved word helps with the next, and in the end all is full. If a few too many are missing, one stands before it and finds no beginning.
+
+@long The code that contains its own questions | 45
+
+Hamming's code has a second, hidden beauty: its questions are themselves words of the code. For ordinary messages this is only a curiosity. For quantum computers it is the key.
+
+@part 5 Count the words
+A word of Hamming's code is a set of places whose numbers, added in binary without carrying, give 000. How many words have exactly three 1s?
+@answer words | 7 | 0.05 |
+@verify (()=>{let n=0;for(let a=1;a<8;a++)for(let b=a+1;b<8;b++)for(let c=b+1;c<8;c++)if((a^b^c)==0)n++;return n})()
+@work
+Choose two places, for example 3 and 5. The third is then fixed: $011\oplus101 = 110$, place 6. There are 21 pairs, and each word contains three of them: $\tfrac{21}3 = 7$.
+
+All 16 words: one with no 1, seven with three, seven with four (the same with 0 and 1 exchanged), and one with seven.
+@marks
+- 3 The count
+- 2 The others
+@part 5 Errors that nobody notices
+Suppose you only want to *notice* errors. When does an error go unnoticed? How often is that for $p = 1\%$, in units of $10^{-6}$?
+@answer chance | 6.79 | 0.02 | ×10⁻⁶
+@verify (7*1e-6*.99**4+7*1e-8*.99**3+1e-14)*1e6
+@work
+If the pattern of the errors is itself a word, all three answers stay "even".
+
+$$7p^3(1-p)^4+7p^4(1-p)^3+p^7$$
+
+$$= 6.72\times10^{-6}+0.07\times10^{-6}$$
+
+With *repairing* the word fails in two of a thousand cases (see above). Noticing is three hundred times safer. Whoever can ask again should not repair.
+@marks
+- 3 The patterns
+- 2 The number
+@part 6 The questions are words
+Write the three questions as patterns: ones at the places 4567, at 2367 and at 1357. Show that each of them is a word of the code. What about their sums?
+@work
+A pattern is a word if it has an even number of places in common with each question.
+
+- 4567 and 2367 share 6 and 7: two.
+- 4567 and 1357 share 5 and 7: two.
+- 2367 and 1357 share 3 and 7: two.
+- Each has four places in common with itself.
+
+All are even. So they are words, and with them all their sums: eight words with zero or four 1s.
+
+So the code contains its own questions. Of its 16 words 8 are of this kind, and the other 8 are these with all bits exchanged.
+@marks
+- 4 The common places
+- 2 The sums
+@part 4 Why is this useful for qubits?
+In a quantum code one wants to ask the same three questions twice: once about bit flips (with $Z$) and once about phase flips (with $X$). When may one ask both without one disturbing the other?
+@work
+$X$ and $Z$ on the same qubit exchange with a minus sign. Two questions do not disturb each other if the number of common places is *even*, since then the minus signs cancel.
+
+That is just what you have shown. So Hamming's code becomes at once a quantum code with seven qubits. A code whose questions share an odd number of places cannot be used in this way. You build it in the next chapter.
+@marks
+- 2 Even overlap
+- 2 The quantum code
+@plain
+A ruler that is so well made that one can check with it whether the ruler itself is straight.
+
+@sources R. W. Hamming, Bell Syst. Tech. J. 29, 147 (1950). D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (CUP, 2003), ch. 1. C. E. Shannon, Bell Syst. Tech. J. 27, 379 (1948). I. S. Reed and G. Solomon, J. Soc. Ind. Appl. Math. 8, 300 (1960). R. G. Gallager, IRE Trans. Inf. Theory 8, 21 (1962). T. J. Richardson and R. L. Urbanke, IEEE Trans. Inf. Theory 47, 599 (2001).

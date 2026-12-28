@@ -158,4 +158,253 @@ $0.367879\times2.716667 = 0.999406$. What is missing to 1 is $5.94\times10^{-4}$
 @plain
 A cheat who spoils 20% of the qubits has 20 wrong traps on average and is always found. Between the two there is plenty of room.
 
-@sources A. Broadbent, J. Fitzsimons and E. Kashefi, Proc. 50th IEEE FOCS, 517 (2009). B. W. Reichardt, F. Unger and U. Vazirani, Nature 496, 456 (2013). U. Mahadev, SIAM J. Comput. 51, 1172 (2022). Z. Brakerski et al., J. ACM 68, 31 (2021).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long One blind step | 50
+
+How does a server compute with qubits that it does not know? You do one such step by hand. All larger blind computations are only many steps of this kind.
+
+@part 6 Compute by measuring
+A qubit is in the state $a|0\rangle + b|1\rangle$. Put a second one in the state $|+\rangle$ beside it and do a CZ. Then measure the *first* qubit along $|0\rangle\pm e^{i\phi}|1\rangle$. In what state is the second one, for both results?
+@work
+After the CZ the state is
+
+$$a|0\rangle|+\rangle + b|1\rangle|-\rangle$$
+
+The result "+" multiplies the part with $|1\rangle$ by $e^{-i\phi}$, the result "−" by $-e^{-i\phi}$. So the second qubit is
+
+$$a|+\rangle \pm b\,e^{-i\phi}|-\rangle$$
+
+With "+": the old state was turned about z by $-\phi$, and then a Hadamard was done. With "−" there is an additional $X$, since $X$ changes the sign of $|-\rangle$ only.
+
+So the measurement did a gate, and the state has moved one place on.
+@marks
+- 3 The state after the measurement
+- 3 The meaning
+@part 4 Hide the angle
+Instead of $|+\rangle$, the customer had sent the first qubit with a secret turn $\theta$. The server is told to measure at $\delta = \phi+\theta+r\cdot180^\circ$. Let $\theta = 225^\circ$, $\phi = 45^\circ$ and $r = 1$. What does the server hear?
+@answer $\delta =$ | 90 | 0.1 | °
+@verify (225+45+180)%360
+@work
+$225 + 45 + 180 = 450$, and $450 - 360 = 90$.
+
+A turn about z and a CZ can be done in any order. So the secret $\theta$ stays at the first qubit until it is measured, and there it cancels against the $\theta$ in $\delta$. And $r = 1$ only exchanges the names of the two results.
+
+With other secrets the same 90° would have come from any other $\phi$.
+@marks
+- 2 The number
+- 2 It cancels
+@part 6 Correct the next step
+Start with $|+\rangle$ and do one step with $\phi = 45^\circ$. With what chance does the second qubit show 0 if the result was "+"? And if it was "−"? What must the customer do so that a *next* step works in both cases?
+@answer chance after "+" | 0.854 | 0.002 |
+@verify cos(PI/8)**2
+@work
+With $a = b = \tfrac1{\sqrt2}$ the amplitude of 0 is $\tfrac12\left(1+e^{-i\phi}\right)$:
+
+$$\cos^2\frac\phi2 = \cos^222.5^\circ = 0.854$$
+
+After "−" there is an additional $X$, so 0.146.
+
+In the next step this $X$ must be made good. A turn after an $X$ goes the other way round. So the customer changes the sign of the next angle: $-\phi_2$ in place of $\phi_2$. For this the customer must wait for the result before giving the next order. The server does not notice, since the next $\delta$ is mixed with a new secret.
+@marks
+- 3 The two chances
+- 3 The next sign
+@part 4 What does the server know in the end?
+List what stays hidden and what does not. What does the customer need?
+@work
+Hidden: all angles, all input data and the true results, since each result is flipped by a secret $r$.
+
+Not hidden: how many qubits there are and in which order they are measured. So the server knows the *size* of the computation. One can make it larger than needed to hide even that.
+
+The customer needs only to prepare single qubits in eight directions, and an ordinary computer for the angles.
+@marks
+- 2 Hidden and not
+- 2 What is needed
+@plain
+You guide someone blindfolded through a house by telephone. For each turn you name an angle, but the person does not know in which direction the first step went. So the person walks the whole way and could not draw a plan of it.
+
+@long What the score reveals | 50
+
+If two players win Bell's game nearly as often as quantum mechanics allows, one knows what they do inside their closed rooms. That sounds like magic. The proof is one squaring.
+
+@part 6 Square the score
+The first player measures $A_0$ or $A_1$, the second $B_0$ or $B_1$. All squares are 1, and each $A$ commutes with each $B$. Let $\mathcal S = A_0(B_0+B_1) + A_1(B_0-B_1)$. Show that
+
+$$\mathcal S^2 = 4 - [A_0,A_1][B_0,B_1]$$
+@work
+The squares:
+
+$$(B_0+B_1)^2 + (B_0-B_1)^2$$
+
+$$= 2B_0^2 + 2B_1^2 = 4$$
+
+The mixed parts:
+
+$$A_0A_1(B_0+B_1)(B_0-B_1)$$
+
+$$+\;A_1A_0(B_0-B_1)(B_0+B_1)$$
+
+Multiply out: $(B_0+B_1)(B_0-B_1) = -[B_0,B_1]$, and the other order gives $+[B_0,B_1]$. So
+
+$$-(A_0A_1 - A_1A_0)[B_0,B_1]$$
+@marks
+- 2 The squares
+- 4 The mixed parts
+@part 4 The two limits
+How large can the average $S$ be if the measurements of one player commute? How large if everything is allowed? The chance to win is $\tfrac12+\tfrac S8$.
+@answer largest $S$ | 2.828 | 0.003 |
+@verify sqrt(8)
+@work
+If one commutator is zero: $\mathcal S^2 = 4$, so $S\le2$. That is the classical limit, with $\tfrac34$ of all games won.
+
+A commutator such as $A_0A_1 - A_1A_0$ is at most 2 in size. So $\mathcal S^2\le4+4 = 8$ and $S\le2\sqrt2$, with 85.4% won.
+@marks
+- 2 Classical
+- 2 Quantum
+@part 6 Read the angle from the score
+Let the two measurement directions of the first player have the angle $\alpha$ on the Bloch sphere. Then the size of the commutator is $2|\sin\alpha|$. The players win 85.0% of the games, so $S = 2.80$. Which values of $\alpha$ are possible?
+@answer smallest angle | 73.7 | 0.2 | °
+@verify Math.asin((2.8**2-4)/4)*180/PI
+@work
+For the second player the commutator is at most 2. So
+
+$$S^2\le4 + 4|\sin\alpha|$$
+
+$$|\sin\alpha|\ge\frac{7.84-4}4 = 0.96$$
+
+So $\alpha$ lies between 73.7° and 106.3°. Without ever opening the room you know that the two directions are nearly at right angles. If 85.36% are won, it is exactly 90°.
+@marks
+- 3 The inequality
+- 3 The angle
+@part 4 What is this good for?
+What else can be concluded in the limit $S = 2\sqrt2$? How does one use this to check a whole computation?
+@work
+At the limit both players measure at right angles, and the state must be a Bell pair, apart from things that have nothing to do with the game. No other state reaches it (quoted).
+
+So one mixes games and computation. The servers do not know which it is. They pass the games only if they have good Bell pairs and do exactly the measurements one asked for. And with Bell pairs and known measurements one can do any computation, step by step, with teleporting (Chapter 103).
+@marks
+- 2 The Bell pair
+- 2 Mix games and work
+@plain
+Two pianists in closed rooms play so perfectly together that there is only one explanation: both have a well-tuned piano and the same score. You need not look.
+
+@long How often must one test? | 45
+
+Traps cost qubits. One can also test in another way: repeat the whole computation many times and slip in rounds that are only tests. You plan such a check, including honest mistakes.
+
+@part 5 What a cheat must do
+You order 1,000 rounds. Each one is with a chance of ½ a real computation and otherwise a test. All look the same to the server. In the end you take the majority of the computations. How many rounds must a server spoil so that the majority is wrong, if it would otherwise be right every time?
+@answer rounds | 500 | 5 |
+@verify 0.5*1000
+@work
+About 500 rounds are computations. To turn the majority it must spoil at least half of them: 250.
+
+But it does not know which rounds these are. So it must spoil about half of *all* rounds: 500.
+@marks
+- 3 Half of the computations
+- 2 It cannot aim
+@part 5 What the tests show
+A single test looks only at half of the places. So it finds a spoiled round with a chance of ½. What share of the tests fails then?
+@answer share | 25 | 0.3 | %
+@verify 100*0.5*0.5
+@work
+Half of the tests are spoiled too, and half of these are noticed: $\tfrac14$. Of 500 tests, 125 fail.
+
+An honest server with perfect machines would have 0. The two could hardly be more different.
+@marks
+- 3 The share
+- 2 The comparison
+@part 6 Honest, but not perfect
+A real machine fails 5% of the tests without any bad will. You accept if at most 10% fail. By how many standard deviations does the honest server stay below the limit? And the cheat above it?
+@answer honest | 5.13 | 0.03 | σ
+@verify 25/sqrt(500*.05*.95)
+@answer cheat | 7.75 | 0.04 | σ
+@verify 75/sqrt(500*.25*.75)
+@work
+Honest: on average 25 of 500, the scatter is $\sqrt{500\times0.05\times0.95} = 4.87$. The limit is 50:
+
+$$\frac{50-25}{4.87} = 5.1$$
+
+Cheat: on average 125, the scatter is $\sqrt{500\times0.25\times0.75} = 9.68$:
+
+$$\frac{125-50}{9.68} = 7.7$$
+
+Both kinds of error are rarer than one in a million.
+@marks
+- 3 The honest server
+- 3 The cheat
+@part 4 How much noise is allowed?
+Up to which share of failed tests could one still work, with enough rounds? Why is this better than traps with "one mistake and you are out"?
+@work
+As long as an honest machine fails clearly less than 25% of the tests, one can put the limit between and separate the two cases by more rounds. The errors shrink exponentially with the number of rounds.
+
+So the check works on machines that make mistakes, and it needs no larger machine: only more rounds. The method was worked out for blind computations in this way (Leichtle and others, quoted). Its limit is that the task must be repeatable, with an answer such as "yes" or "no".
+@marks
+- 2 The limit
+- 2 The advantage
+@plain
+A baker who secretly uses bad flour in half of all loaves is found out, even if you taste only some loaves and only half of each. And you can still forgive that now and then one is burnt.
+
+@long Twins and clues | 45
+
+The riddle for a single server uses a function with twins. You play it in a tiny version. Then you see why the function of Chapter 111 would be a bad lock, although it has twins.
+
+@part 5 Hold two twins
+The inputs are words of three bits, and $f(x) = f(x\oplus101)$. The server has measured a value and holds $|010\rangle$ together with its twin. Which word is the twin, as an ordinary number? What does the server see if it simply measures?
+@answer twin | 7 | 0.05 |
+@verify 2^5
+@work
+$010\oplus101 = 111$, that is 7. The state is
+
+$$\frac{|010\rangle+|111\rangle}{\sqrt2}$$
+
+Measuring gives 010 or 111, each with ½. Each is a right answer to the first question, "tell me an input".
+@marks
+- 3 The twin
+- 2 The result
+@part 5 The clue
+Now it does a Hadamard on each qubit first and measures a word $d$. Which words can appear, and with what chance?
+@answer chance of each | 0.25 | 0.002 |
+@verify ((1+1)/sqrt(2)/sqrt(8))**2
+@work
+The amplitude of $d$ is
+
+$$\frac1{\sqrt{16}}\left[(-1)^{d\cdot010} + (-1)^{d\cdot111}\right]$$
+
+Both signs are equal if $d\cdot101 = 0$, that is if the first and the last bit of $d$ are equal: 000, 010, 101, 111. Each has the amplitude $\pm\tfrac24$, so the chance ¼. The four others never appear.
+
+This is the right answer to the second question.
+@marks
+- 3 The four words
+- 2 The chance
+@part 6 A lock that repeats itself
+Here the twins always differ by the *same* word, 101. A server asks itself for clues, again and again. Two clues that are not 000 and not equal give away the secret. How many rounds does it need on average?
+@answer rounds | 3.33 | 0.02 |
+@verify 1/(3/4)+1/(1/2)
+@work
+The first useful clue: three of four words are not 000. On average $\tfrac43$ rounds.
+
+The second one must be neither 000 nor the same: two of four. On average 2 rounds.
+
+$$\tfrac43 + 2 = \tfrac{10}3$$
+
+Then it knows 101, and with it the twin of *every* input. From then on it can answer both questions at once, with an ordinary computer.
+@marks
+- 2 The first clue
+- 2 The second clue
+- 2 The consequence
+@part 4 A better lock
+What must be different in a function that one can use for the check? Where does one find it?
+@work
+The twins must be related in a way that does not give a simple sum of bits which is the same for all pairs. Then each clue belongs only to its own pair, and a thousand clues about a thousand pairs do not help with the next one.
+
+One finds such functions in the noisy equations of Chapter 133: there the twins are $x$ and $x$ minus a secret, in ordinary numbers and not bit by bit, and small mistakes hide the secret. As far as anyone knows, even a quantum computer cannot find it. Only the customer has the key.
+@marks
+- 2 Each pair for itself
+- 2 Noisy equations
+@plain
+A key that fits every door is found out as soon as one door is examined. So a careful locksmith gives each door its own key and keeps the list in the safe.
+
+@sources A. Broadbent, J. Fitzsimons and E. Kashefi, Proc. 50th IEEE FOCS, 517 (2009). B. W. Reichardt, F. Unger and U. Vazirani, Nature 496, 456 (2013). U. Mahadev, SIAM J. Comput. 51, 1172 (2022). Z. Brakerski et al., J. ACM 68, 31 (2021). D. Leichtle et al., PRX Quantum 2, 040302 (2021). M. McKague, T. H. Yang and V. Scarani, arXiv:1203.2976 (2012).

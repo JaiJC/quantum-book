@@ -148,4 +148,255 @@ $\dfrac{250-150}{13.69} = 7.30$.
 @plain
 With 100 qubits it would be only 2.3, and one forgery in a hundred would pass. Length makes tolerance possible.
 
-@sources S. Wiesner, SIGACT News 15, 78 (1983). A. Molina, T. Vidick and J. Watrous, TQC 2012, LNCS 7582, 45 (2013). H.-K. Lo and H. F. Chau, Phys. Rev. Lett. 78, 3410 (1997). J. von Neumann, Nat. Bur. Stand. Appl. Math. Ser. 12, 36 (1951), for the coin trick.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The best forger in the world | 50
+
+The simple forger passes both checks with $\tfrac58$ per qubit. The best one reaches $\tfrac34$. Here is the machine that does it, and you check it by hand.
+
+@part 5 The machine
+From one qubit it makes two. It takes one of two paths and does not tell which. On the first path
+
+$$|0\rangle\to\frac{3|00\rangle+|11\rangle}{\sqrt{12}}, \qquad |1\rangle\to\frac{|01\rangle+|10\rangle}{\sqrt{12}}$$
+
+On the second path everything is the same with 0 and 1 exchanged. Show that the chances of the two paths add up to 1 for $|0\rangle$. How often do both copies pass if the original was $|0\rangle$?
+@answer both pass | 0.75 | 0.002 |
+@verify 9/12
+@work
+First path: $\tfrac{9+1}{12}$. Second path: there $|0\rangle$ becomes $\tfrac{|10\rangle+|01\rangle}{\sqrt{12}}$, with $\tfrac{1+1}{12}$. Together $\tfrac{12}{12} = 1$.
+
+Both copies are $|0\rangle$ only on the first path: $\tfrac9{12} = \tfrac34$. For $|1\rangle$ it is the same with the paths exchanged.
+@marks
+- 2 The sum
+- 3 Both pass
+@part 6 The diagonal states
+Now the original is $|+\rangle$. Calculate the amplitude for both copies to be $|+\rangle$ on the first path. How often do both pass in all?
+@answer both pass | 0.75 | 0.002 |
+@verify 2*(6/(2*sqrt(2)*sqrt(12)))**2
+@work
+$|+\rangle$ becomes on the first path
+
+$$\frac{3|00\rangle+|11\rangle+|01\rangle+|10\rangle}{\sqrt2\,\sqrt{12}}$$
+
+The overlap with $|{+}{+}\rangle$ is the sum of the amplitudes, divided by 2:
+
+$$\frac{3+1+1+1}{2\sqrt2\,\sqrt{12}} = \frac6{\sqrt{96}} = 0.612$$
+
+Its square is $\tfrac{36}{96} = 0.375$. The second path gives the same. Together $\tfrac34$.
+
+So the machine is equally good for all four states. That nothing is better is proved with the methods of optimisation (Molina, Vidick and Watrous, quoted).
+@marks
+- 3 The amplitude
+- 2 The two paths
+- 1 Equally good
+@part 5 One copy alone
+How often does *one* of the two copies pass, if one looks only at this one? Compare it with the simple forger, who reaches $\tfrac34$ for one copy.
+@answer one passes | 0.833 | 0.002 |
+@verify (9+1)/12
+@work
+For $|0\rangle$, first copy: on the first path $\tfrac9{12}$. On the second path $|01\rangle$ has the first copy right: $\tfrac1{12}$. Together
+
+$$\tfrac{10}{12} = \tfrac56$$
+
+This is the best value for a copier that is to work equally well for all states (Chapter 102).
+
+The simple forger measures and prepares anew. Entangled copies are better, as no result is ever written down.
+@marks
+- 3 The number
+- 2 The comparison
+@part 4 How long must the note be?
+Both notes should pass less than once in $10^9$ cases. How many qubits are enough against the best forger? What does this say about the bank's worries?
+@answer qubits | 73 | 0.1 |
+@verify Math.ceil(9*log(10)/log(4/3))
+@work
+$$\left(\tfrac34\right)^n<10^{-9} \;\Rightarrow\; n>72.04$$
+
+73, the same number as against the simple forger with a single forged note. So the bank does not need to know how clever forgers are. It is enough that they obey quantum mechanics.
+@marks
+- 2 The number
+- 2 The meaning
+@plain
+An honest printer makes two copies that are both a bit pale. A perfect printer makes them less pale, but never both perfect. And the law of nature says exactly how pale they must be.
+
+@long The bank that is too helpful | 50
+
+The proof says that nobody can copy a note. But it forgets one thing: the forger may go to the bank and ask. If the bank tests notes and gives them back, that is a hole. You see how a patient forger uses it.
+
+@part 5 Ask and change a little
+The forger flips one qubit of a good note ($X$) and has it tested. For which of the four states does the note still pass every time? What would the forger learn?
+@work
+$X|+\rangle = |+\rangle$ and $X|-\rangle = -|-\rangle$: the state is the same. The note passes.
+
+$X|0\rangle = |1\rangle$ and $X|1\rangle = |0\rangle$: the test fails with certainty.
+
+So one test tells the kind. If the bank returned even bad notes, a hundred tests would be enough for a hundred qubits: then the forger measures each in the right direction and knows everything. So a careful bank keeps bad notes and calls the police.
+@marks
+- 3 The four cases
+- 2 What the forger learns
+@part 6 Ask softly
+A better trick. The forger takes an extra qubit in $|0\rangle$ and turns it by a tiny angle $\tfrac\pi{2N}$ towards $|1\rangle$. If it is 1, it flips the qubit of the note (a CNOT). Then the bank tests. All this is repeated $N$ times with the same extra qubit. What happens if the qubit of the note is $|0\rangle$, and what if it is $|+\rangle$?
+@work
+Note qubit $|0\rangle$: after the CNOT the state is
+
+$$\cos\varepsilon\,|0\rangle|0\rangle+\sin\varepsilon\,|1\rangle|1\rangle$$
+
+The bank asks whether the note qubit is 0. With $\cos^2\varepsilon$ the answer is yes, and then the extra qubit is back at $|0\rangle$. So the bank itself holds it fast, again and again. That is the watched pot of Chapter 27.
+
+Note qubit $|+\rangle$: the CNOT does nothing. The extra qubit turns on, step by step, and after $N$ steps it is at $|1\rangle$.
+
+So in the end the forger measures the extra qubit and knows: 1 means $|+\rangle$. The note is unharmed.
+@marks
+- 3 Held fast
+- 2 Turns on
+- 1 The result
+@part 5 The risk
+For $|0\rangle$ each visit fails with $\sin^2\varepsilon\approx\left(\tfrac\pi{2N}\right)^2$. How large is the risk after $N$ visits? The forger wants to be caught in at most 1% of cases for a whole note with 100 qubits. How large must $N$ be, in thousands?
+@answer $N =$ | 24.7 | 0.1 | thousand
+@verify PI**2/4/1e-4/1000
+@work
+$$N\times\frac{\pi^2}{4N^2} = \frac{\pi^2}{4N}$$
+
+The more visits, the *smaller* the risk! For 100 qubits
+
+$$100\times\frac{\pi^2}{4N} = 0.01 \;\Rightarrow\; N = 24{,}700$$
+
+For all qubits that is 2.5 million visits, and a second set to tell $|-\rangle$ apart from 0 and 1. For a machine that tests by itself, that is not much.
+@marks
+- 3 The risk
+- 2 The number
+@part 4 Close the hole
+How can the bank protect itself without giving up the idea?
+@work
+It never gives the same note back. After each test it hands out a new one with a new secret. Then the forger learns something only about notes that no longer exist.
+
+The lesson is general: a proof holds for what it assumes. The proof assumed a forger who gets one note and never asks. Such holes are found by looking at what a proof does *not* say. (The attack was described by Nagaj and others.)
+@marks
+- 2 A new note
+- 2 The lesson
+@plain
+Someone who asks a guard once "may I go in?" is sent away. Someone who moves forward by a millimetre each day, and is told each time "yes, you are standing outside", may be standing inside after some years.
+
+@long Not one drop of chance wasted | 50
+
+The trick with two flips throws away most of the chance in a coin. Here you get it back, step by step, until almost nothing is lost. The coin shows heads with $p = 0.7$.
+
+@part 4 What you have and what there is
+How many perfect bits per flip does the simple trick give? The most that is possible for many independent flips is the entropy $h(p)$. How large is it?
+@answer simple | 0.21 | 0.002 |
+@verify 0.7*0.3
+@answer possible | 0.881 | 0.002 |
+@verify -(0.7*log(0.7)+0.3*log(0.3))/log(2)
+@work
+Each pair gives a bit with $2\times0.7\times0.3 = 0.42$. Per flip half of that: 0.21.
+
+$h(0.7) = 0.881$. So three quarters of the chance go into the bin.
+@marks
+- 2 The simple trick
+- 2 The entropy
+@part 6 The first hidden coin
+Note for each pair only whether the two flips were equal or different. That is a new coin. How often does it show "equal"? Use the simple trick on *this* coin. How many bits per original flip does it add?
+@answer added | 0.122 | 0.001 |
+@verify 0.58*0.42/2
+@work
+Equal: $0.7^2+0.3^2 = 0.58$. This is again a coin with a fixed chance, one flip for each pair, so half a flip per original flip.
+
+The simple trick gives $0.58\times0.42 = 0.2436$ per flip of the new coin:
+
+$$\tfrac12\times0.2436 = 0.122$$
+
+Are these bits independent of the first ones? Yes. The first trick uses the *order* inside the different pairs. This one uses only *which* pairs are different.
+@marks
+- 3 The new coin
+- 2 The number
+- 1 Independent
+@part 6 The second hidden coin
+Now take only the equal pairs. Note whether both were heads or both tails. How often is it heads? How many bits does the simple trick add from this coin? What is the sum so far?
+@answer sum | 0.370 | 0.001 |
+@verify (()=>{const q=.49/.58;return .21+.1218+.5*.58*q*(1-q)})()
+@work
+Among the equal pairs heads has the share
+
+$$\frac{0.49}{0.58} = 0.845$$
+
+The simple trick gives $0.845\times0.155 = 0.131$. There are $\tfrac12\times0.58 = 0.29$ such pairs per flip:
+
+$$0.29\times0.131 = 0.038$$
+
+The sum: $0.210+0.122+0.038 = 0.370$. Nearly twice as much as at the start.
+@marks
+- 3 The coin
+- 2 The added bits
+- 1 The sum
+@part 4 And so on
+Each of the two hidden coins has hidden coins in turn. Where does this lead? What must be true of the coin so that any of this works?
+@work
+If one goes on without end, one comes as near as one likes to $h(p)$ (Peres, quoted). So nothing is lost in the end. And one never needs to know $p$.
+
+But two things must hold: the chance must stay the same, and the flips must not know of one another. A coin that likes to repeat itself gives bits that look good and are not. No calculation can find this out with certainty. For chance that one need not believe in, one needs Bell's game, and that is the next problem.
+@marks
+- 2 The limit
+- 2 The conditions
+@plain
+When you press apples, much juice is left in the pulp. Press the pulp again, and then once more. The last drops cost the most work.
+
+@long Dice that prove themselves | 50
+
+You buy a box that gives out random bits. Perhaps the maker knows them all beforehand. Can one test this without opening the box? With two boxes and Bell's game, yes.
+
+@part 5 Two extremes
+In Bell's game a score of $S = 2$ is possible with fixed answers, and $S = 2\sqrt2$ is the most that quantum mechanics allows. What can someone who built the boxes know about the results in the two cases?
+@work
+$S = 2$: the results may all be written in a list inside the boxes, and the maker has a copy. No chance at all is proved.
+
+$S = 2\sqrt2$: then there must be a perfect Bell pair inside (Chapter 131). A perfect pair is entangled with nothing else, not even with the maker. So each result is fresh and known to nobody.
+@marks
+- 2 The list
+- 3 The perfect pair
+@part 5 In between
+For scores in between, whoever knows everything about the box can guess a result of one side with at most (quoted)
+
+$$g = \tfrac12\left(1+\sqrt{2-\tfrac{S^2}4}\right)$$
+
+How many good random bits does a round with $S = 2.70$ contain?
+@answer bits | 0.493 | 0.003 |
+@verify -log(0.5*(1+sqrt(2-2.7**2/4)))/log(2)
+@work
+$$2-\tfrac{7.29}4 = 0.1775, \qquad \sqrt{0.1775} = 0.421$$
+
+So $g = 0.711$ and $-\log_2g = 0.493$.
+
+Check the ends: $S = 2$ gives $g = 1$ and 0 bits, $S = 2\sqrt2$ gives $g = \tfrac12$ and 1 bit. The score 2.70 is only 5% below the best, but half of the chance is already gone.
+@marks
+- 3 The number
+- 2 The ends
+@part 6 You must pay in chance
+To play, one must choose the questions at random. That costs two bits per round. So one plays only in one of 100 rounds and otherwise asks a fixed question. To choose the rounds costs $h(0.01) = 0.0808$ bits each. What is the gain per round?
+@answer gain | 0.392 | 0.003 |
+@verify -log(0.5*(1+sqrt(2-2.7**2/4)))/log(2)-(-(0.01*log(0.01)+0.99*log(0.99))/log(2)+0.02)
+@work
+Spent: $0.0808+0.01\times2 = 0.1008$. Gained: 0.493.
+
+$$0.493-0.101 = 0.392$$
+
+If one played in *every* round, one would spend 2 bits and gain half a bit.
+
+So the machine does not make chance out of nothing. It makes much out of a little. It is important that the boxes cannot know beforehand which rounds are games.
+@marks
+- 3 What is spent
+- 2 The gain
+- 1 The condition
+@part 4 The first experiment
+In 2010 two ions in separate traps were used for this. In 3,016 rounds with $S = 2.41$ one could certify 42 random bits. The formula above gives 0.20 bits per round, about 600 in all. Why so few?
+@work
+The formula holds if one *knows* $S$ exactly. From 3,016 rounds one knows it only roughly. To be sure at 99% one must assume a smaller $S$, and at 2.41 one is not far from 2, where nothing is left.
+
+It was slow as well: the rounds took about a month. Today there are experiments with photons that give many more. But the 42 bits were the first of which one could say that they were certified by a violation of Bell's inequality.
+@marks
+- 3 The uncertainty of $S$
+- 1 The meaning
+@plain
+You cannot tell from one number whether it was thrown or made up. But if two people far apart give answers that fit together better than any agreement could, they must be throwing real dice.
+
+@sources S. Wiesner, SIGACT News 15, 78 (1983). A. Molina, T. Vidick and J. Watrous, TQC 2012, LNCS 7582, 45 (2013). H.-K. Lo and H. F. Chau, Phys. Rev. Lett. 78, 3410 (1997). J. von Neumann, Nat. Bur. Stand. Appl. Math. Ser. 12, 36 (1951), for the coin trick. D. Nagaj et al., arXiv:1404.1507 (2014). Y. Peres, Ann. Stat. 20, 590 (1992). S. Pironio et al., Nature 464, 1021 (2010).
