@@ -248,7 +248,7 @@ In the race one must therefore always compare with the *noisy* task.
 @part 5 How did it go on?
 In 2019 one estimated 10,000 years for a supercomputer. What has happened since? What do you learn from it for all such claims?
 @work
-Better classical methods, above all networks of small tables (Chapter 126) that calculate many outputs at once, brought the time down to hours or less. Meanwhile the quantum machines became larger and better too, and so the lead changed hands more than once.
+Better classical methods, above all networks of small tables (Chapter 126) that calculate many outputs at once, brought the time down. One group needed 15 hours with 512 graphics processors. In 2024 another made such samples with 1,432 of them faster than the quantum machine of 2019 itself. Meanwhile the quantum machines grew too: for an experiment with 67 qubits its makers again claim that no supercomputer can follow.
 
 So "impossible for classical computers" always means: with the methods known today. A lasting claim needs a proof or a long time without better ideas.
 @marks
@@ -362,7 +362,7 @@ So loss is by far the worse of the two. It works exponentially, and doubles can 
 @part 4 Why not ignore the losses?
 One could simply take the runs in which some photons are missing. What speaks against it?
 @work
-If a few are missing, one must average over all the ways to choose the lost ones. That blurs the pattern of grains. If *most* are lost, it has been proved that a classical computer can imitate the result.
+If a few are missing, one must average over all the ways to choose the lost ones. That blurs the pattern of grains. If only a few are left, fewer than about $\sqrt n$ of $n$, it has been proved that a classical computer can imitate the result.
 
 So the losses must be small, not only the tries many. Later experiments therefore used another kind of light, squeezed light, which gives many photons at once, and fought for every percent of loss.
 @marks
@@ -371,4 +371,4 @@ So the losses must be small, not only the tries many. Later experiments therefor
 @plain
 A choir of fifty, and each singer comes with a chance of one half. You could wait for weeks until all are there. But if you let half a choir sing, it is no longer the same piece.
 
-@sources F. Arute et al., Nature 574, 505 (2019). S. Aaronson and A. Arkhipov, Theory Comput. 9, 143 (2013). C. E. Porter and R. G. Thomas, Phys. Rev. 104, 483 (1956). A. W. Cross et al., Phys. Rev. A 100, 032328 (2019). F. Pan, K. Chen and P. Zhang, Phys. Rev. Lett. 129, 090502 (2022). T. Proctor et al., Nat. Phys. 18, 75 (2022). M. Oszmaniec and D. J. Brod, New J. Phys. 20, 092002 (2018). H.-S. Zhong et al., Science 370, 1460 (2020).
+@sources F. Arute et al., Nature 574, 505 (2019). S. Aaronson and A. Arkhipov, Theory Comput. 9, 143 (2013). C. E. Porter and R. G. Thomas, Phys. Rev. 104, 483 (1956). A. W. Cross et al., Phys. Rev. A 100, 032328 (2019). F. Pan, K. Chen and P. Zhang, Phys. Rev. Lett. 129, 090502 (2022). T. Proctor et al., Nat. Phys. 18, 75 (2022). M. Oszmaniec and D. J. Brod, New J. Phys. 20, 092002 (2018). H.-S. Zhong et al., Science 370, 1460 (2020). X.-H. Zhao et al., arXiv:2406.18889 (2024). A. Morvan et al., arXiv:2304.11119 (2023).

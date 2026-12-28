@@ -199,7 +199,7 @@ Where does this occur? Why is it hard to observe in cold atoms?
 @work
 In many oxides with one electron per place the spins stand up and down in turn for this reason. When some electrons are taken out of such copper oxides, they become superconductors at high temperatures, and nobody can fully calculate why.
 
-$J$ is much smaller than the hopping. To see the order, the atoms must be colder than $J$, and that is some tens of billionths of a degree above absolute zero.
+$J$ is smaller than the hopping, and in cold atoms the hopping itself is already tiny. To see the order, the atoms must be colder than about $J$, some tens of billionths of a degree above absolute zero. In 2017 a group reported this order over a cloud of atoms, at a temperature of a quarter of the hopping strength.
 @marks
 - 2 Oxides
 - 2 Very cold
@@ -304,7 +304,7 @@ The difference $\Delta E$ grows with the number of places. What follows? Are the
 @work
 $s\approx e^{-\Delta E/T}$ then falls exponentially with the size and with $\tfrac1T$. Large *and* cold is out of reach.
 
-There are fortunate cases: particles with integer spin, electrons on some lattices with exactly one electron per place, and everything in which particles cannot pass each other, as in a row with ends. There dice work wonderfully. For the general case it has been proved that a cure would solve a whole class of the hardest puzzles, and hardly anybody expects that.
+There are fortunate cases: particles with integer spin (without a magnetic field or frustrated links), electrons on some lattices with exactly one electron per place, and everything in which particles cannot pass each other, as in a row with ends. There dice work wonderfully. For the general case it has been proved that a cure would solve a whole class of the hardest puzzles, and hardly anybody expects that.
 @marks
 - 2 Exponential
 - 2 Fortunate cases
@@ -363,4 +363,4 @@ None of this is a proof. But a machine that passes all tests on the easy side of
 @plain
 A traffic jam runs backwards along the road at its own speed, much slower than any car. Whoever is far enough away will not notice until tomorrow.
 
-@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). K. Winkler et al., Nature 441, 853 (2006). M. Troyer and U.-J. Wiese, Phys. Rev. Lett. 94, 170201 (2005). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014). U. Schollwöck, Ann. Phys. 326, 96 (2011). E. H. Lieb and D. W. Robinson, Commun. Math. Phys. 28, 251 (1972).
+@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). K. Winkler et al., Nature 441, 853 (2006). M. Troyer and U.-J. Wiese, Phys. Rev. Lett. 94, 170201 (2005). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014). U. Schollwöck, Ann. Phys. 326, 96 (2011). E. H. Lieb and D. W. Robinson, Commun. Math. Phys. 28, 251 (1972). A. Mazurenko et al., Nature 545, 462 (2017).

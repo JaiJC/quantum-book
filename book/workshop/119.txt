@@ -262,7 +262,7 @@ The corner holds $\tfrac H\alpha$ and not $H$. So the clock runs $\alpha$ times 
 
 $\alpha$ adds up all strengths, as if all terms pulled in the same direction. In truth they partly work against each other, so the largest energy is smaller. Here it is 1.41 against 2.
 
-One can write the same $H$ as a sum in many ways. Good ones have few and large terms. For molecules, such rewriting has saved more than faster machines.
+One can write the same $H$ as a sum in many ways. Good ones have few and large terms. For molecules, such rewriting has made the estimated cost much smaller.
 @marks
 - 2 The slow clock
 - 3 Another way of writing
@@ -296,7 +296,7 @@ For $t = 10$ the sizes $2|J_k|$ are 0.0090, 0.0031, 0.0010, 0.00030, 0.00009 and
 - Stop after 16: you leave out $0.0010 + 0.0003 + \dots = 0.0014$. Too much.
 - Stop after 17: you leave out 0.0004. Good.
 
-So $k = 17$: a polynomial of degree 17, that is about 17 turns.
+So $k = 17$: a polynomial of degree 17, that is about 17 turns. (The dance makes only even or odd polynomials. So one does the even and the odd part separately and joins them with a helper, which costs a small factor more.)
 @marks
 - 3 Add up the rest
 - 3 The choice
@@ -320,7 +320,7 @@ The usual series $1 - ixt - \tfrac12x^2t^2 + \dots$ gives polynomials too. How l
 @work
 $$\frac{10^{10}}{10!} = 2756$$
 
-The result has the size 1. So terms of several thousand must cancel almost exactly, and one needs about twice as many of them.
+The result has the size 1. So terms of several thousand must cancel almost exactly, and one needs far more of them: 31 in place of 17.
 
 The usual series is perfect near $x = 0$ and bad at the edge. The Chebyshev polynomials spread the mistake evenly over the whole range.
 @marks
@@ -384,4 +384,4 @@ Numbers near zero stay undecided. The closer to zero, the longer the dance. No f
 @plain
 A ball on the ridge between two valleys. A small push to one side, and it rolls down there, faster and faster. Only if it lies almost exactly on the ridge do you wait long.
 
-@sources G. H. Low and I. L. Chuang, Phys. Rev. Lett. 118, 010501 (2017). A. Gilyén, Y. Su, G. H. Low and N. Wiebe, Proc. 51st ACM STOC, 193 (2019). J. M. Martyn et al., PRX Quantum 2, 040203 (2021). L. K. Grover, Phys. Rev. Lett. 95, 150501 (2005). T. J. Yoder, G. H. Low and I. L. Chuang, Phys. Rev. Lett. 113, 210501 (2014).
+@sources G. H. Low and I. L. Chuang, Phys. Rev. Lett. 118, 010501 (2017). A. Gilyén, Y. Su, G. H. Low and N. Wiebe, Proc. 51st ACM STOC, 193 (2019). J. M. Martyn et al., PRX Quantum 2, 040203 (2021). L. K. Grover, Phys. Rev. Lett. 95, 150501 (2005). T. J. Yoder, G. H. Low and I. L. Chuang, Phys. Rev. Lett. 113, 210501 (2014). A. M. Childs and N. Wiebe, arXiv:1202.5822 (2012). J. Lee et al., arXiv:2011.03494 (2020).

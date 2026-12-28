@@ -298,7 +298,7 @@ Now the qubits lie on a square sheet, and after $L$ layers the cone has a width 
 @work
 $(2\times5)^2 = 100$. With $2^{100}$ amplitudes this way of imitating is closed.
 
-So on a sheet even a short circuit can be out of reach for this method. (There are cleverer ones that sometimes still work.) Whether there are circuits that can be trained *and* cannot be imitated, for a useful task, is one of the big open questions of the field.
+So on a sheet even a short circuit can be out of reach for this method. (There are cleverer ones that sometimes still work.) Whether there are circuits that can be trained *and* cannot be imitated, for a useful task, is one of the big open questions of the field. For many circuits that are proved to have no flat plain, a way to imitate them has been found.
 @marks
 - 2 The square
 - 3 The open question

@@ -122,4 +122,11 @@ def first(p, runs=3000):
 N = 4096; pt = rng.exponential(size=N); pt /= pt.sum(); ck("127 same grain", (pt**2).sum() * N, 2, .15); ck("127 repeat", first(pt), sqrt(pi * N / 4), 3.5); ck("127 repeat at random", first(np.ones(N) / N), sqrt(pi * N / 2), 4)
 ck("127 cheat", rng.exponential(size=(200000, 10)).max(1).mean() - 1, 1.93, .02); q_ = (.46 / .72)**.05; ck("127 echo", .72 / q_**10, .9008, .001); ck("127 gate", 100 * (1 - q_**(1 / 26)), .086, .001)
 al = list(itertools.combinations_with_replacement(range(6), 3)); ck("127 doors", sum(len(set(a)) == 3 for a in al) / len(al), prod((6 - i) / (6 + i) for i in range(3)))
+# added at the fact-check
+def row(n, r):
+    ex = lambda H, t: (lambda w, V: (V * np.exp(-1j * w * t)) @ V.conj().T)(*np.linalg.eigh(H)); A = sum(b(i, n) for i in range(0, n - 1, 2)); B = sum(b(i, n) for i in range(1, n - 1, 2)); U = ex(A + B, 1.)
+    return nm(mp(ex(A, 1 / r) @ ex(B, 1 / r), r) - U) * r, nm(mp(ex(A, .5 / r) @ ex(B, 1 / r) @ ex(A, .5 / r), r) - U) * r * r
+b = lambda i, n: sum(kr(*[p if k in (i, i + 1) else I for k in range(n)]) for p in (X, Y, Z))
+(a6, s6), (a8, s8) = row(6, 100), row(8, 100); ck("118 simple steps, extended", (a8 + 21 * (a8 - a6)) / .01, 3600, 500); ck("118 symmetric steps below 100", sqrt((s8 + 21 * (s8 - s6)) / .01) < 100, True)
+ck("119 usual series", min(K for K in range(5, 80) if sum(10.**k / factorial(k) for k in range(K + 1, K + 80)) < 1e-3), 31)
 print(bad, "failed")
