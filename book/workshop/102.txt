@@ -216,7 +216,9 @@ Alice wants to tell Bob a direction and has two spins. Is it better to send both
 @work
 0.789 is more than 0.75. So the opposite pair is better!
 
-With arrows on paper there would be no difference: one could turn the second round. But here Bob cannot turn it, since the mirror does not exist. So the two kinds of pair are really different. The opposite ones overlap less with each other and are easier to tell apart.
+With arrows on paper there would be no difference: one could turn the second round. But here Bob cannot turn it, since the mirror does not exist. So the two kinds of pair are really different.
+
+Two directions chosen at random overlap just as much in both cases, so that is not the reason. It is the room they take up. Two parallel spins never contain the singlet, so all such pairs together fill only three of the four dimensions. The opposite pairs fill all four. With more room Bob can spread his answers further apart.
 @marks
 - 2 The number
 - 2 The reason
@@ -386,4 +388,4 @@ That is why one does not demand zero errors. One measures them, assumes the *wor
 @plain
 If you read a letter through the envelope against the light, the paper gets a little warm. The longer you hold it there, the more you can read, and the warmer it is when it arrives.
 
-@sources W. K. Wootters and W. H. Zurek, Nature 299, 802 (1982). D. Dieks, Phys. Lett. A 92, 271 (1982). V. Bužek and M. Hillery, Phys. Rev. A 54, 1844 (1996). N. Gisin and S. Massar, Phys. Rev. Lett. 79, 2153 (1997). D. Bruß et al., Phys. Rev. A 62, 012302 (2000). V. Bužek, M. Hillery and R. F. Werner, Phys. Rev. A 60, R2626 (1999). N. Gisin and S. Popescu, Phys. Rev. Lett. 83, 432 (1999). L.-M. Duan and G.-C. Guo, Phys. Rev. Lett. 80, 4999 (1998). C. Simon, G. Weihs and A. Zeilinger, Phys. Rev. Lett. 84, 2993 (2000). A. Lamas-Linares et al., Science 296, 712 (2002).
+@sources W. K. Wootters and W. H. Zurek, Nature 299, 802 (1982). D. Dieks, Phys. Lett. A 92, 271 (1982). V. Bužek and M. Hillery, Phys. Rev. A 54, 1844 (1996). N. Gisin and S. Massar, Phys. Rev. Lett. 79, 2153 (1997). D. Bruß et al., Phys. Rev. A 62, 012302 (2000). V. Bužek, M. Hillery and R. F. Werner, Phys. Rev. A 60, R2626 (1999). N. Gisin and S. Popescu, Phys. Rev. Lett. 83, 432 (1999). S. Massar, Phys. Rev. A 62, 040101 (2000). L.-M. Duan and G.-C. Guo, Phys. Rev. Lett. 80, 4999 (1998). C. Simon, G. Weihs and A. Zeilinger, Phys. Rev. Lett. 84, 2993 (2000). A. Lamas-Linares et al., Science 296, 712 (2002).

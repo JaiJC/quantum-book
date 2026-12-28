@@ -205,7 +205,7 @@ $7\times10^6$ T gates may fail with 0.01 together:
 
 $$\frac{0.01}{7\times10^6} = 1.4\times10^{-9}$$
 
-Good two-qubit gates of today fail about once in a thousand to ten thousand times. That is a hundred thousand times too often. Error correction has to close this gap.
+Good two-qubit gates of today fail about once in a thousand to ten thousand times. That is roughly a hundred thousand to a million times too often. Error correction has to close this gap.
 
 With an extra qubit and a measurement, one Toffoli needs only four T gates. People work hard for such factors.
 @marks
@@ -271,7 +271,7 @@ Two dancers can influence each other in only one way: the one leans a little whe
 @long How short can a recipe be? | 50
 Chapter 100 says that a good method needs about $3\log_2\tfrac1\varepsilon$ T gates. Could a cleverer one do with fewer? Count, and you will see that the answer is no.
 @part 6 Count the turns
-Every product of H, S and T on one qubit can be written in exactly one way as: perhaps a T, then blocks HT or SHT, then one of the 24 turns of the cube from Chapter 97 (quoted from Matsumoto and Amano). Show that with at most $t$ T gates there are $24\left(3\cdot2^t - 2\right)$ turns. How many for $t = 10$?
+Every product of H, S and T on one qubit can be written in exactly one way as: perhaps a T, then blocks HT or SHT, then one of the 24 turns of the cube from Chapter 97 (quoted from Matsumoto and Amano). Show that with at most $t$ T gates there are $24\left(3\cdot2^t - 2\right)$ turns, if a common phase does not count. How many for $t = 10$?
 @answer turns | 73680 | 10 |
 @verify 24*(3*2**10-2)
 @work

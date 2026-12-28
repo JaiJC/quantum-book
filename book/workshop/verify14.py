@@ -114,6 +114,9 @@ for m in range(1, 10):
     if m + 1 in (2, 10): ck(f"102 laser {m+1} copies", sum(n * w for n, w in dist.items()) / (m + 1), (2 * m + 3) / 3 / (m + 1))
 soft = lambda g, r: Kp(g) @ r @ Kp(g) + Km(g) @ r @ Km(g); ck("102 spy error", np.trace(P(km) @ soft(.5, P(kp))).real * 100, 6.70, .01); gs = sqrt(1 - .92**2); ck("102 spy g", (np.trace(P(km) @ soft(gs, P(kp))).real) / 2, .02)
 
+qs2 = [rq() for _ in range(40)]; ck("102 same overlaps", max(abs(fid(v(a, a), v(b, b)) - fid(v(a, opp(a)), v(b, opp(b)))) for a in qs2 for b in qs2), 0)
+ck("102 room parallel", np.linalg.matrix_rank(np.array([v(a, a) for a in qs2])), 3); ck("102 room opposite", np.linalg.matrix_rank(np.array([v(a, opp(a)) for a in qs2])), 4)
+
 # 103
 f = .83; e = lambda s: (k0 + np.exp(1j * s) * k1) / sqrt(2); ck("103 other side", abs((v(e(-f), e(f)) + v(e(-f + pi), e(f + pi))) / sqrt(2) - B).max(), 0); ck("103 Z repairs", fid(Z @ e(f + pi), e(f)), 1); ck("103 rate", 8e7 * 1e-4 * .2**4 / 2, 6.4)
 def tele(a, al):

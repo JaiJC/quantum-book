@@ -261,7 +261,7 @@ $\text{Tr}\,\rho^2 = 2\times0.91 - 1 = 0.82$. For a qubit $\text{Tr}\,\rho^2 = \
 
 $$r = \sqrt{1.64 - 1} = 0.80$$
 
-You found out how blurred the state is, without learning in which direction it points. This is done with cold atoms to measure entanglement: blur in one half means a link with the other.
+You found out how blurred the state is, without learning in which direction it points. A close relative of this test is done with cold atoms: two copies of a state are made to interfere. If the whole is not blurred but one half is, the two halves must be entangled.
 @marks
 - 3 The length
 - 2 Its use
@@ -368,4 +368,4 @@ One adds a magnetic field that differs from place to place. Or one uses three el
 @plain
 Two swings hang on the same beam. Push one, and after a while the other swings and the first stands still. If you stop the clock halfway, both swing half, and neither has a motion of its own.
 
-@sources M. A. Nielsen and I. L. Chuang, ch. 2 and 4. R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998), for phase kickback. H. Buhrman et al., Phys. Rev. Lett. 87, 167902 (2001). S. Bravyi, G. Smith and J. A. Smolin, Phys. Rev. X 6, 021043 (2016). D. Loss and D. P. DiVincenzo, Phys. Rev. A 57, 120 (1998). D. P. DiVincenzo et al., Nature 408, 339 (2000).
+@sources M. A. Nielsen and I. L. Chuang, ch. 2 and 4. R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998), for phase kickback. H. Buhrman et al., Phys. Rev. Lett. 87, 167902 (2001). S. Bravyi, G. Smith and J. A. Smolin, Phys. Rev. X 6, 021043 (2016). R. Islam et al., Nature 528, 77 (2015). D. Loss and D. P. DiVincenzo, Phys. Rev. A 57, 120 (1998). D. P. DiVincenzo et al., Nature 408, 339 (2000).

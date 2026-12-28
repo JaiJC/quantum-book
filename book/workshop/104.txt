@@ -206,7 +206,7 @@ A computation needs a clean $|0\rangle$ at the start. Why does waiting not help?
 @work
 Waiting brings the qubit to $p_1 = 1\%$ and not to 0. It also takes several $T_1$.
 
-Better: *measure* it. If the result is 1, flip it with X. Then it is as clean as the measurement is good. Or couple it for a short time to something that is colder or gives off its energy very quickly, such as a resonator that leaks on purpose. Both take a microsecond or less.
+Better: *measure* it. If the result is 1, flip it with X. Then it is as clean as the measurement is good. Or couple it for a short time to something that is colder or gives off its energy very quickly, such as a resonator that leaks on purpose. Good versions of both take about a microsecond or less.
 
 A clean qubit is a resource. Error correction needs fresh ones all the time, and the heat must go somewhere (Chapter 94).
 @marks

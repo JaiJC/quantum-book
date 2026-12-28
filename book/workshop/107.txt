@@ -203,7 +203,7 @@ Einstein, Podolsky and Rosen said: what can be predicted with certainty must be 
 @work
 From the answers of two players one can predict the third one's X or Y with certainty, without touching the qubit. So, they would say, all six values lie ready. But part (a) shows that no six values fit all four rules.
 
-So the idea fails, and not in some percent of cases but in a single round. (One assumes that the choice at one place does not act on the others.) Greenberger, Horne and Zeilinger found this in 1989. Bell's theorem needed averages, here it is yes or no.
+So the idea fails, and not in some percent of cases but in a single round. (One assumes that the choice at one place does not act on the others.) Greenberger, Horne and Zeilinger found this kind of argument in 1989, with four particles. In 1990 it was shown that three are enough. Bell's theorem needed averages, here it is yes or no.
 @marks
 - 2 The argument
 - 2 It fails
@@ -306,7 +306,7 @@ There is a second gap: the two sides might send each other signals. In 2015 a te
 @work
 $1300/3.00\times10^8 = 4.3$ µs. Within this time the question must be chosen and the answer be fixed. They used electrons in diamond, which always give an answer, so no round was lost.
 
-$S$ came out as 2.4. In the same year groups in Vienna and in Boulder (Colorado) did it with photons and very good detectors. Since then both gaps have been closed at the same time.
+$S$ came out as $2.42\pm0.20$, from 245 rounds. In the same year groups in Vienna and in Boulder (Colorado) did it with photons and very good detectors. These were the first experiments that closed both gaps at the same time.
 @marks
 - 2 The time
 - 2 Both gaps
