@@ -234,7 +234,7 @@ Behind each exit the polarization is sorted into H and V. Which Bell states can 
 - $|\Psi^+\rangle$: one exit, but one H and one V. Recognized.
 - $|\Phi^\pm\rangle$: one exit, both H or both V. The two look the same.
 
-All four come with ¼. So it works in half of the cases. It has been proved that mirrors and lenses alone cannot do better.
+All four come with ¼. So it works in half of the cases. It has been proved that mirrors and lenses alone, without extra photons, cannot do better.
 @marks
 - 3 Three groups
 - 2 One half
@@ -257,7 +257,7 @@ In the experiment in Innsbruck in 1997 only $|\Psi^-\rangle$ was recognized. Wha
 One quarter.
 
 - Use matter: ions or atoms in a trap really act on each other. There one does a CNOT and gets all four answers. That was done in 2004.
-- Add more photons as helpers. Then the share grows step by step from ½ towards 1.
+- Add more photons as helpers. Then the share grows step by step from ½ towards 1. With one extra entangled pair it is already ¾.
 @marks
 - 2 One quarter
 - 2 Two ways
@@ -376,4 +376,4 @@ In this way one can one day let a computer compute that one does not trust.
 @plain
 You put a piece of jewellery into a locked box with gloves built into it. The goldsmith can work on it through the gloves, but can neither see it nor take it. Only you have the key.
 
-@sources C. H. Bennett and S. J. Wiesner, Phys. Rev. Lett. 69, 2881 (1992). C. H. Bennett et al., Phys. Rev. Lett. 70, 1895 (1993). J.-G. Ren et al., Nature 549, 70 (2017). S. Massar and S. Popescu, Phys. Rev. Lett. 74, 1259 (1995). R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). A. K. Pati, Phys. Rev. A 63, 014302 (2000). D. Bouwmeester et al., Nature 390, 575 (1997). J. Calsamiglia and N. Lütkenhaus, Appl. Phys. B 72, 67 (2001). P. O. Boykin and V. Roychowdhury, Phys. Rev. A 67, 042317 (2003).
+@sources C. H. Bennett and S. J. Wiesner, Phys. Rev. Lett. 69, 2881 (1992). C. H. Bennett et al., Phys. Rev. Lett. 70, 1895 (1993). J.-G. Ren et al., Nature 549, 70 (2017). S. Massar and S. Popescu, Phys. Rev. Lett. 74, 1259 (1995). R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). A. K. Pati, Phys. Rev. A 63, 014302 (2000). D. Bouwmeester et al., Nature 390, 575 (1997). J. Calsamiglia and N. Lütkenhaus, Appl. Phys. B 72, 67 (2001). W. P. Grice, Phys. Rev. A 84, 042331 (2011). P. O. Boykin and V. Roychowdhury, Phys. Rev. A 67, 042317 (2003).

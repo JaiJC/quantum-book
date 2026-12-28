@@ -400,4 +400,4 @@ To be right as often as possible and to learn as much as possible are two differ
 @plain
 "Who broke the window?" "I do not know. But it was not Tom." A sure *no* is often worth more than a shaky *yes*.
 
-@sources I. D. Ivanovic, Phys. Lett. A 123, 257 (1987); D. Dieks, Phys. Lett. A 126, 303 (1988); A. Peres, Phys. Lett. A 128, 19 (1988). Y. Aharonov, D. Z. Albert and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). M. A. Nielsen and I. L. Chuang, §2.2. M. Koashi and M. Ueda, Phys. Rev. Lett. 82, 2598 (1999). N. Katz et al., Phys. Rev. Lett. 101, 200401 (2008). A. Acín et al., Phys. Rev. A 71, 032338 (2005).
+@sources I. D. Ivanovic, Phys. Lett. A 123, 257 (1987); D. Dieks, Phys. Lett. A 126, 303 (1988); A. Peres, Phys. Lett. A 128, 19 (1988). Y. Aharonov, D. Z. Albert and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). M. A. Nielsen and I. L. Chuang, §2.2. M. Koashi and M. Ueda, Phys. Rev. Lett. 82, 2598 (1999). N. Katz et al., Phys. Rev. Lett. 101, 200401 (2008). Y.-S. Kim et al., Opt. Express 17, 11978 (2009). A. Acín et al., Phys. Rev. A 71, 032338 (2005). J. Calsamiglia et al., arXiv:1004.5522 (2010).
