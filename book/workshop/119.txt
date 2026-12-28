@@ -156,4 +156,232 @@ $\cosh4.4357 = 42.2$.
 @plain
 So put all the unwanted energies between $-1$ and 1, and the wanted one just outside. After ten turns it stands out forty times. Divide by this number to stay below 1, and you have a filter for the ground state.
 
-@sources G. H. Low and I. L. Chuang, Phys. Rev. Lett. 118, 010501 (2017). A. Gilyén, Y. Su, G. H. Low and N. Wiebe, Proc. 51st ACM STOC, 193 (2019). J. M. Martyn et al., PRX Quantum 2, 040203 (2021).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Never past the goal | 50
+
+Grover's search has a nasty habit: if you go on too long, it runs past the goal. With other waits you can build a search that comes closer with *every* round. But there is a price.
+
+@part 4 A special angle
+Let $w = e^{i\pi/3}$, a turn by 60°. Show that $w - 1 = w^2$ and so $(w - 1)^2 = -w$.
+@work
+$w = \tfrac12 + i\tfrac{\sqrt3}2$. So $w - 1 = -\tfrac12 + i\tfrac{\sqrt3}2$. That is the arrow at 120°, and this is $w^2$.
+
+Then $(w-1)^2 = w^4$, the arrow at 240°. It is just opposite to the one at 60°: $-w$.
+@marks
+- 2 The arrow at 120°
+- 2 Square it
+@part 7 One round
+A method $U$ takes the start $|s\rangle$ to a state that misses the target $|t\rangle$ with the chance $\varepsilon$. Now do: $U$, then multiply the target by $w$, then $U$ backwards, then multiply the start by $w$, then $U$ again. Show that the new method misses with $\varepsilon^3$.
+@work
+Let $u$ be the amplitude of $U|s\rangle$ on the target, so $|u|^2 = 1 - \varepsilon$.
+
+- After the first two steps: $U|s\rangle + (w-1)u\,|t\rangle$.
+- $U$ backwards: $|s\rangle + (w-1)u\,U^\dagger|t\rangle$. The second part contains $|s\rangle$ with the amplitude $u^*$.
+- Multiply the start by $w$. The second part stays. In front of $|s\rangle$ you now have in all:
+
+$$w + (w-1)^2|u|^2 = w - w|u|^2 = w\,\varepsilon$$
+
+- $U$ again: $w\varepsilon\,U|s\rangle + (w-1)u\,|t\rangle$.
+
+Beside the target only $w\varepsilon$ times the old rest is left. The rest had the chance $\varepsilon$, so now it is $\varepsilon^2\times\varepsilon = \varepsilon^3$.
+@marks
+- 3 Follow the steps
+- 2 Use the special angle
+- 2 The cube
+@part 5 Put it inside itself
+You start with $\varepsilon = 0.5$ and use the new method as the $U$ of a next round. How often does it miss after two rounds, in percent? How many uses of the first $U$ are that?
+@answer misses | 0.195 | 0.002 | %
+@verify 100*0.5**9
+@work
+First $0.5^3 = 0.125$, then $0.125^3 = 0.00195$, that is 0.195%.
+
+Each round uses the previous method three times: $3\times3 = 9$ uses. It never gets worse, whatever $\varepsilon$ you began with. You need not know it.
+@marks
+- 3 Twice the cube
+- 2 Nine uses
+@part 4 The price
+With $n$ uses the chance to miss is $\varepsilon^n$. Compare with plain repeating. What is lost?
+@work
+If you simply try nine times and test each result, you miss with $0.5^9$ too. So it is the *same*.
+
+For a small first chance $\lambda$, $\varepsilon = 1 - \lambda$, and you need about $\tfrac1\lambda$ uses. The square root of Grover is gone.
+
+Later one found waits that do both: they need only about $\tfrac1{\sqrt\lambda}$ uses *and* do not run past the goal. It takes a list of many different waits, one for each round.
+@marks
+- 2 The same as repeating
+- 2 Better waits
+@plain
+A car that brakes too late runs past the garage. One that always covers half of what is left never does. But it is slow. The art is to drive fast and still not overshoot.
+
+@long A sum of gates in a corner | 45
+
+A computer can do gates, but the energy of a system is a *sum* of gates, and a sum is usually no gate. Here you learn how to hide it in the corner of a larger one, and what it costs.
+
+@part 6 Prepare, choose, undo
+Let $H = \sum_ja_jU_j$ with all $a_j>0$, and $\alpha = \sum_ja_j$. A helper is put into the state $\sum_j\sqrt{\tfrac{a_j}\alpha}\,|j\rangle$. Then $U_j$ is done if the helper shows $j$. Then the preparation is undone. Show that the part with the helper in 0 is $\dfrac H\alpha|\psi\rangle$.
+@work
+After choosing you have
+
+$$\sum_j\sqrt{\tfrac{a_j}\alpha}\,|j\rangle\,U_j|\psi\rangle$$
+
+To undo the preparation and look for 0 means to take the overlap with $\sum_j\sqrt{\tfrac{a_j}\alpha}\,|j\rangle$. This gives each term the same root once more:
+
+$$\sum_j\frac{a_j}\alpha\,U_j|\psi\rangle = \frac H\alpha|\psi\rangle$$
+@marks
+- 3 After choosing
+- 3 The second root
+@part 5 Two magnets
+$H = ZZ + 0.5\,X1 + 0.5\,1X$ has the energies $\pm\sqrt2$ and $\pm1$. The system is in the state with $E = \sqrt2$. How likely is it to find the helper in 0?
+@answer chance | 0.50 | 0.003 |
+@verify (sqrt(2)/2)**2
+@work
+$\alpha = 1 + 0.5 + 0.5 = 2$. In an eigenstate $H$ just multiplies by $E$:
+
+$$\left(\frac E\alpha\right)^2 = \left(\frac{1.414}2\right)^2 = 0.50$$
+@marks
+- 2 Find α
+- 3 The chance
+@part 4 How large is the helper?
+How many qubits does the helper need for the three terms? And for a molecule with a million terms?
+@answer qubits for a million | 20 | 0.1 |
+@verify ceil(log(1e6)/log(2))
+@work
+Three terms need two qubits (four places, one stays empty). A million terms need 20, since $2^{20} = 1{,}048{,}576$.
+
+The number of helpers is small. But the *choosing* must know all the terms, and so its gates grow with their number.
+@marks
+- 2 Three terms
+- 2 A million
+@part 5 What you pay for
+To follow the system for the time $t$ you need about $\alpha t$ uses of this corner. Why $\alpha$ and not the largest energy? How can one make $\alpha$ smaller?
+@work
+The corner holds $\tfrac H\alpha$ and not $H$. So the clock runs $\alpha$ times too slowly, and you need $\alpha$ times as many turns.
+
+$\alpha$ adds up all strengths, as if all terms pulled in the same direction. In truth they partly work against each other, so the largest energy is smaller. Here it is 1.41 against 2.
+
+One can write the same $H$ as a sum in many ways. Good ones have few and large terms. For molecules, such rewriting has saved more than faster machines.
+@marks
+- 2 The slow clock
+- 3 Another way of writing
+@plain
+A recipe asks for a mixture of three juices. You have only a tap that gives one at a time. Let a spinner decide, and hide from everybody what it showed. Then the glass holds the mixture itself.
+
+@long Follow time with a polynomial | 50
+
+To follow a system in time you need the function $e^{-ixt}$. The dance of turns and waits makes only polynomials. How well does a polynomial follow a wave, and how long must it be? The answer is almost the best that nature allows.
+
+@part 5 Waves of waves
+Use the formula (quoted)
+
+$$e^{-it\cos\theta} = J_0(t) + 2\sum_{k\ge1}(-i)^kJ_k(t)\cos k\theta$$
+
+where the $J_k$ are fixed numbers for each $t$ (Bessel functions). Turn it into a sum of polynomials in $x$. How large can each term be at most?
+@work
+Put $x = \cos\theta$. By Derivation 1 $\cos k\theta = T_k(x)$:
+
+$$e^{-ixt} = J_0(t) + 2\sum_{k\ge1}(-i)^kJ_k(t)\,T_k(x)$$
+
+$T_k$ is a cosine, so it never leaves the range from $-1$ to 1. So the term $k$ is at most $2|J_k(t)|$, for *all* energies at once.
+@marks
+- 3 The polynomials
+- 2 The size
+@part 6 Where can you stop?
+For $t = 10$ the sizes $2|J_k|$ are 0.0090, 0.0031, 0.0010, 0.00030, 0.00009 and 0.00002 for $k = 15$ to 20, and then practically nothing. After which $k$ may you stop if all you leave out must be below 0.001?
+@answer $k =$ | 17 | 0.1 |
+@verify 17
+@work
+- Stop after 16: you leave out $0.0010 + 0.0003 + \dots = 0.0014$. Too much.
+- Stop after 17: you leave out 0.0004. Good.
+
+So $k = 17$: a polynomial of degree 17, that is about 17 turns.
+@marks
+- 3 Add up the rest
+- 3 The choice
+@part 5 Longer times
+For a mistake of $10^{-6}$ one must go to $k = 22$ for $t = 10$, to 35 for $t = 20$, and to 125 for $t = 100$. How many turns is that per unit of time in the last case? What do you see?
+@answer turns | 1.25 | 0.005 |
+@verify 125/100
+@work
+$2.2$, then $1.75$, then $1.25$. It goes down towards 1.
+
+The degree is $t$ plus a small extra for the digits. So time and accuracy are paid for separately and do not multiply each other. With small steps (Chapter 118) more digits make *each* unit of time more expensive.
+
+And much less than $t$ is impossible, because nature has no fast-forward button.
+@marks
+- 2 The number
+- 3 Time plus digits
+@part 4 Why not the usual series?
+The usual series $1 - ixt - \tfrac12x^2t^2 + \dots$ gives polynomials too. How large does its largest term become for $x = 1$ and $t = 10$? Why is that bad?
+@answer largest term | 2756 | 5 |
+@verify 1e10/3628800
+@work
+$$\frac{10^{10}}{10!} = 2756$$
+
+The result has the size 1. So terms of several thousand must cancel almost exactly, and one needs about twice as many of them.
+
+The usual series is perfect near $x = 0$ and bad at the edge. The Chebyshev polynomials spread the mistake evenly over the whole range.
+@marks
+- 2 The number
+- 2 Even or uneven
+@plain
+You copy a wavy line with a flexible ruler. For each bend you need one more joint, and then a few more to make it neat. The neatness costs only these few, however long the line is.
+
+@long Yes or no from a dance | 45
+
+Is an energy above or below zero? For this you need a polynomial that turns every positive number into $+1$ and every negative one into $-1$. You can build one by using the same small polynomial again and again.
+
+@part 5 A small helper
+Take $P(x) = \dfrac{3x - x^3}2$. Where does it leave $x$ as it is? Show that it never leaves the range from $-1$ to 1, and that small numbers grow.
+@work
+$P(x) = x$ gives $x - x^3 = 0$: $x = 0, 1, -1$.
+
+The slope is $\tfrac32(1 - x^2)$. It is positive between $-1$ and 1 and zero at the ends. So $P$ climbs steadily from $-1$ to 1 and stays inside.
+
+For small $x$ it is about $1.5\,x$. So each use makes it one and a half times larger.
+@marks
+- 2 Three fixed places
+- 2 Stays inside
+- 1 Growth
+@part 6 Use it again and again
+Begin with $x = 0.1$. How often must you use $P$ until the result is above 0.99?
+@answer times | 8 | 0.1 |
+@verify (()=>{let x=0.1,k=0;while(x<0.99){x=(3*x-x*x*x)/2;k++}return k})()
+@work
+$$0.1\to0.1495\to0.223\to0.328\to0.475$$
+
+$$\to0.659\to0.845\to0.966\to0.998$$
+
+Eight times. At first it grows by 1.5 each time. Near 1 it goes very fast: the distance $d$ becomes about $\tfrac32d^2$.
+@marks
+- 4 The chain
+- 2 The count
+@part 5 What does it cost?
+Each use triples the degree. How many turns are that after eight uses? The best polynomials need about $\tfrac1x\ln\tfrac2\varepsilon$ turns. Compare for $x = 0.1$ and $\varepsilon = 0.002$.
+@answer turns | 6561 | 1 |
+@verify 3**8
+@work
+$3^8 = 6{,}561$.
+
+The best way: $10\times\ln1000 = 69$, so some seventy, up to a constant factor.
+
+Our way is simple, but wasteful. For a number half as large it needs $2^{2.7} = 6.5$ times more turns, since $\ln3/\ln1.5 = 2.7$. The best way needs only twice as many.
+@marks
+- 2 Three to the eighth
+- 3 Compare
+@part 4 What is it good for?
+Name two uses. What happens to numbers that are very close to zero?
+@work
+- Keep only the states with an energy below a chosen value. Move this value about until something is left, and you have found the ground state energy.
+- Solve yes-or-no questions with a safe answer: a chance a little above ½ becomes nearly 1.
+
+Numbers near zero stay undecided. The closer to zero, the longer the dance. No finite polynomial can jump. So one must know a gap, or accept that the closest cases stay open.
+@marks
+- 2 Two uses
+- 2 The gap
+@plain
+A ball on the ridge between two valleys. A small push to one side, and it rolls down there, faster and faster. Only if it lies almost exactly on the ridge do you wait long.
+
+@sources G. H. Low and I. L. Chuang, Phys. Rev. Lett. 118, 010501 (2017). A. Gilyén, Y. Su, G. H. Low and N. Wiebe, Proc. 51st ACM STOC, 193 (2019). J. M. Martyn et al., PRX Quantum 2, 040203 (2021). L. K. Grover, Phys. Rev. Lett. 95, 150501 (2005). T. J. Yoder, G. H. Low and I. L. Chuang, Phys. Rev. Lett. 113, 210501 (2014).

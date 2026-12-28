@@ -154,4 +154,230 @@ $0.010$. The exact value is 0.00998.
 @plain
 For one short step the formula is almost perfect. Over many steps the small mistakes point in different directions and partly cancel. So the total is smaller than the bound.
 
-@sources S. Lloyd, Science 273, 1073 (1996). A. M. Childs et al., Phys. Rev. X 11, 011020 (2021). E. Campbell, Phys. Rev. Lett. 123, 070503 (2019). D. W. Berry et al., Phys. Rev. Lett. 114, 090502 (2015).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A step backwards that helps | 50
+
+The symmetric step is good. Can it be made much better without inventing anything new? Yes: you put five of them together, and one of the five goes *backwards* in time.
+
+@part 5 Let the mistakes cancel
+One symmetric step of the length $\tau$ has the mistake $M\tau^3$, where $M$ depends on the forces. You do two steps of the length $s\tau$, one of the length $(1-4s)\tau$ and again two of the length $s\tau$. Which equation makes the mistakes of third order cancel?
+@work
+The five lengths add up to $4s\tau + (1-4s)\tau = \tau$. That is right.
+
+To lowest order the mistakes just add up:
+
+$$4\,(s\tau)^3M + \left((1-4s)\tau\right)^3M = 0$$
+
+$$4s^3 + (1-4s)^3 = 0$$
+@marks
+- 2 The lengths
+- 3 The equation
+@part 5 Solve it
+Find $s$. How long is the middle step?
+@answer $s =$ | 0.4145 | 0.0005 |
+@verify 1/(4-4**(1/3))
+@work
+$(4s-1)^3 = 4s^3$, so $4s - 1 = 4^{1/3}s$ and
+
+$$s = \frac1{4 - 4^{1/3}} = \frac1{4 - 1.5874} = 0.4145$$
+
+The middle step is $1 - 4s = -0.658$. It goes back by two thirds of a step.
+@marks
+- 3 Take the cube root
+- 2 The number and the sign
+@part 6 Is it worth it?
+The whole is again symmetric, so the mistake of fourth order is missing too, and in total it falls like $\dfrac1{r^4}$. For $H = X + Z$ and $t = 1$ a computer gives $4.2\times10^{-5}$ for $r = 4$. The plain symmetric step gives $\dfrac{0.274}{r^2}$. Compare at the *same* cost of 20 symmetric steps. How many times better is the new way?
+@answer times better | 16.3 | 0.3 |
+@verify 0.2737/400/4.2056e-5
+@work
+$r = 4$ with five parts each are 20 symmetric steps. With 20 plain ones:
+
+$$\frac{0.274}{400} = 6.8\times10^{-4}$$
+
+$$\frac{6.8\times10^{-4}}{4.2\times10^{-5}} = 16$$
+
+For fewer digits the gain is smaller, and for more digits it grows quickly.
+@marks
+- 2 Count the steps
+- 2 The plain way
+- 2 The comparison
+@part 4 Going back in time
+How does a quantum computer go backwards? Why can one *not* use this trick for the spreading of heat?
+@work
+A gate $e^{-iA\tau}$ turns by an angle. For $-\tau$ one turns the other way. That costs nothing extra.
+
+Heat spreads and smooths everything. To run it backwards you would have to make sharp edges out of smooth ones, and each tiny error would grow without limit. And it has been proved that with forward steps alone one cannot get beyond the second order in this way.
+@marks
+- 2 Turn the other way
+- 2 Heat cannot be undone
+@plain
+You walk by a map that is slightly wrong. Four walks forward and one back, and the errors of the map cancel, because the walk back makes them with the opposite sign.
+
+@long A long row in a few layers | 45
+
+A row of 50 small magnets has 147 terms. Must one do 147 things one after another? No. Here you find out how few layers are enough, and how the mistake grows with the length of the row.
+
+@part 5 Three letters at once
+Each pair of neighbours has $XX + YY + ZZ$. Show that these three commute. What does that mean for the gates?
+@work
+$XX\cdot YY = (XY)\otimes(XY)$ and $YY\cdot XX = (YX)\otimes(YX)$. Since $YX = -XY$, there are two minus signs, and they cancel. The same holds for the other pairs of letters.
+
+So $e^{-i(XX + YY + ZZ)\tau}$ can be split without any mistake. For each pair of magnets it is *one* gate on two qubits.
+@marks
+- 3 Two minus signs
+- 2 One gate for each pair
+@part 4 Two layers
+Two pairs that share no magnet commute as well. In how many layers can one simple step be done? How many places are there where the order matters?
+@answer places | 48 | 0.1 |
+@verify 50-2
+@work
+First the pairs 1–2, 3–4, 5–6 and so on, all at once. Then 2–3, 4–5 and so on. That makes two layers, for *any* length.
+
+The order matters only where a pair of the first layer touches one of the second. That is at each magnet except the two at the ends: 48.
+@marks
+- 2 Two layers
+- 2 Count the places
+@part 6 The bill
+At each such place the commutator has the size $4\sqrt3 = 6.93$ (quoted). How many simple steps does the formula of Derivation 3 ask for, for $t = 1$ and a mistake of 0.01? In thousands.
+@answer steps | 16.6 | 0.1 | thousand
+@verify 48*4*sqrt(3)/(2*0.01)/1000
+@work
+The size of a sum is at most the sum of the sizes: $c = 48\times6.93 = 332.6$.
+
+$$r = \frac{c\,t^2}{2\varepsilon} = \frac{332.6}{0.02} = 16{,}600$$
+
+With the symmetric step it is far less, a few hundred at most. For a chain twice as long the number of simple steps doubles.
+@marks
+- 2 Add up the places
+- 2 The formula
+- 2 The number
+@part 5 If you ask only in one place
+You want to know only how *one* magnet in the middle behaves after the time $t = 1$. Must the steps still grow with the length of the row?
+@work
+No. In a short time news travels only a short way along the row. What happens at the far ends cannot reach the magnet in the middle, and neither can the mistakes that are made there.
+
+So only the places nearby count. The number of steps then depends on the time, but not on the length. The bound of part (c) is for the *whole* state, which nobody ever looks at.
+@marks
+- 3 News travels slowly
+- 2 The bound is for the whole
+@plain
+A long dinner table. Everybody can shake hands with the right neighbour at the same time, and then everybody with the left one. Two rounds are enough, for ten guests or for a thousand.
+
+@long As many steps as the machine can bear | 45
+
+More steps make the method more exact. But each step uses gates, and gates make errors. Somewhere in between there is a best number. And from two bad results you can make a good one.
+
+@part 6 The best number
+The mistake of the method is $\dfrac a{r^2}$, and the gates add $b\,r$. Find the $r$ for which the sum is smallest. Compute it for $a = 2$ and $b = 0.002$.
+@answer $r =$ | 12.6 | 0.1 |
+@verify (2*2/0.002)**(1/3)
+@work
+The slope must be zero:
+
+$$-\frac{2a}{r^3} + b = 0 \;\Rightarrow\; r = \left(\frac{2a}b\right)^{1/3} = 2000^{1/3} = 12.6$$
+
+So 13 steps.
+@marks
+- 3 Slope zero
+- 3 The number
+@part 5 How good is it then?
+How large is the whole error at this place? Which part comes from the gates?
+@answer error | 0.0378 | 0.0003 |
+@verify 2/12.6**2+0.002*12.6
+@work
+Method: $\dfrac2{158.7} = 0.0126$. Gates: $0.002\times12.6 = 0.0252$. Together 0.0378.
+
+At the best place the gates always make *twice* as much as the method. If both were equal, you would have taken too few steps.
+@marks
+- 3 Two parts
+- 2 Two to one
+@part 5 Two results make a third
+A symmetric method gives 0.520 with $r = 10$ and 0.505 with $r = 20$. The true value is $E$, and the mistake is $\dfrac a{r^2}$. Find $E$ without knowing $a$.
+@answer $E =$ | 0.500 | 0.0005 |
+@verify (4*0.505-0.520)/3
+@work
+$0.520 = E + \dfrac a{100}$ and $0.505 = E + \dfrac a{400}$. Take the second four times and subtract the first:
+
+$$3E = 4\times0.505 - 0.520 = 1.500 \;\Rightarrow\; E = 0.500$$
+
+This only needs a little arithmetic on paper and no better machine.
+@marks
+- 2 Two equations
+- 3 Remove a
+@part 4 What does the trick cost?
+Both values also have an error of chance of the size $\sigma$. How large is it in the result? How can you check a simulation if nobody knows the true answer?
+@answer times $\sigma$ | 1.374 | 0.005 |
+@verify sqrt(17)/3
+@work
+$$\frac{\sqrt{4^2 + 1^2}}3\,\sigma = 1.37\,\sigma$$
+
+That is a small price.
+
+To check, look at something that you do know: the energy must stay the same all the time, and so must the number of particles. Or run forwards and then backwards, and see whether you come back to the start.
+@marks
+- 2 Squares add up
+- 2 A check
+@plain
+Reading in bad light: close to the page you see each letter but tire quickly, and from far away it is comfortable but blurred. The best distance lies in between.
+
+@long Nature has no fast-forward button | 50
+
+Derivation 3 says that nobody can follow a general system for the time $t$ with much less than $t$ steps. Here you prove it, with a walker on two rows of stepping stones.
+
+@part 5 A walk that arrives for certain
+A walker hops along 101 stones, numbered 0 to 100. The hopping strength between the stones $k-1$ and $k$ is $\tfrac12\sqrt{k(101-k)}$. That is exactly a large spin that is turned about the x axis: after the time $\pi$ it has gone from one end to the other, for certain. How large is the greatest strength?
+@answer strength | 25.2 | 0.1 |
+@verify 0.5*sqrt(50*51)
+@work
+The product $k(101-k)$ is largest in the middle, for $k = 50$ or 51:
+
+$$\tfrac12\sqrt{50\times51} = 25.2$$
+
+A turn by 180° takes the arrow from "up" to "down". In between it passes all the steps of the ladder.
+@marks
+- 3 The middle
+- 2 The number
+@part 4 A fair speed limit
+Simulating stronger forces is harder. So make all strengths smaller until the largest is 1. How long does the walk take then?
+@answer time | 79.3 | 0.3 |
+@verify PI*0.5*sqrt(50*51)
+@work
+All forces are 25.2 times weaker, so everything takes 25.2 times as long:
+
+$$25.25\times\pi = 79.3$$
+
+That is a little less than one unit of time for each of the 100 hops.
+@marks
+- 2 Weaker means longer
+- 2 The number
+@part 6 Hide a question in the path
+Now lay *two* rows of stones. There is a secret list of 100 bits. If bit $k$ is 0, the hop $k$ stays in its row. If it is 1, the hop leads to the other row. The walker starts in the upper row. In which row do they arrive?
+@work
+Each 1 changes the row, each 0 keeps it. So at the end the walker is in the upper row if the number of ones is even, and in the lower row if it is odd.
+
+From each stone there is only one way forward and one way back. So for the walker it is still a single line of 101 stones, only laid out in a zigzag. They arrive for certain at the time 79.3.
+
+So whoever can simulate this walk knows if the list is even or odd.
+@marks
+- 3 Even or odd
+- 3 Still one line
+@part 5 The conclusion
+By Chapter 110 even-or-odd of 100 bits needs at least 50 questions to the list. How many questions per unit of time does *every* method of simulation need here? Are there systems that can be fast-forwarded all the same?
+@answer questions | 0.63 | 0.005 |
+@verify 50/79.32
+@work
+$$\frac{50}{79.3} = 0.63$$
+
+If some method needed fewer for all systems, it would break the limit for even-or-odd, and that is proved.
+
+But this is about *all* systems. Special ones can be fast-forwarded. A single spin in a field just turns: for a million turns you compute the angle and do one gate. The same holds for anything whose energies you know beforehand.
+@marks
+- 3 The rate
+- 2 The exceptions
+@plain
+You want to know how a chess game between two unknown players ends. You must let them play. Only if you know the rules by which they decide can you skip to the end.
+
+@sources S. Lloyd, Science 273, 1073 (1996). A. M. Childs et al., Phys. Rev. X 11, 011020 (2021). E. Campbell, Phys. Rev. Lett. 123, 070503 (2019). D. W. Berry et al., Phys. Rev. Lett. 114, 090502 (2015). M. Suzuki, J. Math. Phys. 32, 400 (1991). D. W. Berry et al., Commun. Math. Phys. 270, 359 (2007).

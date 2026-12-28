@@ -155,4 +155,241 @@ $m = \dfrac{100\times0.0025}{(0.0016)^2} = 97{,}656$ per term, and 100 terms: 9.
 @plain
 And that is for one single position of the knobs. Measuring, not computing, is what makes this method slow.
 
-@sources A. Peruzzo et al., Nat. Commun. 5, 4213 (2014). E. Farhi, J. Goldstone and S. Gutmann, arXiv:1411.4028. K. Mitarai et al., Phys. Rev. A 98, 032309 (2018), for the slope rule. G. B. Mbeng, R. Fazio and G. Santoro, arXiv:1906.08948, for the ring.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Where to spend your measurements | 50
+
+The energy of the molecule is a sum of several parts, and each must be measured many times. You can save most of the shots by good planning alone. For hydrogen you can work it out completely.
+
+@part 6 Share out the shots
+In hartree the energy is
+
+$$\begin{aligned}H = {}&-1.0524 + 0.3979\,Z1 - 0.3979\,1Z\\&-0.0113\,ZZ + 0.1809\,XX\end{aligned}$$
+
+Each part $g_iP_i$ gets $m_i$ shots, and each shot scatters by at most $|g_i|$. For a fixed total number the error is smallest if $m_i$ is in proportion to $|g_i|$ (quoted). How many shots in all are needed for 1.6 mHa? In thousands.
+@answer shots | 381 | 1 | thousand
+@verify (0.988/0.0016)**2/1000
+@work
+The first number needs no measurement. With $m_i = \dfrac{|g_i|}G\,M$ and $G = \sum|g_i|$:
+
+$$\varepsilon^2 = \sum_i\frac{g_i^2}{m_i} = \frac{G^2}M$$
+
+The four sizes add up to $G = 0.988$.
+
+$$M = \left(\frac{0.988}{0.0016}\right)^2 = 381{,}000$$
+@marks
+- 3 The formula
+- 3 The number
+@part 4 Measure together
+Which parts can be read from the same shot? How many different settings of the machine are left?
+@work
+$Z1$, $1Z$ and $ZZ$ all commute. One reads both qubits along z and gets all three numbers at once.
+
+$XX$ needs another setting: both qubits along x. So two settings are left in place of four.
+@marks
+- 2 The Z group
+- 2 Two settings
+@part 6 The true scatter
+Near the ground state both qubits are nearly always in $|01\rangle$, so the results hardly scatter. For the best angle $\theta = -6.40^\circ$ the state has $\cos2\theta = 0.975$ and $\sin2\theta = -0.222$. The Z group scatters by $0.7958\,|\sin2\theta|$ and the X group by $0.1809\,|\cos2\theta|$. How many thousand shots are needed now, if they are shared out well?
+@answer shots | 48.6 | 0.5 | thousand
+@verify (2*0.17640/0.0016)**2/1000
+@work
+$0.7958\times0.2217 = 0.1764$ and $0.1809\times0.9751 = 0.1764$. Both are the same.
+
+$$M = \left(\frac{0.1764 + 0.1764}{0.0016}\right)^2 = 48{,}600$$
+
+Eight times fewer than before, only by thinking.
+@marks
+- 3 Two scatters
+- 3 The number
+@part 4 A strange coincidence?
+Why are the two scatters equal at the best point? What would you need to get rid of them entirely?
+@work
+The ground state has a *sharp* energy. So the scatter of the whole sum is zero, although each part scatters. The two parts must cancel each other, and so they must be equally large.
+
+But you never see the cancelling, because you measure the two parts on *different* copies. If you could measure the energy itself in one go, a single shot would be enough. Phase estimation does that, but it needs a much longer circuit.
+@marks
+- 2 The sharp energy
+- 2 Different copies
+@plain
+You want to know the weight of a suitcase and weigh each piece alone, each time on shaky scales. If you could put the whole suitcase on the scales, once would be enough.
+
+@long Make it worse on purpose | 45
+
+A noisy machine gives a wrong energy. You cannot make the noise smaller. But you can make it *larger*, and then guess backwards to where there would be none.
+
+@part 5 What noise does
+Noise pulls the state towards complete disorder. There the energy of the hydrogen matrix is $-1.0524$ hartree. Suppose what is left of the difference is $E - (-1.0524) = \Delta_0\,q^\lambda$ for the noise strength $\lambda$. You measure $-1.696$ at $\lambda = 1$ and $-1.464$ at $\lambda = 3$. What is $q$?
+@answer $q =$ | 0.80 | 0.002 |
+@verify sqrt((1.464-1.0524)/(1.696-1.0524))
+@work
+$\Delta_1 = -0.6436$ and $\Delta_3 = -0.4116$.
+
+$$q^2 = \frac{0.4116}{0.6436} = 0.6395 \;\Rightarrow\; q = 0.80$$
+
+The machine loses 20% of the signal in each run.
+@marks
+- 2 The differences
+- 3 The number
+@part 5 Go back to zero
+Which energy follows for $\lambda = 0$? Compare with the true one, $-1.8572$.
+@answer $E_0 =$ | -1.857 | 0.001 | hartree
+@verify -1.0524-0.6436/sqrt(0.4116/0.6436)
+@work
+$$\Delta_0 = \frac{\Delta_1}q = -\frac{0.6436}{0.7997} = -0.8048$$
+
+$E_0 = -1.0524 - 0.8048 = -1.8572$. Right on the spot, because here the noise really follows the simple law.
+@marks
+- 3 Divide by q
+- 2 Compare
+@part 6 With a straight line
+Not knowing the law, you draw a straight line through the two points: $E_0 = \tfrac12(3E_1 - E_3)$. What do you get? Each value has an error of chance $\sigma$. How large is it in the result, in units of $\sigma$?
+@answer times $\sigma$ | 1.58 | 0.01 |
+@verify sqrt(10)/2
+@work
+$$E_0 = \tfrac12(-5.088 + 1.464) = -1.812$$
+
+Better than $-1.696$, but still 45 mHa off.
+
+$$\frac{\sqrt{3^2 + 1^2}}2\,\sigma = 1.58\,\sigma$$
+
+So for the same certainty you need $1.58^2 = 2.5$ times more shots.
+@marks
+- 3 The straight line
+- 3 The larger scatter
+@part 4 How far does it reach?
+How does one make noise larger on purpose? Does the method also work for a circuit with 100,000 gates?
+@work
+One does each gate and then undoes and repeats it: three gates in place of one, with the same effect and three times the noise.
+
+For very long circuits nothing of the signal is left, and $\tfrac1q$ becomes astronomically large. The number of shots grows exponentially with the number of errors in a run. So the trick gives a machine some more reach. It does not replace error correction.
+@marks
+- 2 Three for one
+- 2 The limit
+@plain
+A radio crackles. You move away by one step and by three, and note how much of the voice is left each time. Then you work out how it sounds right in the studio.
+
+@long One edge, and then its neighbours | 50
+
+Where does the formula of Derivation 4 come from? For a single pair of points you can follow every step by hand, and there the quantum recipe is even perfect. Then the neighbours come and spoil it.
+
+@part 6 Mark
+Two points, one edge. All four colourings begin with the amplitude ½. The first knob gives the colourings with *different* colours the phase $e^{-i\gamma}$. Take $\gamma = 90^\circ$. Write the state with
+
+$$|a\rangle = \tfrac{|00\rangle + |11\rangle}{\sqrt2}, \qquad |b\rangle = \tfrac{|01\rangle + |10\rangle}{\sqrt2}$$
+@work
+At the start $\tfrac1{\sqrt2}\left(|a\rangle + |b\rangle\right)$. $|b\rangle$ holds the different colours and gets $e^{-i90^\circ} = -i$:
+
+$$\frac{|a\rangle - i|b\rangle}{\sqrt2}$$
+
+If you measured now, you would still get each colouring with ¼. The knowledge lies only in the phase.
+@marks
+- 3 Two states
+- 3 The phase
+@part 6 Mix
+The second knob does $e^{-i\beta(X1 + 1X)}$. Show that $X1 + 1X$ takes $|a\rangle$ to $2|b\rangle$ and back. Compute the state for $\beta = 22.5^\circ$.
+@work
+$X1 + 1X$ flips one of the two bits. From 00 and 11 it makes 01 and 10, each twice: $|a\rangle\to2|b\rangle$, and the same back. So it is a turn by the angle $2\beta = 45^\circ$:
+
+$$|a\rangle\to\cos45^\circ|a\rangle - i\sin45^\circ|b\rangle$$
+
+$$|b\rangle\to\cos45^\circ|b\rangle - i\sin45^\circ|a\rangle$$
+
+Put it in. In front of $|a\rangle$ there is
+
+$$\tfrac1{\sqrt2}\left(\cos45^\circ + (-i)^2\sin45^\circ\right) = 0$$
+
+So only $|b\rangle$ is left. *Every* measurement gives different colours.
+@marks
+- 3 The turn
+- 3 Everything on b
+@part 5 The neighbours
+If each end has $m$ further neighbours (and there are no triangles), one round gives for this edge (quoted)
+
+$$\tfrac12 + \tfrac12\sin4\beta\,\sin\gamma\,\cos^m\gamma$$
+
+Check $m = 0$ and $m = 1$. What is the best value for $m = 2$, where each point has three neighbours?
+@answer best value | 0.692 | 0.001 |
+@verify 0.5+0.5*(1/sqrt(3))*(2/3)
+@work
+$m = 0$: 1 at $\gamma = 90^\circ$, as in part (b). $m = 1$: $\sin\gamma\cos\gamma = \tfrac12\sin2\gamma$ gives ¾, as in Derivation 4.
+
+$m = 2$: $\sin\gamma\cos^2\gamma$ is largest for $\tan\gamma = \tfrac1{\sqrt2}$, that is 35.3°:
+
+$$\tfrac1{\sqrt3}\times\tfrac23 = 0.385$$
+
+$$\tfrac12 + 0.192 = 0.692$$
+@marks
+- 2 The checks
+- 3 The best value
+@part 3 What do you learn?
+Guessing colours gives ½. How good is the recipe, then?
+@work
+Better than guessing, but the more neighbours, the smaller the gain. Classical methods *guarantee* 87.8% of the best possible cut for every network. With one round the recipe does not reach that. How good it becomes with many rounds is an open question.
+@marks
+- 3 A fair comparison
+@plain
+Two people agree quickly on who wears red and who wears blue. If each of them must also agree with two others, who again have others, one round of talks is not enough.
+
+@long One floor higher | 45
+
+The knob finds the lowest energy. But the colour of a substance depends on the *next* level. How do you find it? And how can you tell, without knowing the answer, that you have really found a level?
+
+@part 5 Keep away from the ground
+You have found $|\psi_0\rangle$. Now look for the lowest value of $\langle H\rangle + B\,|\langle\psi_0|\psi\rangle|^2$. Why does this lead to the second level? How large must $B$ be at least for the hydrogen matrix, in hartree?
+@answer $B$ above | 1.632 | 0.002 | hartree
+@verify 2*0.8161
+@work
+The extra term is a fine for every share of the ground state. It lifts $E_0$ to $E_0 + B$ and leaves all other levels as they are.
+
+If $E_0 + B$ lies above $E_1$, then $E_1$ is the lowest of all. So $B$ must be larger than the gap:
+
+$$2\times0.8161 = 1.632$$
+@marks
+- 3 The fine
+- 2 The gap
+@part 4 The second level
+Which energy do you find for the $2\times2$ matrix? At which angle does it lie, compared with the first?
+@answer $E_1 =$ | -0.225 | 0.001 | hartree
+@verify -1.0411+0.8161
+@work
+The wave of Derivation 2 has its highest point at
+
+$$-1.0411 + 0.8161 = -0.2250$$
+
+That is half a wave further, so $\theta$ is 90° larger. The two states are perpendicular, as they must be.
+@marks
+- 2 The energy
+- 2 The angle
+@part 6 A test without an answer key
+In a true level the energy is sharp: $\langle H^2\rangle = \langle H\rangle^2$. Compute the scatter $\sigma$ for the simple state $\theta = 0$. (For it $\langle H^2\rangle$ is the sum of the squares of the first column.) What does it tell?
+@answer $\sigma =$ | 0.181 | 0.001 | hartree
+@verify 0.1809
+@work
+$$\langle H^2\rangle = 1.8369^2 + 0.1809^2, \qquad \langle H\rangle^2 = 1.8369^2$$
+
+So $\sigma^2 = 0.1809^2 = 0.0327$ and $\sigma = 0.181$.
+
+There is always a true level within $\sigma$ of the average (quoted). So between $-2.018$ and $-1.656$ there must be one. In truth it is at $-1.857$.
+@marks
+- 3 Two averages
+- 3 What it tells
+@part 5 A sharper estimate
+If you know that the next level is far away, at $E_1$, the ground level is at most $\dfrac{\sigma^2}{E_1 - \langle H\rangle}$ below your average (quoted). How far is that here, in millihartree? Compare with Derivation 2.
+@answer at most | 20.3 | 0.1 | mHa
+@verify 1000*0.1809**2/(1.8369-0.2250)
+@work
+$$\frac{0.03273}{1.8369 - 0.2250} = 0.0203$$
+
+Derivation 2 gave $-1.8369 - 0.0203 = -1.8572$. Here the bound is even exact, because there are only two levels.
+
+So with an energy *and* its scatter you can say how good your result is, without knowing the truth.
+@marks
+- 3 The number
+- 2 The comparison
+@plain
+You tune a guitar string and want to know if it is a clean tone. You need not know which note it should be. If it does not beat and does not waver, it is a tone.
+
+@sources A. Peruzzo et al., Nat. Commun. 5, 4213 (2014). E. Farhi, J. Goldstone and S. Gutmann, arXiv:1411.4028. K. Mitarai et al., Phys. Rev. A 98, 032309 (2018), for the slope rule. G. B. Mbeng, R. Fazio and G. Santoro, arXiv:1906.08948, for the ring. K. Temme, S. Bravyi and J. M. Gambetta, Phys. Rev. Lett. 119, 180509 (2017). O. Higgott, D. Wang and S. Brierley, Quantum 3, 156 (2019). Z. Wang et al., Phys. Rev. A 97, 022304 (2018). M. X. Goemans and D. P. Williamson, J. ACM 42, 1115 (1995).

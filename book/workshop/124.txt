@@ -144,4 +144,221 @@ $6/2 = 3$.
 @plain
 Ten thousand times more questions for three times the work. That is a bargain, and it works on machines of today.
 
-@sources H.-Y. Huang, R. Kueng and J. Preskill, Nat. Phys. 16, 1050 (2020). H.-Y. Huang et al., Science 376, 1182 (2022). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024). H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, Phys. Rev. Lett. 87, 167902 (2001), for the swap test.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Make the picture coarser | 45
+
+In Derivation 1 all points looked like strangers. The cure is simple: turn the qubits by smaller angles. But the cure has a price that is rarely mentioned.
+
+@part 5 The angle shrinks
+Put $c\,x_i$ in place of $x_i$ into the qubits, with a small $c$. Use $\cos^2\tfrac u2\approx e^{-u^2/4}$. Show that the overlap becomes a bell curve of the distance between $x$ and $y$.
+@work
+$$k = \prod_i\cos^2\frac{c(x_i - y_i)}2\approx e^{-\frac{c^2}4\sum_i(x_i - y_i)^2}$$
+
+The sum in the exponent is the square of the ordinary distance.
+@marks
+- 3 Multiply
+- 2 The distance
+@part 6 Choose c
+The $x_i$ are spread evenly from $-\pi$ to $\pi$. Then $(x_i - y_i)^2$ is $\tfrac{2\pi^2}3 = 6.58$ on average. For which $c$ is the typical overlap ½ with 40 qubits?
+@answer $c =$ | 0.103 | 0.001 |
+@verify sqrt(4*log(2)/(40*2*PI**2/3))
+@work
+$$\frac{c^2}4\times40\times6.58 = \ln2 = 0.693$$
+
+$$c^2 = \frac{4\times0.693}{263.2} = 0.01053 \;\Rightarrow\; c = 0.103$$
+
+So a tenth of the angle is enough to turn strangers into neighbours.
+@marks
+- 3 Set up
+- 3 The number
+@part 5 The price
+What does the machine calculate now? Would you need a quantum computer for it?
+@work
+$e^{-c^2d^2/4}$ is one of the oldest and most common measures of likeness in classical machine learning. Any pocket calculator can do it.
+
+(The exact product of cosines can be calculated quickly too, because there is no entanglement.)
+
+So the cure made the method useful *and* unnecessary.
+@marks
+- 3 A bell curve
+- 2 Not needed
+@part 4 What would be needed?
+What must a measure of likeness have so that a quantum computer is really worth it?
+@work
+Two things at once:
+
+- It must be hard to calculate in the ordinary way.
+- It must fit the data: points that belong together must look alike, and others must not.
+
+For numbers built around the discrete logarithm (Chapter 114) this has been proved possible, if ordinary computers cannot solve that riddle. For data from daily life nobody has found it yet.
+@marks
+- 2 Hard to calculate
+- 2 Fits the data
+@plain
+A photograph with so much detail that no two faces look alike. Make it blurred, and you see the family likeness. But for a blurred picture you did not need the expensive camera.
+
+@long Read all questions from two copies | 50
+
+A state of 50 qubits has $4^{50}$ Pauli values. If you measure single copies, the number you need grows exponentially with the qubits. With *pairs* of copies about a million are enough. Here is the reason.
+
+@part 5 They all get along
+Two different Pauli products $P$ and $Q$ may anticommute. Show that $P\otimes P$ and $Q\otimes Q$ *always* commute. Why does this matter?
+@work
+$PQ = \pm QP$. Then
+
+$$(P\otimes P)(Q\otimes Q) = PQ\otimes PQ$$
+
+$$= (\pm1)^2\,QP\otimes QP = (Q\otimes Q)(P\otimes P)$$
+
+What commutes can be measured together. So on two copies side by side you can read *all* $P\otimes P$ in one go.
+@marks
+- 3 The sign squared
+- 2 All at once
+@part 5 How it is done
+Measure each qubit of the first copy together with its partner in the second in the four Bell states. For a single pair of partners: which values have $XX$, $YY$ and $ZZ$ in the state $\tfrac1{\sqrt2}(|00\rangle + |11\rangle)$? What do you do for a long product?
+@work
+$XX = +1$, $ZZ = +1$, $YY = -1$. (Check: $YY = -XX\cdot ZZ$.) The other three Bell states have other signs, but always sharp values.
+
+For a long product you multiply the values of the single places. All this is done on paper, *after* the measurement, for as many products as you like.
+@marks
+- 3 Three values
+- 2 Multiply on paper
+@part 5 What you get
+Two copies of $\rho$ give $\langle P\otimes P\rangle = \left(\text{Tr}\,P\rho\right)^2$. To know $|\text{Tr}\,P\rho|$ to within 0.1 near zero you need the square to within 0.01. For $M$ questions, all right with 99%, $\dfrac{2\ln(200M)}{0.01^2}$ pairs are enough (quoted). How many million is that for $M = 4^{50}$?
+@answer pairs | 1.49 | 0.01 | million
+@verify 2*(50*log(4)+log(200))/1e-4/1e6
+@work
+$\ln(200\times4^{50}) = 5.30 + 69.31 = 74.6$.
+
+$$\frac{2\times74.6}{10^{-4}} = 1.49\times10^6$$
+
+For $1.3\times10^{30}$ questions! For 100 qubits it would be not quite twice as many.
+@marks
+- 2 The logarithm
+- 3 The number
+@part 5 What is missing?
+You know the square. What is not known yet? Why is this a real advantage for a *learner* with a quantum memory?
+@work
+The sign of $\text{Tr}\,P\rho$ is still missing. It can be found with some more copies, once one knows which values are not small.
+
+It has been proved that whoever may measure only one copy at a time needs a number that grows exponentially with the number of qubits. The only difference is a memory that holds the first copy until the second one comes. This has been tried in the laboratory with up to 40 qubits.
+@marks
+- 2 The sign
+- 3 The memory
+@plain
+Two identical keys. From one alone you must feel each notch singly. Lay both on top of each other against the light, and you see at a glance where they agree.
+
+@long Is it the state I ordered? | 45
+
+A laboratory promises to make a certain entangled state of 60 qubits. How do you check it? To measure everything is hopeless. But *one* number, how alike the state is to the ordered one, costs only some thousand copies, however many qubits there are.
+
+@part 5 One qubit, three directions
+The ordered state is $|0\rangle$. You measure along x, y or z, chosen at random. For the state $|v\rangle$ that you found, write down $3\,|\langle0|v\rangle|^2 - 1$. Which numbers can occur?
+@work
+- Along z, result up: $|v\rangle = |0\rangle$, so $3 - 1 = 2$.
+- Along z, result down: $0 - 1 = -1$.
+- Along x or y: the overlap is always ½, so $\tfrac32 - 1 = \tfrac12$.
+@marks
+- 3 Along z
+- 2 Along x and y
+@part 6 Is it fair?
+Show that the average is 1 if the state is really $|0\rangle$, and 0 if it is $|1\rangle$. What is the variance in the first case?
+@answer variance | 0.50 | 0.005 |
+@verify 4/3+(2/3)*0.25-1
+@work
+For $|0\rangle$: $\tfrac13\times2 + \tfrac23\times\tfrac12 = 1$.
+
+For $|1\rangle$: $\tfrac13\times(-1) + \tfrac23\times\tfrac12 = 0$.
+
+The variance: $\tfrac13\times4 + \tfrac23\times\tfrac14 - 1 = 0.50$.
+
+So the average is just the share of the ordered state.
+@marks
+- 3 Two averages
+- 3 The variance
+@part 5 Sixty qubits
+One does a *random easy circuit* on all qubits together and measures. With $2^n + 1$ in place of 3 the same formula works, and the variance is never above 3, for any $n$ (quoted). How many copies give the share to within 0.02?
+@answer copies | 7500 | 10 |
+@verify 3/0.02**2
+@work
+$$\frac3{0.02^2} = 7{,}500$$
+
+For 60 qubits as for 6. And from the same record you can compare with a thousand other states as well.
+@marks
+- 3 The formula
+- 2 The number
+@part 4 The small print
+What is hard about it in practice?
+@work
+- A random easy circuit on 60 qubits needs many two-qubit gates, and their errors spoil the test.
+- For each result one must *calculate* the overlap with the ordered state. That is easy if the ordered state is made by easy gates or has a short description, but not for every state.
+
+If one takes single-qubit measurements instead, the first trouble is gone, but then the variance can grow exponentially with $n$.
+@marks
+- 2 The errors
+- 2 The calculation
+@plain
+You ordered a carpet from far away. You need not check each knot. Pick a few places at random and compare them with the pattern. If it is right there, it is probably right everywhere.
+
+@long Learn two states from examples | 50
+
+A child learns "cat" and "dog" from examples. A quantum learner gets copies of two unknown states and must then sort a new one. How many examples does it need? You work it out with the swap test.
+
+@part 5 One example of each
+You have one copy of $|\psi_0\rangle$, and a new state that is $|\psi_0\rangle$ or $|\psi_1\rangle$, each with ½. You do the swap test with both. It always shows "alike" for equal states, and with $\tfrac12(1 + F)$ for different ones, where $F = |\langle\psi_0|\psi_1\rangle|^2$. You say "0" if it shows "alike". How often are you right?
+@answer for $F = 0$ | 0.75 | 0.003 |
+@verify 0.5+0.5*0.5
+@work
+- It is $|\psi_0\rangle$: always right.
+- It is $|\psi_1\rangle$: right if the test shows "not alike", with $\tfrac12(1 - F)$.
+
+$$P = \tfrac12 + \tfrac14(1 - F)$$
+
+For $F = 0$ that is 0.75. Even for perpendicular states you are wrong in a quarter of the cases!
+@marks
+- 3 Two cases
+- 2 The number
+@part 5 Why so bad?
+If you *knew* the two perpendicular states, you would always be right. What is missing?
+@work
+You do not know along which direction you should measure. A single copy tells hardly anything about that: one measurement gives one bit.
+
+So the knowledge about the states is worth something, and it must be paid for with copies.
+@marks
+- 3 The direction
+- 2 Copies are knowledge
+@part 6 More examples
+With $m$ copies of $|\psi_0\rangle$ one tests whether *all* $m + 1$ are alike. For a different state this happens with $\dfrac{1 + mF}{m + 1}$ (quoted). Show that you are right with
+
+$$P = \tfrac12 + \tfrac12\,\frac{m\,(1 - F)}{m + 1}$$
+
+and compute it for $m = 9$ and $F = 0$.
+@answer $P =$ | 0.95 | 0.003 |
+@verify 0.5+0.5*9/10
+@work
+As in part (a), with the other chance:
+
+$$\tfrac12 + \tfrac12\left(1 - \frac{1 + mF}{m + 1}\right) = \tfrac12 + \tfrac12\,\frac{m - mF}{m + 1}$$
+
+For $m = 9$ and $F = 0$: $\tfrac12 + 0.45 = 0.95$. The remaining error falls like $\tfrac1{2(m+1)}$.
+@marks
+- 3 The formula
+- 3 The number
+@part 4 States that overlap
+For $F = \tfrac12$ and very many copies this test reaches 0.75. By Chapter 96 one could reach $\tfrac12\left(1 + \sqrt{1 - F}\right)$ if one knew both. How much is that? Why is the test worse?
+@answer best | 0.854 | 0.002 |
+@verify 0.5*(1+sqrt(0.5))
+@work
+$$\tfrac12(1 + 0.7071) = 0.854$$
+
+The test never makes a mistake for $|\psi_0\rangle$ and puts all mistakes on the other side. The best measurement shares them out evenly. And it uses the examples of $|\psi_1\rangle$ too, which we left aside here.
+@marks
+- 2 The number
+- 2 One-sided
+@plain
+Somebody hums a tune once and then asks whether the next one is the same. You guess. If they hum it nine times, you know it.
+
+@sources H.-Y. Huang, R. Kueng and J. Preskill, Nat. Phys. 16, 1050 (2020). H.-Y. Huang et al., Science 376, 1182 (2022). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024). H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, Phys. Rev. Lett. 87, 167902 (2001), for the swap test. Y. Liu, S. Arunachalam and K. Temme, Nat. Phys. 17, 1013 (2021).

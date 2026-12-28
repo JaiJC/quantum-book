@@ -158,4 +158,220 @@ $g$ falls by $2^{20}$, so the time grows by $2^{40} = 1.1\times10^{12}$.
 @plain
 Quantum mechanics does not make hard problems easy by itself. It only changes how hard they are.
 
-@sources C. Zener, Proc. R. Soc. A 137, 696 (1932). E. Farhi et al., Science 292, 472 (2001). J. Roland and N. J. Cerf, Phys. Rev. A 65, 042308 (2002). T. Albash and D. A. Lidar, Rev. Mod. Phys. 90, 015002 (2018).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Push against it | 50
+
+If you carry the soup quickly, you can still avoid spilling: tilt the bowl a little at the right moment. The same can be done with a quantum system. One adds a force that just cancels the jump.
+
+@part 5 The arrow that leads
+The Hamiltonian $H = \tfrac12\left(vt\,Z + \Delta\,X\right)$ is a field in the x–z plane. Its angle from the z axis is $\vartheta$ with $\tan\vartheta = \dfrac\Delta{vt}$. By how much does the field turn in all, from long before to long after? When does it turn fastest?
+@answer whole turn | 180 | 0.5 | °
+@verify 180
+@work
+Long before, $vt$ is large and negative: the field points along $-z$. Long after, it points along $+z$. In between it swings through x. That is 180° in all.
+
+It turns fastest at $t = 0$, where the field is smallest. Just where the system is slowest to follow, the field runs away.
+@marks
+- 3 The half turn
+- 2 The worst moment
+@part 6 How fast?
+Show that the speed of turning is $\dfrac{v\Delta}{v^2t^2 + \Delta^2}$. How large is it at most for $\Delta = 1$ and $v = 4$?
+@answer speed | 4.0 | 0.02 |
+@verify 4/1
+@work
+$\cot\vartheta = \dfrac{vt}\Delta$. Differentiate:
+
+$$-\frac{\dot\vartheta}{\sin^2\vartheta} = \frac v\Delta, \qquad \sin^2\vartheta = \frac{\Delta^2}{v^2t^2 + \Delta^2}$$
+
+$$|\dot\vartheta| = \frac{v\Delta}{v^2t^2 + \Delta^2}$$
+
+At $t = 0$ it is $\dfrac v\Delta = 4$.
+@marks
+- 4 The formula
+- 2 The number
+@part 5 Turn with it
+Look at everything from a frame that turns with the field. There the field stands still, but a new term appears: $\pm\tfrac12\dot\vartheta\,Y$. What does it do? What must you add so that the system never jumps?
+@work
+The new term is like the force that pushes you outwards on a merry-go-round. It is the *only* thing that tilts the system away from its level.
+
+So add the opposite term, a field along y with the strength $\dot\vartheta$. Then in the turning frame only the quiet field is left, and the system stays in its level, *however* fast you go.
+
+Without it, the jump chance here would be $e^{-\pi/8} = 0.675$.
+@marks
+- 2 The merry-go-round
+- 3 Cancel it
+@part 4 Why not always?
+This sounds like a miracle. Where is the catch for a hard puzzle with many qubits?
+@work
+The counter field must be as strong as $\tfrac v\Delta$. A small gap needs a very strong field. So time is paid for by strength.
+
+And you must know the states of all levels at every moment to build it. For a single qubit that is easy. For a hard puzzle it would mean that you know the solution already. There one can only use rough versions.
+@marks
+- 2 Time against strength
+- 2 You must know the levels
+@plain
+A waiter leans the tray into the curve. So they can run, and nothing spills. But they must know the curve beforehand.
+
+@long There and back again | 45
+
+A system goes through the narrow place, turns round and comes back. Classically the chances of two crossings would simply add up. But the two paths interfere, and from this one can read a clock.
+
+@part 5 Two ways to jump
+At each crossing the system jumps with the chance $P$. There are two ways to end up on the *upper* line after two crossings. Which? What would the chance be without interference?
+@work
+- Jump at the first and stay on the line at the second: $P(1 - P)$.
+- Stay at the first and jump at the second: $(1 - P)P$.
+
+Together $2P(1 - P)$.
+@marks
+- 3 Two ways
+- 2 The sum
+@part 5 With interference
+Both ways have the amplitude $\sqrt{P(1 - P)}$. Between the crossings they run on different levels and pick up a phase difference $\varphi$. Show that the chance is between 0 and $4P(1 - P)$.
+@work
+$$\left|\sqrt{P(1-P)}\left(1 + e^{i\varphi}\right)\right|^2 = 4P(1-P)\cos^2\tfrac\varphi2$$
+
+(Fixed phases from the crossings themselves only shift $\varphi$.) Between 0 and four times $P(1-P)$. The average is again $2P(1-P)$.
+@marks
+- 3 Add the amplitudes
+- 2 The range
+@part 6 A half mirror
+Which speed $v$ makes the crossing jump with just ½, for $\Delta = 1$? Why is this the best one for an interferometer?
+@answer $v =$ | 2.27 | 0.01 |
+@verify PI/(2*log(2))
+@work
+$$e^{-\pi/2v} = \tfrac12 \;\Rightarrow\; v = \frac\pi{2\ln2} = 2.27$$
+
+Then $4P(1-P) = 1$: the pattern goes all the way from 0 to 1. The crossing is a half mirror, as in Chapter 60 for light, and going there and back is the whole interferometer.
+@marks
+- 4 The speed
+- 2 The half mirror
+@part 4 Slow passages
+For $v = 1$ one has $P = 0.208$. How large is the chance to end up above at most? What does this say about "many small jumps"?
+@answer at most | 0.659 | 0.003 |
+@verify 4*exp(-PI/2)*(1-exp(-PI/2))
+@work
+$4\times0.208\times0.792 = 0.659$.
+
+So two crossings with 21% each can bring you up with 66%, or not at all. Which it is depends on the *time in between*. That is why a schedule for annealing cannot be judged by its narrow places alone.
+@marks
+- 2 The number
+- 2 Timing matters
+@plain
+Push a swing twice. If the second push comes at the right moment, it goes high. If it comes at the wrong one, it stands still again.
+
+@long The narrow place of a search | 50
+
+In Derivation 4 the gap $\tfrac1{\sqrt N}$ was simply stated. Here you calculate the whole landscape, and then the exact time of the best journey.
+
+@part 6 Only two dimensions
+Take
+
+$$H(s) = 1 - (1-s)\,|u\rangle\langle u| - s\,|m\rangle\langle m|$$
+
+Here $u$ is the even mix of all $N$ states and $m$ the marked one. Show that everything happens in one plane, and that the gap there is
+
+$$g = \sqrt{1 - 4s(1-s)\left(1 - \tfrac1N\right)}$$
+@work
+Whatever is perpendicular to $u$ and to $m$ always has the energy 1. Only the plane of $u$ and $m$ is interesting.
+
+In it, $A = (1-s)|u\rangle\langle u| + s|m\rangle\langle m|$ is a $2\times2$ matrix. Its trace is $(1-s) + s = 1$. Its determinant is $s(1-s)$ times $\sin^2$ of the angle between $u$ and $m$, and $\cos^2$ is $\tfrac1N$:
+
+$$\det = s(1-s)\left(1 - \tfrac1N\right)$$
+
+The two eigenvalues differ by $\sqrt{\text{trace}^2 - 4\det}$. That is $g$.
+@marks
+- 2 The plane
+- 2 Trace and determinant
+- 2 The gap
+@part 4 The narrowest place
+Where is it narrowest? How narrow for $N = 10^6$?
+@answer gap | 0.001 | 0.00001 |
+@verify 1/sqrt(1e6)
+@work
+$s(1-s)$ is largest at $s = \tfrac12$, with ¼:
+
+$$g = \sqrt{1 - 1 + \tfrac1N} = \frac1{\sqrt N} = 0.001$$
+@marks
+- 2 The middle
+- 2 The number
+@part 6 Always as slow as needed
+Let the speed be $\dfrac{ds}{dt} = \varepsilon\,g^2$ everywhere. Then the time is $T = \dfrac1\varepsilon\displaystyle\int_0^1\frac{ds}{g^2}$, and the integral is $\dfrac N{\sqrt{N-1}}\arctan\sqrt{N-1}$ (quoted). How large is it for $N = 10^6$?
+@answer integral | 1570 | 2 |
+@verify 1e6/sqrt(999999)*atan(sqrt(999999))
+@work
+$\arctan1000 = 1.5698$ is nearly $\tfrac\pi2$:
+
+$$1000\times1.5698 = 1570$$
+
+For large $N$ it is $\tfrac\pi2\sqrt N$, just as Grover needs $\tfrac\pi4\sqrt N$ rounds. The same root, reached on quite another road.
+@marks
+- 3 The number
+- 3 Compare with Grover
+@part 4 A constant speed
+How large would the time be if one always went as slowly as in the narrowest place? Why must one know the landscape for the better journey?
+@answer in millions | 1.0 | 0.005 | million
+@verify 1/(0.001**2)/1e6
+@work
+$\tfrac1{g_{\min}^2} = N$: a million, over 600 times longer.
+
+For the search one knows exactly where the narrow place is, since $g$ does not depend on *which* state is marked. In a real puzzle nobody knows that. One can only try different schedules.
+@marks
+- 2 The time
+- 2 You must know where
+@plain
+On a road there is one sharp bend. If you know where, you drive fast and brake only there. If you do not, you must creep all the way.
+
+@long Share the gifts fairly | 45
+
+Two children are to get gifts worth 4, 5, 6, 7 and 8 pounds, as evenly as possible. You turn this into a system of magnets, and then see why a real machine has trouble with it.
+
+@part 5 Write it as an energy
+$z_i = +1$ means that gift $i$ goes to the first child, $-1$ to the second. Show that $E = \left(\sum_ia_iz_i\right)^2$ is the square of the difference, and write it with pairs $z_iz_j$.
+@work
+$\sum a_iz_i$ is what the first child gets minus what the second gets.
+
+$$E = \sum_ia_i^2 + 2\sum_{i<j}a_ia_j\,z_iz_j$$
+
+since $z_i^2 = 1$. The first part is a constant, 190. So each pair of gifts is linked, more strongly the more valuable they are, and each pair would like to be separated.
+@marks
+- 2 The difference
+- 3 The pairs
+@part 5 The best ways
+Find all solutions with $E = 0$. How many settings of the magnets are these?
+@answer settings | 2 | 0.05 |
+@verify (()=>{const a=[4,5,6,7,8];let c=0;for(let m=0;m<32;m++){let s=0;a.forEach((x,i)=>s+=(m>>i&1)?x:-x);if(s===0)c++}return c})()
+@work
+Together 30, so 15 each. $7 + 8 = 15$ and $4 + 5 + 6 = 15$. There is no other way.
+
+Either child can get either heap: 2 settings.
+@marks
+- 3 The heaps
+- 2 Two settings
+@part 6 How fine is it?
+The next best solutions differ by 2 pounds, so $E = 4$. A machine can only make links up to the strength 1. The largest link is $2\times7\times8 = 112$, so all is divided by 112. How large is the step from the best to the second best then?
+@answer step | 0.0357 | 0.0003 |
+@verify 4/112
+@work
+$$\frac4{112} = 0.036$$
+
+There are 10 links. If each is wrong at random by 0.02, the energy of a setting is wrong by about $\sqrt{10}\times0.02 = 0.063$. That is *more* than the step. So the machine may find the best answer to a slightly different puzzle.
+@marks
+- 3 The step
+- 3 The errors
+@part 4 Larger puzzles
+What happens with 50 gifts and prices of a million pounds? Is that a good task for such a machine?
+@work
+The links then have sizes up to $10^{12}$, and the steps between good solutions stay about as small as before. The machine would need twelve digits. No analogue machine has them.
+
+In addition every pair must be linked, 1,225 links, and real machines link each magnet with only a few others. So it is a bad task for them. Good ones have few links with a few simple strengths.
+@marks
+- 2 The digits
+- 2 The links
+@plain
+You weigh letters on scales made for lorries. In principle it works. But the wind that shakes the scales is stronger than any letter.
+
+@sources C. Zener, Proc. R. Soc. A 137, 696 (1932). E. Farhi et al., Science 292, 472 (2001). J. Roland and N. J. Cerf, Phys. Rev. A 65, 042308 (2002). T. Albash and D. A. Lidar, Rev. Mod. Phys. 90, 015002 (2018). M. V. Berry, J. Phys. A 42, 365303 (2009). S. N. Shevchenko, S. Ashhab and F. Nori, Phys. Rep. 492, 1 (2010). A. Lucas, Front. Phys. 2, 5 (2014).
