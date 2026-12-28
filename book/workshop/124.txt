@@ -361,4 +361,4 @@ The test never makes a mistake for $|\psi_0\rangle$ and puts all mistakes on the
 @plain
 Somebody hums a tune once and then asks whether the next one is the same. You guess. If they hum it nine times, you know it.
 
-@sources H.-Y. Huang, R. Kueng and J. Preskill, Nat. Phys. 16, 1050 (2020). H.-Y. Huang et al., Science 376, 1182 (2022). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024). H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, Phys. Rev. Lett. 87, 167902 (2001), for the swap test. Y. Liu, S. Arunachalam and K. Temme, Nat. Phys. 17, 1013 (2021).
+@sources H.-Y. Huang, R. Kueng and J. Preskill, Nat. Phys. 16, 1050 (2020). H.-Y. Huang et al., Science 376, 1182 (2022). S. Thanasilp et al., Nat. Commun. 15, 5200 (2024). H. Buhrman, R. Cleve, J. Watrous and R. de Wolf, Phys. Rev. Lett. 87, 167902 (2001), for the swap test. Y. Liu, S. Arunachalam and K. Temme, Nat. Phys. 17, 1013 (2021). R. Shaydulin and S. M. Wild, arXiv:2111.05451 (2021).

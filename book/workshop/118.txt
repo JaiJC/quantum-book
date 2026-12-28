@@ -249,7 +249,7 @@ The size of a sum is at most the sum of the sizes: $c = 48\times6.93 = 332.6$.
 
 $$r = \frac{c\,t^2}{2\varepsilon} = \frac{332.6}{0.02} = 16{,}600$$
 
-With the symmetric step it is far less, a few hundred at most. For a chain twice as long the number of simple steps doubles.
+That is a safe bound. If one extends what a computer finds for short rows, some 4,000 simple steps would do for 50 magnets, and fewer than a hundred symmetric ones. For a chain twice as long the number of simple steps doubles.
 @marks
 - 2 Add up the places
 - 2 The formula
@@ -373,7 +373,7 @@ $$\frac{50}{79.3} = 0.63$$
 
 If some method needed fewer for all systems, it would break the limit for even-or-odd, and that is proved.
 
-But this is about *all* systems. Special ones can be fast-forwarded. A single spin in a field just turns: for a million turns you compute the angle and do one gate. The same holds for anything whose energies you know beforehand.
+But this is about *all* systems. Special ones can be fast-forwarded. A single spin in a field just turns: for a million turns you compute the angle and do one gate. The same holds whenever you know the levels beforehand *and* have a short circuit that leads to them.
 @marks
 - 3 The rate
 - 2 The exceptions
