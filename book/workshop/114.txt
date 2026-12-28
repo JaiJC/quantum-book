@@ -151,4 +151,217 @@ $1.923\times11.239\times3.749 = 81.0$, and $81.0/2.3026 = 35.2$.
 @plain
 $10^{35}$ steps. A billion computers with a billion steps per second would need billions of years. That is what protects your bank account, for now.
 
-@sources P. W. Shor, SIAM J. Comput. 26, 1484 (1997). M. A. Nielsen and I. L. Chuang, §5.3 and appendix 4. C. Gidney and M. Ekerå, Quantum 5, 433 (2021). A. K. Lenstra and H. W. Lenstra (eds.), The Development of the Number Field Sieve (1993).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Read the letter without finding the factors | 50
+Everybody says: whoever can factor can read secret messages. But with a quantum computer you do not even need the factors. The rhythm of the message itself is enough. Here you do it with real, small numbers.
+@part 5 The lock
+The public key is $N = 55$ and $e = 7$. A message $m$ is locked as $c = m^e \bmod N$. Lock $m = 2$. The owner knows $55 = 5\times11$ and has a secret $d$ with $7d = 1$ modulo $(5-1)(11-1) = 40$. What is $d$?
+@answer $d =$ | 23 | 0.1 |
+@verify (()=>{for(let d=1;d<40;d++)if(7*d%40==1)return d})()
+@work
+$2^7 = 128 = 2\times55 + 18$, so $c = 18$.
+
+$7\times23 = 161 = 4\times40 + 1$. So $d = 23$, and $18^{23}$ gives 2 again. (It works because $m^{40} = 1$ modulo 55 for all $m$ without a common factor with 55.)
+@marks
+- 2 Locking
+- 3 The secret number
+@part 5 Listen to the message
+You are an eavesdropper and see only $c = 18$, $N$ and $e$. Your quantum computer finds the rhythm of $18^x$ modulo 55. What is it? (You may use that 18 has the same rhythm as 2.)
+@answer rhythm | 20 | 0.1 |
+@verify (()=>{let y=18,r=1;while(y!=1){y=y*18%55;r++}return r})()
+@work
+Powers of 2 modulo 5 repeat after 4 steps. Modulo 11 they repeat after 10. Both together repeat after the smallest number that is a multiple of 4 and of 10: 20.
+
+Why does 18 have the same rhythm? Because 7 and 20 share no factor, the powers of $2^7$ run through the same 20 numbers, only in another order.
+@marks
+- 3 Two small rhythms
+- 2 The same for 18
+@part 6 Unlock
+Find a number $d'$ with $7d' = 1$ modulo 20 and compute $18^{d'}$. Why does this give the message?
+@answer message | 2 | 0.02 |
+@verify 18**3%55
+@work
+$7\times3 = 21$, so $d' = 3$.
+
+$18^3 = 5832 = 106\times55 + 2$. The message is 2.
+
+$$c^{d'} = m^{7d'} = m^{20k+1} = (m^{20})^k\cdot m = m$$
+
+since $m$ has the rhythm 20. You never learned that $55 = 5\times11$.
+@marks
+- 2 The number
+- 2 The message
+- 2 Why
+@part 4 Does it matter?
+Is this easier than factoring? What does it mean for messages that are sent today?
+@work
+It takes the same quantum machine, one run of period finding. With the factors one can read *all* messages, with this way only one. And usually one gets the factors from a rhythm as well.
+
+A message that is recorded today can be opened later, when the machine exists. So whoever has secrets that must last for twenty years has to change the locks *now*.
+@marks
+- 2 The comparison
+- 2 Record now, read later
+@plain
+You need not know how the lock is built. If you turn the handle often enough, it comes back to the start. Whoever knows after how many turns can also turn it back.
+
+@long The other lock | 50
+Much of the internet is protected not by factors but by a different riddle: to which power was a number raised? This too falls to the same machine, now with *two* clocks.
+@part 5 The riddle
+Take the powers of 2 modulo 23. They repeat after 11 steps. Somebody has chosen a secret $s$ and shows $h = 2^s = 13$. Find $s$ by trying.
+@answer $s =$ | 7 | 0.05 |
+@verify (()=>{let y=1;for(let s=0;s<11;s++){if(y==13)return s;y=y*2%23}})()
+@work
+$2, 4, 8, 16, 9, 18, 13$: the seventh power. ($2^5 = 32 = 23 + 9$, and so on.)
+
+With 11 numbers that is easy. With $2^{256}$ of them nobody can do it by trying.
+@marks
+- 3 The powers
+- 2 Large numbers
+@part 5 A function with two inputs
+Let $f(a, b) = 2^a\cdot h^b$ modulo 23. For which other pairs do you get the same value as for $(a, b)$?
+@work
+$h = 2^7$, so $f = 2^{a + 7b}$. It depends only on $a + 7b$ modulo 11.
+
+So $(a - 7, b + 1)$ gives the same, and all further steps of this kind. In the square of $11\times11$ pairs the function is the same along slanted lines. The slant *is* the secret.
+@marks
+- 3 One sum
+- 2 Slanted lines
+@part 6 Two clocks
+You ask for all pairs at once and do a Fourier transform on both numbers. The state is then $\sum|a, b\rangle$ along one line. Show that only readings $(k, l)$ with $l = 7k$ modulo 11 appear. You read $(3, 10)$. Find $s$ from it.
+@work
+Along a line $b$ runs, and $a = a_0 - 7b$. The amplitude is
+
+$$\sum_be^{2\pi i\left((a_0 - 7b)k + bl\right)/11}$$
+
+In $b$ the phase is $\dfrac{2\pi b\,(l - 7k)}{11}$. The sum is zero unless $l = 7k$ modulo 11.
+
+Check: $7\times3 = 21 = 11 + 10$. To find $s = l/k$ you need the number that 3 must be multiplied by to give 1: $3\times4 = 12 = 1$. So $s = 10\times4 = 40 = 7$ modulo 11.
+@marks
+- 3 The sum
+- 3 The secret
+@part 4 How often does it fail?
+Which $k$ is useless? How likely is it? What does this mean for the newer locks with elliptic curves?
+@answer chance | 0.0909 | 0.0005 |
+@verify 1/11
+@work
+Only $k = 0$, with the chance $\tfrac1{11} = 0.091$. For large numbers it practically never happens.
+
+On an elliptic curve one adds points in place of multiplying numbers. The riddle is the same, so the same method opens it. Because these keys are short (256 bits in place of some 3,000), they would need *fewer* qubits than factoring. So they may fall first.
+@marks
+- 2 One value
+- 2 Elliptic curves
+@plain
+A carpet with a slanted pattern. You need not follow any thread. Look at how the pattern repeats across and how it repeats along, and you know the slant.
+
+@long Why every second try works | 50
+The workshop only quoted that at least half of all bases $a$ lead to the factors. Here you prove it. All depends on how often a number can be halved.
+@part 5 Two rhythms in one
+Let $N = pq$. The rhythm of $a$ modulo $p$ is $r_1$, modulo $q$ it is $r_2$. Show that the rhythm modulo $N$ is the smallest common multiple $r$. Let $2^{v}$ be the largest power of two in a number. Show: the method fails exactly if $r_1$ and $r_2$ contain the *same* power of two.
+@work
+$a^x = 1$ modulo $N$ needs it modulo $p$ *and* modulo $q$: $x$ must be a multiple of both.
+
+- Same power $v$: if it is $2^0$, $r$ is odd and cannot be halved. Otherwise $\tfrac r2$ is a multiple of neither $r_1$ nor $r_2$. So $a^{r/2}$ is $-1$ modulo both, and so modulo $N$. Failure.
+- Different powers: $\tfrac r2$ is still a multiple of the one with the smaller power. So $a^{r/2}$ is $+1$ modulo one prime and $-1$ modulo the other. That splits $N$.
+@marks
+- 1 The common multiple
+- 2 Failure
+- 2 Success
+@part 6 How often does each power occur?
+The numbers modulo a prime $p$ (without 0) are the powers of one of them. Let $p - 1 = 2^c\cdot u$ with odd $u$. Show that just half of all $a$ have the full power $2^c$ in their rhythm. How is the rest shared out?
+@work
+Write $a = g^x$ with $x = 0, \ldots, p-2$. Its rhythm is $\dfrac{p-1}{\gcd(x, p-1)}$.
+
+- $x$ odd (one half): no 2 is lost: $2^c$.
+- $x$ divisible by 2 but not by 4 (a quarter): $2^{c-1}$.
+- and so on. What remains in the end, a share of $2^{-c}$, has the power $2^0$.
+
+So no power occurs in more than half of the cases.
+@marks
+- 3 One half
+- 3 The rest
+@part 5 Put it together
+A random $a$ modulo $N$ gives independent random numbers modulo $p$ and $q$. Show that the method fails with at most ½. How often does it *work* for $N = 35$?
+@answer share that works | 0.75 | 0.003 |
+@verify (()=>{const g=(a,b)=>b?g(b,a%b):a;let n=0,w=0;for(let a=1;a<35;a++){if(g(a,35)>1)continue;n++;let r=1,y=a;while(y!=1){y=y*a%35;r++}if(r%2)continue;let z=1;for(let i=0;i<r/2;i++)z=z*a%35;if(z!=34)w++}return w/n})()
+@work
+Whatever power $q$ has got, $p$ has the *same* one with at most ½. So it works with at least ½.
+
+$N = 35$:
+
+- $p = 5$, $p - 1 = 4$: powers $2^2, 2^1, 2^0$ with ½, ¼, ¼.
+- $q = 7$, $q - 1 = 6$: powers $2^1, 2^0$ with ½, ½.
+
+The same: $\tfrac14\cdot\tfrac12 + \tfrac14\cdot\tfrac12 = \tfrac14$. So it works in 75% of cases.
+@marks
+- 2 The bound
+- 3 The example
+@part 4 When does it not work at all?
+What about $N = 27$, or an even $N$? Is that a problem?
+@work
+$27 = 3^3$ has only one prime. There is no second rhythm that could differ, and the method always fails.
+
+It does not matter. Whether $N$ is even one sees. Whether it is a power of a smaller number one finds out by taking roots, which is quick for a classical computer. And whether $N$ is itself prime can also be tested quickly. So the quantum machine is needed only for the hard cases.
+@marks
+- 2 One prime only
+- 2 Easy to test
+@plain
+Two church bells ring at different intervals. If you know when both ring together, and the one has an even beat where the other has not, you can tell them apart. Only if both halve in the same way do they stay one sound to your ear.
+
+@long How many hands must the clock have? | 50
+In Derivation 3 you turned a reading into a fraction, and it worked. Was that luck? Here you find out how fine the clock must be so that the fraction is certain, and what to do with unlucky readings.
+@part 5 Fractions keep their distance
+Two different fractions $\dfrac kr$ and $\dfrac{k'}{r'}$ have bottoms smaller than $N$. Show that they lie further apart than $\dfrac1{N^2}$.
+@work
+$$\left|\frac kr - \frac{k'}{r'}\right| = \frac{|kr' - k'r|}{rr'}$$
+
+On top is a whole number, and not 0, so at least 1. Below is less than $N^2$. So the distance is more than $\dfrac1{N^2}$.
+@marks
+- 3 The difference
+- 2 The bound
+@part 5 Fine enough
+The nearest mark of a clock with $2^t$ marks is at most half a step away from the true phase. How large must $2^t$ be so that only *one* fraction is possible? How many counting qubits are that for $N = 21$?
+@answer qubits | 9 | 0.05 |
+@verify ceil(log(441)/log(2))
+@work
+A reading fits a fraction if it lies within $\dfrac1{2\cdot2^t}$. For two fractions to fit the same reading, they would have to lie within $\dfrac1{2^t}$ of each other. That is impossible if
+
+$$2^t\ge N^2$$
+
+$21^2 = 441$, so $2^9 = 512$: 9 qubits, just as in the workshop. In general twice as many as $N$ has bits.
+@marks
+- 3 The condition
+- 2 The number
+@part 6 Two halves make a whole
+You read a random $k/r$. If $k$ and $r$ share a factor you see a bottom that is too small. For $r = 6$ you got $\tfrac13$ once and $\tfrac12$ once. What do you do? How likely is it that two readings together give the full $r = 6$?
+@answer chance | 0.667 | 0.003 |
+@verify (1-1/4)*(1-1/9)
+@work
+Take the smallest common multiple of the bottoms 3 and 2: that is 6.
+
+It fails only if a prime factor of $r$ is lost in *both*. The factor 2 is lost if both $k$ are even: $\tfrac14$. The factor 3 is lost if both are multiples of 3: $\tfrac19$.
+
+$$\left(1 - \tfrac14\right)\left(1 - \tfrac19\right) = \tfrac23$$
+
+With one reading it would be only $\tfrac12\times\tfrac23 = \tfrac13$.
+@marks
+- 2 The common multiple
+- 3 The chance
+- 1 The comparison
+@part 4 For all sizes
+For large $r$ with many prime factors the product goes to $\dfrac6{\pi^2}$ at worst. How large is that? Why is this good news?
+@answer at worst | 0.608 | 0.002 |
+@verify 6/PI**2
+@work
+$0.608$. So two good readings are enough in more than 60% of cases, *however large* the number is.
+
+A single reading can be unlucky more often, the larger $r$ is, though only slowly. With two the number of runs no longer grows at all. The only thing that grows is the length of one run.
+@marks
+- 2 The number
+- 2 It does not grow
+@plain
+You find two pieces of an old plate. One shows that the pattern repeats three times on half of the rim, the other that it comes in pairs. Neither is enough. Together they tell you how many flowers there were.
+
+@sources P. W. Shor, SIAM J. Comput. 26, 1484 (1997). M. A. Nielsen and I. L. Chuang, §5.3 and appendix 4. C. Gidney and M. Ekerå, Quantum 5, 433 (2021). A. K. Lenstra and H. W. Lenstra (eds.), The Development of the Number Field Sieve (1993). J. Proos and C. Zalka, arXiv:quant-ph/0301141 (2003).

@@ -161,4 +161,211 @@ $\dfrac{0.5}{\sqrt{1.25}} = 0.447$.
 @plain
 Slow packets stay near the middle, and the fastest ones pile up at the front. That is why the walk has two sharp peaks at its ends.
 
-@sources Y. Aharonov, L. Davidovich and N. Zagury, Phys. Rev. A 48, 1687 (1993). A. Ambainis et al., Proc. 33rd ACM STOC, 37 (2001). A. M. Childs et al., Proc. 35th ACM STOC, 59 (2003). A. Ambainis, SIAM J. Comput. 37, 210 (2007).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Hopping without a coin | 50
+A quantum walker needs no coin. Just let a particle hop between beads on a string. It spreads evenly in both directions, and one can compute exactly how fast. You can see it with light in glass.
+@part 5 The waves on the string
+The amplitude at each bead changes only through its neighbours: $i\,\dot a_n = \gamma\left(a_{n-1} + a_{n+1}\right)$. Try the wave $a_n = e^{i(kn - \omega t)}$. What is $\omega$? How fast does a packet run?
+@work
+$$\omega\,e^{ikn} = \gamma\left(e^{ik(n-1)} + e^{ik(n+1)}\right) \;\Rightarrow\; \omega = 2\gamma\cos k$$
+
+$$v = \frac{d\omega}{dk} = -2\gamma\sin k$$
+
+The fastest runs $2\gamma$ beads per unit of time.
+@marks
+- 3 The frequency
+- 2 The speed
+@part 6 The spread
+The particle starts on *one* bead. Then all $k$ occur equally. Show that the spread is $\sqrt2\,\gamma t$. How many beads is that for $\gamma = 0.50$ per mm after 10 mm of glass?
+@answer spread | 7.07 | 0.03 | beads
+@verify sqrt(2)*0.5*10
+@work
+Each wave runs evenly with its $v$, so $x = vt$. The average of $v$ is 0, and
+
+$$\langle v^2\rangle = 4\gamma^2\langle\sin^2k\rangle = 2\gamma^2$$
+
+So the spread is $\sqrt2\,\gamma t = 1.414\times0.50\times10 = 7.07$.
+
+In the experiment many thin light guides lie side by side in glass. Light leaks from one to the next, and the *length* of the glass plays the part of time. At the end one photographs where the light comes out.
+@marks
+- 3 The average
+- 2 The number
+- 1 Light in glass
+@part 5 Back home?
+The chance to find the particle on its first bead is $J_0(2\gamma t)^2$, where $J_0$ is a Bessel function with its first zero at 2.405. After how many mm is it zero for the first time?
+@answer after | 2.41 | 0.02 | mm
+@verify 2.4048/(2*0.5)
+@work
+$2\gamma t = 2.405$ gives $t = \dfrac{2.405}{2\times0.50} = 2.41$ mm.
+
+There the first light guide is completely dark, although it was the only one that got light. An ordinary random walker is always most likely to be found where they began.
+@marks
+- 3 The length
+- 2 Dark at home
+@part 4 Compare
+How does the spread of an ordinary hopping walker grow? What is the advantage of the walk without a coin? What is missing?
+@work
+Like $\sqrt t$. The quantum one grows like $t$.
+
+One needs no extra coin and no steps: the rule is just the energy of the system, and nature does the rest. The maze of Derivation 4 was done in this way.
+
+What is missing: light in glass is many photons that do not notice each other. An ordinary wave does the same. So such a walk alone is not yet a quantum computer.
+@marks
+- 2 Two laws
+- 2 What is missing
+@plain
+Throw a stone into a pond. The rings run outwards at a steady speed, and in the middle it is calm again. A drop of ink, on the other hand, stays darkest where it fell.
+
+@long From corner to corner | 50
+A cube has eight corners. A cube with ten dimensions has 1,024. An ordinary walker who strolls along its edges takes ages to reach the opposite corner. A quantum walker is there at a time fixed beforehand, with certainty.
+@part 5 The cube as qubits
+Number the corners by $n$ bits. Along an edge exactly one bit changes. Show that hopping along all edges is $H = \hbar\gamma\left(X_1 + X_2 + \dots + X_n\right)$. Why does each qubit do its own thing?
+@work
+$X_i$ flips bit $i$. So it leads to the neighbour along edge $i$. The sum leads to all $n$ neighbours with the same strength.
+
+The $X_i$ act on different qubits and commute. So the motion is a product:
+
+$$e^{-i\gamma tX_1}\,e^{-i\gamma tX_2}\cdots e^{-i\gamma tX_n}$$
+@marks
+- 3 Edges are flips
+- 2 A product
+@part 5 The meeting
+Start in $00\ldots0$. Show that the chance to be in the opposite corner $11\ldots1$ is $\sin^{2n}\gamma t$. When is it 1?
+@work
+For one qubit $e^{-i\gamma tX}|0\rangle = \cos\gamma t\,|0\rangle - i\sin\gamma t\,|1\rangle$. All must be 1:
+
+$$\left(\sin^2\gamma t\right)^n$$
+
+It is 1 at $\gamma t = \dfrac\pi2$, for *every* number of dimensions. At this moment all walkers' paths meet in one corner.
+@marks
+- 3 The product
+- 2 The time
+@part 5 A little too early
+You look when only 90% of the time has passed, for $n = 10$. How likely do you find the walker in the opposite corner?
+@answer chance | 0.781 | 0.003 |
+@verify sin(0.9*PI/2)**20
+@work
+$\sin81^\circ = 0.98769$ and $0.98769^{20} = 0.781$.
+
+So one need not be very exact. The more dimensions, the sharper the moment, but only with $\tfrac1{\sqrt n}$.
+@marks
+- 3 The number
+- 2 The sharpness
+@part 5 And the ordinary walker?
+At each corner they choose one of 10 edges at random. On average it takes them 1,187 steps to the opposite corner (quoted). Why so long? Is this then proof of a great quantum advantage?
+@work
+Near the middle, with five bits right and five wrong, most corners lie. To get all ten right they must go against the crowd: with nine right, nine of ten edges lead back. So they visit about as many corners as there are, 1,024, before they hit the right one.
+
+It is *no* proof. Anyone who knows that it is a cube just flips each bit once: 10 steps. The quantum walker beats the blind one, not the clever one. For a real advantage one needs a maze in which cleverness does not help, as in Derivation 4.
+@marks
+- 3 Against the crowd
+- 2 The clever walker
+@plain
+A thousand swimmers leave one point of the shore of a round lake, each in their own direction and at the right pace. At one moment they all meet on the other side. Whoever paddles about by chance meets nobody.
+
+@long A coin that somebody looks at | 45
+What turns a quantum walker back into an ordinary one? It is enough that somebody looks now and then. You can follow how the wave becomes a stagger.
+@part 5 Look every time
+Somebody looks at the place and the coin after *each* step. What walk is left? Why?
+@work
+After each look the walker is at one place with one coin value. The Hadamard then makes both coin values equally likely, whatever they were before. The next look picks one at random.
+
+That is an honest coin toss. The spread is $\sqrt t$, the ordinary walk. The interference needs two paths that are both still open.
+@marks
+- 3 A fair coin
+- 2 Two open paths
+@part 6 Look now and then
+The place and the coin are looked at only every $T$ steps, and then the coin is set fresh, so that the walk again goes evenly both ways. In between it spreads by about $0.541\,T$. Show that after $t$ steps the spread is $0.541\sqrt{T\,t}$. What is it for $T = 10$ and $t = 1000$?
+@answer spread | 54.1 | 0.4 |
+@verify sqrt(1-1/sqrt(2))*sqrt(10*1000)
+@work
+There are $\tfrac tT$ independent pieces, each with the spread $0.541\,T$. As in Derivation 1 the *squares* add:
+
+$$\sqrt{\frac tT}\times0.541\,T = 0.541\sqrt{Tt} = 54.1$$
+
+Without looking it would be 541, and with looking each time 31.6.
+@marks
+- 3 The squares add
+- 2 The number
+- 1 In between
+@part 5 The long run
+The walker is quantum for a short time and ordinary for a long one. How long must $T$ be so that a walk of 1,000 steps still gets half as far as a perfect one?
+@answer $T =$ | 250 | 1 |
+@verify 1000/4
+@work
+$$0.541\sqrt{T\cdot1000} = \tfrac12\times0.541\times1000 \;\Rightarrow\; T = \frac{1000}4 = 250$$
+
+Four looks in a thousand steps are enough to halve the distance. So the whole apparatus must stay quiet nearly to the end.
+@marks
+- 3 The equation
+- 2 What it demands
+@part 4 Is a little noise always bad?
+Can looking now and then ever be *useful* for a walker?
+@work
+Yes. In an uneven landscape a pure wave can get stuck, because the reflected parts cancel it further on. A little noise destroys this cancelling, and the walker moves on again. With too much noise it only staggers.
+
+So there is a best amount. Whether plants make use of this when they lead light energy to the right place has been studied a lot and is still debated.
+@marks
+- 2 Stuck waves
+- 2 A best amount
+@plain
+A sleepwalker goes straight on through the whole house. If you call them every few steps, they wake, look round and set off in a new direction.
+
+@long The edge of the cliff | 50
+A drunk staggers beside a cliff. If they walk long enough, they fall, that is certain. A quantum walker can escape for ever, although nobody holds them back. It is the interference that saves them.
+@part 5 The ordinary drunk
+They stand one step from the edge. With ½ each step goes towards it or away. Let $q$ be the chance to fall some day. Show that $q = \tfrac12 + \tfrac12q^2$. What is $q$?
+@answer $q =$ | 1 | 0.005 |
+@verify 1
+@work
+With ½ they fall at once. With ½ they are two steps away. Then they must first come back to one step (chance $q$) and from there fall (again $q$).
+
+$$q^2 - 2q + 1 = 0 \;\Rightarrow\; (q-1)^2 = 0 \;\Rightarrow\; q = 1$$
+
+They fall for certain, though it may take very long.
+@marks
+- 3 The equation
+- 2 Certain
+@part 6 The first quantum steps
+The rule of Derivation 2: a Hadamard, then coin 0 goes left and 1 goes right. The edge is at place 0, and whatever arrives there is caught. Start: coin 0 at place 1. How much has fallen after three steps?
+@answer fallen | 0.625 | 0.003 |
+@verify 1/2+1/8
+@work
+- Step 1: $\tfrac1{\sqrt2}\left(|0, 0\rangle + |1, 2\rangle\right)$. The first part falls: $\tfrac12$.
+- Step 2: what is left becomes $\tfrac12\left(|0, 1\rangle - |1, 3\rangle\right)$. Nothing falls.
+- Step 3: from $\tfrac12|0, 1\rangle$ the part $\tfrac1{2\sqrt2}|0, 0\rangle$ falls: $\tfrac18$.
+
+Together 0.625. That is exactly as for the ordinary drunk, $\tfrac12 + \tfrac18$.
+@marks
+- 2 Step 1
+- 2 Step 2
+- 2 Step 3
+@part 5 The first rescue
+After step 3 the state is $\tfrac1{2\sqrt2}\left(|1, 2\rangle - |0, 2\rangle + |1, 4\rangle\right)$. What arrives at place 1 in step 4? What falls in step 5? Compare with the ordinary drunk, for whom it is $\tfrac1{16}$.
+@work
+A Hadamard takes $|1\rangle - |0\rangle$ at place 2 to $-\sqrt2\,|1\rangle$. So *all* of it goes to the right, to place 3. The two ways to place 1 cancel exactly.
+
+Place 1 is empty, so nothing falls in step 5. The ordinary drunk would fall with another $\tfrac1{16}$.
+@marks
+- 3 They cancel
+- 2 Nothing falls
+@part 4 For ever
+If one goes on for ever, the quantum walker falls with the chance $\dfrac2\pi$ in all (quoted). How often do they escape? Why are they not lost in the end like the other?
+@answer escape | 0.363 | 0.002 |
+@verify 1-2/PI
+@work
+$1 - 0.637 = 0.363$.
+
+The ordinary drunk comes back to every place again and again. The wave runs away at a steady speed. What has once gone far enough to the right does not come back.
+
+It is remarkable that $\pi$ appears, although all steps have only halves and roots of 2.
+@marks
+- 2 The number
+- 2 It runs away
+@plain
+Call into the mountains, and an echo comes back, then a weaker one, then none. The sound has gone off for good. A ball that rolls about in a yard, however, hits every wall some day.
+
+@sources Y. Aharonov, L. Davidovich and N. Zagury, Phys. Rev. A 48, 1687 (1993). A. Ambainis et al., Proc. 33rd ACM STOC, 37 (2001). A. M. Childs et al., Proc. 35th ACM STOC, 59 (2003). A. Ambainis, SIAM J. Comput. 37, 210 (2007). H. B. Perets et al., Phys. Rev. Lett. 100, 170506 (2008). A. M. Childs, E. Farhi and S. Gutmann, Quantum Inf. Process. 1, 35 (2002). V. Kendon and B. Tregenna, arXiv:quant-ph/0209005 (2002).

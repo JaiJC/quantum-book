@@ -157,4 +157,200 @@ $\left(\tfrac14\right)^n<0.001$ gives $n>4.98$, so 5.
 @plain
 The size of the box does not matter. Averages are what this machine sees best.
 
-@sources D. Deutsch and R. Jozsa, Proc. R. Soc. A 439, 553 (1992). E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). For the parity bound: R. Beals et al., J. ACM 48, 778 (2001); E. Farhi et al., Phys. Rev. Lett. 81, 5442 (1998).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Read it all with half the questions | 50
+A sealed list has $N$ bits. You want to know *all* of them. Classically you need $N$ questions. A quantum computer needs little more than half as many, if you allow a small risk.
+@part 5 If you could ask them all
+Let $x$ be the list. Suppose you had the state $\dfrac1{\sqrt{2^N}}\sum_y(-1)^{x\cdot y}|y\rangle$ over all words $y$ with $N$ bits. How do you read $x$?
+@work
+It is a product of single qubits: each is $\dfrac{|0\rangle + (-1)^{x_i}|1\rangle}{\sqrt2}$. One Hadamard on each gives $|x_i\rangle$, as in Derivation 2. You read the whole list.
+@marks
+- 3 A product
+- 2 Hadamards
+@part 5 What does a sign cost?
+The sign $(-1)^{x\cdot y}$ adds up the bits of $x$ at the places where $y$ has a 1. How many questions does it take? What do you do if you can ask only $m<N$ times?
+@work
+One question for each 1 in $y$. If $y$ has $|y|$ ones, it takes $|y|$ questions.
+
+With $m$ questions you can serve all words with at most $m$ ones. So leave out the others at the start:
+
+$$\frac1{\sqrt D}\sum_{|y|\le m}(-1)^{x\cdot y}|y\rangle, \qquad D = \sum_{k=0}^m\binom Nk$$
+@marks
+- 2 One for each 1
+- 3 The shortened state
+@part 6 How well does it work?
+Show that the chance to read the right list is $D/2^N$. Compute it for $N = 100$ and $m = 60$. Use the bell curve with the middle 50 and the scatter 5.
+@answer chance | 0.982 | 0.002 |
+@verify (()=>{let c=1,s=1;for(let k=1;k<=60;k++){c=c*(101-k)/k;s+=c}return s/2**100})()
+@work
+The overlap with the full state is $D$ equal terms, each $\dfrac1{\sqrt D}\cdot\dfrac1{\sqrt{2^N}}$. So it is $\sqrt{D/2^N}$, and the chance is its square.
+
+$D/2^N$ is the chance that 100 throws of a coin give at most 60 heads: 60.5 lies 2.1 scatters above the middle, and that is 98.2%.
+@marks
+- 3 The overlap
+- 3 The number
+@part 4 What it tells
+How many questions does one need for large $N$? Does this contradict Derivation 4, where even-or-odd needs $N/2$?
+@work
+$\tfrac N2$ plus a few times $\sqrt N$. So for a million bits about 501,000.
+
+No contradiction: whoever knows the whole list knows even-or-odd too. So the whole list cannot be cheaper than $N/2$. It is remarkable that *everything* costs hardly more than this *one* bit.
+@marks
+- 2 The number
+- 2 The comparison
+@plain
+You need not read every page of a book of cards. Most combinations contain about half of the cards. If you can answer for all of these, the few overfull ones do not matter.
+
+@long Telling two machines apart | 45
+One of two boxes stands before you. One does nothing. The other turns every qubit by a small angle. Two *states* that overlap can never be told apart for certain. Two *boxes* can, if you may use them often enough.
+@part 5 One try
+The second box is $\text{diag}(1, e^{i\theta})$. You send in $|+\rangle$. How often do you guess right at best? Compute it for $\theta = 50^\circ$.
+@answer chance | 0.711 | 0.002 |
+@verify 0.5*(1+sin(25*PI/180))
+@work
+The outputs are two arrows on the equator, 50° apart. Their overlap is $\cos25^\circ$, so (Chapter 96)
+
+$$P = \tfrac12\left(1 + \sqrt{1 - \cos^225^\circ}\right) = \tfrac12\left(1 + \sin25^\circ\right) = 0.711$$
+@marks
+- 3 The overlap
+- 2 The number
+@part 5 Several at once
+You may use the box $n$ times. Send in $\dfrac{|00\ldots0\rangle + |11\ldots1\rangle}{\sqrt2}$. How far apart are the two outputs now?
+@work
+Every 1 picks up $e^{i\theta}$. So $|11\ldots1\rangle$ gets $e^{in\theta}$:
+
+$$\frac{|00\ldots0\rangle + e^{in\theta}|11\ldots1\rangle}{\sqrt2}$$
+
+The overlap with the unchanged state is $\left|\cos\tfrac{n\theta}2\right|$. The angle is $n$ times as large. (The same comes out if *one* qubit runs through the box $n$ times.)
+@marks
+- 3 The phases add
+- 2 The overlap
+@part 6 Certain
+How many uses are needed to be *completely* certain for $\theta = 50^\circ$? What do you do if $n\theta$ goes beyond 180°?
+@answer uses | 4 | 0.05 |
+@verify ceil(180/50)
+@work
+The outputs are perpendicular for $n\theta = 180^\circ$. $180/50 = 3.6$, so 4 uses.
+
+With 4 the angle is 200°, a bit too much. Then mix in some words with fewer ones. The overlap is the average of the phases $e^{ik\theta}$ with the weights you choose. With 0°, 150° and 200° you can make a triangle of arrows that closes to zero. So you hit it exactly.
+@marks
+- 3 The number
+- 3 Hit it exactly
+@part 4 Why boxes and not states?
+Two states with an overlap need endlessly many copies for full certainty. Why is it different with boxes?
+@work
+With states you get finished copies, and their overlaps multiply: $c^n$ is never zero.
+
+With a box *you* decide what goes in. You can let the small differences add up in one direction, as amplitudes. A sum of arrows can be exactly zero, a product of numbers cannot.
+
+This holds for boxes that are perfect turns. If they are noisy, some doubt remains.
+@marks
+- 2 States
+- 2 Boxes
+@plain
+Is the clock right, or does it lose a minute a day? One look does not tell. Let it run for a month, and it is half an hour behind.
+
+@long One question about two landscapes | 50
+Two landscapes look the same, only one is shifted by a secret amount. If they are bumpy in the right way, a quantum computer finds the shift with a single question. You can prove this with the rules of Chapter 108.
+@part 5 As bumpy as can be
+Take $f(x) = x_1x_2\oplus x_3x_4$ on 4 bits. In Derivation 1 the average of the signs decided. Compute it. (Hint: it is a product of two averages.)
+@answer average sign | 0.25 | 0.002 |
+@verify 0.5*0.5
+@work
+$x_1x_2$ is 1 for one of four inputs. The average of $(-1)^{x_1x_2}$ is $\tfrac14(1 + 1 + 1 - 1) = \tfrac12$. For both parts:
+
+$$\tfrac12\times\tfrac12 = \tfrac14$$
+
+The same size $\tfrac14 = \tfrac1{\sqrt{16}}$ comes out for *every* word $y$ after the Hadamards, not only for 0000. All 16 are equally likely. Such a function is called bent. It is as far from every simple sum as it can be.
+@marks
+- 3 The average
+- 2 Bent
+@part 5 A drawing in disguise
+Let $G$ be the gate that gives $x$ the sign $(-1)^{f(x)}$. Show that $G$ is two CZ gates, and that $G|{+}{+}{+}{+}\rangle$ does not change if you do a Hadamard on all four qubits.
+@work
+$(-1)^{x_1x_2}$ is a CZ on 1 and 2, and $(-1)^{x_3x_4}$ one on 3 and 4.
+
+CZ on $|{+}{+}\rangle$ has the rules $XZ$ and $ZX$. Hadamards exchange X and Z, so the rules become $ZX$ and $XZ$: the same two. So it is the same state.
+@marks
+- 2 Two CZ
+- 3 The rules
+@part 6 Ask once
+The second box gives $g(x) = f(x\oplus s)$. Its gate is $G' = X^sGX^s$, where $X^s$ flips the qubits marked by $s$. Do: $|{+}{+}{+}{+}\rangle$, then $G'$, then Hadamards, then $G$, then Hadamards. Show that you read $s$.
+@work
+- $G'$: $X^sGX^s|{+}{+}{+}{+}\rangle = X^sG|{+}{+}{+}{+}\rangle$, since flips do not change $|+\rangle$.
+- Hadamards: $X^s$ becomes $Z^s$, and $G|{+}{+}{+}{+}\rangle$ stays (part b): $Z^sG|{+}{+}{+}{+}\rangle$.
+- $G$: it goes through $Z^s$ and cancels itself: $Z^s|{+}{+}{+}{+}\rangle$.
+- Hadamards: $Z^s|{+}{+}{+}{+}\rangle\to|s\rangle$.
+
+The box with the secret was asked once.
+@marks
+- 2 The box
+- 2 Hadamards and $G$
+- 2 The end
+@part 4 And without a quantum computer?
+Show that for *this* $f$ with $n$ bits, $n+1$ classical questions are enough. When is the advantage really large?
+@answer questions for $n = 40$ | 41 | 0.1 |
+@verify 40+1
+@work
+Multiply out: $g(x)$ is $f(x)$ plus a sum of some of the $x_i$ plus a constant. Which $x_i$ occur tells the bits of $s$ (in $x_1s_2\oplus x_2s_1$ and so on). Ask $g$ at 0 and at the $n$ words with a single 1. So 41.
+
+For $n$ against 1 one would not build a machine. But there are bent functions that are more complicated. For some of them any classical method has been proved to need exponentially many questions, while the quantum way stays the same.
+@marks
+- 3 Classical questions
+- 1 Harder functions
+@plain
+Lay one map of the hills on the other and push it about until all fits. That takes long. A quantum computer lays all possible shifts on top of each other at once, and only the right one does not blur.
+
+@long A box that sometimes lies | 50
+A box knows a hidden word and answers $s\cdot x$. But for some inputs it gives a false answer, and always the same one, so asking again does not help. How do you still find the word?
+@part 5 The quantum way
+Let the share $\eta$ of all inputs have false answers. You run the method of Derivation 2 as if nothing were wrong. Show that you read $s$ with the chance $(1 - 2\eta)^2$. What is it for $\eta = 0.25$?
+@answer chance | 0.25 | 0.002 |
+@verify (1-0.5)**2
+@work
+The amplitude for the word $s$ is the average of the products of signs $(-1)^{f(x)}(-1)^{s\cdot x}$. This is $+1$ where the answer is true and $-1$ where it is false:
+
+$$(1 - \eta) - \eta = 1 - 2\eta$$
+
+Square it: $0.5^2 = 0.25$.
+@marks
+- 3 The amplitude
+- 2 The chance
+@part 5 How many words can fit?
+A box may be so bad that several words fit. Say a word "fits well" if its amplitude is at least 0.5. How many words can fit well at the same time?
+@answer words | 4 | 0.05 |
+@verify 1/0.25
+@work
+The chances of all words add up to 1. Each good word has at least $0.5^2 = 0.25$. So at most $1/0.25 = 4$.
+
+You run the machine some ten or twenty times and get a short list. Then you test each word on some random inputs.
+@marks
+- 3 The sum is one
+- 2 The short list
+@part 6 The classical way
+To find bit $i$, ask a random $x$ and the same $x$ with bit $i$ flipped. If both answers are true, their sum is $s_i$. How often is that right at least? What happens at $\eta = 0.25$?
+@work
+$x$ is false with $\eta$, and the flipped one is too. In the worst case these two never happen together, so at least one is false with at most $2\eta$. The sum is right with at least
+
+$$1 - 2\eta$$
+
+For $\eta = 0.10$ that is 80%, and a vote over some dozens of $x$ makes each bit safe. At $\eta = 0.25$ it can be 50%, a coin flip. The simple way breaks down.
+@marks
+- 3 The chance
+- 3 The limit
+@part 4 What is left?
+Oded Goldreich and Leonid Levin found a cleverer classical method in 1989 that works up to $\eta<\tfrac12$. What does it cost, compared with the quantum way? Where is this used?
+@work
+It guesses the sums for a small set of random words and builds many questions from them. It takes a number of questions that grows with $n$ and with $1/(1-2\eta)^2$. The quantum way needs no factor $n$, because one question already touches all bits.
+
+It is used in cryptography: it shows that *one* bit of a well-made lock is as hard to guess as the whole key. If you could guess the bit only a little better than by chance, you would get the key.
+@marks
+- 2 The cost
+- 2 The use
+@plain
+A witness lies in one of four cases, and you cannot see when. If you ask about one thing after another, the lies spoil every answer. If you listen to the whole story at once, the true pattern still stands out.
+
+@sources D. Deutsch and R. Jozsa, Proc. R. Soc. A 439, 553 (1992). E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). For the parity bound: R. Beals et al., J. ACM 48, 778 (2001); E. Farhi et al., Phys. Rev. Lett. 81, 5442 (1998). W. van Dam, arXiv:quant-ph/9805006 (1998). A. Acín, Phys. Rev. Lett. 87, 177901 (2001). M. Rötteler, arXiv:0811.3208 (2008). O. Goldreich and L. A. Levin, Proc. 21st ACM STOC, 25 (1989). M. Adcock and R. Cleve, arXiv:quant-ph/0108095 (2001).

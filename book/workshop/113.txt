@@ -147,4 +147,208 @@ $2\pi\varphi = 0.6266$, so $\varphi = 0.0997\approx0.100$.
 @plain
 Ten thousand runs, and the third digit is still uncertain. The clock with many hands would do as well with about a thousand uses in one run.
 
-@sources R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998). A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995). M. A. Nielsen and I. L. Chuang, §5.2.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long An energy that has gone round the clock | 45
+A clock shows five past three. Is it afternoon or night, and on which day? Phase estimation has the same trouble with energies. A second clock that runs a little differently solves it.
+@part 5 The window
+With steps of the time $t$ you read $\varphi = Et/h$ without whole turns. Show that energies that differ by $h/t$ look the same. How wide is this window for $t = 1.0$ fs, in eV? ($h = 4.136$ eV fs)
+@answer window | 4.136 | 0.01 | eV
+@verify 4.135667696
+@work
+$E$ and $E + \tfrac ht$ give the phases $\varphi$ and $\varphi + 1$. A whole turn does not show.
+
+$h/t = 4.136$ eV. All energies are folded into this window.
+@marks
+- 3 A whole turn
+- 2 The number
+@part 5 A wrong reading
+A level lies at $E = 10.0$ eV above the zero that you chose. What do you read?
+@answer reading | 1.729 | 0.005 | eV
+@verify 10-2*4.135667696
+@work
+$10.0 - 2\times4.1357 = 1.729$ eV.
+
+You would report a completely wrong energy, with four fine digits. More counting qubits do not help: they make the *step* finer and not the window wider.
+@marks
+- 3 The number
+- 2 No help from more digits
+@part 6 A second clock
+You repeat it with $t' = 1.1$ fs and read 2.481 eV. Which energies fit the first clock, which the second? Which is the true one? When do both clocks repeat *together*?
+@work
+Windows: 4.136 eV and $4.1357/1.1 = 3.760$ eV.
+
+- First: 1.729, 5.864, 10.000, 14.136, …
+- Second: 2.481, 6.240, 10.000, 13.760, …
+
+Only 10.000 eV fits both. They repeat together after $10\times4.136 = 11\times3.760 = 41.4$ eV. So the common window is ten times as wide.
+@marks
+- 3 Two lists
+- 1 The energy
+- 2 The common window
+@part 4 The other way out
+You could take $t = 0.1$ fs at once. What does this cost? What does one do in practice?
+@work
+The window is then 41.4 eV. But for the same fine step the longest hand must run just as long, and one needs three or four more counting qubits. That is cheap. So usually one shifts the zero to the middle of the expected range and chooses $t$ so that all energies of the molecule fit into the window.
+
+For that one must know a bound for the energies. If one does not, the second clock is a good test.
+@marks
+- 2 The cost
+- 2 In practice
+@plain
+Two cog-wheels with 10 and 11 teeth. Each alone shows only where you are in one round. Both together count to 110.
+
+@long Begin softly, end softly | 50
+Phase estimation nearly always hits the right place, but *seldom* it misses by far. A few wild misses spoil the average. The cure is astonishingly simple: do not give all hands the same weight.
+@part 5 Where the wild misses come from
+In Derivation 2 the chance to be $\delta$ steps off falls like $\dfrac{\sin^2\pi\delta}{\pi^2\delta^2}$. What does this mean for the average of $\delta^2$?
+@work
+Multiply by $\delta^2$: $\tfrac1{\pi^2}\sin^2\pi\delta$. It does not fall at all. So each distance adds the same, up to the edge at $\tfrac T2$. The average of $\delta^2$ grows like $T$ and not like 1.
+
+So the typical miss is one step, but the *average* square of the miss is ruled by the few far ones.
+@marks
+- 3 All add the same
+- 2 Typical and average
+@part 5 An honest measure
+Let the hands start with the amplitudes $a_0, a_1, \ldots, a_{T-1}$, and let $\Delta$ be the error as an angle. For a random phase the average of $2 - 2\cos\Delta$ (which is $\Delta^2$ for small errors) is
+
+$$2 - 2\sum_xa_xa_{x+1}$$
+
+(quoted). What is it if all are $\tfrac1{\sqrt T}$? What root of it do you get for $T = 1024$, in units of $10^{-3}$ rad?
+@answer error | 44.2 | 0.2 | ×10⁻³ rad
+@verify sqrt(2/1024)*1000
+@work
+$T - 1$ neighbours with $\tfrac1T$ each:
+
+$$2 - 2\,\frac{T-1}T = \frac2T$$
+
+$\sqrt{2/1024} = 0.0442$. That is seven whole steps of $\tfrac{2\pi}{1024}$, because of the wild misses. It falls only like $\tfrac1{\sqrt T}$: the whole advantage is gone.
+@marks
+- 3 The sum
+- 2 The number
+@part 6 The best start
+Which $a_x$ make $\sum a_xa_{x+1}$ largest? Hint: it is the energy of a chain of $T$ beads with fixed ends, which you know from the particle in a box. Its largest value is $\cos\dfrac\pi{T+1}$. How large is the error now?
+@answer error | 3.06 | 0.02 | ×10⁻³ rad
+@verify 2*sin(PI/1025/2)*1000
+@work
+The best is half a sine wave: $a_x\sim\sin\dfrac{\pi(x+1)}{T+1}$. Small at both ends, large in the middle.
+
+$$2 - 2\cos\frac\pi{T+1}\approx\left(\frac\pi T\right)^2$$
+
+The root is $\pi/1025 = 3.06\times10^{-3}$ rad: 14 times better, with the *same* number of uses.
+@marks
+- 3 Half a sine
+- 3 The number
+@part 4 Why does it help?
+Explain with sharp edges. Where else do you find this trick?
+@work
+Equal weights stop suddenly at both ends. A sharp edge contains all tones, and these are the wild misses. A soft start and end has hardly any.
+
+Sound engineers fade a piece in and out before they look for its tones. Opticians darken the rim of a lens to get rid of rings around a star. It is the same calculation.
+@marks
+- 2 Edges
+- 2 Other examples
+@plain
+If you cut a piece out of a song with scissors, you hear a crack at both ends. Fade it in and out, and only the music is left.
+
+@long One hand at a time, with votes | 50
+Many counting qubits are expensive. A single one can do the job, if you set it as each hand in turn and take a vote. The vote need not even be good. One wrong hand spoils all, but a hand is hard to read wrongly.
+@part 5 See the whole direction
+A hand points in the direction $2\pi\cdot2^j\varphi$. One kind of measurement gives $P = \tfrac12(1 + \cos)$. It does not tell up from down. What second kind do you add? How exactly do you know the angle after $m$ runs of each, for $m = 100$, in degrees?
+@answer scatter | 5.73 | 0.05 | °
+@verify 0.1*180/PI
+@work
+Turn the hand by 90° before you read it. That gives $\tfrac12(1 + \sin)$. With cosine and sine you know the direction completely.
+
+Each of the two scatters by at most $\tfrac1{\sqrt m} = 0.1$. So the arrow's tip is off by about 0.1 across, that is 0.1 rad = 5.7°.
+@marks
+- 2 The second kind
+- 3 The scatter
+@part 6 Hand over
+You know hand $j$ to within 60°. For hand $j+1$ the angle is double. How many places could it have by the old reading, and how does the new one decide? Show that all goes well if *each* hand is read to within 60°.
+@work
+Hand $j$ known to ±60° means that the angle of hand $j+1$ is known to ±120° *beforehand*. The new reading is off by at most 60°.
+
+So both together differ by at most $120^\circ + 60^\circ = 180^\circ$. The new angle could be wrong by whole turns of 360°, and these candidates lie further apart. So only one fits. Go on in this way to the last hand. The final error is that of the last hand, divided by $2^t$.
+@marks
+- 3 Twice the angle
+- 3 Only one fits
+@part 5 The bill
+Ten hands, $2^0$ to $2^9$, with 100 runs of both kinds each. How many uses of $U$ are that, in thousands? How exact is $\varphi$ at the end? Compare with the same number of uses of the first hand alone.
+@answer uses | 204.6 | 0.5 | thousand
+@verify 200*1023/1000
+@work
+$200\times1023 = 204\,600$.
+
+The last hand: $0.1$ rad, so $\varphi$ to $\dfrac{0.1}{2\pi\times512} = 3.1\times10^{-5}$.
+
+With the first hand alone about $\dfrac1{2\pi\sqrt{204\,600}} = 3.5\times10^{-4}$: 11 times worse.
+@marks
+- 2 The uses
+- 2 The accuracy
+- 1 The comparison
+@part 4 A machine with faults
+60° is ten scatters of 5.7°. What is such a large margin good for?
+@work
+Real machines are not only random but also *wrong* in one direction: the start is not perfect, the reading is lopsided. With so much room the method still finds the right turn, even if cosine and sine are off by a third.
+
+So one can measure the errors of a gate with that very gate, although nothing in the machine is exact. This is done every day to set up quantum computers.
+@marks
+- 2 Room for faults
+- 2 Setting up machines
+@plain
+Someone calls out a long number, digit by digit, through a noisy hall. Each digit is repeated until you are sure. So the noise does not matter, and at the end you know the whole number.
+
+@long One line or two? | 45
+Two energy levels lie so close together that they look like one. When does the clock notice? You will find a clean answer: it is time alone that counts.
+@part 5 The fading hand
+The target is an equal mixture of two levels with the energies $E\pm\tfrac\Delta2$. After the time $\tau$ the control qubit is a mixture of two directions. Show that its arrow has the length $\left|\cos\dfrac{\pi\Delta\tau}h\right|$.
+@work
+The two levels turn the hand by the angles $\dfrac{2\pi E\tau}h\pm\dfrac{\pi\Delta\tau}h$. Two arrows of length 1, at equal distances on both sides of the middle, have the average
+
+$$\cos\frac{\pi\Delta\tau}h$$
+
+along the middle.
+@marks
+- 3 Two angles
+- 2 The average
+@part 5 When is it gone?
+At which time is the arrow zero for the first time? How long is that for $\Delta = 10$ µeV, in ns?
+@answer time | 0.207 | 0.002 | ns
+@verify 4.135667696e-15/2e-5*1e9
+@work
+$$\tau = \frac h{2\Delta} = \frac{4.136\times10^{-15}\ \text{eV s}}{2\times10^{-5}\ \text{eV}} = 2.07\times10^{-10}\ \text{s}$$
+
+Then the hand points in no direction at all. For a *single* level it would still have the full length. So one look at this time is a clear test.
+@marks
+- 3 The time
+- 2 The test
+@part 6 What if you have less time?
+You can run only for a tenth of this time. How long is the arrow? A single level would give 1. About how many runs do you need until you expect *one* that a single level cannot give?
+@answer runs | 162 | 2 |
+@verify 2/(1-cos(PI/20))
+@work
+$\cos9^\circ = 0.98769$. If you look along the middle direction, a single level always gives "+". The pair gives "−" with
+
+$$\tfrac12(1 - 0.98769) = 0.00616$$
+
+So one in 162 runs. For short times this chance falls like $\tau^2$. Ten times less time costs a hundred times more runs. And it only works if the machine itself makes fewer mistakes than that.
+@marks
+- 2 The length
+- 3 The runs
+- 1 The square
+@part 4 After the long look
+You let it run for a very long time and read the full clock. What state is the target in then? What does this say about "energy and time"?
+@work
+You read one of the two energies, each in half of the cases, and afterwards the target is in just this level. If you run it again you get the same.
+
+To tell energies apart that differ by $\Delta$ you need about the time $h/\Delta$, whatever apparatus you use, if you do not know the levels beforehand. Trying more often with short times helps only slowly.
+@marks
+- 2 One of the levels
+- 2 Energy needs time
+@plain
+Two singers hold almost the same tone. For a second it sounds like one. Then it begins to beat: louder, softer, louder. The closer the tones, the longer you must listen until the first silence.
+
+@sources R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998). A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995). M. A. Nielsen and I. L. Chuang, §5.2. A. Luis and J. Peřina, Phys. Rev. A 54, 4564 (1996). W. van Dam et al., Phys. Rev. Lett. 98, 090501 (2007). S. Kimmel, G. H. Low and T. J. Yoder, Phys. Rev. A 92, 062315 (2015).

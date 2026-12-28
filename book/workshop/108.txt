@@ -154,4 +154,208 @@ $1099.5$ s, so 18.3 minutes.
 @plain
 Twenty more T gates, and it takes 36 years. A useful quantum computation has billions of them. That is where the hardness lives.
 
-@sources D. Gottesman, arXiv:quant-ph/9807006 (1998). S. Aaronson and D. Gottesman, Phys. Rev. A 70, 052328 (2004). S. Bravyi and A. Kitaev, Phys. Rev. A 71, 022316 (2005). M. A. Nielsen and I. L. Chuang, §10.5.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Draw a state with dots and lines | 45
+Some highly entangled states can be written as a picture that a child can draw. Each dot is a qubit, each line is one gate. And if you measure a dot, you just rub it out.
+@part 5 From the picture to the rules
+Put every qubit into $|+\rangle$. For each line do a CZ between its two ends. A CZ takes $X1$ to $XZ$ and leaves $Z1$ alone. Show that each dot $v$ has the rule
+$$K_v = X_v\prod_{\text{neighbours }w}Z_w$$
+
+@work
+$|+\rangle$ has the rule $X$. So at the start the rules are $X_v$, one for each dot.
+
+Each line from $v$ to $w$ turns $X_v$ into $X_vZ_w$. A second line adds another $Z$. All the $Z$ stay as they are, since CZ does not touch them. After all lines you have $X_v$ with a $Z$ on each neighbour.
+@marks
+- 2 The start
+- 3 Each line
+@part 5 Do they get along?
+Rules of one state must commute. Show that $K_v$ and $K_w$ always do, whether there is a line between $v$ and $w$ or not.
+@work
+$X$ and $Z$ on the same dot anticommute: exchanging them gives a minus sign.
+
+- With a line: $K_v$ has $X$ on $v$ and $Z$ on $w$. $K_w$ has them the other way round. Two places clash, so two minus signs: $+1$.
+- Without a line: they meet only in $Z$ with $Z$. No sign at all.
+@marks
+- 3 With a line
+- 2 Without
+@part 6 A wire of three
+Take three dots in a row, 1 – 2 – 3. You measure $X$ on the middle one. Which rules do the two ends have afterwards? What kind of state is that?
+@work
+The rules are $X_1Z_2$, $Z_1X_2Z_3$ and $Z_2X_3$.
+
+- $X_2$ clashes with the first and the third. But their product $X_1X_3$ has no $Z_2$ left ($Z_2Z_2 = 1$). It stays.
+- The second rule goes along with $X_2$. After the result $\pm1$ it says $Z_1Z_3 = \pm1$.
+
+So the ends have $XX = +1$ and $ZZ = \pm1$: a Bell pair, although they never met. In this way a long chain of dots can hand on entanglement.
+@marks
+- 3 The rule that stays
+- 2 The rule from the result
+- 1 A Bell pair
+@part 4 How many pictures?
+How many different pictures with lines are there for 5 numbered dots? What happens to the others if you measure $Z$ on a dot?
+@answer pictures | 1024 | 0.5 |
+@verify 2**(5*4/2)
+@work
+There are $\tfrac12\times5\times4 = 10$ possible lines, each there or not: $2^{10} = 1024$.
+
+After the result 0 on dot $v$ every CZ to it did nothing. After 1 each did a $Z$ on the neighbour. So the dot is gone with all its lines, and the neighbours perhaps need a $Z$. You rub it out.
+@marks
+- 2 The number
+- 2 Rubbing out
+@plain
+A net of strings between many hands. If somebody lets go of all their strings, the rest of the net stays. If somebody ties their strings together and then leaves, their neighbours hold on to each other.
+
+@long Read entanglement from the list of rules | 45
+How strongly is one part of a thousand qubits entangled with the rest? With amplitudes the question is hopeless. With rules you only have to count.
+@part 6 Count the private rules
+Take a part $A$ with $a$ qubits. Among all products of the rules, look for those that act *only* on $A$. Let there be $k$ independent ones. Show that the entropy of $A$ is $S = a - k$ bits.
+@work
+Somebody who sees only $A$ can use only the rules that lie completely in $A$. All others contain a letter outside, and that is lost.
+
+Each of the $k$ private rules halves the space of $A$. So $2^{a-k}$ dimensions are left, and in these nothing more is known. All are equally likely. The entropy is
+
+$$\log_22^{a-k} = a - k$$
+@marks
+- 3 What can be seen
+- 3 The count
+@part 5 Two examples
+Four dots in a square, with the rules $X_1Z_2Z_4$, $Z_1X_2Z_3$, $Z_2X_3Z_4$, $Z_1Z_3X_4$. What is the entropy of the neighbours 1 and 2? And of the opposite corners 1 and 3?
+@answer corners 1 and 3 | 1 | 0.01 | bits
+@verify 2-1
+@work
+- Corners 1 and 3: the first rule times the third is $X_1X_3$, since $Z_2Z_2 = Z_4Z_4 = 1$. One private rule: $S = 2 - 1 = 1$.
+- Neighbours 1 and 2: to have only letters on 1 and 2 you may not use rules 3 and 4, which put $X$ there. Rule 1 brings $Z_4$, rule 2 brings $Z_3$, and their product both. So none is private: $S = 2$, the most there can be.
+@marks
+- 2 The corners
+- 3 The neighbours
+@part 5 Shuffle at random
+In a random state with Pauli rules on $n$ qubits, how many private rules does a part with $a$ qubits have? There are $4^a - 1$ letters-only-on-$A$ products, and each is a rule (with some sign) with the chance of about $2^{-n}$. Compute the expected number for $n = 20$, $a = 8$.
+@answer number | 0.0625 | 0.0004 |
+@verify (4**8-1)*(2**20-1)/(4**20-1)
+@work
+Of the $4^n - 1$ Pauli products without the empty one, $2^n - 1$ are rules. That is a share of about $2^{-n}$:
+
+$$4^a\cdot2^{-n} = 2^{2a-n} = 2^{-4} = 0.0625$$
+
+So nearly always $S = a$: every small part of a random state looks like pure noise. Only when $a$ comes close to half of all qubits do private rules appear.
+@marks
+- 3 The share
+- 2 The number
+@part 4 Too much entanglement to be useful?
+Such a random state is as entangled as can be. Still, a laptop can follow it. What do you conclude? What do codes do with it?
+@work
+Strong entanglement alone does not make a computation hard. The rules are a short description, however entangled the state is.
+
+Error-correcting codes live on this: if a small part has no private rule at all, nobody can learn anything from it. So the loss of this part cannot have told the surroundings anything, and the message can be repaired.
+@marks
+- 2 Entangled but easy
+- 2 Codes
+@plain
+A family has many agreements. To see how independent the children are, count the agreements that concern only them. If there are none, everything they do depends on somebody else.
+
+@long Count all the easy gates on two qubits | 45
+A machine is tested by random easy gates. How many are there to choose from? You can count them by hand, as you would count the ways to set up two chess pieces.
+@part 5 Where can the first rule go?
+An easy gate takes Pauli products to Pauli products and keeps who commutes with whom. It is fixed by where it sends $X1$, $Z1$, $1X$ and $1Z$. In how many ways can $X1$ be sent?
+@answer ways | 30 | 0.1 |
+@verify 2*15
+@work
+There are $4\times4 = 16$ products of two letters. $11$ is not allowed, since only the identity goes to the identity. 15 are left, each with a sign: 30.
+@marks
+- 3 Fifteen products
+- 2 The sign
+@part 5 And the second?
+$Z1$ must go to a product that *anticommutes* with the image of $X1$. How many are there?
+@answer ways | 16 | 0.1 |
+@verify 2*8
+@work
+A given product other than $11$ anticommutes with exactly half of all 16 products, so with 8. With the sign: 16.
+
+You can check it for $X1$: the first letter must be $Y$ or $Z$ (2 ways) and the second is free (4 ways). That makes 8.
+@marks
+- 3 One half
+- 2 The number
+@part 5 The rest is one qubit
+$1X$ and $1Z$ must commute with both images so far. What is left for them? How many easy gates on two qubits are there in all?
+@answer gates | 11520 | 1 |
+@verify 30*16*24
+@work
+What commutes with both forms again the letters of *one* qubit (perhaps a strangely mixed one). For one qubit there are $6\times4 = 24$ choices, as in the workshop. So
+
+$$30\times16\times24 = 11\,520$$
+
+In general the number for $n$ qubits is $\prod_{j=1}^n2\left(4^j - 1\right)4^j$. For three qubits that is already 92,897,280.
+@marks
+- 2 One qubit left
+- 3 The product
+@part 5 How many CNOTs on average?
+Of the 11,520 gates, 576 need no CNOT, 5,184 need one, 5,184 need two and 576 need three (quoted). What is the average? Why does this matter for tests?
+@answer CNOTs | 1.5 | 0.005 |
+@verify (5184+2*5184+3*576)/11520
+@work
+$576 = 24^2$: those are the pairs of one-qubit gates.
+
+$$\frac{5184 + 2\times5184 + 3\times576}{11\,520} = 1.5$$
+
+In a test with random gates one measures the error per *random gate*. To get the error of one CNOT one divides by 1.5, after taking away the share of the one-qubit gates (Chapter 135).
+@marks
+- 3 The average
+- 2 The test
+@plain
+You set a table for two. The first guest has thirty chairs to choose from, the second must sit opposite, and so on. In the end you know the number of all seatings without having drawn a single one.
+
+@long Weights below zero | 50
+A T gate leaves the easy world. You can still imitate it with dice, if you allow some of the results to count *negatively*. The price is that you must throw more often. And the price doubles with each gate.
+@part 5 Outside the octahedron
+The easy one-qubit states have the arrows $\pm x$, $\pm y$, $\pm z$. Show that every *mixture* of them has $|x| + |y| + |z|\le1$. Where does the magic state $T|+\rangle$ lie, with the arrow $\left(\tfrac1{\sqrt2}, \tfrac1{\sqrt2}, 0\right)$?
+@work
+Each of the six arrows has the sum 1. For a mixture with weights $w_i\ge0$ and $\sum w_i = 1$, the sum of the sizes is at most the average of the six sums, so at most 1. These points fill an octahedron.
+
+For the magic state it is $\tfrac2{\sqrt2} = 1.414$. It lies outside. No throw of dice with easy states can give it.
+@marks
+- 3 The octahedron
+- 2 The magic state
+@part 6 Allow negative weights
+Write the magic state as $p$ times each of $+x$ and $+y$, and $-q$ times each of $-x$ and $-y$. The weights must add up to 1. Find $p$ and $q$. What is the sum of all *sizes*?
+@answer sum of sizes | 1.414 | 0.004 |
+@verify sqrt(2)
+@work
+- Weights: $2p - 2q = 1$
+- Arrow along x: $p + q = \tfrac1{\sqrt2}$
+
+So $p = 0.604$ and $q = 0.104$. The sum of the sizes is $2(p + q) = \sqrt2 = 1.414$.
+
+It cannot be smaller, since a state with the sum of sizes $R$ has at most $|x| + |y| + |z| = R$.
+@marks
+- 3 Two equations
+- 2 The sum
+- 1 The smallest
+@part 5 Pay for it
+You choose one of the four states with the chance $|w|/R$ and count the result with $\pm R$. For $t$ magic states you do this for each. How many runs do you need for an error of 0.01 with $t = 20$, in units of $10^{10}$?
+@answer runs | 1.05 | 0.01 | ×10¹⁰
+@verify 2**20/1e-4/1e10
+@work
+Each run now gives a number of the size $R^t$ in place of 1. The average scatters by $R^t/\sqrt M$:
+
+$$M = \frac{R^{2t}}{\varepsilon^2} = \frac{2^{20}}{10^{-4}} = 1.05\times10^{10}$$
+
+Every T gate doubles the work.
+@marks
+- 3 The scatter
+- 2 The number
+@part 4 What do the negative weights mean?
+Do they mean that some chances in nature are negative? Can one do better?
+@work
+No. Every result that one really measures has a positive chance. The negative weights appear only because we insist on describing the state by easy ones. They measure how far it lies outside.
+
+One can do somewhat better by treating several magic states together. Then the work grows a little more slowly, but still exponentially. If a trick worked with *no* growth, all quantum computers would be easy to imitate, and hardly anybody believes that.
+@marks
+- 2 The meaning
+- 2 Better ways
+@plain
+A shopkeeper has only weights that are too heavy or too light. By putting some on the *other* side of the scales they can weigh out anything. But the more weights lie on both sides, the more the scales tremble.
+
+@sources D. Gottesman, arXiv:quant-ph/9807006 (1998). S. Aaronson and D. Gottesman, Phys. Rev. A 70, 052328 (2004). S. Bravyi and A. Kitaev, Phys. Rev. A 71, 022316 (2005). M. A. Nielsen and I. L. Chuang, §10.5. M. Hein, J. Eisert and H. J. Briegel, Phys. Rev. A 69, 062311 (2004). D. Fattal et al., arXiv:quant-ph/0406168 (2004). M. Howard and E. Campbell, Phys. Rev. Lett. 118, 090501 (2017).

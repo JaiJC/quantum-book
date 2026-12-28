@@ -157,4 +157,207 @@ $1.449\times10^{13}$ s $= 4.59\times10^5$ years.
 @plain
 Even with a quantum computer this key is safe today. What falls is the kind of key that rests on factoring.
 
-@sources L. K. Grover, Proc. 28th ACM STOC, 212 (1996). C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, SIAM J. Comput. 26, 1510 (1997). M. Boyer, G. Brassard, P. Høyer and A. Tapp, Fortsch. Phys. 46, 493 (1998). G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Make it certain | 45
+With eight cards Grover's search finds the right one in 94.5% of cases, and no further round makes it better. But a small trick brings it to exactly 100%. You make the task *a little harder* on purpose.
+@part 5 Where it must land
+After $k$ rounds the angle is $(2k+1)\theta$. For which $\theta$ is the chance exactly 1 after 2 rounds? Which starting chance $\sin^2\theta$ belongs to it?
+@answer starting chance | 0.0955 | 0.0003 |
+@verify sin(PI/10)**2
+@work
+$5\theta = 90^\circ$ gives $\theta = 18^\circ$, and $\sin^218^\circ = 0.0955$.
+
+With eight cards you have $\tfrac18 = 0.125$ and $\theta = 20.7^\circ$. That is a bit too much, so you shoot past the top.
+@marks
+- 3 The angle
+- 2 The chance
+@part 5 Make it harder
+Take one more qubit, in the state $\cos\beta\,|0\rangle + \sin\beta\,|1\rangle$. "Marked" now means: the right card *and* a 1 in the extra qubit. Which $\sin^2\beta$ do you need?
+@answer $\sin^2\beta =$ | 0.764 | 0.002 |
+@verify 8*sin(PI/10)**2
+@work
+Both together have the chance $\tfrac18\sin^2\beta$. It must be 0.0955:
+
+$$\sin^2\beta = 8\times0.0955 = 0.764$$
+
+Then all is as in Derivation 4, with $\theta = 18^\circ$. After 2 rounds you have the right card with certainty (and a 1 in the extra qubit).
+@marks
+- 3 The condition
+- 2 The number
+@part 5 Always possible
+Show that it works for every $N$ and costs at most one round more. How many rounds are needed for $N = 10^6$?
+@answer rounds | 785 | 0.2 |
+@verify ceil((PI/2/asin(0.001)-1)/2)
+@work
+Take the smallest $k$ with $(2k+1)\theta\ge90^\circ$. Then the needed angle $\dfrac{90^\circ}{2k+1}$ is not larger than $\theta$, and one can always make a chance *smaller* with the extra qubit.
+
+$N = 10^6$: $\theta = 0.001$ rad, so $2k + 1\ge1570.8$ and $k = 785$.
+@marks
+- 3 The smallest $k$
+- 2 The number
+@part 5 What must one know?
+What do you need to know beforehand for this? Is the last percent worth the trouble?
+@work
+You must know the number of marked cards exactly. Otherwise you do not know $\theta$.
+
+For a search it is hardly worth it: you can test the card you found and repeat if it was wrong. But if the search is a small part of a larger computation, a certain result is worth much. One need not measure in between, and the rest of the circuit gets a clean state.
+@marks
+- 2 The number of cards
+- 3 When it pays
+@plain
+A golfer whose club always hits a little too far. They do not learn to hit more weakly. They take a step back, and then it fits.
+
+@long If nobody knows how many there are | 50
+You must stop at the right moment. But how do you know the moment if you do not know how many cards are marked? The answer is almost cheeky: stop at a random moment.
+@part 5 The average over a random stop
+Choose $k$ at random from $0, 1, \ldots, K-1$. Show that the average chance of success is
+
+$$\bar P = \frac12 - \frac{\sin4K\theta}{4K\sin2\theta}$$
+
+(You may use $\sum_{k=0}^{K-1}\cos\left((2k+1)x\right) = \dfrac{\sin2Kx}{2\sin x}$.)
+@work
+$\sin^2y = \tfrac12(1 - \cos2y)$ with $y = (2k+1)\theta$:
+
+$$\bar P = \frac12 - \frac1{2K}\sum_k\cos\left((2k+1)2\theta\right)$$
+
+With $x = 2\theta$ the sum is $\dfrac{\sin4K\theta}{2\sin2\theta}$.
+@marks
+- 2 The square
+- 3 The sum
+@part 5 A quarter is certain
+Show that $\bar P\ge\tfrac14$ as soon as $K\ge\dfrac1{\sin2\theta}$. Compute $\bar P$ for 4 marked among 10,000 cards and $K = 50$.
+@answer $\bar P =$ | 0.595 | 0.003 |
+@verify (()=>{const t=asin(0.02);return 0.5-sin(200*t)/(200*sin(2*t))})()
+@work
+The sine on top is at most 1, and $4K\sin2\theta\ge4$. So at most $\tfrac14$ is taken away from $\tfrac12$.
+
+$\theta = 0.0200$: $\sin(4.00) = -0.757$ and $200\times0.0400 = 8.0$. So $\bar P = 0.5 + 0.0946 = 0.595$.
+@marks
+- 2 The bound
+- 3 The number
+@part 6 And if K is unknown too?
+You do not know $\theta$, so you do not know a good $K$. What do you do? Why does the whole search still cost only about $\sqrt{N/M}$ rounds?
+@work
+Begin with $K = 1$ and make it larger by a fixed factor (say $\tfrac65$) after each failure, up to $\sqrt N$. Test each card you get.
+
+As long as $K$ is too small, the rounds add up to a geometric sum, which is not much more than its last term. That is of the size $\sqrt{N/M}$. From then on each try succeeds with at least $\tfrac14$. The chance to need many more tries falls faster than $K$ grows, since $\tfrac34\times\tfrac65<1$.
+
+On average it costs only a few times as much as if you had known $M$.
+@marks
+- 2 Let it grow
+- 2 Before
+- 2 After
+@part 4 And if there is none?
+What do you do if no card is marked? Can you ever be certain?
+@work
+Then you never find one. After some multiple of $\sqrt N$ rounds without success you say "there is none". The risk of being wrong falls by a fixed factor with each further try.
+
+You are never completely certain. For *full* certainty even a quantum computer would need about $N$ questions. A little doubt makes the task quadratically cheaper.
+@marks
+- 2 Give up in time
+- 2 Never certain
+@plain
+A pendulum clock without a face. If you do not know when it stands at the top, look at any moment. In half of the cases it is in the upper half.
+
+@long A million searchers | 45
+Classical searching can be shared perfectly: a thousand helpers are a thousand times faster. With quantum searchers it is different. This is good for your passwords.
+@part 5 Share the cards
+$S$ quantum computers each take $\dfrac NS$ cards. How many rounds does each need? How much faster do 100 computers finish than one?
+@answer times faster | 10 | 0.05 |
+@verify sqrt(100)
+@work
+$$\frac\pi4\sqrt{\frac NS}$$
+
+So the time falls only by $\sqrt S$: for 100 computers a factor of 10. A hundred times the money, and ten times faster. It has been proved that there is no better way to share the work.
+@marks
+- 3 The rounds
+- 2 The factor
+@part 5 The total work
+How does the *sum* of all rounds change? Compare with classical searchers.
+@work
+$S$ times $\dfrac\pi4\sqrt{\dfrac NS}$ is $\dfrac\pi4\sqrt{NS}$. It *grows* with $\sqrt S$.
+
+Classically the total work is always the same, $\tfrac N2$ on average.
+
+The reason: Grover's gain comes from many steps one after another that push one amplitude. Whoever cuts the run into short pieces cuts away the gain.
+@marks
+- 3 It grows
+- 2 The reason
+@part 6 Break a key within a year
+A key has 128 bits. A quantum computer does $10^6$ rounds per second. How many of them are needed to find the key in one year? Give it in units of $10^{11}$.
+@answer computers | 2.11 | 0.02 | ×10¹¹
+@verify (PI/4*2**64/(1e6*3.156e7))**2/1e11
+@work
+One year allows $3.156\times10^{13}$ rounds. A single one would need $1.449\times10^{19}$, that is 459,000 times as many.
+
+$$\sqrt S = 4.59\times10^5 \;\Rightarrow\; S = 2.1\times10^{11}$$
+
+Two hundred billion quantum computers, each with thousands of protected qubits.
+@marks
+- 3 The ratio
+- 3 The square
+@part 4 What follows for keys?
+Some say one must double all keys because of Grover. Judge.
+@work
+Halving the bits holds only for one machine that may run without a break for 459,000 years. As soon as there is a time limit, far less of the gain is left.
+
+So 128 bits remain hard to break. With 256 bits one is on the safe side in any case, and it costs almost nothing. The real danger is not here but in locks that rest on factoring (Chapter 114).
+@marks
+- 2 The time limit
+- 2 The real danger
+@plain
+Nine women do not have a baby in one month. Some things take time one after another, and helpers cannot shorten it.
+
+@long The lowest of a million | 50
+Which of a million numbers is the smallest? You do not know it, so you cannot "mark" it. But you can always mark those that are *smaller than the best so far*.
+@part 5 Step down
+Take a random number as the first record. Search for one that is smaller. Take what you find as the new record. Go on. If the record has rank $j$ (it is the $j$-th smallest), how many are marked? How many rounds does it take, about?
+@work
+$j - 1$ numbers are smaller. So about
+
+$$\frac\pi4\sqrt{\frac N{j-1}}$$
+
+rounds. At first it goes very quickly. The last step, from the second to the first, is the longest: $\tfrac\pi4\sqrt N$.
+@marks
+- 3 The marked ones
+- 2 The rounds
+@part 6 Who ever becomes the record?
+Show that the number of rank $j$ becomes the record at some time with the chance $\tfrac1j$. How many records are there on average for $N = 10^6$? ($1 + \tfrac12 + \dots + \tfrac1N\approx\ln N + 0.577$)
+@answer records | 14.4 | 0.1 |
+@verify log(1e6)+0.5772
+@work
+Look only at the $j$ smallest numbers. Sooner or later the record drops into this group. Each search picks one of the marked numbers at random, so the *first* of the group to be hit is any of them with the same chance $\tfrac1j$. If it is number $j$, it is the record. If it is a smaller one, number $j$ never gets its turn.
+
+Sum of all chances: $13.8 + 0.6 = 14.4$.
+@marks
+- 4 The chance
+- 2 The sum
+@part 5 The bill
+Add up the rounds, each weighted with $\tfrac1j$: $\dfrac\pi4\sqrt N\sum_{j\ge2}\dfrac1{j\sqrt{j-1}}$. The sum is 1.86. What is the total for $N = 10^6$?
+@answer rounds | 1460 | 5 |
+@verify PI/4*1000*1.858
+@work
+$785\times1.86 = 1{,}460$.
+
+Not even twice as much as for a card that is marked from the start. All the early records together cost less than the last step.
+
+(In truth you do not know how many are marked. With the random stops of the problem above it becomes a few times more.)
+@marks
+- 3 The number
+- 2 The last step rules
+@part 4 Where is it used?
+Name a use. How do you know that you have the smallest?
+@work
+One can look for the best plan, the shortest way or the lowest energy, wherever one can only compute a value for each candidate and compare.
+
+You never know for sure. When a long search below the record finds nothing, you stop, with a small risk. And one must not forget: clever classical methods use the *structure* of the task and need far fewer than $N$ looks. Against these the square root alone often does not win.
+@marks
+- 2 A use
+- 2 Its limits
+@plain
+You look for the lowest point in the fog. From where you stand you only ask: is there something lower? After a few jumps you are nearly at the bottom. Only the last step takes long.
+
+@sources L. K. Grover, Proc. 28th ACM STOC, 212 (1996). C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, SIAM J. Comput. 26, 1510 (1997). M. Boyer, G. Brassard, P. Høyer and A. Tapp, Fortsch. Phys. 46, 493 (1998). G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002). C. Zalka, Phys. Rev. A 60, 2746 (1999). C. Dürr and P. Høyer, arXiv:quant-ph/9607014 (1996).

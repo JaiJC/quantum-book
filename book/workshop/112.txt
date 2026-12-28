@@ -151,4 +151,219 @@ $\sin^2(\pi\times13.203) = 0.355$ and $\sin^2(\pi\times1.0156) = 0.002407$. So $
 @plain
 The true place is 12.8, and with sharp peaks each would get 0.20. Most of the chance still sits on the nearest whole number.
 
-@sources D. Coppersmith, arXiv:quant-ph/0201067 (1994). M. A. Nielsen and I. L. Chuang, §5.1. R. de Wolf, Quantum Computing: Lecture Notes.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Add with clock hands | 45
+Can you add two numbers without ever carrying a one? Yes, if you store the number not in digits but in the positions of clock hands. Then adding is just turning.
+@part 5 The number as clock hands
+By Derivation 1 the transform of $b$ with 4 qubits consists of hands with the turns $\tfrac b2, \tfrac b4, \tfrac b8, \tfrac b{16}$, without whole turns. Give them for $b = 5$. Which hand knows the number completely?
+@work
+$$\tfrac52\to0.5, \quad\tfrac54\to0.25, \quad\tfrac58 = 0.625, \quad\tfrac5{16} = 0.3125$$
+
+The last one: it has 16 different positions, one for each number. The others repeat sooner. The first tells only even or odd.
+
+But no hand can be read alone, since one measurement gives only one bit. That is why the inverse transform is needed.
+@marks
+- 3 Four hands
+- 2 The slowest
+@part 5 Add by turning
+You want to add $a = 6$. What do you do with each hand? How far does the third hand (the one with $\tfrac18$) stand from zero afterwards, in degrees?
+@answer third hand | 135 | 0.5 | °
+@verify (360*11/8)%360
+@work
+Turn the hands by $\tfrac a2, \tfrac a4, \tfrac a8, \tfrac a{16}$ turns. Phases add:
+
+$$e^{2\pi ib/8}\,e^{2\pi ia/8} = e^{2\pi i(a+b)/8}$$
+
+$11/8 = 1.375$ turns, so 0.375 without the whole one: $135^\circ$. After the inverse transform you read 11.
+@marks
+- 3 Four turns
+- 2 The angle
+@part 5 What became of the carrying?
+On paper you carry from place to place, one after another. Where is that here? What happens for $13 + 6$?
+@work
+No hand needs to know what the others do. So all turns can be done *at the same time*, one on each qubit. The carrying hides in the inverse transform.
+
+$13 + 6 = 19$: the slowest hand makes more than one round, and you read $19 - 16 = 3$. The clock counts modulo 16. That is just what one wants for remainders. If one does not want it, one takes one more qubit.
+@marks
+- 3 All at once
+- 2 Beyond sixteen
+@part 5 What does it cost?
+In the text you leave out turns that are too small. For numbers with 2048 bits you keep only turns down to $\pi/2^{b}$ with $b = 20$. About how many turns by a *fixed* number are left, one for each hand? Compare the way with carrying in a protected machine.
+@answer turns | 2048 | 1 |
+@verify 2048
+@work
+If $a$ is a fixed known number, all turns on one hand can be put together into a single one: 2,048 turns. (Leaving out small ones helps when $a$ is itself a quantum number, since then each pair of bits needs its own turn.)
+
+But in a protected machine each odd turn costs some dozens of T gates (Chapter 100), and carrying needs only about four T gates per bit. So adding with hands is elegant and saves helper qubits, but for large numbers the school method wins.
+@marks
+- 3 One for each hand
+- 2 Which way wins
+@plain
+Two people walk round a pond, the one after the other. To know where the second ends up you need no arithmetic. They just start where the first has stopped.
+
+@long Four times is nothing | 45
+Do the Fourier transform twice and you get your picture back, but as in a mirror. Do it four times, and nothing has happened. Such an operation can have only four kinds of tones.
+@part 5 Twice
+Show that two transforms take $|j\rangle$ to $|{-}j\rangle$, counted modulo $N$. Use that a full circle of phases adds up to zero.
+@work
+$$\frac1N\sum_ke^{2\pi ijk/N}\,e^{2\pi ikl/N} = \frac1N\sum_ke^{2\pi i(j+l)k/N}$$
+
+If $j + l$ is a multiple of $N$, all terms are 1, and you get 1. Otherwise the arrows go round in a circle and cancel. So only $l = -j$ is left.
+
+Mirror twice, and all is as before: $F^4 = 1$.
+@marks
+- 3 The sum
+- 2 Four times
+@part 4 Which numbers stay?
+Which $j$ are their own mirror image? How many *independent* states does the mirror leave unchanged for $N = 64$?
+@answer states | 33 | 0.1 |
+@verify 2+62/2
+@work
+$j = -j$ holds for 0 and 32. The other 62 form 31 pairs. From each pair there is one combination that stays, $|j\rangle + |{-}j\rangle$, and one that changes its sign.
+
+$2 + 31 = 33$ stay, and 31 change their sign.
+@marks
+- 2 Its own image
+- 2 The number
+@part 7 The four tones
+Because of $F^4 = 1$ an eigenvalue can only be $1, -1, i, -i$. Find how often each occurs for $N = 4$. Use that the sum of the eigenvalues is the sum of the diagonal, for $F$ and for $F^2$.
+@answer how often $+1$ | 2 | 0.02 |
+@verify 2
+@work
+Diagonal of $F$:
+
+$$\tfrac12\left(1 + i + i^4 + i^9\right) = \tfrac12(2 + 2i) = 1 + i$$
+
+Diagonal of $F^2$: 1 for $j = 0$ and $j = 2$, so 2.
+
+Let $a, b, c, d$ be the numbers for $1, -1, i, -i$:
+
+- $a - b = 1$ and $c - d = 1$ (from $F$)
+- $(a + b) - (c + d) = 2$ (from $F^2$)
+- $a + b + c + d = 4$
+
+So $a + b = 3$ and $c + d = 1$: $a = 2$, $b = 1$, $c = 1$, $d = 0$.
+@marks
+- 3 Two diagonals
+- 4 Four numbers
+@part 4 Which shapes do not change?
+What does an eigenvector of the transform look like? Do you know one from Chapter 35?
+@work
+Its Fourier picture has the same shape as itself.
+
+A bell curve of the right width is one: narrow in place, broad in momentum, and just in the middle both look alike. That is the lowest state of the oscillator. The higher ones have the factors $1, i, -1, -i, 1, \ldots$ in turn (or with the other sign of $i$). For the oscillator the Fourier transform is just a quarter of a swing: place becomes momentum.
+@marks
+- 2 The same shape
+- 2 The oscillator
+@plain
+Turn a picture by a quarter four times. Each time it looks different, and at the end all is as it was. Only a few pictures look the same after every quarter turn.
+
+@long Not narrow here *and* there | 50
+A short click contains many tones. A pure tone lasts long. For lists of numbers this law can be proved in three lines, and it even helps to repair damaged signals.
+@part 6 Three lines
+A state has amplitudes other than zero at only $A$ of $N$ places. Its Fourier transform has $B$ such places. Show $A\cdot B\ge N$. Hint: how large can one amplitude of the transform be at most?
+@work
+Each amplitude of the transform is a sum of $A$ terms with phases, times $\tfrac1{\sqrt N}$. The sum of the sizes of $A$ numbers whose squares add up to 1 is at most $\sqrt A$. So
+
+$$|F_k|\le\frac{\sqrt A}{\sqrt N}$$
+
+The $B$ squares must add up to 1:
+
+$$1\le B\cdot\frac AN$$
+@marks
+- 3 The largest amplitude
+- 3 The sum
+@part 4 Who reaches the limit?
+Show that the steady rhythm of Derivation 2 has exactly $A\cdot B = N$. Take $N = 64$ and $r = 8$.
+@work
+Taps at 0, 8, 16, …, 56: $A = 8$. Peaks at the multiples of $\tfrac{64}8 = 8$: $B = 8$. And $8\times8 = 64$.
+
+The rhythm is as sharp as possible in both pictures *together*. That is why it is so good for finding periods.
+@marks
+- 3 Two counts
+- 1 As sharp as possible
+@part 4 A narrow packet
+A signal with $N = 1000$ places is different from zero at only 3 of them. How many tones must it contain at least?
+@answer tones | 334 | 0.2 |
+@verify ceil(1000/3)
+@work
+$1000/3 = 333.3$, so at least 334.
+
+(For places that lie next to each other it is far more in truth. The bound holds for any places.)
+@marks
+- 3 The number
+- 1 Any places
+@part 6 Repair a record
+A record consists of at most $A$ clicks at unknown places. The transmission has lost $C$ of the $N$ tones completely. Show that you can still find the record without any doubt, if $2AC<N$.
+@work
+Suppose two different records $u$ and $v$ fit what was received. Then $u - v$ has at most $2A$ clicks. All its tones are zero except perhaps the $C$ lost ones. So $B\le C$, and by part (a)
+
+$$2A\cdot C\ge N$$
+
+But $2AC<N$. So there is only *one* record that fits.
+
+This idea has become a large field. With it one can take pictures in hospital scanners from far fewer data, if the picture is simple in some other language.
+@marks
+- 2 The difference
+- 2 The contradiction
+- 2 Its use
+@plain
+Whoever knocks only once on the table makes a sound with all pitches in it. So if the radio swallows a few pitches, you still know when the knock came.
+
+@long A drummer who makes mistakes | 45
+How exactly must a rhythm be kept for the Fourier transform to hear it? Amazingly little. Lost beats only make it quieter. False beats hurt more, but still not much.
+@part 5 Lost beats
+$N = 1024$ and $r = 16$, so there are 64 taps. Each is lost by chance with 30%, and $M'$ are left, all with the amplitude $\tfrac1{\sqrt{M'}}$. Show that the chance of the $r$ peaks together is $\dfrac{M'}{64}$.
+@answer chance | 0.70 | 0.005 |
+@verify 0.7
+@work
+At a peak all $M'$ terms point in the same direction:
+
+$$\left(\frac{M'}{\sqrt{M'N}}\right)^2 = \frac{M'}N$$
+
+There are $r = \tfrac N{64}$ peaks, so together $\dfrac{M'}{64} = 0.70$. The other 30% are spread thinly over all places.
+@marks
+- 3 One peak
+- 2 All of them
+@part 6 False beats
+Now there are $t$ true taps, and also $w$ false ones at random places. At $k = 0$ *everything* adds up, true or false, so this peak tells nothing. Show that each of the other peaks has a chance of about $\dfrac{t^2}{(t + w)N}$. What is it for $t = w = 45$, in percent?
+@answer one peak | 2.20 | 0.03 | %
+@verify 100*45**2/(90*1024)
+@work
+At the peak the $t$ true ones add up. The false ones point in all directions and add up only to about $\sqrt w$, which we leave out:
+
+$$\left(\frac t{\sqrt{(t+w)N}}\right)^2 = \frac{t^2}{(t+w)N} = \frac{2025}{90\times1024} = 2.2\%$$
+
+There are 15 such peaks, so together about a third. Every second beat is false, and still every third reading shows the rhythm.
+@marks
+- 4 The formula
+- 2 The number
+@part 5 Does it stand out?
+The peak at $k = 0$ takes 8.8%. The rest is spread over the 1,008 places between the peaks. How many times higher is one peak than an ordinary place?
+@answer times higher | 38 | 1.5 |
+@verify 0.02197/((1-0.0879-15*0.02197)/1008)
+@work
+The rest: $1 - 0.088 - 15\times0.022 = 0.58$. For each of 1,008 places that is 0.00058.
+
+$$\frac{0.0220}{0.00058} = 38$$
+
+(With all the small terms that we left out it is 34.) After some runs you see several readings at multiples of 64, and hardly any other place twice.
+@marks
+- 3 Two heights
+- 2 The comparison
+@part 4 Why so patient?
+Compare with looking at the taps themselves. What kind of mistake would be really bad?
+@work
+A true rhythm is spread over *all* taps. No single one is important. In the transform the true ones add up as amplitudes, so $t$ of them count like $t^2$, while the false ones count only like $w$.
+
+Really bad would be a rhythm that slowly runs faster or slower. Then the later taps no longer fit the earlier ones, and the peak becomes broad. In a quantum computer the same happens if the turns are all a bit too large.
+@marks
+- 2 Squares against numbers
+- 2 The bad case
+@plain
+In a full stadium half of the people clap in time and the others as they like. From far away you hear the beat quite clearly. But if all together get slowly faster, nobody can say what the beat was.
+
+@sources D. Coppersmith, arXiv:quant-ph/0201067 (1994). M. A. Nielsen and I. L. Chuang, §5.1. R. de Wolf, Quantum Computing: Lecture Notes. T. G. Draper, arXiv:quant-ph/0008033 (2000). D. L. Donoho and P. B. Stark, SIAM J. Appl. Math. 49, 906 (1989).
