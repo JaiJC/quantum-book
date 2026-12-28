@@ -147,4 +147,239 @@ $1{,}048{,}576\times\tfrac12 = 524{,}288$.
 @plain
 Half a million gates for only ten qubits, and four times more for each qubit you add. Almost everything is out of reach. The art lies in finding the rare things that are not.
 
-@sources C. M. Dawson and M. A. Nielsen, Quantum Inf. Comput. 6, 81 (2006). G. Kuperberg, arXiv:2306.13158. N. J. Ross and P. Selinger, Quantum Inf. Comput. 16, 901 (2016). M. A. Nielsen and I. L. Chuang, §4.5.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Where the seven T gates come from | 50
+A gate that computes AND on qubits, the Toffoli gate, costs seven T gates in the textbook. This is not a matter of taste. It follows from a small formula with bits.
+@part 5 AND from sums
+Let $x, y, z$ be bits. Show that $2xy = x + y - (x\oplus y)$. Then show that
+
+$$\begin{aligned}4xyz = {}&x + y + z + (x\oplus y\oplus z)\\&- (x\oplus y) - (x\oplus z) - (y\oplus z)\end{aligned}$$
+
+@work
+$x\oplus y$ is $x + y$, but 0 in place of 2 if both are 1. So $x\oplus y = x + y - 2xy$.
+
+For three bits it is enough to count the ones, since the formula treats all alike:
+
+- none: $0 = 0$
+- one: $1 + 1 - 2 = 0$
+- two: $2 + 0 - 2 = 0$
+- three: $3 + 1 - 0 = 4$
+
+Only "all three" gives something.
+@marks
+- 2 Two bits
+- 3 Three bits
+@part 5 Turn it into phases
+The gate CCZ gives $(-1)^{xyz}$. T gives a bit $x$ the phase $e^{i\pi x/4}$. How many T gates does CCZ need?
+@answer T gates | 7 | 0.1 |
+@verify 4+3
+@work
+$$(-1)^{xyz} = e^{i\pi xyz} = e^{\frac{i\pi}4\,(4xyz)}$$
+
+By part (a) that is a product of seven phases, one for each term. Four of them are T and three, with the minus sign, are $T^{-1}$. The sums like $x\oplus y$ are made with CNOTs on a wire, get their phase, and are undone.
+
+A Hadamard before and after on the last qubit turns CCZ into the Toffoli gate.
+@marks
+- 3 Seven phases
+- 2 How to build it
+@part 5 Why CZ is cheap
+Do the same for CZ, that is $(-1)^{xy}$. Which gates do you need? Why does this matter so much?
+@work
+$$(-1)^{xy} = e^{\frac{i\pi}2(2xy)} = e^{\frac{i\pi}2\left(x + y - (x\oplus y)\right)}$$
+
+That is S on two bits and $S^{-1}$ on their sum: three S gates and no T.
+
+S, H and CNOT belong to the easy gates that error-correcting codes can do almost for free. T does not. It has to be prepared in special factories (Chapter 140). So one counts only the T gates.
+@marks
+- 3 Three S gates
+- 2 The dear gate
+@part 5 What a computation costs
+Multiplying two numbers of 1,000 bits by the school method takes about $10^6$ Toffoli gates. All together may fail with at most 1%. How good must each T gate be, in units of $10^{-9}$?
+@answer error | 1.43 | 0.01 | × 10⁻⁹
+@verify 0.01/7e6/1e-9
+@work
+$7\times10^6$ T gates may fail with 0.01 together:
+
+$$\frac{0.01}{7\times10^6} = 1.4\times10^{-9}$$
+
+Good two-qubit gates of today fail about once in a thousand to ten thousand times. That is a hundred thousand times too often. Error correction has to close this gap.
+
+With an extra qubit and a measurement, one Toffoli needs only four T gates. People work hard for such factors.
+@marks
+- 3 The number
+- 2 The gap
+@plain
+A cook has cheap water and dear saffron. Whoever writes recipes does not count the glasses of water. They count the threads of saffron, and are proud of a dish that needs four instead of seven.
+
+@long One pull for every two-qubit gate | 45
+In most machines two qubits feel each other in just one simple way: the energy of one depends on the other. Switch it on for the right time, and you have a CNOT.
+@part 5 What the pull does
+The coupling makes $U(\theta) = e^{-i\frac\theta2ZZ}$. Which phase does each of the four basis states get?
+@work
+$ZZ$ is $+1$ for 00 and 11, and $-1$ for 01 and 10. So
+
+- 00 and 11: $e^{-i\theta/2}$
+- 01 and 10: $e^{+i\theta/2}$
+
+No bit ever flips. Only "equal" and "different" run apart.
+@marks
+- 3 Four phases
+- 2 No flips
+@part 5 How much does it entangle?
+Start with $|{+}{+}\rangle$. Show that afterwards $C = 2|ps - qr| = |\sin\theta|$. For which $\theta$ is the pair perfect?
+@work
+$p = s = \tfrac12e^{-i\theta/2}$ and $q = r = \tfrac12e^{i\theta/2}$:
+
+$$2|ps - qr| = \tfrac12\left|e^{-i\theta} - e^{i\theta}\right| = |\sin\theta|$$
+
+Perfect at 90°. At 180° nothing is left: then $U = -i\,ZZ$ is just two single-qubit gates.
+@marks
+- 3 The formula
+- 2 90° and 180°
+@part 6 Make a CZ of it
+Take $\theta = 90^\circ$ and add $R_z(-90^\circ)$ on both qubits, where $R_z(-90^\circ)$ gives $e^{i\pi/4}$ to 0 and $e^{-i\pi/4}$ to 1. Show that this is a CZ. How do you get the CNOT?
+@work
+Add the phases in units of $\tfrac\pi4$ (first the coupling, then the two turns):
+
+- 00: $-1 + 1 + 1 = 1$
+- 01 and 10: $+1 + 1 - 1 = 1$
+- 11: $-1 - 1 - 1 = -3$
+
+The first three are equal. 11 differs by $-4$ units, that is $-\pi$: a minus sign. So it is CZ up to a common phase.
+
+A Hadamard on the target before and after gives the CNOT.
+@marks
+- 4 The phases
+- 2 The CNOT
+@part 4 Time, and an unwanted pull
+The coupling gives $\theta = 2\pi ft$ with $f = 2.0$ MHz. How long does the gate take, in ns? What can you do if two qubits pull at each other when they should *not*?
+@answer time | 125 | 1 | ns
+@verify 1e9/(4*2e6)
+@work
+A quarter turn: $t = \dfrac1{4f} = 125$ ns.
+
+Against an unwanted pull: flip one of the qubits (X) in the middle of the waiting time and flip it back at the end. $X$ turns $ZZ$ into $-ZZ$, so the second half undoes the first. The qubits then feel nothing from each other, although the pull was there all the time.
+@marks
+- 2 The time
+- 2 The flip
+@plain
+Two dancers can influence each other in only one way: the one leans a little when the other does. Together with each dancer's own turns this is enough for every dance there is.
+
+@long How short can a recipe be? | 50
+Chapter 100 says that a good method needs about $3\log_2\tfrac1\varepsilon$ T gates. Could a cleverer one do with fewer? Count, and you will see that the answer is no.
+@part 6 Count the turns
+Every product of H, S and T on one qubit can be written in exactly one way as: perhaps a T, then blocks HT or SHT, then one of the 24 turns of the cube from Chapter 97 (quoted from Matsumoto and Amano). Show that with at most $t$ T gates there are $24\left(3\cdot2^t - 2\right)$ turns. How many for $t = 10$?
+@answer turns | 73680 | 10 |
+@verify 24*(3*2**10-2)
+@work
+With exactly $k\ge1$ T gates:
+
+- no T at the front: $k$ blocks, two choices each: $2^k$
+- a T at the front: $k-1$ blocks: $2^{k-1}$
+
+Together $3\cdot2^{k-1}$, each times 24. Add all $k$ from 1 to $t$ and the 24 without T:
+
+$$24\left[1 + 3\left(2^t - 1\right)\right] = 24\left(3\cdot2^t - 2\right)$$
+
+For $t = 10$: $24\times3070 = 73\,680$.
+@marks
+- 3 Exactly $k$
+- 2 The sum
+- 1 The number
+@part 5 How much room does one take?
+All turns together form a space of three dimensions with the volume $\pi^2$, if distance is measured by the error $\varepsilon$ of a gate (quoted). Which share of it lies closer than $\varepsilon$ to a given turn?
+@work
+For small $\varepsilon$ this is an ordinary ball with the volume $\tfrac43\pi\varepsilon^3$:
+
+$$\frac{\tfrac43\pi\varepsilon^3}{\pi^2} = \frac{4\varepsilon^3}{3\pi}$$
+
+The power is 3 because a turn has three numbers.
+@marks
+- 3 The ball
+- 2 The share
+@part 5 The bound
+If every turn is to be within $\varepsilon$ of one on the list, the balls must cover everything. How many T gates are needed at least for $\varepsilon = 10^{-10}$?
+@answer T gates | 95 | 0.1 |
+@verify ceil(log(PI/96*1e30)/log(2))
+@work
+For large $t$ there are about $72\cdot2^t$ turns:
+
+$$72\cdot2^t\cdot\frac{4\varepsilon^3}{3\pi}\ge1 \;\Rightarrow\; t\ge3\log_2\frac1\varepsilon - \log_2\frac{96}\pi$$
+
+That is $99.7 - 4.9 = 94.7$, so 95.
+@marks
+- 3 The covering
+- 2 The number
+@part 4 Is that the end?
+Compare with the method in the text. Is there any way to get below this bound?
+@work
+The method needs about $3\log_2\tfrac1\varepsilon\approx100$ for a z-turn. So it is as good as perfect.
+
+The bound counts *fixed* recipes without help. There are ways round it:
+
+- Take one of two recipes at random, one a bit too far and one a bit too short. On average the errors nearly cancel, and about half of the T gates are enough.
+- Use helper qubits and measurements in between.
+
+A proof of impossibility holds only for what it counts.
+@marks
+- 2 Nearly perfect
+- 2 Outside the count
+@plain
+With ten-letter words you can name only so many things. If you want to give every grain of sand its own name, the names must be long, and no poet can change that.
+
+@long Do we need imaginary numbers? | 45
+Amplitudes are complex numbers. Is that necessary? For computing: no. One more qubit takes over the role of $i$. But there is an experiment in which it matters.
+@part 5 Hide the i
+A state has the amplitudes $a_j + ib_j$. Store it as a state with only real amplitudes and one extra qubit. Check the norm. What do you see if you measure everything but the extra qubit?
+@work
+$$\sum_j|j\rangle\left(a_j|0\rangle + b_j|1\rangle\right)$$
+
+The norm is $\sum\left(a_j^2 + b_j^2\right) = 1$.
+
+The result $j$ comes with the chance $a_j^2 + b_j^2 = |a_j + ib_j|^2$, exactly as before.
+@marks
+- 3 The new state
+- 2 The same chances
+@part 6 Translate the gates
+A gate is $U = A + iB$ with real matrices $A, B$. What must be done to the real state? Show that $J = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$ on the extra qubit plays the part of $i$. What becomes of the gate S?
+@work
+Multiplying by $i$ takes $a + ib$ to $-b + ia$. So $(a, b)\to(-b, a)$, and that is $J$. Indeed $J^2 = -1$. The gate becomes
+
+$$A\otimes1 + B\otimes J$$
+
+It is real and keeps all lengths.
+
+S gives $|1\rangle$ the factor $i$. So: if the qubit is 1, do $J$ on the extra one. A gate on one qubit becomes a gate on two.
+@marks
+- 2 $J$ is $i$
+- 2 The general rule
+- 2 The gate S
+@part 5 Try it
+The state $0.6\,|0\rangle + 0.8i\,|1\rangle$ gets a Hadamard. What is $P(0)$? Do it once with complex numbers and once with real ones. What would come out for $0.6\,|0\rangle + 0.8\,|1\rangle$?
+@answer $P(0) =$ | 0.5 | 0.003 |
+@verify 0.5*(0.36+0.64)
+@work
+Complex: $\tfrac12|0.6 + 0.8i|^2 = \tfrac12\times1 = 0.5$.
+
+Real: $0.6\,|0\rangle|0\rangle + 0.8\,|1\rangle|1\rangle$. H on the first gives for 0 the part $\tfrac1{\sqrt2}\left(0.6\,|0\rangle + 0.8\,|1\rangle\right)$, squared 0.5.
+
+Without the $i$: $\tfrac12(0.6 + 0.8)^2 = 0.98$. So the $i$ is real enough: it decides whether two ways add up or not.
+@marks
+- 3 Two ways
+- 2 Without the $i$
+@part 4 What follows?
+What does this say about the power of quantum computers? Does it mean that nature needs no complex numbers?
+@work
+For computing: Hadamard and Toffoli, both real, are enough. Complex numbers make the notes shorter, not the machine stronger.
+
+For nature it is more subtle. The one extra qubit must be reached by *all* parts of the system. In a network with two sources that know nothing of each other, no such shared qubit is allowed. In 2021 it was shown that real amplitudes then cannot give all that complex ones can, if separate systems are combined in the usual way. Experiments soon after agreed with the complex theory.
+@marks
+- 2 Computing
+- 2 Networks
+@plain
+You can write a book without the letter "e", with a trick and some patience. It says the same. But if two authors far apart must do it without talking, the trick no longer fits together.
+
+@sources C. M. Dawson and M. A. Nielsen, Quantum Inf. Comput. 6, 81 (2006). G. Kuperberg, arXiv:2306.13158. N. J. Ross and P. Selinger, Quantum Inf. Comput. 16, 901 (2016). M. A. Nielsen and I. L. Chuang, §4.5. C. Jones, Phys. Rev. A 87, 022328 (2013). K. Matsumoto and K. Amano, arXiv:0806.3834 (2008). E. Campbell, Phys. Rev. A 95, 042306 (2017). M.-O. Renou et al., Nature 600, 625 (2021).

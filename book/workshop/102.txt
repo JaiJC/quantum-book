@@ -166,4 +166,224 @@ The average of $u^2$ is $\tfrac13$. So $\tfrac12\times\tfrac43 = \tfrac23$.
 @plain
 That is the same as measuring the qubit and making new ones. The CNOT copier *is* a measurement, only without anyone looking.
 
-@sources W. K. Wootters and W. H. Zurek, Nature 299, 802 (1982). D. Dieks, Phys. Lett. A 92, 271 (1982). V. Bužek and M. Hillery, Phys. Rev. A 54, 1844 (1996). N. Gisin and S. Massar, Phys. Rev. Lett. 79, 2153 (1997). D. Bruß et al., Phys. Rev. A 62, 012302 (2000).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The mirror that cannot be built | 45
+You can turn a qubit over by any axis you like. But a machine that turns *every* state into its opposite cannot exist. This is a cousin of the copying ban.
+@part 6 Try to build it
+The opposite of $|0\rangle$ is $|1\rangle$, that of $|+\rangle$ is $|-\rangle$, and that of $|{+}i\rangle = \dfrac{|0\rangle + i|1\rangle}{\sqrt2}$ is $|{-}i\rangle$. A gate $U$ makes the first right in both directions: $|0\rangle\to|1\rangle$ and $|1\rangle\to e^{i\alpha}|0\rangle$. Which $\alpha$ makes $|+\rangle$ right? What does the gate then do to $|{+}i\rangle$?
+@work
+$$|+\rangle\to\frac{|1\rangle + e^{i\alpha}|0\rangle}{\sqrt2}$$
+
+This is $|-\rangle$ (up to a sign) for $e^{i\alpha} = -1$. Then
+
+$$|{+}i\rangle\to\frac{|1\rangle - i|0\rangle}{\sqrt2} = -i\,\frac{|0\rangle + i|1\rangle}{\sqrt2}$$
+
+That is $|{+}i\rangle$ itself. The third axis does not turn over at all. So no gate does it for all three.
+@marks
+- 3 The first two
+- 3 The third fails
+@part 5 See it on the ball
+What would the machine do to the ball of states? Why is that no turn? Name something from daily life.
+@work
+Every point goes to the opposite one: $(x, y, z)\to(-x, -y, -z)$. All gates are turns of the ball. A turn never makes a right hand into a left hand. But this map does, since it reverses three directions, an odd number.
+
+You can turn a glove as you like, and it never becomes the other glove. You would have to pull it inside out.
+@marks
+- 3 A reflection
+- 2 The glove
+@part 5 As well as possible
+Measure the qubit along z and prepare the *opposite* of what you found. For a state at the angle $\theta$ from the pole, how well does this fit the true opposite, on average over the ball?
+@answer $F =$ | 0.667 | 0.003 |
+@verify 0.5*(1+1/3)
+@work
+You find 0 with $\cos^2\tfrac\theta2$ and then send $|1\rangle$, which fits the true opposite with $\cos^2\tfrac\theta2$. The other case in the same way:
+
+$$F = \cos^4\tfrac\theta2 + \sin^4\tfrac\theta2 = \tfrac12\left(1 + \cos^2\theta\right)$$
+
+The average of $\cos^2\theta$ is ⅓, so $F = \tfrac23$.
+
+It has been proved that *no* machine does better. So for turning over, quantum tricks bring nothing beyond a simple measurement. For copying they do ($\tfrac56$ against $\tfrac23$).
+@marks
+- 3 One state
+- 2 The average
+@part 4 A strange consequence
+Alice wants to tell Bob a direction and has two spins. Is it better to send both along it, or one along it and one against it? Bob's best result is $\tfrac34$ for the first and $\dfrac{3 + \sqrt3}6$ for the second (quoted). Judge.
+@answer second | 0.789 | 0.002 |
+@verify (3+sqrt(3))/6
+@work
+0.789 is more than 0.75. So the opposite pair is better!
+
+With arrows on paper there would be no difference: one could turn the second round. But here Bob cannot turn it, since the mirror does not exist. So the two kinds of pair are really different. The opposite ones overlap less with each other and are easier to tell apart.
+@marks
+- 2 The number
+- 2 The reason
+@plain
+You can turn a left glove for as long as you like. It will never fit the right hand. And a machine that makes a right glove out of *any* left glove, unseen, can only look, guess and knit a new one.
+
+@long A copier that sometimes works | 45
+No machine copies two overlapping states every time. But may it work *sometimes*, and say honestly when it failed? Yes, and one line gives the best chance.
+@part 6 One line again
+The machine gets $|a\rangle$ or $|b\rangle$ with $c = \langle a|b\rangle>0$. With the chance $p$ it makes two perfect copies and shows a green light. Otherwise it shows red. Lights are perpendicular states. Compare the inner products before and after and show $p\le\dfrac1{1 + c}$.
+@work
+Afterwards the state is
+
+$$\sqrt p\,|aa\rangle|\text{green}\rangle + \sqrt{1-p}\,|r_a\rangle|\text{red}\rangle$$
+
+and the same for $b$. Inner products do not change:
+
+$$c = p\,c^2 + (1-p)\,\langle r_a|r_b\rangle\le p\,c^2 + (1-p)$$
+
+So $p\left(1 - c^2\right)\le1 - c$, and with $1 - c^2 = (1-c)(1+c)$ you get the result.
+@marks
+- 2 The state after
+- 2 Inner products
+- 2 The bound
+@part 4 A number
+How often can it work at best for $c = 0.60$? What is left when the light is red?
+@answer chance | 0.625 | 0.003 |
+@verify 1/1.6
+@work
+$\dfrac1{1.60} = 0.625$.
+
+In the best case $\langle r_a|r_b\rangle = 1$: after red both inputs have become the same state. So all difference is gone. You cannot simply try again.
+@marks
+- 2 The number
+- 2 After red
+@part 6 Many copies
+Show that for $M$ copies the best chance is $\dfrac{1-c}{1-c^M}$. What is it for $M = 3$ and $c = 0.60$? What for endlessly many?
+@answer three copies | 0.510 | 0.003 |
+@verify 0.4/(1-0.216)
+@work
+Replace $c^2$ by $c^M$: $c\le p\,c^M + 1 - p$.
+
+$$M = 3: \quad\frac{0.40}{1 - 0.216} = 0.510$$
+
+For $M\to\infty$, $c^M\to0$ and the chance goes to $1 - c = 0.40$.
+@marks
+- 2 The formula
+- 2 Three copies
+- 2 The limit
+@part 4 An old friend
+Where have you met $1 - c$ before? Why must it be the same?
+@work
+In Chapter 101: it is the best chance to tell two states apart without ever being wrong.
+
+With endlessly many copies you know the state. So the machine for $M\to\infty$ *is* such a measurement. And whoever has measured the state for certain can make as many copies as they like. Copying is a mild form of knowing.
+@marks
+- 2 Never wrong
+- 2 Why the same
+@plain
+A locksmith copies your key but admits: "In four of ten cases I spoil it, and then the original is gone too." For some locks that is good enough. For a hundred copies you had better show how the key is made.
+
+@long Light is its own copier | 50
+A laser makes many photons out of one, all alike. Is that not a copying machine? Yes, and it is the best one that nature allows. Its unavoidable faults come from atoms that emit without being asked.
+@part 5 Two to one
+An excited atom can emit a photon with either of two polarizations. If $n$ photons of one kind are already there, it emits this kind with a weight $n + 1$ (quoted; this is the stimulated emission of Chapter 45). One photon V flies past the atom. How likely is it that the atom emits V too?
+@answer chance | 0.667 | 0.003 |
+@verify 2/3
+@work
+Weight for V: $1 + 1 = 2$. For H: $0 + 1 = 1$. So V comes with ⅔.
+
+The "1" in $n + 1$ is there even without any light: the atom emits by itself, in either direction. That is the fault that nobody can switch off.
+@marks
+- 3 Two weights
+- 2 The fault
+@part 4 How good is a copy?
+Now there are two photons. Pick one at random. How likely is it to be V?
+@answer $F =$ | 0.833 | 0.003 |
+@verify 2/3+1/6
+@work
+With ⅔ both are V. With ⅓ only one of the two is:
+
+$$F = \tfrac23 + \tfrac13\times\tfrac12 = \tfrac56$$
+
+That is exactly the best possible copier of Derivation 4! And since the atom has no favourite direction, it works equally well for every polarization.
+@marks
+- 2 Two cases
+- 2 The best copier
+@part 7 Up to M photons
+Go on until there are $M$ photons. Let $n$ be the number of V. Show that the average of $\dfrac{n+1}{M+2}$ does not change from step to step. Find $F$. What is it for $M = 10$?
+@answer $F =$ | 0.70 | 0.003 |
+@verify 21/30
+@work
+With $n$ of kind V and $M - n$ of kind H the next is V with $u = \dfrac{n+1}{M+2}$. Then $n + 1$ grows by 1 with the chance $u$:
+
+$$\frac{(n+1) + u}{M + 3} = \frac{u(M+2) + u}{M+3} = u$$
+
+So the average stays at its first value, $\tfrac23$ for $M = 1$, $n = 1$. Then
+
+$$\langle n\rangle = \tfrac23(M+2) - 1 = \frac{2M+1}3, \qquad F = \frac{2M+1}{3M}$$
+
+For $M = 10$: $\tfrac{21}{30} = 0.70$. This is the formula that was only quoted in Derivation 4.
+@marks
+- 3 The average stays
+- 3 The formula
+- 1 The number
+@part 4 What it teaches
+Could one build a laser amplifier without this noise? What would follow?
+@work
+No. A perfect amplifier would be a perfect copier, and then one could send messages faster than light (Derivation 3). So the noise of an amplifier is not a weakness of the engineers.
+
+It has been tested: in 2002 single photons were copied in this way in a crystal, and the copies came close to $\tfrac56$. In glass fibres under the sea amplifiers add noise for just this reason.
+@marks
+- 2 It must be so
+- 2 Tests
+@plain
+In a choir everyone sings what they hear most around them. But now and then someone starts a tune of their own. That is why no song is passed on without change, however good the singers.
+
+@long The careful spy | 50
+A spy who measures every qubit is soon found out. What about a careful one, who asks only softly? You can work out exactly how much suspicion each bit of knowledge costs.
+@part 5 What the spy learns
+Alice sends $|0\rangle$ or $|1\rangle$. The spy asks softly along z with the strength $g$ (Chapter 101) and guesses according to the result. How often is the guess right? Is the qubit disturbed?
+@work
+For $|0\rangle$ "+" comes with $\tfrac{1+g}2$. So the guess is right with
+
+$$\tfrac12(1 + g)$$
+
+$|0\rangle$ and $|1\rangle$ stay what they are, since $K_\pm$ is diagonal. Bob sees no error at all.
+@marks
+- 3 The guess
+- 2 No trace
+@part 5 What gives the spy away
+But Alice also sends $|+\rangle$ and $|-\rangle$ sometimes. Show that Bob then finds a wrong result with the chance $\tfrac12\left(1 - \sqrt{1-g^2}\right)$. How large is this for $g = 0.50$, in percent?
+@answer errors | 6.70 | 0.03 | %
+@verify 50*(1-sqrt(0.75))
+@work
+The link between $|0\rangle$ and $|1\rangle$ is multiplied by $\sqrt{1-g^2}$ (Derivation 3 of Chapter 101). This is the length of the arrow along x. So Bob is right with $\tfrac12\left(1 + \sqrt{1-g^2}\right)$ and wrong with the rest.
+
+$\tfrac12(1 - 0.866) = 0.067$.
+@marks
+- 3 The shorter arrow
+- 2 The number
+@part 6 From the errors to the spy
+Alice uses both kinds of states equally often, and the spy does not know which. Alice and Bob find errors in 2.0% of all cases. How large was $g$ at most, if the spy worked in this way? How often did the spy guess right on average?
+@answer $g =$ | 0.392 | 0.003 |
+@verify sqrt(1-0.92**2)
+@work
+Only half of the states show errors:
+
+$$\tfrac14\left(1 - \sqrt{1-g^2}\right) = 0.020 \;\Rightarrow\; \sqrt{1-g^2} = 0.92$$
+
+So $g = \sqrt{1 - 0.846} = 0.39$. For the z states the guess is right in 70% of cases, for the x states in 50%. Together 60%.
+
+Without errors $g = 0$, and the spy knows nothing.
+@marks
+- 3 The equation
+- 2 The strength
+- 1 The guess
+@part 4 Soft questions are cheap
+For small $g$, how do knowledge and errors grow? What does this mean for a real key?
+@work
+The knowledge grows like $g$, the errors only like $\tfrac18g^2$. So a careful spy gets away with something, and a real line always has a few errors.
+
+That is why one does not demand zero errors. One measures them, assumes the *worst* (that all come from a spy who uses the best possible trick, not only this simple one), and shortens the key until the spy's knowledge is worthless. If the errors are too many, one throws the key away (Chapter 132).
+@marks
+- 2 Two powers
+- 2 Shortening
+@plain
+If you read a letter through the envelope against the light, the paper gets a little warm. The longer you hold it there, the more you can read, and the warmer it is when it arrives.
+
+@sources W. K. Wootters and W. H. Zurek, Nature 299, 802 (1982). D. Dieks, Phys. Lett. A 92, 271 (1982). V. Bužek and M. Hillery, Phys. Rev. A 54, 1844 (1996). N. Gisin and S. Massar, Phys. Rev. Lett. 79, 2153 (1997). D. Bruß et al., Phys. Rev. A 62, 012302 (2000). V. Bužek, M. Hillery and R. F. Werner, Phys. Rev. A 60, R2626 (1999). N. Gisin and S. Popescu, Phys. Rev. Lett. 83, 432 (1999). L.-M. Duan and G.-C. Guo, Phys. Rev. Lett. 80, 4999 (1998). C. Simon, G. Weihs and A. Zeilinger, Phys. Rev. Lett. 84, 2993 (2000). A. Lamas-Linares et al., Science 296, 712 (2002).

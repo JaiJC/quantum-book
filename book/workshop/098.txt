@@ -151,4 +151,221 @@ About $e^{-1} = 0.368$.
 @plain
 An error of one in a thousand sounds small. With a thousand places to fail it is not. Error correction (Chapters 136 to 141) exists for this reason.
 
-@sources M. A. Nielsen and I. L. Chuang, ch. 2 and 4. R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998), for phase kickback.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Are you two equal? | 45
+You can ask two qubits whether they agree, without asking either of them what it is. This gentle question makes entanglement out of nothing, and it is the heart of error correction.
+@part 5 A helper that counts
+A third qubit starts in $|0\rangle$. Do a CNOT from the first qubit to it, then one from the second. What happens to $|ab\rangle|0\rangle$? What do you learn if you measure the helper? What do you not learn?
+@work
+$$|ab\rangle|0\rangle\to|ab\rangle|a\oplus b\rangle$$
+
+The helper is 0 if the two are equal and 1 if they differ. You learn *only* that. Whether they are 00 or 11 stays open. So a state such as $p|00\rangle + s|11\rangle$ goes through unharmed.
+@marks
+- 3 The step
+- 2 What stays hidden
+@part 5 A surprise
+Start with $|+\rangle|+\rangle$, which is not entangled at all. What do you have after the result 0? And after 1? How do you turn the second case into the first?
+@work
+$$|{+}{+}\rangle = \tfrac12\left(|00\rangle + |01\rangle + |10\rangle + |11\rangle\right)$$
+
+- Result 0 (chance ½): $\dfrac{|00\rangle + |11\rangle}{\sqrt2}$
+- Result 1 (chance ½): $\dfrac{|01\rangle + |10\rangle}{\sqrt2}$
+
+Both are perfectly entangled. An X on the second qubit turns the second into the first. A question that nobody can answer from one side alone ties the two together.
+@marks
+- 3 Two cases
+- 2 The repair
+@part 4 Uneven qubits
+Now both qubits are in $0.6\,|0\rangle + 0.8\,|1\rangle$. How often is the answer "equal"?
+@answer chance | 0.539 | 0.002 |
+@verify 0.36**2+0.64**2
+@work
+The amplitude of 00 is 0.36 and that of 11 is 0.64:
+
+$$0.36^2 + 0.64^2 = 0.539$$
+
+Afterwards the pair is $0.36\,|00\rangle + 0.64\,|11\rangle$, scaled up: entangled, but not evenly.
+@marks
+- 2 The amplitudes
+- 2 The chance
+@part 6 Two questions at once
+"Are you equal?" is the question $ZZ$. There is a second one, $XX$: "are your signs equal?" Show that both can have sharp answers together, although X and Z on *one* qubit cannot. What do the four pairs of answers mean?
+@work
+On each qubit $XZ = -ZX$. With two qubits the minus sign comes twice:
+
+$$(XX)(ZZ) = (XZ)(XZ) = (ZX)(ZX) = (ZZ)(XX)$$
+
+So the order does not matter. The four pairs of answers are the four Bell states:
+
+- $ZZ = +1$: $|\Phi^+\rangle$ or $|\Phi^-\rangle$
+- $ZZ = -1$: $|\Psi^+\rangle$ or $|\Psi^-\rangle$
+- $XX$ gives the sign between the two parts.
+
+You know everything about the pair and nothing about either qubit.
+@marks
+- 3 The order does not matter
+- 3 Four Bell states
+@plain
+You ask twins only: "Do you wear the same colour today?" They say yes. You still do not know which colour. But from now on you know that one look at the first tells you all about the second.
+
+@long A test for being the same | 45
+You get two boxes with unknown states and may not look at them. Are they the same? One helper qubit can tell, and it uses the strangest gate of all: *perhaps* swap them.
+@part 6 Perhaps swap
+A helper is put into $|+\rangle$. If it is 1, the two states $|\psi\rangle$ and $|\phi\rangle$ are swapped. Then the helper gets a Hadamard and is measured. Show that
+
+$$P(0) = \tfrac12\left(1 + |\langle\psi|\phi\rangle|^2\right)$$
+
+@work
+After the swap: $\tfrac1{\sqrt2}\left(|0\rangle|\psi\phi\rangle + |1\rangle|\phi\psi\rangle\right)$. After the Hadamard the part with 0 is
+
+$$\tfrac12\left(|\psi\phi\rangle + |\phi\psi\rangle\right)$$
+
+Its squared length is $\tfrac14\left(1 + 1 + 2\,\langle\psi\phi|\phi\psi\rangle\right)$. The last product is
+
+$$\langle\psi|\phi\rangle\langle\phi|\psi\rangle = |\langle\psi|\phi\rangle|^2$$
+@marks
+- 2 The state
+- 2 The part with 0
+- 2 The chance
+@part 4 A number
+The two states are 60° apart on the sphere. What is $P(0)$?
+@answer $P(0) =$ | 0.875 | 0.003 |
+@verify 0.5*(1+cos(PI/6)**2)
+@work
+$|\langle\psi|\phi\rangle|^2 = \cos^230^\circ = 0.75$, so $P(0) = \tfrac12\times1.75 = 0.875$.
+
+For equal states it is exactly 1. For opposite ones it is ½.
+@marks
+- 2 The overlap
+- 2 The chance
+@part 5 How often must you ask?
+A single "1" proves that the states differ. How many tests are needed so that these two states escape with less than 1% chance?
+@answer tests | 35 | 0.1 |
+@verify ceil(log(100)/log(1/0.875))
+@work
+$$0.875^n<0.01 \;\Rightarrow\; n>\frac{4.605}{0.1335} = 34.5$$
+
+So 35 tests, each with new copies. "Different" can be proved, "the same" can only become more and more likely.
+@marks
+- 3 The number
+- 2 Proof and trust
+@part 5 A look at blur
+For mixed states $P(0) = \tfrac12\left(1 + \text{Tr}\,\rho\sigma\right)$ (quoted). You put in two copies of the *same* unknown qubit state and find $P(0) = 0.91$. How long is its arrow?
+@answer length | 0.80 | 0.005 |
+@verify sqrt(2*(2*0.91-1)-1)
+@work
+$\text{Tr}\,\rho^2 = 2\times0.91 - 1 = 0.82$. For a qubit $\text{Tr}\,\rho^2 = \tfrac12(1 + r^2)$, so
+
+$$r = \sqrt{1.64 - 1} = 0.80$$
+
+You found out how blurred the state is, without learning in which direction it points. This is done with cold atoms to measure entanglement: blur in one half means a link with the other.
+@marks
+- 3 The length
+- 2 Its use
+@plain
+Two sealed letters are held up to the light together, sometimes in one order and sometimes in the other. If it never makes a difference, they are the same. But nobody has read them.
+
+@long Memory or patience | 45
+Chapter 98 says that 50 qubits need a gigantic memory. That is only half of the truth. You can also follow them with very little memory, if you have endless time. And there is something between.
+@part 5 Add up all paths
+In a circuit, only Hadamards split a state in two. The other gates (X, Z, S, T, CNOT) take each basis state to one basis state with a phase. Explain how to compute the amplitude of one result by adding up paths. How many paths are there with $h$ Hadamards? How much memory is needed?
+@work
+Follow the bits step by step. At each Hadamard take one of the two ways, and note the factor $\pm\tfrac1{\sqrt2}$. At the end you have one amplitude for one path. The amplitude of a result is the sum over all paths that lead there.
+
+There are $2^h$ paths. But you need only one at a time, so the memory holds just some bits per qubit and the running sum.
+@marks
+- 3 The sum
+- 2 Number and memory
+@part 5 See it cancel
+Compute the amplitudes of 0 and 1 for the circuit H, Z, H on $|0\rangle$ in this way.
+@work
+In the middle the bit is 0 or 1. Z gives $-1$ for 1.
+
+- To 0: $\tfrac12(1) + \tfrac12(-1) = 0$
+- To 1: $\tfrac12(1) + \tfrac12(-1)(-1) = 1$
+
+The last Hadamard gives the extra $-1$ for the way from 1 to 1. So $HZH$ takes 0 to 1, as it must ($HZH = X$).
+@marks
+- 3 Two sums
+- 2 The check
+@part 5 The price
+A circuit has 100 Hadamards. A machine adds $10^{18}$ paths per second. How long does one amplitude take, in thousands of years?
+@answer time | 40.2 | 0.4 | thousand years
+@verify 2**100/1e18/3.156e7/1000
+@work
+$2^{100} = 1.27\times10^{30}$. That takes $1.27\times10^{12}$ s, or 40,000 years.
+
+With 50 qubits the other way needs $2^{50}$ amplitudes, 18,000 terabytes, but only a few steps for each. Either way you pay exponentially.
+@marks
+- 3 The time
+- 2 The comparison
+@part 5 Cut the circuit
+50 qubits form two halves of 25. Only 10 CZ gates go across. Use $\text{CZ} = |0\rangle\langle0|\otimes1 + |1\rangle\langle1|\otimes Z$ to follow both halves on their own. How many runs do you need? How much memory does one half take at 16 bytes per amplitude, in GB?
+@answer memory | 0.537 | 0.003 | GB
+@verify 2**25*16/1e9
+@work
+Each CZ across the cut is a sum of two terms, and in each term the halves act separately. Ten of them give $2^{10} = 1024$ cases, so 1024 runs.
+
+$$2^{25}\times16 = 5.4\times10^8\ \text{bytes}$$
+
+A laptop can do that. So a quantum computer is hard to imitate only if it has many qubits, *and* many steps, *and* links everywhere.
+@marks
+- 3 Cases
+- 2 The memory
+@plain
+You want to know how likely it is to get from one end of a town to the other. Either you keep a map with every corner in your head, or you walk every single way, one after the other. If the town has only one bridge, you can do each half alone.
+
+@long Let two magnets do it | 45
+Two electrons side by side turn each other by themselves. If you let them do this for just the right time, they swap their states. For half of this time they become entangled. ($\hbar$ is written out.)
+@part 5 A swap in disguise
+Let $K = XX + YY + ZZ$. Show that $K = 2\,\text{SWAP} - 1$, by looking at $|00\rangle$, $|11\rangle$ and $|01\rangle$, $|10\rangle$.
+@work
+- $|00\rangle$: $XX$ gives $|11\rangle$, $YY$ gives $-|11\rangle$ and $ZZ$ gives $|00\rangle$. Together $|00\rangle$. The same for $|11\rangle$. And $2\,\text{SWAP} - 1$ gives $2 - 1 = 1$ times the state.
+- $|01\rangle$: $XX$ and $YY$ both give $|10\rangle$, and $ZZ$ gives $-|01\rangle$. Together $2|10\rangle - |01\rangle$, which is $(2\,\text{SWAP} - 1)|01\rangle$.
+@marks
+- 2 Equal bits
+- 3 Different bits
+@part 5 Two energies
+The energy is $\tfrac J4K$. Which energies are there? After which time $t$ have the two kinds of state got just the factor $-1$ against each other?
+@work
+SWAP has the value $+1$ for the three symmetric states and $-1$ for the singlet $\dfrac{|01\rangle - |10\rangle}{\sqrt2}$. So $K$ is 1 or $-3$, and the energies are $\tfrac J4$ and $-\tfrac{3J}4$.
+
+They differ by $J$. The phases run apart as $Jt/\hbar$. This is $\pi$ at
+
+$$t = \frac{\pi\hbar}J$$
+
+Then symmetric states have $+1$ and the singlet $-1$ (up to a common phase). That is exactly a SWAP.
+@marks
+- 3 The energies
+- 2 The time
+@part 5 How fast?
+Let $J/h = 100$ MHz. How long does a SWAP take, in ns? What happens to $|01\rangle$ after *half* of this time?
+@answer SWAP | 5.0 | 0.03 | ns
+@verify 1e9/(2*100e6)
+@work
+$$t = \frac{\pi\hbar}J = \frac1{2\,J/h} = 5.0\ \text{ns}$$
+
+After half of it the singlet has the factor $i$. With $|01\rangle = \tfrac1{\sqrt2}\left(|T\rangle + |S\rangle\right)$, where $|T\rangle$ is the symmetric partner:
+
+$$\tfrac1{\sqrt2}\left(|T\rangle + i|S\rangle\right) = \tfrac12\left[(1+i)|01\rangle + (1-i)|10\rangle\right]$$
+
+Both have the chance ½: a perfectly entangled pair, after 2.5 ns.
+@marks
+- 2 The time
+- 3 Half of it
+@part 5 What it cannot do
+SWAP itself never entangles, but half a SWAP does. Is this coupling *alone* enough for all gates on such qubits? Look at $|00\rangle$.
+@work
+$|00\rangle$ is symmetric. The coupling only gives it a phase and never moves it. In general the number of ones stays the same. So no X and no Hadamard can come out of it.
+
+One adds a magnetic field that differs from place to place. Or one uses three electrons for one qubit: then the coupling alone is enough (quoted). Both are done in silicon and gallium arsenide chips.
+@marks
+- 3 Nothing happens to 00
+- 2 Two ways out
+@plain
+Two swings hang on the same beam. Push one, and after a while the other swings and the first stands still. If you stop the clock halfway, both swing half, and neither has a motion of its own.
+
+@sources M. A. Nielsen and I. L. Chuang, ch. 2 and 4. R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, Proc. R. Soc. A 454, 339 (1998), for phase kickback. H. Buhrman et al., Phys. Rev. Lett. 87, 167902 (2001). S. Bravyi, G. Smith and J. A. Smolin, Phys. Rev. X 6, 021043 (2016). D. Loss and D. P. DiVincenzo, Phys. Rev. A 57, 120 (1998). D. P. DiVincenzo et al., Nature 408, 339 (2000).

@@ -160,4 +160,219 @@ In units of $10^{-4}$: $1.667+0.667 = 2.33$.
 @plain
 However well you steer, this gate cannot be better than 99.977%. Real chips are close to such limits, and the only ways out are longer times or faster gates.
 
-@sources K. Kraus, States, Effects, and Operations (1983). M. A. Nielsen and I. L. Chuang, ch. 8. M. M. Wilde, Quantum Information Theory, ch. 4. J. Preskill, Caltech Ph219 notes, ch. 3.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A qubit with a slight fever | 45
+In Derivation 2 the surroundings were completely cold. Real ones have a temperature. Then a qubit can also be kicked *up*, and it never comes to rest quite at zero.
+@part 5 Up and down
+The surroundings push the qubit down with the rate $\Gamma_\downarrow$ and up with $\Gamma_\uparrow$. Find the final chance $p_1$ of $|1\rangle$. How fast is it reached?
+@work
+$$\dot p_1 = -\Gamma_\downarrow p_1 + \Gamma_\uparrow(1 - p_1)$$
+
+At rest: $p_1 = \dfrac{\Gamma_\uparrow}{\Gamma_\uparrow + \Gamma_\downarrow}$.
+
+The difference from this value falls as $e^{-(\Gamma_\uparrow + \Gamma_\downarrow)t}$. So $\dfrac1{T_1} = \Gamma_\uparrow + \Gamma_\downarrow$. What one measures as $T_1$ is the *sum* of both.
+@marks
+- 3 The final value
+- 2 The speed
+@part 5 Heat decides
+In a bath of temperature $T$ the rates have the ratio $\Gamma_\uparrow/\Gamma_\downarrow = e^{-hf/k_BT}$. How large is $p_1$ for a qubit of 5.0 GHz at 50 mK, in percent?
+@answer $p_1 =$ | 0.817 | 0.005 | %
+@verify 100/(1+exp(h*5e9/(kB*0.05)))
+@work
+$\dfrac{hf}{k_B} = 0.240$ K, so the exponent is $0.240/0.050 = 4.80$:
+
+$$p_1 = \frac1{1 + e^{4.80}} = \frac1{122.4} = 0.82\%$$
+
+This is Boltzmann's law again (Chapter 19). At room temperature it would be 50%: the qubit would be of no use.
+@marks
+- 3 The exponent
+- 2 The chance
+@part 5 A thermometer
+The fridge shows 20 mK, but the qubit is found in $|1\rangle$ in 1.0% of cases. Which temperature does the qubit "feel", in mK? What would you expect at 20 mK?
+@answer temperature | 52.2 | 0.3 | mK
+@verify h*5e9/(kB*log(99))*1000
+@work
+$$k_BT = \frac{hf}{\ln99} \;\Rightarrow\; T = \frac{0.240\ \text{K}}{4.595} = 52\ \text{mK}$$
+
+At 20 mK it would be only $e^{-12} = 6\times10^{-6}$. So something warmer reaches the qubit: stray light from the wires, or broken pairs in the superconductor. The qubit is a better thermometer than the one on the fridge.
+@marks
+- 3 The temperature
+- 2 What it tells
+@part 5 Begin clean
+A computation needs a clean $|0\rangle$ at the start. Why does waiting not help? What does?
+@work
+Waiting brings the qubit to $p_1 = 1\%$ and not to 0. It also takes several $T_1$.
+
+Better: *measure* it. If the result is 1, flip it with X. Then it is as clean as the measurement is good. Or couple it for a short time to something that is colder or gives off its energy very quickly, such as a resonator that leaks on purpose. Both take a microsecond or less.
+
+A clean qubit is a resource. Error correction needs fresh ones all the time, and the heat must go somewhere (Chapter 94).
+@marks
+- 2 Waiting
+- 3 Two better ways
+@plain
+A ball at the bottom of a bowl lies still. If somebody keeps shaking the table a little, it never does. From how high it hops you can tell how hard the table shakes.
+
+@long The neighbour nobody sees | 50
+Noise in the books goes in one direction: what is lost stays lost. But with only *one* hidden neighbour, everything comes back after a while. Only with many neighbours does it seem gone for ever.
+@part 5 One neighbour
+A hidden spin sits beside your qubit. If it is up, your energy is a little higher, if down, a little lower: your phase runs with $+\tfrac\delta2$ or $-\tfrac\delta2$. It is up or down with equal chance. By which factor does the link shrink after the time $t$?
+@work
+Average over both cases:
+
+$$\tfrac12\left(e^{i\delta t/2} + e^{-i\delta t/2}\right) = \cos\frac{\delta t}2$$
+
+It is not an exponential. It goes to zero, becomes negative, and comes back in full.
+@marks
+- 3 The average
+- 2 It comes back
+@part 5 When is it gone?
+Let $\delta/2\pi = 100$ kHz. After how many µs is the link zero for the first time? When is it back in full size?
+@answer zero after | 5.0 | 0.03 | µs
+@verify 1e6/(2*100e3)
+@work
+$\dfrac{\delta t}2 = \dfrac\pi2$ gives $t = \dfrac\pi\delta = \dfrac1{2\times100\ \text{kHz}} = 5.0$ µs. After 10 µs the factor is $-1$: the full size, only with the phase turned by 180°.
+
+At 5 µs the qubit looks like pure noise along the equator. An experimenter who stops looking there would write "$T_2 = 5$ µs". Whoever is patient sees the revival.
+@marks
+- 3 The first zero
+- 2 The return
+@part 6 Many neighbours
+Now there are 100 such neighbours, each with $\delta/2\pi = 10$ kHz. Show that the link is about $e^{-N\delta^2t^2/8}$ for short times. When has it fallen to $1/e$, in µs?
+@answer time | 4.50 | 0.03 | µs
+@verify sqrt(8)/(10*2*PI*1e4)*1e6
+@work
+The factors multiply: $\left(\cos\tfrac{\delta t}2\right)^N$. For small angles $\cos x\approx e^{-x^2/2}$:
+
+$$e^{-N\delta^2t^2/8}$$
+
+$$t = \frac{\sqrt8}{\sqrt N\,\delta} = \frac{2.83}{10\times6.28\times10^4} = 4.5\ \mu\text{s}$$
+
+It begins flat and then falls like a bell curve. If the $\delta$ are all different, the many cosines never come together again within any time that you could wait. The information is still there, but spread out where nobody can collect it.
+@marks
+- 3 The product
+- 2 The time
+- 1 Why it stays away
+@part 4 Fetch it back
+After the time $t$ you flip the qubit with X and wait for $t$ once more. What happens, if the neighbours have not changed? What does this say about the noise?
+@work
+The flip exchanges the roles of $|0\rangle$ and $|1\rangle$. In the second half each neighbour turns the phase just as far *back*. So all of it cancels, for all neighbours at once, although you know none of them.
+
+So the link was not destroyed but only hidden. What does not come back shows how much the neighbours change in the meantime. In silicon one removes the neighbours themselves: atoms of silicon-28 have no spin.
+@marks
+- 2 It cancels
+- 2 Hidden, not lost
+@plain
+A hundred runners start together, each at their own pace, and soon the group is a long string. Call "turn round!", and they all arrive at the starting line at the same moment. But only if nobody has changed pace.
+
+@long Why you never see a cat in two states | 50
+A state of light can be "bright wave up *and* bright wave down". The brighter it is, the faster it falls apart. One lost photon is enough. This tells you why large things look ordinary.
+@part 6 Two waves that hardly overlap
+A laser beam is the state $|\alpha\rangle = e^{-|\alpha|^2/2}\sum\dfrac{\alpha^n}{\sqrt{n!}}|n\rangle$ with $|\alpha|^2$ photons on average. Compute $\langle\alpha|{-}\alpha\rangle$.
+@work
+$$\langle\alpha|{-}\alpha\rangle = e^{-|\alpha|^2}\sum_n\frac{(-|\alpha|^2)^n}{n!} = e^{-|\alpha|^2}e^{-|\alpha|^2}$$
+
+So it is $e^{-2|\alpha|^2}$. With 9 photons that is $10^{-8}$: the two waves are as good as perpendicular.
+@marks
+- 3 The sum
+- 3 The result
+@part 5 What escapes tells
+A share $\gamma$ of the light leaks out. The surroundings then hold $|\sqrt\gamma\,\alpha\rangle$ or $|{-}\sqrt\gamma\,\alpha\rangle$. By which factor does the link between "up" and "down" shrink?
+@work
+By the overlap of what the surroundings have got (Derivation 1, seen from outside):
+
+$$e^{-2\gamma|\alpha|^2}$$
+
+$\gamma|\alpha|^2$ is just the average number of lost photons. If half a photon is lost, the link is down to $1/e$, however many are still there.
+@marks
+- 3 The overlap
+- 2 Lost photons
+@part 4 A number
+A cat has 9 photons and loses 5% of its light. What is left of the link? What would it be for a single photon's worth of light, $|\alpha|^2 = 1$?
+@answer left | 0.407 | 0.002 |
+@verify exp(-0.9)
+@work
+$e^{-2\times0.05\times9} = e^{-0.90} = 0.407$.
+
+For $|\alpha|^2 = 1$: $e^{-0.10} = 0.905$. The same loss, but the larger cat suffers nine times more in the exponent.
+@marks
+- 2 The large one
+- 2 The small one
+@part 5 Up to everyday size
+The light has the lifetime $T_1$, so $\gamma\approx t/T_1$. How long does a cat of $\bar n$ photons live? Give it for $T_1 = 100$ µs and $\bar n = 100$, in µs. What follows for real cats?
+@answer life | 0.50 | 0.005 | µs
+@verify 100/(2*100)
+@work
+$2\bar n\,\dfrac t{T_1} = 1$ gives $t = \dfrac{T_1}{2\bar n} = 0.50$ µs.
+
+The *energy* lives 100 µs, the "and" only half a microsecond. For something with $10^{20}$ photons or air molecules hitting it, this time is shorter than anything one could ever measure. The world does not forbid cats in two states. It only looks at them all the time.
+
+Serge Haroche's group in Paris watched such small cats of light fade, step by step, from 1996 on.
+@marks
+- 3 The time
+- 2 Large things
+@plain
+A secret between two people may last. Told to a hundred, it is gone in a minute, even if each of them passes on only one word.
+
+@long Squeezes that nature forbids | 45
+Noise makes the ball of states smaller. Can it do so in any way it likes? Could it press the ball flat into a pancake? It cannot, and the reason is entanglement.
+@part 6 Three numbers
+Random flips do nothing with the chance $p_0$, and X, Y, Z with $p_x, p_y, p_z$. They multiply the three parts of the arrow by $\lambda_x, \lambda_y, \lambda_z$. Find the $\lambda$ and solve for the chances.
+@work
+X keeps x and turns y and z round:
+
+$$\lambda_x = p_0 + p_x - p_y - p_z$$
+
+and in the same way for the others. With $p_0 + p_x + p_y + p_z = 1$:
+
+$$p_0 = \tfrac14(1 + \lambda_x + \lambda_y + \lambda_z)$$
+
+$$p_z = \tfrac14(1 - \lambda_x - \lambda_y + \lambda_z)$$
+
+and so on.
+@marks
+- 3 The factors
+- 3 Backwards
+@part 5 The pancake
+Somebody wants a machine that leaves x and y alone and wipes out z: $\lambda = (1, 1, 0)$. Every state of the ball would stay inside the ball. Which chance $p_z$ comes out?
+@answer $p_z =$ | -0.25 | 0.003 |
+@verify (1-1-1+0)/4
+@work
+$$p_z = \tfrac14(1 - 1 - 1 + 0) = -\tfrac14$$
+
+A negative chance. There is no such machine. (That *no* other construction helps is shown in part (c).)
+@marks
+- 3 The number
+- 2 It is impossible
+@part 5 Where it goes wrong
+For single qubits nothing is wrong: no arrow gets too long. But let the machine act on *one half of a Bell pair*. The Bell state is $\tfrac14\left(1 + XX - YY + ZZ\right)$. The other three have the signs $(-,+,+)$ for $\Phi^-$, $(+,+,-)$ for $\Psi^+$ and $(-,-,-)$ for $\Psi^-$. Which chances do you find for the four afterwards?
+@work
+Afterwards the pair is $\tfrac14\left(1 + XX - YY\right)$. The trace of a product counts only equal terms, each with 4:
+
+- $|\Psi^-\rangle$: $\tfrac1{16}\cdot4\,(1 - 1 + 1) = \tfrac14$
+- $|\Psi^+\rangle$: $\tfrac14\,(1 + 1 - 1) = \tfrac14$
+- $|\Phi^+\rangle$: $\tfrac14\,(1 + 1 + 1) = \tfrac34$
+- $|\Phi^-\rangle$: $\tfrac14\,(1 - 1 - 1) = -\tfrac14$
+
+The last is a negative chance for something that one can really measure. So a machine must make sense also if its qubit belongs to a pair.
+@marks
+- 3 The state after
+- 2 The negative chance
+@part 4 How flat, how reversed?
+How far can you flatten the ball to $(\lambda, \lambda, 0)$? How far can you turn all inside out, $(-\lambda, -\lambda, -\lambda)$?
+@answer flat: $\lambda\le$ | 0.5 | 0.003 |
+@verify 0.5
+@work
+- Flat: $p_z = \tfrac14(1 - 2\lambda)\ge0$ gives $\lambda\le\tfrac12$.
+- Inside out: $p_0 = \tfrac14(1 - 3\lambda)\ge0$ gives $\lambda\le\tfrac13$.
+
+The second belongs to $F = \tfrac12\left(1 + \tfrac13\right) = \tfrac23$. That is the limit for the mirror of Chapter 102.
+@marks
+- 2 Flat
+- 2 Inside out
+@plain
+You may press a rubber ball into many shapes. But there is a secret partner ball far away that is glued to yours by invisible threads. Any squeeze that would tear these threads is forbidden, even if you know nothing of the partner.
+
+@sources K. Kraus, States, Effects, and Operations (1983). M. A. Nielsen and I. L. Chuang, ch. 8. M. M. Wilde, Quantum Information Theory, ch. 4. J. Preskill, Caltech Ph219 notes, ch. 3. M. Brune et al., Phys. Rev. Lett. 77, 4887 (1996).

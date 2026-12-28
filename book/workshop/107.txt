@@ -151,4 +151,216 @@ $S^2 = 4-4\times(-1) = 8$, so $S = 2.828$.
 @plain
 The Bell state gets the full size of both commutators. Therefore it is the best state for this game.
 
-@sources N. D. Mermin, Phys. Rev. Lett. 65, 3373 (1990). A. Peres, Phys. Lett. A 151, 107 (1990). B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). A. A. Klyachko et al., Phys. Rev. Lett. 101, 020403 (2008). R. Cleve, P. Høyer, B. Toner and J. Watrous, Proc. 19th IEEE Conf. Comput. Complexity, 236 (2004).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Three friends and one certain win | 50
+For two players the quantum team wins more often. For three it can win *always*. Then no statistics is needed: one lost round of the others is enough. Do it with a GHZ state.
+@part 5 The rules
+Alice, Bob and Carol each get a bit. The number of ones is even: 000, 011, 101 or 110. Each answers with $+1$ or $-1$. They win if the product of the answers is $+1$ for 000 and $-1$ for the other three. Show that no fixed plan always wins. How often can one win?
+@answer best plan | 0.75 | 0.004 |
+@verify 3/4
+@work
+Let $a_0, a_1$ be Alice's answers, and so on. To win always you need
+
+$$\begin{aligned}a_0b_0c_0&=+1, & a_0b_1c_1&=-1\\a_1b_0c_1&=-1, & a_1b_1c_0&=-1\end{aligned}$$
+
+Multiply all four. On the left each number occurs twice: $+1$. On the right: $-1$. That is impossible.
+
+Always answering $-1$ gives the product $-1$ and wins three of four.
+@marks
+- 3 The contradiction
+- 2 The best plan
+@part 6 The quantum plan
+They share $\dfrac{|000\rangle + |111\rangle}{\sqrt2}$. For the bit 0 one measures X, for 1 one measures Y. Compute $XXX$ and $XYY$ on this state.
+@work
+X flips a bit. $Y|0\rangle = i|1\rangle$ and $Y|1\rangle = -i|0\rangle$.
+
+- $XXX$: takes $|000\rangle$ to $|111\rangle$ and back. The state stays: $+1$.
+- $XYY$: $|000\rangle\to(i)(i)|111\rangle = -|111\rangle$ and $|111\rangle\to(-i)(-i)|000\rangle = -|000\rangle$. So $-1$.
+
+$YXY$ and $YYX$ also give $-1$. In all four cases the product of the answers is certain, and it is what the rules demand. They always win.
+@marks
+- 2 $XXX$
+- 3 $XYY$
+- 1 They win
+@part 5 With real apparatus
+Their state is perfect with the chance $p$ and otherwise pure noise. How often do they win? How good must $p$ be to beat every classical team?
+@answer $p>$ | 0.5 | 0.005 |
+@verify 2*0.75-1
+@work
+Noise gives $\pm1$ with equal chance, so it wins half of the time:
+
+$$P = p + \tfrac12(1 - p) = \tfrac12(1 + p)>\tfrac34 \;\Rightarrow\; p>\tfrac12$$
+
+For two players 0.707 was needed. More players make the difference clearer. But states of many qubits are harder to make.
+@marks
+- 3 The chance
+- 2 The limit
+@part 4 What does it prove?
+Einstein, Podolsky and Rosen said: what can be predicted with certainty must be there already. Apply that here.
+@work
+From the answers of two players one can predict the third one's X or Y with certainty, without touching the qubit. So, they would say, all six values lie ready. But part (a) shows that no six values fit all four rules.
+
+So the idea fails, and not in some percent of cases but in a single round. (One assumes that the choice at one place does not act on the others.) Greenberger, Horne and Zeilinger found this in 1989. Bell's theorem needed averages, here it is yes or no.
+@marks
+- 2 The argument
+- 2 It fails
+@plain
+Three children stand in three rooms and never say anything that does not fit together. If they had made it up beforehand, they would have to contradict themselves in one of four cases. They never do.
+
+@long A long chain of small steps | 50
+Two people agree with their neighbour almost always, and so does the neighbour with the next. How far can the ends of such a chain drift apart? Classically every step costs a full error. In the quantum world the steps are cheaper than they should be.
+@part 6 The game
+Alice and Bob each have $N$ questions. They stand in a ring $A_1, B_1, A_2, B_2, \dots, A_N, B_N$. The referee picks two neighbours. They must give the *same* answer, except for the last pair $B_N, A_1$, which must *differ*. What is the best classical chance?
+@work
+There are $2N$ neighbour pairs. If all but the last are equal, then $A_1 = B_1 = \dots = B_N$, and the last pair cannot differ. So at least one of the $2N$ rules is broken:
+
+$$P\le1 - \frac1{2N}$$
+
+"Always say 0" reaches it. For $N = 2$ this is 75%: the simple game of Derivation 2.
+@marks
+- 3 One is broken
+- 2 The chance
+- 1 The simple game
+@part 5 Small turns
+They share a Bell pair and measure along axes that turn by the same small angle $\delta$ from one place in the ring to the next. Which $\delta$ is best? Show that they win with $\cos^2\dfrac\pi{4N}$.
+@work
+Neighbours agree with $\cos^2\tfrac\delta2$. From $A_1$ to $B_N$ there are $2N - 1$ steps. The last pair is to differ, with $\sin^2\tfrac{(2N-1)\delta}2$. This is just as good if $(2N-1)\delta = 180^\circ - \delta$:
+
+$$\delta = \frac{180^\circ}{2N} = \frac\pi{2N}$$
+
+Then every pair wins with $\cos^2\tfrac\pi{4N}$. After a full round the axis has turned to its opposite.
+@marks
+- 3 The angle
+- 2 The chance
+@part 5 Compare
+How often do they win for $N = 5$? How often is the classical team at best?
+@answer quantum | 0.976 | 0.002 |
+@verify cos(PI/20)**2
+@work
+$\cos^29^\circ = 0.976$ against $1 - \tfrac1{10} = 0.90$.
+
+Classically the loss is $\tfrac1{2N}$. In the quantum case it is $\sin^2\tfrac\pi{4N}\approx\dfrac{\pi^2}{16N^2}$. It falls with the *square*.
+@marks
+- 3 Two numbers
+- 2 The square
+@part 4 Nobody knows more
+Add up all losses in the ring for large $N$. What follows for somebody who claims to know Bob's results in advance, better than by a coin?
+@work
+$2N$ losses of $\dfrac{\pi^2}{16N^2}$ give $\dfrac{\pi^2}{8N}\to0$. So the sum of all disagreements can be made as small as you like, although one of them should be a full "differ".
+
+If part of Bob's result were fixed beforehand and known to somebody, this part would have to obey the classical rule, and the sum could not go below it. So such knowledge must be as good as nothing. The results are not only unknown to us, but new in the world. (This holds if nothing travels faster than light and the questions are chosen freely.)
+@marks
+- 2 The sum
+- 2 The conclusion
+@plain
+In a long row everyone passes on a colour to the next, "just like mine". At the end comes black, and white went in at the front. If each step was invisibly small, nobody has lied, and yet no one could say where it turned.
+
+@long The cheat with the broken detector | 50
+For more than forty years every Bell test had a gap. Detectors miss some photons, and a clever cheat can hide behind the misses. How good must a detector be so that nobody can talk their way out?
+@part 5 Win always by keeping silent
+The simple game of Derivation 2. A classical team shares a list of random numbers. Alice may say "my detector did not click" and that round is then thrown away. Show that they can win *all* rounds that are left, if she is silent half of the time.
+@work
+The list tells them both a guess $x'$ for Alice's question and a random answer $a$. If $x = x'$, she answers $a$. If not, she says "no click". Bob always answers $a\oplus x'y$.
+
+In all rounds that count, $x = x'$ and $a\oplus b = xy$. A win in 100%, better than quantum physics allows, and all with lists.
+@marks
+- 3 The plan
+- 2 All are won
+@part 6 Throw nothing away
+So one must count *every* round. Let "no click" count as the answer $+1$. Each detector works with the chance $\eta$. Show that a perfect Bell pair gives
+
+$$S = 2\sqrt2\,\eta^2 + 2(1 - \eta)^2$$
+
+@work
+- Both click ($\eta^2$): $2\sqrt2$.
+- Neither clicks ($(1-\eta)^2$): both say $+1$ in all four cases, $1 + 1 + 1 - 1 = 2$.
+- Only one clicks: the other says $+1$, and the one that clicked has $\pm1$ with equal chance. The average product is 0.
+
+Add up.
+@marks
+- 2 Both
+- 2 Neither
+- 2 Only one
+@part 5 The mark
+Above which $\eta$ is $S>2$?
+@answer $\eta>$ | 0.828 | 0.003 |
+@verify 2/(1+sqrt(2))
+@work
+$$2\sqrt2\,\eta^2 + 2 - 4\eta + 2\eta^2>2$$
+
+Divide by $2\eta$: $\left(\sqrt2 + 1\right)\eta>2$, so
+
+$$\eta>\frac2{1 + \sqrt2} = 0.828$$
+
+For decades photon detectors were far below that. With *lopsided* pairs one gets down to $\tfrac23$. Philippe Eberhard found that in 1993.
+@marks
+- 3 Solving
+- 2 The mark
+@part 4 No time to talk
+There is a second gap: the two sides might send each other signals. In 2015 a team in Delft had 1.3 km between the two places. How long does light take, in µs? What did they show?
+@answer time | 4.34 | 0.03 | µs
+@verify 1300/299792458*1e6
+@work
+$1300/3.00\times10^8 = 4.3$ µs. Within this time the question must be chosen and the answer be fixed. They used electrons in diamond, which always give an answer, so no round was lost.
+
+$S$ came out as 2.4. In the same year groups in Vienna and in Boulder (Colorado) did it with photons and very good detectors. Since then both gaps have been closed at the same time.
+@marks
+- 2 The time
+- 2 Both gaps
+@plain
+A fortune-teller is right every time, but in half of the cases says: "Today the stars are silent." Do not count only the days on which they speak.
+
+@long A world that is too well connected | 50
+Quantum teams win the simple game in 85.4% of rounds. One can imagine boxes that win always and still send no signals. Why does nature not have them? Perhaps because talking would then be almost superfluous.
+@part 5 The perfect box
+Each of two boxes gets a bit, $x$ and $y$, and gives a bit, $a$ and $b$. Always $a\oplus b = xy$, and otherwise all is random. Show that no message can be sent with it.
+@work
+For given $x, y$ there are two pairs of answers that fit, and each comes with ½. So Alice sees 0 or 1 half and half, whatever $x$ and $y$ are. The same for Bob. Nobody notices what the other has asked.
+
+So Einstein would have nothing against such boxes.
+@marks
+- 3 Half and half
+- 2 No signal
+@part 6 One bit instead of a thousand
+Alice has $n$ bits $x_i$ and Bob has $n$ bits $y_i$. Bob wants to know whether $\sum x_iy_i$ is even or odd. Without help Alice must send all $n$ bits. Show that with $n$ perfect boxes *one* bit is enough.
+@work
+They put $x_i$ and $y_i$ into box number $i$. Then $a_i\oplus b_i = x_iy_i$. Add up everything:
+
+$$\bigoplus_ix_iy_i = \left(\bigoplus_ia_i\right)\oplus\left(\bigoplus_ib_i\right)$$
+
+Alice computes the first bracket and sends this *one* bit. Bob knows the second.
+
+Every yes-or-no question about two sets of data can be written as such a sum (perhaps a very long one). So *all* such questions would need only one bit. That sounds absurd.
+@marks
+- 3 The sum
+- 2 One bit
+- 1 All questions
+@part 5 With quantum boxes
+Now each box is right only with 85.4%. The sum is right if the number of mistakes is even. That has the chance $\tfrac12\left[1 + (2P-1)^n\right]$. Explain why, and compute it for $n = 10$.
+@answer chance | 0.516 | 0.002 |
+@verify 0.5*(1+0.5**5)
+@work
+Give each box $+1$ if it is right and $-1$ if wrong. Its average is $2P - 1 = 0.707$. The averages of independent boxes multiply, and the product is $+1$ for an even number of mistakes.
+
+$$\tfrac12\left(1 + 0.707^{10}\right) = \tfrac12\left(1 + \tfrac1{32}\right) = 0.516$$
+
+Hardly better than a coin. The gain dies out quickly.
+@marks
+- 3 The product
+- 2 The number
+@part 4 Is that the reason?
+It has been shown that even boxes with more than about 90.8% would, with clever repair, make all such questions cost only one bit. What do you conclude about nature's 85.4%?
+@work
+A world in which talking is almost superfluous would seem very strange. So nature must stay below 90.8%, if we demand that it is not so. That comes close to 85.4% but does not explain it.
+
+Other principles come closer: "$m$ sent bits can never give more than $m$ bits of information" gives exactly $2\sqrt2$ for this game. But no one knows for sure whether this is *the* reason. The question is open.
+@marks
+- 2 A bound
+- 2 Still open
+@plain
+Imagine twins who are so attuned that a single nod answers every question about each other's lives. No law of physics forbids it by name. But we suspect that a world with such twins would be too simple to be ours.
+
+@sources N. D. Mermin, Phys. Rev. Lett. 65, 3373 (1990). A. Peres, Phys. Lett. A 151, 107 (1990). B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980). A. A. Klyachko et al., Phys. Rev. Lett. 101, 020403 (2008). R. Cleve, P. Høyer, B. Toner and J. Watrous, Proc. 19th IEEE Conf. Comput. Complexity, 236 (2004). D. M. Greenberger et al., Am. J. Phys. 58, 1131 (1990). S. L. Braunstein and C. M. Caves, Ann. Phys. 202, 22 (1990). P. H. Eberhard, Phys. Rev. A 47, R747 (1993). B. Hensen et al., Nature 526, 682 (2015). S. Popescu and D. Rohrlich, Found. Phys. 24, 379 (1994). G. Brassard et al., Phys. Rev. Lett. 96, 250401 (2006). M. Pawłowski et al., Nature 461, 1101 (2009).

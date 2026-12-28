@@ -159,4 +159,226 @@ Then come 0.896, 0.923, 0.945 and 0.961. So 7 rounds.
 @plain
 Each round uses up at least half of the pairs. Seven rounds leave less than one in 128. That is why networks need many pairs, and better methods than this first one.
 
-@sources R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). C. H. Bennett et al., Phys. Rev. Lett. 76, 722 (1996); Phys. Rev. A 53, 2046 (1996). M. A. Nielsen, Phys. Rev. Lett. 83, 436 (1999). G. Vidal, Phys. Rev. Lett. 83, 1046 (1999).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Three settings and you are sure | 45
+Must you know a state completely to say that it is entangled? No. One well-chosen number is enough, and three simple measurements give it.
+@part 5 How close can separate qubits come?
+Show that for a product state $|a\rangle|b\rangle$ the overlap with the Bell state, $|\langle\Phi^+|ab\rangle|^2$, is never above ½. What follows for the fidelity of a mixture of products?
+@work
+$$\langle\Phi^+|ab\rangle = \tfrac1{\sqrt2}\left(a_0b_0 + a_1b_1\right)$$
+
+The bracket is a product of two vectors of length 1, so its size is at most 1. The square is at most ½.
+
+A mixture has the average of such numbers, also at most ½. So: *fidelity above ½ means entangled*, whatever else the state may be.
+@marks
+- 3 The product
+- 2 Mixtures
+@part 5 Three measurements
+Show that $|\Phi^+\rangle\langle\Phi^+| = \tfrac14\left(1 + XX - YY + ZZ\right)$. How do you get the fidelity from it?
+@work
+The Bell state has $XX = +1$ and $ZZ = +1$. Then $YY = -(XX)(ZZ) = -1$. For the other three Bell states two of the three signs are different. Put them in: the bracket gives 4 for $|\Phi^+\rangle$ and 0 for the others.
+
+$$F = \tfrac14\left(1 + \langle XX\rangle - \langle YY\rangle + \langle ZZ\rangle\right)$$
+
+Alice and Bob need only three settings: both x, both y, both z.
+@marks
+- 3 The signs
+- 2 The formula
+@part 5 A result
+You find $\langle XX\rangle = 0.92$, $\langle YY\rangle = -0.88$ and $\langle ZZ\rangle = 0.90$. What is $F$?
+@answer $F =$ | 0.925 | 0.002 |
+@verify 0.25*(1+0.92+0.88+0.90)
+@work
+$\tfrac14(1 + 0.92 + 0.88 + 0.90) = 0.925$.
+
+Clearly above ½: entangled. To know the *whole* state one would need nine settings.
+@marks
+- 3 The number
+- 2 Fewer settings
+@part 5 How sure is that?
+Each setting was measured 1,000 times. The error of a correlation $E$ is $\sqrt{(1-E^2)/1000}$. What is the error of $F$? What must you take care of?
+@answer error | 0.0060 | 0.0001 |
+@verify 0.25*sqrt((3-0.92**2-0.88**2-0.9**2)/1000)
+@work
+$$\tfrac14\sqrt{\frac{0.154 + 0.226 + 0.190}{1000}} = \tfrac14\times0.0239 = 0.006$$
+
+$F$ lies some 70 errors above ½. By chance that does not happen.
+
+But the test trusts the apparatus. If "x" is not really x, a false result is possible. A Bell test does not need this trust, but it asks for much better pairs.
+@marks
+- 3 The error
+- 2 Trust
+@plain
+To know that two people are twins you need not compare everything. Three good questions are enough, if you know which ones. But you must be sure that they do not see your list.
+
+@long Borrow entanglement and give it back | 50
+Two pairs cannot be turned into each other. Then a friend lends you a third pair. Suddenly it works, and at the end you give the friend's pair back unharmed.
+@part 5 The rule
+Order the weights by size and add them up one after another. Michael Nielsen showed (quoted): a pair with weights $a$ can be turned into one with weights $b$ for certain, by local work and phone calls, exactly if every partial sum of $a$ is at most that of $b$. Check it for qubits: (½, ½) into (0.7, 0.3), and backwards.
+@work
+First sums: $0.5\le0.7$. Second: $1\le1$. So it works.
+
+Backwards: $0.7\le0.5$ is false. It does not work.
+
+Even weights mean much entanglement. You can go from much to little, as in Derivation 2.
+@marks
+- 3 One way
+- 2 Not the other
+@part 5 Two that do not fit
+Now pairs with four levels: $a = (0.4, 0.4, 0.1, 0.1)$ and $b = (0.5, 0.25, 0.25, 0)$. Show that neither can become the other for certain.
+@work
+Partial sums:
+
+- $a$: 0.4, 0.8, 0.9, 1
+- $b$: 0.5, 0.75, 1, 1
+
+First place: $a$ is smaller. Second place: $a$ is larger. So $a\to b$ fails in the second place and $b\to a$ in the first.
+
+They cannot be compared, like a hammer and a saw. One number is not enough to order them.
+@marks
+- 3 The sums
+- 2 Neither way
+@part 6 The friend
+The friend lends a pair with $c = (0.6, 0.4)$. Show that $a$ and $c$ together can be turned into $b$ and $c$. What is the third partial sum of $a\otimes c$?
+@answer third sum | 0.64 | 0.002 |
+@verify 0.24+0.24+0.16
+@work
+Multiply all weights and order them:
+
+- $a\otimes c$: 0.24, 0.24, 0.16, 0.16, 0.06, 0.06, 0.04, 0.04
+- $b\otimes c$: 0.30, 0.20, 0.15, 0.15, 0.10, 0.10, 0, 0
+
+Partial sums:
+
+- 0.24, 0.48, **0.64**, 0.80, 0.86, 0.92, 0.96, 1
+- 0.30, 0.50, 0.65, 0.80, 0.90, 1, 1, 1
+
+The first is nowhere larger. So it works for certain, and at the end the pair $c$ is as it was.
+@marks
+- 3 The products
+- 2 The sums
+- 1 Nothing used up
+@part 4 And without a friend?
+Without help it works only sometimes. The best chance is the smallest ratio of the *remainders* (all weights from a certain place on), $a$ divided by $b$. What is it?
+@answer chance | 0.80 | 0.004 |
+@verify 0.2/0.25
+@work
+Remainders of $a$: 1, 0.6, 0.2, 0.1. Of $b$: 1, 0.5, 0.25, 0. Ratios: 1, 1.2, **0.8**, none.
+
+So 80%. The borrowed pair makes it 100%.
+
+Such a helper is called a catalyst, as in chemistry. Daniel Jonathan and Martin Plenio found this example in 1999.
+@marks
+- 2 The ratios
+- 2 The catalyst
+@plain
+A father leaves 17 camels to three children: a half, a third and a ninth. It does not work out. A neighbour adds a camel: 9, 6 and 2. One is left over, and the neighbour rides home on it.
+
+@long Find the bad ones without looking at them | 50
+Comparing pair with pair costs half of them each time. There is a much better way: look at all together and ask clever questions. It is the same idea as in Chapter 95.
+@part 5 How much is unknown?
+You have $n$ pairs. Each is $|\Phi^+\rangle$, but with the chance $e$ it is $|\Psi^+\rangle$, flipped. How many different lists of faults are there that are at all likely?
+@work
+A list of faults is like a series of throws of a loaded coin. By Chapter 95 the likely ones number about
+
+$$2^{nH(e)}$$
+
+So $nH(e)$ bits would be enough to say which pairs are bad.
+@marks
+- 3 The likely lists
+- 2 The bits
+@part 6 Ask for a sum
+Alice and Bob choose a random half of the pairs. With CNOTs they collect the *sum* of the faults of this half in one extra pair, and measure that pair. What does it tell them, and what does it cost? How many such questions are needed?
+@work
+They learn one bit: is the number of faults in this half even or odd? If a wrong list is compared with the true one, it fits a random question with the chance ½. So each question throws out half of the wrong lists.
+
+It costs one pair, the measured one. The others remain as they are.
+
+After a little more than $nH(e)$ questions only one list is left. Then Bob flips the bad ones back with X.
+@marks
+- 2 One bit
+- 2 Half of the lists
+- 2 The number
+@part 5 What is left?
+How many perfect pairs do you get per dirty one? Compute it for $e = 0.10$ and 1,000 pairs. Compare with one round of Derivation 3: 410 pairs, still with 1.2% faults.
+@answer perfect pairs | 531 | 2 |
+@verify 1000*(1+(0.1*log(0.1)+0.9*log(0.9))/log(2))
+@work
+$$1 - H(0.10) = 1 - 0.469 = 0.531$$
+
+So 531 pairs, all perfect. Derivation 3 leaves fewer, and they are not even clean yet.
+
+(It is exactly the capacity of a line with 10% flips. That is no accident.)
+@marks
+- 3 The yield
+- 2 The comparison
+@part 4 All kinds of dirt
+With flips *and* signs one must find out both. Then $1 - S$ pairs are left, with the entropy $S$ of the pair. For noisy pairs with $p = 0.90$, $S = 0.503$. How much is left? What if $S>1$?
+@answer yield | 0.497 | 0.003 |
+@verify 1+(0.925*log(0.925)+0.075*log(0.025))/log(2)
+@work
+$1 - 0.503 = 0.497$, about one perfect pair from two dirty ones.
+
+For $S>1$ the questions would use up more pairs than there are. For this noise that happens below $F = 0.81$. Then one first does some rounds of Derivation 3 until the pairs are good enough, and then changes over to this method.
+@marks
+- 2 The yield
+- 2 Both methods
+@plain
+In a sack of a thousand coins some are false. You could weigh every coin alone. Or you weigh clever heaps, and after a few dozen weighings you know them all. Each heap answers a question about hundreds of coins at once.
+
+@long Expensive to make, cheap to lose | 50
+How many perfect pairs does it take to *make* a dirty one? And how many can you get *back* from it? The two numbers are not the same. Entanglement has something like friction.
+@part 5 A number for mixed pairs
+For a pair with the only link between 00 and 11 the concurrence is $C = 2\left(|\text{link}| - \sqrt{\rho_{01}\,\rho_{10}}\right)$, or 0 (quoted; $\rho_{01}$ and $\rho_{10}$ are the chances for 01 and 10). Show that a noisy Bell pair has $C = \tfrac12(3p - 1)$.
+@work
+The Bell part gives the link $\tfrac p2$. The noise puts $\tfrac{1-p}4$ on each of the four places of the diagonal:
+
+$$C = 2\left(\frac p2 - \frac{1-p}4\right) = \frac{3p-1}2$$
+
+It is zero at $p = \tfrac13$, just as the test of Derivation 1 says.
+@marks
+- 3 Link and noise
+- 2 The limit
+@part 6 The price of making it
+William Wootters showed (quoted) that such a pair can be mixed from pure pairs that all have the same $C$. A pure pair with weights $w$, $1-w$ has $C = 2\sqrt{w(1-w)}$ and costs $H(w)$. How many perfect pairs does the dirty one with $p = 0.90$ cost in this way?
+@answer cost | 0.789 | 0.003 |
+@verify (()=>{const C=0.85,w=0.5*(1+sqrt(1-C*C));return -(w*log(w)+(1-w)*log(1-w))/log(2)})()
+@work
+$C = \tfrac12(2.7 - 1) = 0.85$.
+
+$$w = \tfrac12\left(1 + \sqrt{1 - 0.7225}\right) = 0.763$$
+
+$H(0.763) = 0.297 + 0.492 = 0.789$.
+@marks
+- 2 The concurrence
+- 2 The weight
+- 2 The entropy
+@part 5 What do you get back?
+The method of the problem above gives 0.497 perfect pairs. What share of the price is that? Where is the rest?
+@answer share | 0.630 | 0.004 |
+@verify (()=>{const C=0.85,w=0.5*(1+sqrt(1-C*C)),f=-(w*log(w)+(1-w)*log(1-w))/log(2);return (1+(0.925*log(0.925)+0.075*log(0.025))/log(2))/f})()
+@work
+$0.497/0.789 = 0.63$.
+
+When the pair was mixed, somebody knew which pure pair it was, and forgot it. This knowledge is gone. To clean the pair one has to find it out again, and that uses up pairs.
+
+(Better methods may give a little more than 0.497. The exact best value for such pairs is not known.)
+@marks
+- 2 The share
+- 3 Forgotten knowledge
+@part 4 The extreme case
+There are larger systems whose entanglement costs something to make and gives back *nothing*. What are they called? What does it say about one single number for "how much entanglement"?
+@work
+Bound entangled states. Paweł, Michał and Ryszard Horodecki found them in 1998.
+
+So there is no single number. "Price" and "yield" agree only for pure pairs, where both are the entropy of one half. For all others one must say what one wants to do with it.
+@marks
+- 2 The name
+- 2 No single number
+@plain
+From flour, eggs and sugar you make a cake. From the cake you do not get the eggs back. In a pure state all is still lying side by side. Mixing is baking.
+
+@sources R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). C. H. Bennett et al., Phys. Rev. Lett. 76, 722 (1996); Phys. Rev. A 53, 2046 (1996). M. A. Nielsen, Phys. Rev. Lett. 83, 436 (1999). G. Vidal, Phys. Rev. Lett. 83, 1046 (1999). D. Jonathan and M. B. Plenio, Phys. Rev. Lett. 83, 3566 (1999). W. K. Wootters, Phys. Rev. Lett. 80, 2245 (1998). M., P. and R. Horodecki, Phys. Rev. Lett. 80, 5239 (1998).

@@ -149,4 +149,219 @@ $0.1+0.1 = 0.20$.
 @plain
 You cannot create entanglement by local work, not even on average: $0.20\times1$ is less than 0.469. But you can gather what is there, with some luck.
 
-@sources M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 12. R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). W. Dür, G. Vidal and J. I. Cirac, Phys. Rev. A 62, 062314 (2000). N. Gisin, Phys. Lett. A 154, 201 (1991).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A pair is a table | 45
+A state of two qubits has four amplitudes. Write them in a square instead of a row, and many things about pairs become short sums with matrices.
+@part 5 Local gates left and right
+Write $|\psi\rangle = \sum M_{ij}|ij\rangle$. Alice applies $A$ and Bob applies $B$. Show that $M$ becomes $AMB^T$.
+@work
+$$A\otimes B\sum M_{ij}|ij\rangle = \sum M_{ij}\,A_{ki}\,B_{lj}\,|kl\rangle$$
+
+The new table has the entries $\sum_{ij}A_{ki}M_{ij}B_{lj}$. That is $\left(AMB^T\right)_{kl}$. Alice works on the rows and Bob on the columns.
+@marks
+- 3 The sum
+- 2 Rows and columns
+@part 5 What one does, the other can do
+For the Bell state $M = 1/\sqrt2$. Show that a gate $A$ on Alice's side has the same effect as $A^T$ on Bob's. What does this say for S and for Y?
+@work
+$A\cdot1\cdot1^T = A$ and $1\cdot1\cdot(A^T)^T = A$. Both give the same table.
+
+- $S^T = S$: it does not matter who does it.
+- $Y^T = -Y$: the same up to a sign that nobody sees.
+
+So one can move a gate from one end of the pair to the other, across any distance. Nothing travels: the state as a whole changes, and neither of them alone sees it.
+@marks
+- 3 Moving a gate
+- 2 Two examples
+@part 6 Every pair in its simplest form
+Every matrix can be written as $M = UDV$ with unitary $U$, $V$ and a diagonal $D$ with entries $\cos\alpha$, $\sin\alpha\ge0$. What does this mean for pairs? The state is $\dfrac{|00\rangle + |01\rangle + |10\rangle}{\sqrt3}$. Find the larger weight $\cos^2\alpha$. Hint: $|\det M|$ does not change.
+@answer larger weight | 0.873 | 0.002 |
+@verify 0.5*(1+sqrt(1-4/9))
+@work
+$U$ and $V$ are local turns. So every pair of qubits is $\cos\alpha\,|00\rangle + \sin\alpha\,|11\rangle$, seen from tilted axes. One number says all.
+
+Here $|\det M| = \left|0 - \tfrac13\right| = \tfrac13 = \cos\alpha\sin\alpha$. With $w = \cos^2\alpha$:
+
+$$w(1-w) = \tfrac19 \;\Rightarrow\; w = \tfrac12\left(1 + \sqrt{1 - \tfrac49}\right) = 0.873$$
+@marks
+- 3 Its meaning
+- 3 The weight
+@part 4 Two and three
+The number $2|\det M|$ is the $C$ of Chapter 98. Why can local gates not change it? Is there such a simple form for three qubits?
+@work
+The determinant of a product is the product of the determinants, so $A$ and $B$ only bring in the factors $|\det A|$ and $|\det B|$. Unitary matrices have determinants of size 1. So $C$ belongs to the pair and not to the way we look at it.
+
+For three qubits there is no such form in general. GHZ and W cannot be turned into each other by local work, not even with luck. A cube of numbers is much wilder than a square.
+@marks
+- 2 It cannot change
+- 2 No form for three
+@plain
+Two maps of the same country look different because each is turned another way. Turn both the right way round, and you see that all that was ever different is one single scale.
+
+@long Entanglement has to be shared | 50
+If you are perfectly entangled with one partner, there is nothing left for anybody else. But what if you are entangled *a little* with many? There is an exact budget.
+@part 5 Two of the three
+Three qubits are in $W = \dfrac{|001\rangle + |010\rangle + |100\rangle}{\sqrt3}$. One is lost. Write down the density matrix of the other two.
+@work
+The lost one is 1 with the chance ⅓. Then the others are in 00. It is 0 with ⅔. Then they are in $|\Psi^+\rangle = \dfrac{|01\rangle + |10\rangle}{\sqrt2}$.
+
+$$\rho = \tfrac13|00\rangle\langle00| + \tfrac23|\Psi^+\rangle\langle\Psi^+|$$
+
+In the order 00, 01, 10, 11 the diagonal is $\tfrac13, \tfrac13, \tfrac13, 0$, and the link between 01 and 10 is $\tfrac13$.
+@marks
+- 3 Two cases
+- 2 The matrix
+@part 5 How much is left?
+For states of this shape the concurrence is $C = 2\left(|\text{link}| - \sqrt{\rho_{00}\,\rho_{11}}\right)$, or 0 if that is negative (quoted; $\rho_{00}$ and $\rho_{11}$ are the chances for 00 and 11). What is it here? What is it for two qubits of a GHZ state?
+@answer $C =$ | 0.667 | 0.003 |
+@verify 2/3
+@work
+W: $C = 2\left(\tfrac13 - 0\right) = \tfrac23$.
+
+GHZ: 00 and 11 each with ½ and no link between 01 and 10: $C = 0$. (The link between 00 and 11 is gone too, since the third qubit knows.)
+@marks
+- 3 For W
+- 2 For GHZ
+@part 6 The budget
+Alice's entanglement with *all others together* is measured by $C^2 = 4\det\rho_A$. The rule of Coffman, Kundu and Wootters (quoted) says $C_{AB}^2 + C_{AC}^2\le C_{A(BC)}^2$. Check it for W and for GHZ.
+@work
+- W: Alice alone is 1 with ⅓ and 0 with ⅔. $4\times\tfrac13\times\tfrac23 = \tfrac89$. And $\tfrac49 + \tfrac49 = \tfrac89$. Exactly used up.
+- GHZ: Alice is half and half: $4\times\tfrac14 = 1$. But both pairs have 0. So the whole budget is left over.
+
+What is left over belongs to all three together and to no pair. It is called the three-tangle. W has only pairs, GHZ has only the threesome.
+@marks
+- 3 For W
+- 2 For GHZ
+- 1 The rest
+@part 4 A large family
+In a W state of $n$ qubits (a single 1 that may be anywhere) each pair has $C = \tfrac2n$. Show that the budget is again used up exactly. What is $C$ for $n = 10$? What does the rule mean for a secret key?
+@answer $C =$ | 0.2 | 0.002 |
+@verify 2/10
+@work
+$(n-1)$ partners with $\tfrac4{n^2}$ each. On the other side $4\cdot\tfrac1n\cdot\tfrac{n-1}n$. The same. For $n = 10$ each pair has only 0.2.
+
+If Alice and Bob find that they are perfectly entangled, the budget is spent. No spy can be linked to them. This is why entanglement can make secret keys (Chapter 132).
+@marks
+- 2 The sum
+- 2 The secret
+@plain
+You have one evening. You can give all of it to one friend, or a little to each of ten. Or you invite all together, and then nobody can say that the evening was theirs.
+
+@long Contradiction without statistics | 50
+Most Bell tests compare averages. Lucien Hardy found one in the early 1990s that needs only a story with four sentences. Three of them say "never". The fourth says "sometimes", and that is impossible if the answers lay ready.
+@part 5 The story
+Alice and Bob may each ask their qubit question $A$ or $B$. The answers are yes or no. You know:
+
+- Both ask $B$: *never* both yes.
+- Alice asks $A$, Bob $B$: *never* "yes, no".
+- Alice asks $B$, Bob $A$: *never* "no, yes".
+
+Suppose all answers lay ready. Show that then two questions $A$ can never both get yes.
+@work
+Suppose both $A$ answers are yes.
+
+- Second sentence: Alice's $A$ is yes, so Bob's $B$ cannot be no. It is yes.
+- Third sentence: Bob's $A$ is yes, so Alice's $B$ is yes.
+
+Then both $B$ are yes. But the first sentence says never. So it cannot happen.
+@marks
+- 3 Two steps
+- 2 The contradiction
+@part 6 A state that does it
+Let $B$ mean "is it 1?". Take $a|00\rangle + b\left(|01\rangle + |10\rangle\right)$ with real $a, b$. The first sentence holds, since 11 is missing. For $A$, "yes" means the state $|u\rangle$. Choose it so that the other two hold. Then show that both $A$ are yes with the chance
+
+$$q = \frac{a^2b^4}{\left(a^2 + b^2\right)^2}$$
+
+@work
+If Bob finds 0, Alice's qubit is $a|0\rangle + b|1\rangle$. "Yes" must be perpendicular to this:
+
+$$|u\rangle = \frac{b|0\rangle - a|1\rangle}{\sqrt{a^2 + b^2}}$$
+
+By symmetry the same $|u\rangle$ works for Bob. The amplitude for two times $u$ is
+
+$$\frac{a\,b^2 - 2b\,(ab)}{a^2 + b^2} = -\frac{ab^2}{a^2 + b^2}$$
+
+Square it.
+@marks
+- 3 The state $u$
+- 3 The chance
+@part 5 The best state
+With $a^2 = x$ and $2b^2 = 1 - x$ this is $q = x\left(\dfrac{1-x}{1+x}\right)^2$. For which $x$ is it largest? How large is it?
+@answer largest $q$ | 0.0902 | 0.0004 |
+@verify (5*sqrt(5)-11)/2
+@work
+Take the logarithm and its slope:
+
+$$\frac1x - \frac2{1-x} - \frac2{1+x} = 0 \;\Rightarrow\; 1 - x^2 = 4x$$
+
+So $x = \sqrt5 - 2 = 0.236$ and
+
+$$q = 0.236\times\left(\frac{0.764}{1.236}\right)^2 = 0.090$$
+
+In 9% of cases happens what can never happen.
+@marks
+- 3 The slope
+- 2 The number
+@part 4 Not for perfect pairs
+With $a = 0$ the state is a Bell state. What is $q$ then? Is this a surprise? What must a real experiment take care of?
+@work
+$q = 0$. A perfect pair is too symmetric for this story: its answers along any two axes agree perfectly, and no "sometimes" is left over. It needs a pair that is entangled, but not fully.
+
+In the laboratory "never" always means "rarely". So one still has to count, and show that 9% is much more than the few percent of faults could explain.
+@marks
+- 2 The Bell state
+- 2 Never and rarely
+@plain
+If the lamp is lit, somebody is at home. If somebody is at home, the dog barks. The dog never barks. And yet, one night in eleven, the lamp is lit.
+
+@long The factory for pairs | 45
+Most entangled pairs are made in a crystal: now and then a blue photon breaks into two red ones. The process is a matter of luck, and too much luck is as bad as too little.
+@part 5 Measure the detectors with no standard
+Each pulse of the laser makes a pair with the small chance $\mu$. There are $R$ pulses per second. Alice's side catches a photon with the chance $\eta_1$ and Bob's with $\eta_2$. Write down the single clicks $S_1$, $S_2$ and the clicks together $C$. How do you get $\eta_1$ from them?
+@work
+$$S_1 = R\mu\eta_1, \qquad S_2 = R\mu\eta_2, \qquad C = R\mu\eta_1\eta_2$$
+
+So $\eta_1 = C/S_2$ and $\eta_2 = C/S_1$. No calibrated lamp is needed. If Bob clicks, there *was* a photon for Alice, and you see how often she caught it.
+@marks
+- 3 Three rates
+- 2 The efficiency
+@part 5 A real evening
+You count $S_1 = 400{,}000$, $S_2 = 300{,}000$ and $C = 60{,}000$ per second. How many million pairs per second does the crystal make? How good are the two sides?
+@answer pairs | 2.00 | 0.01 | million per second
+@verify 4e5*3e5/6e4/1e6
+@work
+$$R\mu = \frac{S_1S_2}C = \frac{1.2\times10^{11}}{6\times10^4} = 2.0\times10^6$$
+
+$\eta_1 = 60/300 = 20\%$ and $\eta_2 = 60/400 = 15\%$. Most photons are lost on the way or in the detector.
+@marks
+- 3 The pairs
+- 2 The efficiencies
+@part 6 Too much of a good thing
+Sometimes a pulse makes two pairs. Then Alice may catch a photon of one and Bob one of the other. Show that such false partners come at the rate $R\mu^2\eta_1\eta_2$. What share $p$ of all clicks together is genuine? (Take the two pairs as independent.)
+@work
+Alice clicks in a pulse with $\mu\eta_1$, and independently of it Bob with $\mu\eta_2$. By pure chance both click with $\mu^2\eta_1\eta_2$.
+
+$$p = \frac{\mu\eta_1\eta_2}{\mu\eta_1\eta_2 + \mu^2\eta_1\eta_2} = \frac1{1 + \mu}$$
+
+The losses have dropped out. Better detectors do not help against this.
+@marks
+- 3 False partners
+- 3 The share
+@part 4 How bright may it be?
+Such clicks look like a noisy pair with this $p$, and a Bell test needs $p>0.707$ (above). Up to which $\mu$ does it work? What do people do in practice?
+@answer $\mu<$ | 0.414 | 0.002 |
+@verify sqrt(2)-1
+@work
+$$\frac1{1+\mu}>\frac1{\sqrt2} \;\Rightarrow\; \mu<\sqrt2 - 1 = 0.41$$
+
+That is the outer limit. For good pairs one takes $\mu$ near 0.01 and accepts that 99 of 100 pulses are empty. A source that gives exactly one pair at the press of a button is one of the great wishes of this field. Single quantum dots come close.
+@marks
+- 2 The limit
+- 2 In practice
+@plain
+A matchmaker who invites one couple a night makes no mistakes, but few weddings. One who invites a hundred couples at once fills the hall, and people go home with the wrong partner.
+
+@sources M. A. Nielsen and I. L. Chuang, ch. 1, 2 and 12. R. Horodecki et al., Rev. Mod. Phys. 81, 865 (2009). W. Dür, G. Vidal and J. I. Cirac, Phys. Rev. A 62, 062314 (2000). N. Gisin, Phys. Lett. A 154, 201 (1991). V. Coffman, J. Kundu and W. K. Wootters, Phys. Rev. A 61, 052306 (2000). L. Hardy, Phys. Rev. Lett. 71, 1665 (1993).
