@@ -152,7 +152,7 @@ The last clue is the hardest to get, as with the last picture of a sticker album
 These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
 
 @long Break a cipher that is safe for all others | 50
-In 1997 two cryptographers published a beautifully simple cipher that is proved to be safe against ordinary computers. Simon's algorithm, which had long been called useless, opens it. But only under one strange condition.
+In 1997 two cryptographers published a beautifully simple cipher that is proved to be safe against ordinary computers, if its public scrambling behaves like a random one. Simon's algorithm, whose riddle had looked artificial, opens it. But only under one strange condition.
 @part 5 Find the hidden shift
 $P$ is a public scrambling of $n$-bit words that everyone can compute. The cipher is $E(x) = P(x\oplus k_1)\oplus k_2$ with two secret keys. Show that $f(x) = E(x)\oplus P(x)$ gives the same for $x$ and $x\oplus k_1$.
 @work
@@ -160,7 +160,7 @@ $$f(x) = P(x\oplus k_1)\oplus k_2\oplus P(x)$$
 
 $$f(x\oplus k_1) = P(x)\oplus k_2\oplus P(x\oplus k_1)$$
 
-The same three terms. So $k_1$ is the secret word of Simon's problem.
+The same three terms. So $k_1$ is the secret word of Simon's problem. (Hidenori Kuwakado and Masakatu Morii found this.)
 @marks
 - 3 Both values
 - 2 Simon's problem
@@ -229,7 +229,7 @@ $k$ conditions halve the $2^n$ words $k$ times: $2^{n-k}$ are left.
 - 3 All or nothing
 - 2 The number
 @part 5 When do you stop?
-You do not know $k$. After many runs you have $j$ independent clues, and 10 further runs brought nothing new. How likely is it that something is still missing? Give it in units of $10^{-3}$, for the worst case.
+You do not know $k$. After many runs you have $j$ independent clues, and 10 further runs brought nothing new. Suppose something were still missing. How likely would such a useless series be, at most? Give it in units of $10^{-3}$.
 @answer risk | 0.977 | 0.005 | ×10⁻³
 @verify 2**(-10)*1000
 @work
@@ -302,6 +302,8 @@ For $n = 64$ you go in 8 stages. In each you pair numbers with equal lowest 8 bi
 @work
 $$4^8\times2^8 = 2^{24} = 16.8\ \text{million}$$
 
+(In the last stage 7 zeros are enough, so that the good number $\tfrac N2$ is left.)
+
 Trying all $s$ would take $2^{64}$. Simon's problem would take 64. So this lies in between, about $2^{c\sqrt n}$.
 
 Greg Kuperberg found this method. It does not break the locks at once, but it forces one to make the keys much longer.
@@ -364,4 +366,4 @@ For Simon's algorithm it means: the machine must be good enough for a whole clea
 @plain
 A hundred witnesses, ten of whom lie. If you know the culprit, it is easy to check: ninety agree. But if you chain their statements together to *find* the culprit, a single lie leads you to the wrong door.
 
-@sources D. R. Simon, SIAM J. Comput. 26, 1474 (1997). A. M. Childs and W. van Dam, Rev. Mod. Phys. 82, 1 (2010). R. de Wolf, Quantum Computing: Lecture Notes. S. Even and Y. Mansour, J. Cryptology 10, 151 (1997). M. Kaplan et al., arXiv:1602.05973 (2016). G. Kuperberg, SIAM J. Comput. 35, 170 (2005).
+@sources D. R. Simon, SIAM J. Comput. 26, 1474 (1997). A. M. Childs and W. van Dam, Rev. Mod. Phys. 82, 1 (2010). R. de Wolf, Quantum Computing: Lecture Notes. S. Even and Y. Mansour, J. Cryptology 10, 151 (1997). M. Kaplan et al., arXiv:1602.05973 (2016). G. Kuperberg, SIAM J. Comput. 35, 170 (2005). H. Kuwakado and M. Morii, Proc. ISITA 2012, 312 (2012). X. Bonnetain et al., ASIACRYPT 2019, 552 (2019).

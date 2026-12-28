@@ -178,4 +178,8 @@ def cliffwalk(steps, c=0):
     for _ in range(steps): l, r = (a[0] + a[1]) / sqrt(2), (a[0] - a[1]) / sqrt(2); a = np.zeros_like(a); a[0, :-1] = l[1:]; a[1, 1:] = r[:-1]; out.append(a[0, 0]**2); a[:, 0] = 0
     return out
 o = cliffwalk(4000); ck("117 step 1", o[0], .5); ck("117 step 3", o[2], .125); ck("117 step 5", o[4], 0); ck("117 for ever", sum(o), 2 / pi, 1e-5)
+# added at the fact-check
+t = asin(sqrt(1 / 8)); ck("115 third round worse", sin(7 * t)**2, .330, .001); ck("115 beyond rank 100", sum(1 / j / sqrt(j - 1) for j in range(101, 10**6 + 1)) / 1.8583, .106, .001)
+ck("112 three neighbours", min(int((abs(np.fft.fft(c, 1000)) > 1e-9).sum()) for c in ([1, 1, 1], [1, -2, 1], [1, -2 * cos(pi / 100), 1])), 998); ck("113 first hand alone", 1 / (2 * pi * sqrt(102300)) / (.1 / (2 * pi * 512)), 16, .05)
+ck("116 flights", 1e8 / (2 * 62832), 796, 1)
 print(bad, "failed")

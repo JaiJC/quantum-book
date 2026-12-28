@@ -251,7 +251,7 @@ Incomes: if a billionaire enters the room, the average income shoots up, and the
 Nine people guess the time. Seven are nearly right, one says midnight and one says noon. Do not take the average. Line them up and ask the one in the middle.
 
 @long The very rare accident | 45
-A nuclear plant, an aeroplane, a new medicine: here the chance of an accident is one in a million, and just this small number is what one wants to know. Nowhere is counting so slow. And nowhere is the quantum gain so large.
+A nuclear plant, an aeroplane, a new medicine: here the chance of an accident is one in a million, and just this small number is what one wants to know. Nowhere is counting so slow. And here the quantum gain is especially large.
 @part 5 Count accidents
 An accident has the chance $a = 10^{-6}$. You want to know $a$ to within 10% of itself. How many simulated flights does that take, in millions?
 @answer flights | 100 | 0.2 | million
@@ -272,7 +272,7 @@ $\delta a = 0.1\,a$:
 
 $$M = \frac{2\pi}{0.1\,\sqrt a} = \frac{6.283}{10^{-4}} = 62{,}800$$
 
-That is 1,600 times fewer. *Both* square roots work here: one for the accuracy and one for the rarity.
+That is 1,600 times fewer. (A round runs the simulation once forwards and once backwards. So counted in flights it is 800 times.) *Both* square roots work here: one for the accuracy and one for the rarity.
 @marks
 - 3 The formula
 - 2 The number
@@ -293,7 +293,7 @@ Does an engineer really simulate $10^8$ flights? What does one do?
 @work
 No. One makes the accident *more frequent* on purpose, for instance with stronger gusts, and corrects each case by a known weight. Or one goes in stages: how often does the first safety system fail, and how often after that the second?
 
-With good tricks a few thousand runs are enough. So the quantum method must be measured against these, and not against simple counting. It can also be combined with them.
+With good tricks one often needs far fewer runs. So the quantum method must be measured against these, and not against simple counting. It can also be combined with them.
 @marks
 - 2 Two tricks
 - 2 The fair comparison
@@ -326,6 +326,8 @@ Independent looks add up in $\dfrac1{\delta\theta^2}$. You take $k = 0, 1, 2, 4,
 $n = 1, 3, 5, 9, 17, 33, 65, 129$. The sum of the squares is 22,360, and 16,641 of it comes from the last one alone.
 
 $$\delta\theta = \frac1{2\sqrt{100\times22\,360}} = 3.34\times10^{-4}$$
+
+(This is the best one can reach. With 100 looks each, a simulation gives up to nearly twice as much for some unlucky angles.)
 @marks
 - 3 The sum
 - 2 The number

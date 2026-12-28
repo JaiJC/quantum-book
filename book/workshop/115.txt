@@ -162,7 +162,7 @@ Even with a quantum computer this key is safe today. What falls is the kind of k
 These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
 
 @long Make it certain | 45
-With eight cards Grover's search finds the right one in 94.5% of cases, and no further round makes it better. But a small trick brings it to exactly 100%. You make the task *a little harder* on purpose.
+With eight cards Grover's search finds the right one in 94.5% of cases after two rounds, and a third round makes it much worse. But a small trick brings it to exactly 100%. You make the task *a little harder* on purpose.
 @part 5 Where it must land
 After $k$ rounds the angle is $(2k+1)\theta$. For which $\theta$ is the chance exactly 1 after 2 rounds? Which starting chance $\sin^2\theta$ belongs to it?
 @answer starting chance | 0.0955 | 0.0003 |
@@ -260,7 +260,7 @@ You are never completely certain. For *full* certainty even a quantum computer w
 - 2 Give up in time
 - 2 Never certain
 @plain
-A pendulum clock without a face. If you do not know when it stands at the top, look at any moment. In half of the cases it is in the upper half.
+A clock with a single hand. If you do not know when it stands at the top, look at any moment. In half of the cases it is in the upper half.
 
 @long A million searchers | 45
 Classical searching can be shared perfectly: a thousand helpers are a thousand times faster. With quantum searchers it is different. This is good for your passwords.
@@ -320,7 +320,7 @@ $j - 1$ numbers are smaller. So about
 
 $$\frac\pi4\sqrt{\frac N{j-1}}$$
 
-rounds. At first it goes very quickly. The last step, from the second to the first, is the longest: $\tfrac\pi4\sqrt N$.
+rounds. At first it goes very quickly. The longest search is the one that starts from the second smallest: $\tfrac\pi4\sqrt N$.
 @marks
 - 3 The marked ones
 - 2 The rounds
@@ -342,7 +342,7 @@ Add up the rounds, each weighted with $\tfrac1j$: $\dfrac\pi4\sqrt N\sum_{j\ge2}
 @work
 $785\times1.86 = 1{,}460$.
 
-Not even twice as much as for a card that is marked from the start. All the early records together cost less than the last step.
+Not even twice as much as for a card that is marked from the start. All searches that start from a rank above 100 together make up only about a tenth of the bill.
 
 (In truth you do not know how many are marked. With the random stops of the problem above it becomes a few times more.)
 @marks
@@ -358,6 +358,6 @@ You never know for sure. When a long search below the record finds nothing, you 
 - 2 A use
 - 2 Its limits
 @plain
-You look for the lowest point in the fog. From where you stand you only ask: is there something lower? After a few jumps you are nearly at the bottom. Only the last step takes long.
+You look for the lowest point in the fog. From where you stand you only ask: is there something lower? After a few jumps you are nearly at the bottom. Only the last steps take long.
 
 @sources L. K. Grover, Proc. 28th ACM STOC, 212 (1996). C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, SIAM J. Comput. 26, 1510 (1997). M. Boyer, G. Brassard, P. Høyer and A. Tapp, Fortsch. Phys. 46, 493 (1998). G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002). C. Zalka, Phys. Rev. A 60, 2746 (1999). C. Dürr and P. Høyer, arXiv:quant-ph/9607014 (1996).
