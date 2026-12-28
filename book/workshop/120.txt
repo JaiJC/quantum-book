@@ -159,4 +159,219 @@ $\dfrac{1000}{1001} = 99.9\%$.
 @plain
 The brilliant part takes a second, and the porter needs a quarter of an hour. And as the state is destroyed by measuring, you must load again for each run.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Heat along a rod, and in a room | 50
+
+Most large systems of equations come from cutting space into little cells. Here you set one up yourself. Then you see when a quantum computer has a chance, and why it depends on the number of *dimensions*.
+
+@part 5 Three points
+A rod is heated evenly, and both ends are kept at 0. At each inner point twice the temperature minus the two neighbours equals 1. Set up the equations for three points and solve them. What is the temperature in the middle?
+@answer middle | 2.0 | 0.01 |
+@verify 2
+@work
+$$2x_1 - x_2 = 1$$
+
+$$-x_1 + 2x_2 - x_3 = 1$$
+
+$$-x_2 + 2x_3 = 1$$
+
+Left and right are the same: $x_1 = x_3$. From the first line $x_1 = \tfrac{1 + x_2}2$. The middle line becomes $2x_2 - (1 + x_2) = 1$, so $x_2 = 2$ and $x_1 = x_3 = 1.5$.
+@marks
+- 2 The equations
+- 3 The solution
+@part 5 How nasty is it?
+The matrix has the eigenvalues $2 - \sqrt2$, 2 and $2 + \sqrt2$. What is $\kappa$? Which pattern belongs to the smallest one, and why is it the difficult one?
+@answer $\kappa =$ | 5.83 | 0.02 |
+@verify (2+sqrt(2))/(2-sqrt(2))
+@work
+$$\kappa = \frac{3.414}{0.586} = 5.83$$
+
+The smallest belongs to the smooth hill $(1, \sqrt2, 1)$. If neighbours have nearly the same temperature, the matrix makes almost zero out of it. So a small change on the right side makes a large change in the hill.
+@marks
+- 3 The number
+- 2 The smooth hill
+@part 6 More dimensions
+With $m$ points in each direction and $d$ dimensions there are $m^d$ unknowns, and $\kappa$ grows like $m^2$ in every case. A good classical method needs about $\sqrt\kappa$ rounds with $m^d$ steps each. The best quantum methods need about $\kappa$ steps. By which factor do they differ for $m = 100$ and $d = 3$? And for $d = 1$?
+@answer factor for $d = 3$ | 10000 | 10 |
+@verify 100**4/100**2
+@work
+Classical: $m\cdot m^d = m^{d+1}$. Quantum: $m^2$.
+
+- $d = 3$: $\dfrac{100^4}{100^2} = 10^4$
+- $d = 1$: $\dfrac{100^2}{100^2} = 1$, no gain at all.
+
+(Constants and logarithms are left out. They can easily eat up a factor of a thousand.)
+@marks
+- 3 Two formulas
+- 3 The two factors
+@part 4 Read the small print
+Name two things that this comparison hides.
+@work
+- The quantum computer gives a *state*. To know one average to 1% takes many runs, or a further factor of about 100 with amplification.
+- For regular grids there are classical methods that need hardly more steps than there are unknowns. Then the factor for $d = 3$ is only $m = 100$. For very many dimensions one can also throw dice.
+
+So the room with three dimensions is at best a border case. Problems with more dimensions, such as several particles at once, are more promising.
+@marks
+- 2 The result is a state
+- 2 Better classical methods
+@plain
+A stretched blanket. You press at one point and all other points move a little. To know how deep it sags you must think of all points at once, and the finer you look, the more there are.
+
+@long A film as a system of equations | 50
+
+Could dice also solve these equations, as in Chapter 121? Here you find the reason why not in general. Every quantum computation can be *written* as a system of equations.
+
+@part 5 Each picture follows from the one before
+A computation has the gates $U_1, \ldots, U_T$ and starts with $|0\rangle$. Let $x_0, x_1, \ldots, x_T$ be the states after each gate. Write down the equations between them. What is the matrix?
+@work
+$$x_0 = |0\rangle, \qquad x_t - U_tx_{t-1} = 0$$
+
+In the matrix there are ones on the diagonal, and just below it $-U_t$. The right side is $|0\rangle$ at the first place and 0 everywhere else.
+
+Each row contains only one gate on one or two qubits. So the matrix follows a short rule, although it is huge.
+@marks
+- 3 The equations
+- 2 The matrix
+@part 5 What does the solution look like?
+Which state is $|x\rangle$? You measure the time. How likely do you find the *last* picture for $T = 99$?
+@answer chance | 0.01 | 0.0001 |
+@verify 1/100
+@work
+$$|x\rangle = \frac1{\sqrt{T+1}}\sum_{t=0}^T|t\rangle|x_t\rangle$$
+
+It is the whole film at once. All pictures have the length 1, so each comes with $\tfrac1{T+1} = \tfrac1{100}$.
+@marks
+- 3 The whole film
+- 2 The chance
+@part 5 Hold the last picture
+How do you get the result in half of the cases without knowing more?
+@work
+After the last gate add as many steps in which *nothing* happens: $x_t = x_{t-1}$. The film becomes twice as long, and in the second half it always shows the last picture.
+
+You measure the time. With ½ it lies in the second half, and then you have the result of the computation in your hands.
+@marks
+- 3 Stand still
+- 2 The chance ½
+@part 5 What follows?
+For this matrix $\kappa$ is about 1.3 times the number of pictures (quoted). What would follow if dice could solve all such equations quickly? And if a quantum computer needed only about $\sqrt\kappa$ steps?
+@work
+- If dice could do it, an ordinary computer could imitate *every* quantum computation. Hardly anybody believes that. So this kind of equation solving is as hard as quantum computing itself.
+- If $\sqrt\kappa$ steps were enough, every computation of $T$ gates could be shortened to about $\sqrt T$, and again, and again. That is not believed to be possible either. So $\kappa$ steps are about the best for general matrices.
+@marks
+- 3 As hard as any
+- 2 Why κ stays
+@plain
+A flip book. On each page it says: "as on the page before, only the arm a little higher." Whoever can solve all these sentences at once has the whole film, and with it the end.
+
+@long A line through the points | 45
+
+Drawing the best line through measured points is the most common of all equation systems. You solve one by hand, see how the choice of the zero changes everything, and then ask whether one needs a quantum computer for it.
+
+@part 6 The best line
+The points are $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 6)$. The line $y = a + bx$ with the smallest sum of squares obeys $4a + 6b = 14$ and $6a + 14b = 29$. Where do these numbers come from? What is $b$?
+@answer $b =$ | 1.6 | 0.005 |
+@verify (4*29-6*14)/(4*14-36)
+@work
+4 is the number of points, 6 the sum of all $x$, 14 the sum of all $y$. In the second line 14 is the sum of $x^2$ and 29 the sum of $xy$: $0 + 3 + 8 + 18$.
+
+$$b = \frac{4\times29 - 6\times14}{4\times14 - 6\times6} = \frac{32}{20} = 1.6$$
+
+and $a = \tfrac{14 - 9.6}4 = 1.1$.
+@marks
+- 3 The sums
+- 3 The slope
+@part 5 How nasty?
+The matrix $\begin{pmatrix}4&6\\6&14\end{pmatrix}$ has the eigenvalues $9\pm\sqrt{61}$. What is $\kappa$?
+@answer $\kappa =$ | 14.1 | 0.1 |
+@verify (9+sqrt(61))/(9-sqrt(61))
+@work
+$$\frac{9 + 7.81}{9 - 7.81} = \frac{16.81}{1.19} = 14.1$$
+
+The reason: if you make $a$ a little larger and $b$ a little smaller, the line hardly moves near the points. So the two are hard to tell apart.
+@marks
+- 3 The number
+- 2 The reason
+@part 4 Move the zero
+Measure $x$ from the middle, 1.5. Then the sum of $x$ is 0 and the sum of $x^2$ is 5. What is $\kappa$ now?
+@answer $\kappa =$ | 1.25 | 0.005 |
+@verify 5/4
+@work
+The matrix is $\begin{pmatrix}4&0\\0&5\end{pmatrix}$, so $\kappa = \tfrac54$.
+
+The same points and the same line, and the difficulty is gone. A good choice of the zero is the simplest kind of preconditioning.
+@marks
+- 2 The new matrix
+- 2 The lesson
+@part 5 A quantum line?
+There are quantum algorithms that fit such lines with $N$ points in a time that grows only like $\log N$. Would you use one for a billion points?
+@work
+First the points must be loaded, and that takes a billion steps. In the *same* billion steps an ordinary computer adds up the four sums and is done. So for a line with few unknowns there is nothing to win.
+
+It is different if there are very many unknowns too, and if the points come from a short formula or from a quantum experiment. And then the result is again a state, from which one can only read a few averages.
+@marks
+- 3 Loading is already the work
+- 2 When it could help
+@plain
+Hold a long stick at one end and try to point it exactly. It wobbles. Hold it in the middle, and it is quiet. The stick is the same.
+
+@long How exact must the clock be? | 45
+
+The first quantum method for equations used phase estimation. You find out where its large costs come from, and why today nobody would do it like that any more.
+
+@part 5 Dividing by a wrong number
+The clock reads $\lambda + \delta$ in place of $\lambda$. By what share is $\tfrac1\lambda$ wrong? What does the clock have to achieve for the smallest $\lambda = \tfrac1\kappa$ with $\kappa = 50$, if the result may be wrong by 1%? In units of $10^{-4}$.
+@answer $\delta =$ | 2.0 | 0.01 | ×10⁻⁴
+@verify 0.01/50*1e4
+@work
+$$\frac1{\lambda + \delta}\approx\frac1\lambda\left(1 - \frac\delta\lambda\right)$$
+
+The share is $\tfrac\delta\lambda = \delta\kappa$. It must be at most $\varepsilon = 0.01$:
+
+$$\delta = \frac\varepsilon\kappa = \frac{0.01}{50} = 2\times10^{-4}$$
+
+The smallest numbers decide. They are divided by most strongly and are the hardest to read.
+@marks
+- 3 The share
+- 2 The number
+@part 5 How long must it run?
+To read a number to within $\delta$ the clock must run for about $\tfrac1\delta$. With amplification you repeat all this about $\kappa$ times. How many steps are that in all, in thousands?
+@answer steps | 250 | 1 | thousand
+@verify 50*50/0.01/1000
+@work
+One run: $\tfrac\kappa\varepsilon = 5{,}000$. All together
+
+$$\kappa\times\frac\kappa\varepsilon = \frac{\kappa^2}\varepsilon = \frac{2500}{0.01} = 250{,}000$$
+@marks
+- 2 One run
+- 3 All runs
+@part 5 Without a clock
+The method of Chapter 119 uses a polynomial close to $\tfrac1x$ and never *reads* the numbers. With good amplification it needs about $\kappa\ln\tfrac\kappa\varepsilon$ steps. How many times fewer is that?
+@answer times fewer | 587 | 2 |
+@verify 250000/(50*log(5000))
+@work
+$50\times\ln5000 = 50\times8.517 = 426$.
+
+$$\frac{250\,000}{426} = 587$$
+
+(In both formulas constant factors are left out.)
+@marks
+- 3 The new cost
+- 2 The factor
+@part 5 Why is reading so expensive?
+Why does it help not to write the numbers down?
+@work
+To write a number down with $b$ bits means to find out something that nobody asked for. By the law of the clock each further bit doubles the time. So the accuracy costs $\tfrac1\varepsilon$.
+
+The polynomial lets the amplitudes themselves do the division. There each further digit costs only a few more turns. So $\tfrac1\varepsilon$ became $\ln\tfrac1\varepsilon$.
+
+It is the same lesson as in many quantum algorithms: do not look in between.
+@marks
+- 3 Reading costs time
+- 2 Amplitudes do it
+@plain
+You want to share a cake fairly. You can weigh it on the finest scales and then calculate. Or you fold a paper strip in half. The strip knows no number, and still it is exact.
+
 @sources A. W. Harrow, A. Hassidim and S. Lloyd, Phys. Rev. Lett. 103, 150502 (2009). S. Aaronson, Nat. Phys. 11, 291 (2015). A. M. Childs, R. Kothari and R. D. Somma, SIAM J. Comput. 46, 1920 (2017). Y. Saad, Iterative Methods for Sparse Linear Systems (2003).

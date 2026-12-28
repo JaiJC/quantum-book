@@ -147,4 +147,220 @@ $16/0.5 = 32$.
 @plain
 A computer that is a thousand times larger gets only a little further: the limit for $\chi$ grows about tenfold, which buys six or seven more units of time. This is where quantum simulators already compete.
 
-@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). K. Winkler et al., Nature 441, 853 (2006). M. Troyer and U.-J. Wiese, Phys. Rev. Lett. 94, 170201 (2005). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Why neighbours point in opposite directions | 50
+
+Electrons repel each other. They know nothing of magnetism. And yet repulsion makes neighbouring electrons point in opposite directions. Two places and two electrons are enough to see this.
+
+@part 5 When they are equal
+Two electrons sit on two places, one on each, with the *same* spin direction. The hopping strength is 1. Why is their energy exactly 0?
+@work
+To move, one of them would have to hop onto the other's place. But there sits an electron with the same spin, and two equal ones must not share a place (Pauli).
+
+So they cannot move at all, and as they never meet, they do not feel the repulsion $U$ either. $E = 0$.
+@marks
+- 3 No hopping
+- 2 No repulsion
+@part 6 When they are opposite
+With opposite spins, in the state that is symmetric in the two places, there are two arrangements: one on each place (energy 0), or both on the same place (energy $U$). They are linked with the strength 2. What is the lowest energy for $U = 8$?
+@answer $E =$ | -0.472 | 0.002 |
+@verify (8-sqrt(80))/2
+@work
+$$\begin{pmatrix}0&-2\\-2&U\end{pmatrix} \;\Rightarrow\; E = \frac{U\pm\sqrt{U^2 + 16}}2$$
+
+The lower one:
+
+$$\frac{8 - 8.944}2 = -0.472$$
+
+By visiting each other for a moment they save energy.
+@marks
+- 3 The matrix
+- 3 The number
+@part 5 A magnet out of nothing
+How large is the difference between "equal" and "opposite"? Show that for large $U$ it is $J = \dfrac4U$. How good is this for $U = 8$?
+@answer $\dfrac4U =$ | 0.50 | 0.003 |
+@verify 4/8
+@work
+$\sqrt{U^2 + 16}\approx U + \dfrac8U$. So
+
+$$E\approx\frac{U - U - 8/U}2 = -\frac4U$$
+
+For $U = 8$: 0.50 in place of 0.472, 6% too much.
+
+So opposite spins are lower by $J$. It looks like a magnetic force. In truth it is repulsion plus the wish to spread out.
+@marks
+- 3 The approximation
+- 2 Compare
+@part 4 Why does it matter?
+Where does this occur? Why is it hard to observe in cold atoms?
+@work
+In many oxides with one electron per place the spins stand up and down in turn for this reason. When some electrons are taken out of such copper oxides, they become superconductors at high temperatures, and nobody can fully calculate why.
+
+$J$ is much smaller than the hopping. To see the order, the atoms must be colder than $J$, and that is some tens of billionths of a degree above absolute zero.
+@marks
+- 2 Oxides
+- 2 Very cold
+@plain
+Two neighbours who each want a little more room. If they are different enough, they may step into each other's garden for a moment. Those who are exactly alike are not let in. So different ones live more happily side by side.
+
+@long A state from tiny tables | 45
+
+How do you write down a state of a hundred qubits with a handful of numbers? You multiply small tables, one for each qubit. Here you build a famous state in this way and then see where it ends.
+
+@part 6 One table for 0 and one for 1
+For each qubit take $A_0 = \begin{pmatrix}1&0\\0&0\end{pmatrix}$ if it is 0 and $A_1 = \begin{pmatrix}0&0\\0&1\end{pmatrix}$ if it is 1. Multiply the tables along the row and take the sum of the diagonal. Which bit strings get an amplitude other than zero? What state is that?
+@work
+$A_0A_0 = A_0$ and $A_1A_1 = A_1$, but $A_0A_1 = 0$. So the product is zero as soon as two neighbours differ.
+
+Only $00\ldots0$ and $11\ldots1$ are left, each with the sum 1. After scaling it is
+
+$$\frac{|00\ldots0\rangle + |11\ldots1\rangle}{\sqrt2}$$
+
+A state in which *all* qubits are entangled, from two tables with four numbers each.
+@marks
+- 3 The products
+- 3 The state
+@part 4 The size of the table
+The tables have the size $\chi = 2$. What is the largest entropy across a cut? How much does this state have?
+@answer ebits | 1 | 0.01 |
+@verify log(2)/log(2)
+@work
+At most $\log_22 = 1$. This state has just 1: cut anywhere, and both sides know "all 0" or "all 1". So the table is exactly large enough.
+
+"All are entangled" and "much entanglement" are two different things.
+@marks
+- 2 The limit
+- 2 The state reaches it
+@part 5 The work
+To calculate an average one multiplies the tables along the row. That takes about $2n\chi^3$ steps. How long does it take for $n = 100$ and $\chi = 1000$ at $10^{10}$ steps per second, in seconds?
+@answer time | 20 | 0.1 | s
+@verify 2*100*1e9/1e10
+@work
+$$2\times100\times10^9 = 2\times10^{11}$$
+
+At $10^{10}$ per second: 20 s. That is nothing. So long rows in quiet states are solved, for practical purposes.
+@marks
+- 3 The steps
+- 2 The time
+@part 5 A sheet in place of a row
+Now the qubits form a sheet, and across a cut each bond carries one ebit. The cut is 20 places long. How large must $\chi$ be, in millions?
+@answer $\chi =$ | 1.05 | 0.005 | million
+@verify 2**20/1e6
+@work
+20 ebits need $\chi = 2^{20} = 1.05$ million. And the work grows like $\chi^3$, about $10^{18}$ for each place.
+
+In a row the cut is a single point, however long the row is. In a sheet the cut is a line that grows with the sheet. That is why sheets are so hard. There are methods with tables that have more legs, but they are only approximate.
+@marks
+- 3 The number
+- 2 Point and line
+@plain
+A row of people who whisper something to each other. If each remembers only one word, it can still be the case that all say the same in the end. But for a whole novel each would have to remember very much.
+
+@long Where the minus sign comes from | 50
+
+Dice fail for electrons because some paths count minus. With two particles on a ring of three places you can see exactly which paths these are and how quickly they spoil everything.
+
+@part 5 Two change places
+Two equal particles sit on a ring with three places. Only one place is free. They hop on, one after the other, always in the same direction. After how many hops is the *picture* the same as before? What has happened to the particles?
+@answer hops | 3 | 0.05 |
+@verify 3
+@work
+With each hop the empty place moves back by one. After 3 hops it is where it began, and the picture is the same.
+
+But the particles have moved up by three hops together, and that leads each one to the place of the *other*. They have changed places. For electrons this gives the factor $-1$.
+@marks
+- 3 Three hops
+- 2 The exchange
+@part 5 Two energies
+One can also follow the empty place, which hops round the ring. Without a sign its energies are $-2\cos k$ with $k = 0$ and $\pm120^\circ$. For electrons each hop of the empty place counts with the opposite sign, so $+2\cos k$. What is the lowest energy in each case?
+@answer lowest for electrons | -1 | 0.01 |
+@verify 2*cos(2*PI/3)
+@work
+- Without a sign: $-2\cos0 = -2$.
+- Electrons: $2\cos120^\circ = -1$ (twice).
+
+The electrons lie higher. The paths round the ring work against each other.
+@marks
+- 2 Without a sign
+- 3 With a sign
+@part 6 The average sign
+The dice method gives plus and minus paths the *same* chance and then divides. At the temperature $T$ the average sign is $\dfrac{Z_{\text{electrons}}}{Z_{\text{no sign}}}$, for low temperatures $2\,e^{-\Delta E/T}$ with $\Delta E = 1$. How large is it for $T = 0.1$? How many samples do you need, in units of $10^8$?
+@answer samples | 1.21 | 0.02 | ×10⁸
+@verify 1/(2*exp(-10))**2/1e8
+@work
+$$s = 2\,e^{-10} = 9.1\times10^{-5}$$
+
+$$\frac1{s^2} = 1.21\times10^8$$
+
+For a system of three places, which you can calculate exactly on a sheet of paper!
+@marks
+- 3 The sign
+- 3 The samples
+@part 4 For large systems
+The difference $\Delta E$ grows with the number of places. What follows? Are there cases without this trouble?
+@work
+$s\approx e^{-\Delta E/T}$ then falls exponentially with the size and with $\tfrac1T$. Large *and* cold is out of reach.
+
+There are fortunate cases: particles with integer spin, electrons on some lattices with exactly one electron per place, and everything in which particles cannot pass each other, as in a row with ends. There dice work wonderfully. For the general case it has been proved that a cure would solve a whole class of the hardest puzzles, and hardly anybody expects that.
+@marks
+- 2 Exponential
+- 2 Fortunate cases
+@plain
+You want to know how much a cat weighs, and you weigh a lorry with it and without it. If the lorry sways by a kilo, you must weigh very often.
+
+@long How fast does news travel in matter? | 45
+
+In a quantum system there is a kind of speed of light, although nothing in it is relativistic. It tells you which questions stay easy for classical computers, and how large a simulator must be.
+
+@part 5 The top speed
+An electron in a chain with the hopping strength 1 has the energy $-2\cos k$ ($\hbar = 1$, distance 1). How fast can it run at most?
+@answer speed | 2 | 0.01 |
+@verify 2*sin(PI/2)
+@work
+$$v = \frac{dE}{dk} = 2\sin k\le2$$
+
+Two places per unit of time. For chains with forces between the electrons there is a similar limit. News that runs ahead of it is exponentially weak.
+@marks
+- 3 The slope
+- 2 The largest value
+@part 5 Does the end matter?
+A simulator has a chain of 60 places. You disturb the middle and watch there. After which time can the *ends* make themselves felt in the middle?
+@answer time | 30 | 0.2 |
+@verify 60/2
+@work
+The news must run to the end and back: $30 + 30 = 60$ places with the speed 2. That takes 30 units of time.
+
+Until then the chain of 60 behaves just like an endless one. (If *all* places are disturbed at once, news from the ends sets out at the same moment and arrives after 15.)
+@marks
+- 3 There and back
+- 2 The time
+@part 5 What a classical computer needs
+You want to know what happens at *one* place after the time $t = 5$, if a chain of a million places was suddenly changed everywhere. How many places must you simulate? How many for a sheet?
+@answer places on a sheet | 400 | 1 |
+@verify (2*2*5)**2
+@work
+News from the distance $vt = 10$ on both sides can arrive. So about 20 places are enough for the chain. A laptop does that.
+
+For the sheet it is about $20\times20 = 400$ places, with two spin directions 800 qubits. No classical computer can follow that directly.
+@marks
+- 2 The chain
+- 3 The sheet
+@part 5 Trust a simulator
+The best simulators run where nobody can check them. How can one trust them all the same?
+@work
+- Compare for short times and small systems, where a classical computer can still follow.
+- Compare with special cases that can be solved exactly, for instance without repulsion.
+- Look whether the energy and the number of particles stay the same.
+- Let two quite different machines do the same task.
+
+None of this is a proof. But a machine that passes all tests on the easy side of the border probably does not begin to fail just on the other side.
+@marks
+- 3 Three tests
+- 2 No proof
+@plain
+A traffic jam runs backwards along the road at its own speed, much slower than any car. Whoever is far enough away will not notice until tomorrow.
+
+@sources G. Vidal, Phys. Rev. Lett. 91, 147902 (2003). K. Winkler et al., Nature 441, 853 (2006). M. Troyer and U.-J. Wiese, Phys. Rev. Lett. 94, 170201 (2005). I. M. Georgescu, S. Ashhab and F. Nori, Rev. Mod. Phys. 86, 153 (2014). U. Schollwöck, Ann. Phys. 326, 96 (2011). E. H. Lieb and D. W. Robinson, Commun. Math. Phys. 28, 251 (1972).

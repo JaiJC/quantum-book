@@ -147,4 +147,219 @@ $\cos\tfrac\theta2 = 0.99654$, so $\theta = 9.54^\circ$.
 @plain
 A hundred knobs, each to be set to within ten degrees at the same time, before you feel anything. By chance you will never get there.
 
-@sources J. R. McClean et al., Nat. Commun. 9, 4812 (2018). M. Cerezo et al., Nat. Commun. 12, 1791 (2021). S. Wang et al., Nat. Commun. 12, 6961 (2021).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long A thousand times the same answer | 50
+
+A random state of many qubits looks different every time. But if you ask it a simple question, you always get nearly the same answer. This is the deeper reason for the flat plain, and you can calculate it.
+
+@part 5 What fairness tells
+A random state in $N$ dimensions has the chances $p_1, \ldots, p_N$. On average $\langle p_i\rangle = \tfrac1N$ and $\langle p_i^2\rangle = \dfrac2{N(N+1)}$ (quoted). The sum of all $p_i$ is 1. Find the average of $p_ip_j$ for two different places.
+@work
+Square the sum: $\left(\sum_ip_i\right)^2 = 1$. In it there are $N$ squares and $N(N-1)$ mixed products, all with the same average $m$:
+
+$$N\cdot\frac2{N(N+1)} + N(N-1)\,m = 1$$
+
+$$N(N-1)\,m = \frac{N-1}{N+1} \;\Rightarrow\; m = \frac1{N(N+1)}$$
+
+Half as large as the average square.
+@marks
+- 2 Square the sum
+- 3 The result
+@part 6 Ask for Z
+$\langle Z\rangle$ of the first qubit is the sum of half of all $p_i$ minus the sum of the other half. Show that it is 0 on average, and that the average of its *square* is $\dfrac1{N+1}$.
+@work
+As many places count plus as minus, so the average is 0.
+
+Square it. There are $N$ squares, each with $\tfrac2{N(N+1)}$. Mixed products: for each place there are $\tfrac N2 - 1$ others with the same sign and $\tfrac N2$ with the opposite sign. So one minus sign is left over for each place:
+
+$$\frac{2N}{N(N+1)} - \frac N{N(N+1)} = \frac1{N+1}$$
+@marks
+- 2 The average
+- 2 Count the signs
+- 2 The result
+@part 5 Twenty qubits
+How large is the typical $\langle Z\rangle$ for 20 qubits, in units of $10^{-4}$? How many shots do you need at least to tell it from zero?
+@answer typical size | 9.77 | 0.03 | ×10⁻⁴
+@verify 1e4/sqrt(2**20+1)
+@work
+$$\frac1{\sqrt{2^{20} + 1}} = 9.77\times10^{-4}$$
+
+The error of $M$ shots is about $\tfrac1{\sqrt M}$. So you need about $2^{20}$, a million. With each further qubit it doubles.
+@marks
+- 3 The size
+- 2 The shots
+@part 4 Why the plain is flat
+Two positions of a knob give two states. If the circuit is random enough, both answers are nearly 0. What follows for the slope? What must a good circuit *not* be?
+@work
+By Chapter 122 the slope is the difference of two such answers. Both are tiny, so the difference is tiny too. This holds for every knob in the middle of a random circuit.
+
+So a good circuit must not be able to make just any state. It should be built for the task and only go through the few states that matter. Too much freedom is what makes it blind.
+@marks
+- 2 The difference is tiny
+- 2 Less freedom
+@plain
+Ask a thousand random people from all over the world for the time, and take the average hand of the clock. It points nowhere. To learn something you must ask people from one town.
+
+@long Begin close to zero | 45
+
+If the angles are chosen quite at random, the land is flat. What if you begin with *small* angles? For the circuit of Derivation 2 you can work out how small they should be.
+
+@part 5 Small angles
+Each angle is drawn from a bell curve with the average 0 and the scatter $s$. For small $s$ use $\sin^2\theta\approx\theta^2$ and $\cos^4\tfrac\theta2\approx1 - \tfrac{\theta^2}2$. Show that the average squared slope is about
+
+$$\frac{s^2}4\,e^{-(n-1)s^2/2}$$
+@work
+The knob itself: $\langle\tfrac14\sin^2\theta\rangle\approx\tfrac{s^2}4$.
+
+Each of the $n-1$ others: $1 - \tfrac{s^2}2\approx e^{-s^2/2}$. All are independent, so the averages multiply.
+@marks
+- 2 The knob
+- 3 The others
+@part 6 The best size
+For which $s^2$ is this largest? Compute it for $n = 100$.
+@answer $s^2 =$ | 0.0202 | 0.0002 |
+@verify 2/99
+@work
+$x\,e^{-cx}$ is largest at $x = \tfrac1c$. Here $x = s^2$ and $c = \tfrac{n-1}2$:
+
+$$s^2 = \frac2{n-1} = \frac2{99} = 0.0202$$
+
+So $s = 0.14$ rad, about 8°. The more knobs, the smaller each must be.
+@marks
+- 3 The largest value
+- 3 The number
+@part 5 Compare
+How large is the average squared slope then, in units of $10^{-3}$? How large is it for quite random angles?
+@answer slope² | 1.86 | 0.02 | ×10⁻³
+@verify 1000*(2/99)/4*exp(-1)
+@work
+$$\frac{0.0202}4\,e^{-1} = 1.86\times10^{-3}$$
+
+Some 540 shots are enough. Quite at random it is $\tfrac18\left(\tfrac38\right)^{99} = 8\times10^{-44}$. All the shots of the world would not do.
+@marks
+- 3 The number
+- 2 The other case
+@part 4 The catch
+Is the problem solved, then? Think about where the valley lies in this example.
+@work
+Here the valley lies at zero, and we began right beside it. If the best point were somewhere else, for instance at $\theta_i = 2$ for all knobs, the small angles would begin on the plain again.
+
+So a small start helps if one has a good reason to believe that the solution is near. In chemistry one often has: the simple picture of Chapter 122 was only 6° away.
+@marks
+- 2 The valley at zero
+- 2 When it helps
+@plain
+You look for your keys at night. Under the lamp you see well. That helps if you lost them near the lamp.
+
+@long How far back does a question reach? | 45
+
+If you ask a question about one place only, most of the circuit has nothing to do with it. That is good for the slope. But it is also good for the classical computer that wants to imitate you.
+
+@part 5 Look backwards
+The circuit has $L$ layers of gates between neighbours in a row, set like bricks. You ask about one pair of neighbours that had a gate in the last layer. How many qubits can have an influence?
+@answer qubits for $L = 10$ | 20 | 0.1 |
+@verify 2*10
+@work
+In the last layer only the gate on this pair counts: 2 qubits. In the layer before, two gates touch these, and each brings one new qubit: 4. So each layer adds one on each side: $2L$.
+
+For $L = 10$ these are 20 qubits, in a row of a hundred or of a million.
+@marks
+- 3 Two for each layer
+- 2 The number
+@part 5 The knobs that count
+You have 100 qubits and 10 layers of about 50 gates. About how many of the 500 gates have any influence on this answer? What is the slope of all the others?
+@answer gates | 55 | 0.5 |
+@verify 10*11/2
+@work
+Counted from the end: $1 + 2 + 3 + \dots + 10 = 55$.
+
+For the other 445 gates the slope is *exactly* zero. That is not a flat plain, just knobs that belong to other questions. If you ask about all pairs, each knob has its turn.
+@marks
+- 3 Add up
+- 2 Exactly zero
+@part 5 And the classical computer?
+It need only follow the qubits in the cone. How many amplitudes are that for $L = 10$, in millions? Up to which $L$ is this easy?
+@answer amplitudes | 1.05 | 0.005 | million
+@verify 2**20/1e6
+@work
+$2^{20} = 1.05$ million. A telephone can do it. Up to about $L = 15$, with 30 qubits, a laptop is enough.
+
+So just the short circuits, which are easy to train because of the small cone, are also easy to imitate.
+@marks
+- 2 The number
+- 3 The conclusion
+@part 5 On a sheet
+Now the qubits lie on a square sheet, and after $L$ layers the cone has a width of about $2L$. How many qubits are in it for $L = 5$? What does that mean for the search for an advantage?
+@answer qubits | 100 | 0.5 |
+@verify (2*5)**2
+@work
+$(2\times5)^2 = 100$. With $2^{100}$ amplitudes this way of imitating is closed.
+
+So on a sheet even a short circuit can be out of reach for this method. (There are cleverer ones that sometimes still work.) Whether there are circuits that can be trained *and* cannot be imitated, for a useful task, is one of the big open questions of the field.
+@marks
+- 2 The square
+- 3 The open question
+@plain
+Who has influenced you? Your parents, their parents, and so on. If you go back only a few generations, the list is short, and anyone can write it down. If you go back further, it is half the country.
+
+@long Three looks and a trap | 45
+
+The slope is not the only way down. For a single knob three looks are enough to jump straight to the lowest point. But even so you can get stuck.
+
+@part 6 Jump to the bottom
+The energy of a knob is always $E = a + b\cos\theta + c\sin\theta$. You measure $E(0^\circ) = 0.9$, $E(90^\circ) = 0.2$ and $E(-90^\circ) = -1.2$. How low does it go?
+@answer lowest | -2.065 | 0.005 |
+@verify -0.5-sqrt(1.4**2+0.7**2)
+@work
+- $a = \tfrac12(0.2 - 1.2) = -0.5$
+- $c = \tfrac12(0.2 + 1.2) = 0.7$
+- $b = 0.9 + 0.5 = 1.4$
+
+A cosine and a sine make one wave of the size $\sqrt{1.4^2 + 0.7^2} = 1.565$:
+
+$$E_{\min} = -0.5 - 1.565 = -2.065$$
+@marks
+- 3 Three numbers
+- 3 The lowest point
+@part 5 Two magnets
+Two qubits with one knob each have the energy
+
+$$E = -\cos\theta_1\cos\theta_2 + 0.2\left(\cos\theta_1 + \cos\theta_2\right)$$
+
+They like to agree, and both would rather point down. What is $E$ if both are up (0°, 0°) and if both are down (180°, 180°)?
+@answer both down | -1.4 | 0.005 |
+@verify -1-0.4
+@work
+Up: $-1 + 0.4 = -0.6$. Down: $-1 - 0.4 = -1.4$.
+
+Down is better by 0.8.
+@marks
+- 2 Up
+- 3 Down
+@part 5 Stuck
+You begin with both up and turn one knob at a time, each to its best place. What happens? How high is the hill if you turn both together?
+@answer height | 0.64 | 0.005 |
+@verify 0.04+0.6
+@work
+For $\theta_2 = 0$: $E = -0.8\cos\theta_1 + 0.2$. The best place is $\theta_1 = 0$. So nothing moves, and the same holds for the other knob. You are stuck.
+
+Both together, with $c = \cos\theta$: $E = -c^2 + 0.4\,c$. It is highest at $c = 0.2$, with 0.04. So the hill is $0.04 + 0.6 = 0.64$ high.
+@marks
+- 3 No single knob helps
+- 2 The height
+@part 4 What can one do?
+Name two ways out. How does this trouble differ from the flat plain?
+@work
+Begin at many different places. Or change the energy slowly, from an easy one to the right one, as in Chapter 125. Or give the circuit one more gate that turns both qubits together, so that a way round the hill opens.
+
+On the flat plain you see *nothing*. Here you see very well, but every small step goes uphill. Large circuits can have both troubles.
+@marks
+- 2 Two ways out
+- 2 The difference
+@plain
+Two friends hold hands in a cold room, and next door it is warm. If only one goes, the hands are pulled apart. They must go through the door together.
+
+@sources J. R. McClean et al., Nat. Commun. 9, 4812 (2018). M. Cerezo et al., Nat. Commun. 12, 1791 (2021). S. Wang et al., Nat. Commun. 12, 6961 (2021). K. Zhang et al., arXiv:2203.09376 (2022). M. Cerezo et al., arXiv:2312.09121 (2023).

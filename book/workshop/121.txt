@@ -141,4 +141,240 @@ $10^{12}/10 = 10^{11}$.
 @plain
 "No exponential advantage" does not mean "no advantage". It means that you must look closely, case by case.
 
-@sources E. Tang, Proc. 51st ACM STOC, 217 (2019). A. Frieze, R. Kannan and S. Vempala, J. ACM 51, 1025 (2004). N.-H. Chia et al., Proc. 52nd ACM STOC, 387 (2020).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long One taste explains nearly everything | 45
+
+The dice work well if a large table has little in it that is really new. What does that mean exactly? You find it out with a table of two rows, and see what gets lost.
+
+@part 5 The size of the table
+$A = \begin{pmatrix}3&0\\4&5\end{pmatrix}$. Two viewers are the rows, two films the columns. What is $\|A\|_F^2$? With what chance do the dice of Derivation 3 choose the second row?
+@answer chance | 0.82 | 0.003 |
+@verify 41/50
+@work
+$9 + 0 + 16 + 25 = 50$. The second row has $16 + 25 = 41$:
+
+$$\frac{41}{50} = 0.82$$
+@marks
+- 2 The sum of squares
+- 3 The chance
+@part 6 Find the main taste
+Compute $A^TA$. Find its two eigenvalues and directions. What share of the whole does the larger one carry?
+@answer share | 0.90 | 0.003 |
+@verify 45/50
+@work
+$$A^TA = \begin{pmatrix}25&20\\20&25\end{pmatrix}$$
+
+The direction $(1, 1)$ gives $25 + 20 = 45$, and $(1, -1)$ gives $25 - 20 = 5$. Together 50, as it must be.
+
+So one single taste, "likes both films", carries $\tfrac{45}{50} = 90\%$.
+@marks
+- 2 The product
+- 3 Two directions
+- 1 The share
+@part 5 Keep only this one
+Replace each row by its part along $\tfrac1{\sqrt2}(1, 1)$. What does the table look like then? How large is the sum of the squares of what you throw away?
+@answer thrown away | 5 | 0.03 |
+@verify 1.5**2*2+0.5**2*2
+@work
+The part along $(1, 1)$ is just the average of the two entries, twice:
+
+$$\begin{pmatrix}1.5&1.5\\4.5&4.5\end{pmatrix}$$
+
+Thrown away: $1.5, -1.5, -0.5, 0.5$. Squares: $2.25 + 2.25 + 0.25 + 0.25 = 5$. That is just the smaller eigenvalue.
+@marks
+- 3 The new table
+- 2 The rest
+@part 4 Who loses?
+The new table says that the first viewer likes both films by 1.5. But they gave 3 and 0. What do you learn about recommendations?
+@work
+Those with a common taste are described well. Those with a rare taste are ironed flat. For the shop the error is small, since it counts all viewers together.
+
+For the dice this is just the good case: a few directions carry nearly everything. The rare tastes are the many small directions that would make the work so hard.
+@marks
+- 2 The rare taste
+- 2 Good for dice
+@plain
+You describe a crowd by one sentence: "they like music". That is right for nearly all. Only the one who came because of the quiet garden does not find themselves in it.
+
+@long Mix, throw and sometimes say no | 50
+
+A quantum computer can add two states and measure the sum. Can dice do the same? Yes, with a trick: propose, and sometimes refuse. But at one place the trick breaks down, and there you see what quantum mechanics can really do.
+
+@part 5 Propose
+You have dice for each of $k$ vectors $\mathbf v_1, \ldots, \mathbf v_k$ and want a place $i$ with a chance in proportion to $z_i^2$, where $\mathbf z = \sum_jw_j\mathbf v_j$. First choose $j$ with the weight $w_j^2\|\mathbf v_j\|^2$ and then throw the dice of $\mathbf v_j$. With what chance do you propose the place $i$?
+@work
+$\mathbf v_j$ gives the place $i$ with $\dfrac{v_{ji}^2}{\|\mathbf v_j\|^2}$. Let $S = \sum_jw_j^2\|\mathbf v_j\|^2$. Then
+
+$$q_i = \sum_j\frac{w_j^2\|\mathbf v_j\|^2}S\cdot\frac{v_{ji}^2}{\|\mathbf v_j\|^2} = \frac1S\sum_jw_j^2v_{ji}^2$$
+
+That is a mixture. The squares are added. But we want the square of the *sum*.
+@marks
+- 3 The formula
+- 2 What is missing
+@part 6 Refuse
+Accept the place $i$ with the chance
+
+$$r_i = \frac{z_i^2}{k\sum_jw_j^2v_{ji}^2}$$
+
+Show that this is never more than 1, and that the accepted places come just as wanted. How often do you accept on average?
+@work
+$z_i$ is a sum of $k$ numbers. The square of such a sum is at most $k$ times the sum of the squares. So $r_i\le1$.
+
+Proposed *and* accepted:
+
+$$q_i\,r_i = \frac{z_i^2}{k\,S}$$
+
+This is in proportion to $z_i^2$. Added up over all places:
+
+$$P_{\text{yes}} = \frac{\|\mathbf z\|^2}{k\,S}$$
+@marks
+- 2 At most 1
+- 2 The right shares
+- 2 The average
+@part 5 Two cases
+Take $k = 2$ vectors of length 1.
+(i) They are perpendicular, and $w = (0.6, 0.8)$. (ii) They have the overlap 0.98, and you want their *difference*, $w = (1, -1)$. How many throws do you need on average?
+@answer throws in (ii) | 100 | 0.5 |
+@verify 2*2/(2-2*0.98)
+@work
+(i) $S = 0.36 + 0.64 = 1$ and $\|\mathbf z\|^2 = 1$. So $P_{\text{yes}} = \tfrac12$: 2 throws.
+
+(ii) $S = 2$ and $\|\mathbf z\|^2 = 1 + 1 - 2\times0.98 = 0.04$:
+
+$$P_{\text{yes}} = \frac{0.04}{2\times2} = 0.01$$
+
+So 100 throws.
+@marks
+- 2 The easy case
+- 3 The hard case
+@part 4 The real difference
+Would a quantum computer do better in case (ii)? When do dice fail completely?
+@work
+A quantum computer also gets this difference only with a small chance, if it adds the two states with a helper. But it can amplify: about 10 rounds in place of 100.
+
+Dice fail completely if very many large parts cancel almost entirely, with $\|\mathbf z\|^2$ far smaller than $k\,S$. That is *interference* on a large scale. Dice can only add chances. The minus signs must be calculated by hand, place by place.
+@marks
+- 2 The square root
+- 2 Interference
+@plain
+A child brings you shells from the beach, one after another, and you keep only those you like. If nearly all shells are good, that goes quickly. If only one in a hundred thousand is, you sit there until night.
+
+@long Where the dice go blind | 45
+
+One small operation is enough to make the dice useless: a Hadamard on each qubit. Here you see why the Fourier transform is still the best card of a quantum computer.
+
+@part 5 A new list from the old one
+$\mathbf x$ has $N$ entries. The Hadamards make the new list
+
+$$y_k = \frac1{\sqrt N}\sum_i(-1)^{k\cdot i}\,x_i$$
+
+You have dice for $\mathbf x$, as in Derivation 1. Which number do you write down for each throw, so that the average is $y_k$?
+@work
+The place $i$ comes with the chance $x_i^2$. Write down
+
+$$\frac{(-1)^{k\cdot i}}{\sqrt N\,x_i}$$
+
+Then the average is $\sum_ix_i^2\,\dfrac{(-1)^{k\cdot i}}{\sqrt N\,x_i} = y_k$.
+@marks
+- 3 The number
+- 2 The average
+@part 5 Scatter against size
+All entries of $\mathbf x$ have the same size $\tfrac1{\sqrt N}$, with some pattern of signs. How large is each written number? How large is a typical $y_k$?
+@work
+$$\frac1{\sqrt N}\cdot\sqrt N = 1$$
+
+So each throw gives $+1$ or $-1$, with a scatter of about 1.
+
+The $N$ squares $y_k^2$ add up to 1. So a typical $y_k$ has the size $\tfrac1{\sqrt N}$, tiny compared with the scatter.
+@marks
+- 2 Size 1
+- 3 The typical size
+@part 5 How many throws?
+How many throws do you need to see a single typical $y_k$ for $N = 10^6$, in millions? How many gates does a quantum computer need to make the *whole* new state?
+@answer throws | 1.0 | 0.005 | million
+@verify (1/sqrt(1e6))**-2/1e6
+@work
+The error $\tfrac1{\sqrt s}$ must be as small as $\tfrac1{\sqrt N}$, so $s = N = 10^6$. That is as many as looking at every entry.
+
+Quantum: one Hadamard for each qubit, so 20 gates. Then you can measure and get a place $k$ with the chance $y_k^2$. Dice for $\mathbf x$ do not give you dice for $\mathbf y$.
+@marks
+- 3 As many as entries
+- 2 Twenty gates
+@part 5 Make a riddle of it
+Two boxes $f$ and $g$ give signs. Either both are pure chance, or $g$ has the signs of the Hadamard transform of $f$. A quantum computer can tell the two cases apart with a few questions. An ordinary one needs about $\sqrt N$, up to a logarithm (quoted). Why does this not mean that quantum computers can recommend films better?
+@work
+In the riddle all entries are equally large, and the secret lies only in the *pattern* of signs, spread over all places. This is just what the Fourier transform sees and dice do not.
+
+In a table of films a few large directions carry the most. Sampling finds these at once.
+
+So a quantum advantage needs a hidden pattern of the right kind, as in Shor's rhythm. Mere size is not enough.
+@marks
+- 2 Where the secret lies
+- 3 Films are different
+@plain
+You want to know if a choir sings in tune. If you listen to one singer after the other, you hear nothing wrong. Only when all sing at the same time do you notice whether it is a chord.
+
+@long The right dice and the wrong dice | 45
+
+In Derivation 1 the dice were made to measure. What if you simply throw fair dice? Or if yours are a little wrong? This is one of the most useful pieces of knowledge in all of computing.
+
+@part 5 Fair dice
+Choose each of $N$ places with $\tfrac1N$ and write down $N\,x_iy_i$. Show that the average is right. What is the average of the square?
+@work
+$$\sum_i\frac1N\cdot N\,x_iy_i = \mathbf x\cdot\mathbf y$$
+
+$$\sum_i\frac1N\cdot N^2x_i^2y_i^2 = N\sum_ix_i^2y_i^2$$
+
+Right on average. But the square contains the factor $N$.
+@marks
+- 2 The average
+- 3 The square
+@part 6 One loud voice
+Let $\mathbf x = \mathbf y$, with $N = 10^6$. One entry has $x_1^2 = \tfrac12$, and the rest share the other half evenly. How many fair throws do you need for an error of 0.05, in millions? How many with the dice of Derivation 1?
+@answer throws | 100 | 0.5 | million
+@verify 1e6*0.25/0.05**2/1e6
+@work
+$\sum x_i^4 = \tfrac14 + $ something tiny. The scatter is
+
+$$10^6\times\tfrac14 = 250{,}000$$
+
+$$s = \frac{250\,000}{0.05^2} = 10^8$$
+
+The right dice write down $\tfrac{y_i}{x_i} = 1$ each time. A single throw is exact.
+
+Fair dice nearly always miss the one place that matters. When they hit it once, the number is huge.
+@marks
+- 3 The scatter
+- 2 The number
+- 1 The right dice
+@part 5 Dice that are a little wrong
+Your dice choose the place $i$ with $p_i$, and you know only that $p_i\ge\tfrac12x_i^2$ everywhere. You write down $\dfrac{x_iy_i}{p_i}$. How many throws are enough for 0.05?
+@answer throws | 800 | 2 |
+@verify 2/0.05**2
+@work
+$$\sum_ip_i\,\frac{x_i^2y_i^2}{p_i^2} = \sum_i\frac{x_i^2}{p_i}\,y_i^2\le2\sum_iy_i^2 = 2$$
+
+So $s = \dfrac2{0.0025} = 800$, twice as many as with perfect dice.
+
+Too *often* does little harm. Only places that you visit far too *seldom* are dangerous.
+@marks
+- 3 The bound
+- 2 The number
+@part 4 Where is it used?
+Name two uses outside of this chapter.
+@work
+- Films with computer pictures: rays of light are sent mainly to the lamps, since most light comes from there.
+- Physics: in simulations of matter one visits mainly the likely arrangements.
+- Rare accidents (Chapter 116): one makes them more frequent and corrects by the weight.
+
+In all cases you put your effort where the sum is large, and then divide by how much you favoured the place.
+@marks
+- 2 Two uses
+- 2 The common idea
+@plain
+You want to know how much gold there is in the country. You do not dig at random places. You dig where gold has been found, and take into account that you chose the good places.
+
+@sources E. Tang, Proc. 51st ACM STOC, 217 (2019). A. Frieze, R. Kannan and S. Vempala, J. ACM 51, 1025 (2004). N.-H. Chia et al., Proc. 52nd ACM STOC, 387 (2020). R. Raz and A. Tal, Proc. 51st ACM STOC, 13 (2019). S. Aaronson and A. Ambainis, Proc. 47th ACM STOC, 307 (2015).
