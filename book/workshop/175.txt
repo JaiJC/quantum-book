@@ -1,6 +1,6 @@
 # The dose that makes you sleep
 
-Xenon is a noble gas. It reacts with nothing, and yet it puts you to sleep. In one experiment, atoms with a spinning nucleus worked less well than those without. In this workshop you learn to read such a result: how a dose curve arises, how two drugs add up, and what is a good and what is a bad objection.
+Xenon is a noble gas. In your body it reacts with nothing, and yet it puts you to sleep. In one experiment, atoms with a spinning nucleus worked less well than those without. In this workshop you learn to read such a result: how a dose curve arises, how two drugs add up, and what is a good and what is a bad objection.
 
 You need Chapters 157 and 168.
 
