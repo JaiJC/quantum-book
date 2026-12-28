@@ -307,7 +307,7 @@ $400/50 = 8$ factors of ten: $\eta = 10^{-8}$.
 
 $$1.44\times10^{-8}\times10^9 = 14.4\text{ bit/s}$$
 
-A thousand kilometres would give $\eta = 10^{-20}$: one bit in two thousand years. A better detector or laser does not change that.
+A thousand kilometres would give $\eta = 10^{-20}$: one bit in two thousand years. Even a perfect detector and a hundred times more flashes per second would still leave you waiting some twenty years.
 @marks
 - 2 The share
 - 3 The rate
@@ -320,7 +320,7 @@ The direct line: $\eta = 10^{-10}$. But here the photon has only to reach the mi
 
 One click says only "the two phases were equal" or "they were opposite". Alice and Bob know their own phases, and so they share a bit. The station in the middle knows only the comparison. So it may even belong to the spy!
 
-This is called twin-field key distribution. It goes beyond the limit for direct lines, since the line is no longer direct. In practice there are factors that make it slower, but over long distances it wins.
+This is called twin-field key distribution. It goes beyond the limit for direct lines, since the line is no longer direct. In practice there are factors that make it slower. Its inventors estimated that with real devices it wins from about 340 km on.
 @marks
 - 3 The two shares
 - 3 Why the middle learns nothing
@@ -397,7 +397,7 @@ Each of the 1,770 final bits is the parity of a random half of the 4,000 bits. T
 @work
 If the spy knew the choice earlier, she could aim at just these sums. Afterwards her knowledge is fixed, and a random choice misses it with near certainty.
 
-Each bit that one gives up makes the rest of her knowledge smaller. By a known theorem (the leftover hash lemma, quoted) her advantage halves for every *two* bits given up. So 66 bits mean $2^{-33}\approx10^{-10}$: one can bet that in ten billion keys not one is known to her.
+Each bit that one gives up makes the rest of her knowledge smaller. By a known theorem (the leftover hash lemma, quoted) her advantage halves for every *two* bits given up. So 66 bits mean $2^{-33}\approx10^{-10}$: the chance that the key is not as good as a perfect one is about one in ten billion.
 @marks
 - 2 After the exchange
 - 2 The safety

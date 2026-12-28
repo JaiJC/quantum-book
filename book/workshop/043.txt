@@ -75,6 +75,140 @@ $$\langle E\rangle = \frac{\int_0^{n_F}n^2\cdot n^2dn}{\int_0^{n_F}n^2dn}\cdot\f
 
 > Even at absolute zero, the electrons in a coin rush about at over a thousand kilometres a second. They have nowhere lower to go.
 
+## Derivation 4: how an atom fills its shell
+
+Two electrons in the p shell of carbon can be placed in 15 ways. Which one does nature like best? Three simple rules, found by Hund, give the answer. The first one comes from the sign that you met above.
+
+### Count the ways
+
+A p shell has 3 orbitals with 2 spins each: 6 places. Two electrons choose 2 of them:
+
+$$\binom62 = 15$$
+
+### First rule: parallel spins
+
+If both spins are parallel, the spin state does not change when the two are exchanged. So the state in space must change its sign. Then it is zero where the two electrons meet. They stay apart, and their electric energy is lower.
+
+So the total spin $S$ is as large as possible. For carbon $S = 1$.
+
+> On a bus strangers sit down one to each bench. Only when all benches are taken does anyone sit next to somebody.
+
+### Second rule: circle the same way
+
+Among the states with this $S$, the one with the largest total $L$ lies lowest. A picture helps: electrons that circle in the same direction meet less often. (It is a rule of experience, and this picture is not a proof.)
+
+With parallel spins the two electrons of carbon must sit in different orbitals. The best is $m = 1$ and $m = 0$. So $L = 1$.
+
+### Third rule: spin and orbit
+
+At last the weak link between spin and orbit decides about $J$. If the shell is less than half full, the *smallest* $J = |L-S|$ lies lowest. If it is more than half full, the largest $J = L+S$.
+
+For carbon $J = 0$. One writes $^3P_0$: the 3 is $2S+1$, the P stands for $L = 1$, the 0 is $J$.
+
+### Check the count
+
+The 15 states sort themselves into
+
+- $^3P$: $3\times3 = 9$ states,
+- $^1D$: $1\times5 = 5$ states,
+- $^1S$: $1$ state.
+
+$9+5+1 = 15$. Measured, $^1D$ lies 1.26 eV above the ground state and $^1S$ 2.68 eV. Both have $S = 0$, and the one with the larger $L$ is lower, as the second rule says.
+
+? Why is iron a magnet and zinc not? || Iron's d shell has six electrons, and by the first rule four of its spins stand alone and parallel. Zinc's d shell is full, so all spins cancel. For a lump of iron the atoms must also line up with each other. That is Derivation 6.
+
+## Derivation 5: when bosons all choose the same place
+
+Electrons fill the box one by one. Bosons do the opposite: below a certain temperature a large part of them falls into the one lowest state, though there is plenty of heat to lift them. Einstein found this in 1925 by counting.
+
+### Count the states
+
+For one spin state the number of states per energy in a box of volume $V$ is
+
+$$g(E) = \frac V{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt E$$
+
+(It comes from the same ball as in Derivation 3, without the 2 for the spin.)
+
+### Fill them as full as possible
+
+For bosons a state at the energy $E$ holds on average $\dfrac1{e^{(E-\mu)/k_BT}-1}$. The number $\mu$ is set by how many particles there are. It cannot be above the lowest energy, 0, or the lowest state would hold a negative number. So with $\mu = 0$ the *excited* states hold as many as they ever can at this temperature:
+
+$$N_{\max} = \int_0^\infty\frac{g(E)\,dE}{e^{E/k_BT}-1}$$
+
+With $x = E/k_BT$ one needs $\displaystyle\int_0^\infty\frac{\sqrt x\,dx}{e^x-1} = \frac{\sqrt\pi}2\times2.612$. The integral is finite, and that is the whole point. The factors join to
+
+$$\frac{N_{\max}}V = \frac{2.612}{\lambda^3}, \qquad \lambda = \frac h{\sqrt{2\pi mk_BT}}$$
+
+$\lambda$ is the typical wavelength of the atoms at this temperature.
+
+### Put in more than that
+
+If the gas is denser, the rest has only one place to go: the lowest state. So condensation begins when $n\lambda^3 = 2.612$, that is when the waves of neighbours overlap:
+
+$$k_BT_c = \frac{2\pi\hbar^2}m\left(\frac n{2.612}\right)^{2/3}$$
+
+Below this, $N_{\max}\propto T^{3/2}$, so the share in the lowest state is
+
+$$\frac{N_0}N = 1-\left(\frac T{T_c}\right)^{3/2}$$
+
+> A theatre with a limited number of seats that shrinks as it gets colder. Whoever finds no seat must stand in the foyer. Soon nearly everybody is in the foyer.
+
+### See why the room matters
+
+On a flat sheet $g(E)$ is constant. Then the integral $\int\dfrac{dx}{e^x-1}$ grows without limit at small $x$. The excited states can take any number, and a uniform sheet of free bosons never condenses at any temperature above zero.
+
+? Is it the attraction between the atoms that brings them together? || No, there was none in this calculation. It is only counting. And they do not come together in one point: they share one wave that fills the whole box.
+
+## Derivation 6: why iron is a magnet
+
+Two little electron magnets inside a solid pull on each other far too weakly to explain iron. At room temperature the heat is more than a thousand times stronger. The true cause is the electric repulsion together with the rule for exchange.
+
+### Put two electrons into two orbitals
+
+Take two orbitals $a$ and $b$ that are perpendicular to each other. The state in space is either
+
+$$\psi_\pm = \frac{a(1)\,b(2)\pm b(1)\,a(2)}{\sqrt2}$$
+
+The whole state must change its sign on exchange. So $\psi_+$ belongs to the opposite spins (total spin 0) and $\psi_-$ to the parallel ones (total spin 1).
+
+### Take the average of the repulsion
+
+Let $U = \dfrac{e^2}{4\pi\varepsilon_0r_{12}}$. Multiply out. Two kinds of terms appear:
+
+$$\langle U\rangle_\pm = C\pm K$$
+
+$$C = \int|a(1)|^2\,U\,|b(2)|^2, \qquad K = \int a^*(1)\,b^*(2)\,U\,b(1)\,a(2)$$
+
+$C$ is the repulsion of two clouds, as in a schoolbook. $K$ has no counterpart there. It is the *exchange energy*, and for the electric repulsion it is always positive. (It is the energy of the charge cloud $a^*b$ with itself.)
+
+So parallel spins cost less, by $2K$. In $\psi_-$ the two electrons are never at the same place.
+
+### Write it as if the spins felt each other
+
+$\mathbf S_1\cdot\mathbf S_2$ is $+\tfrac14\hbar^2$ for total spin 1 and $-\tfrac34\hbar^2$ for total spin 0 (Chapter 41). The difference is $\hbar^2$. So the same energies follow from
+
+$$H = \text{const}-\frac{2K}{\hbar^2}\,\mathbf S_1\cdot\mathbf S_2$$
+
+There is no magnetic force in this at all! It is electricity, dressed up as magnetism. This is Heisenberg's idea of 1928.
+
+### Line up a whole crystal
+
+Let each spin ½ have $z$ neighbours with such a link of strength $K$. Let $m$ (from $-1$ to $1$) say how well the spins are lined up. On average each neighbour gives $\tfrac12\hbar m$. So one spin feels the energy $\mp\tfrac12zKm$ for up and down. The heat rule of Chapter 19 then gives
+
+$$m = \tanh\frac{zKm}{2k_BT}$$
+
+$m = 0$ always solves this. A second solution appears when the curve starts off steeper than the line $m$:
+
+$$k_BT_c = \tfrac12zK$$
+
+Below $T_c$ the spins line up by themselves. (That is a rough estimate, since it treats all neighbours as an average. It comes out too high.)
+
+> At a party nobody orders people to face the stage. But each looks where the neighbours look. If the room is calm enough, soon all face the same way.
+
+In many materials the electrons are not in perpendicular orbitals of one atom but hop between neighbours. Then *opposite* spins can win, and the spins line up in turn. For iron itself the electrons also wander through the crystal, and the full theory is more difficult than this.
+
+? Why does a magnet lose its force if you heat it enough? || Above the critical temperature, 1,043 K for iron, the heat turns the spins faster than the neighbours can line them up. Only m = 0 is left.
+
 ## Problems
 
 @problem warm How many can sit down?
@@ -159,6 +293,77 @@ $T = \dfrac{h^2}{2\pi mk_B}\left(\dfrac{n}{2.612}\right)^{2/3}$.
 $$\begin{aligned}\frac{h^2}{2\pi mk_B} &= \frac{(6.626\times10^{-34})^2}{2\pi\times1.443\times10^{-25}\times1.381\times10^{-23}}\\[6pt] &= 3.507\times10^{-20}\ \text{K m}^2\\[6pt] T &= 3.507\times10^{-20}\times(3.829\times10^{18})^{2/3}\\[6pt] &= 8.6\times10^{-8}\ \text{K}\end{aligned}$$
 @plain
 When the atoms' waves are as long as the distance between them, they overlap and act as one. This Bose–Einstein condensate was first made in 1995.
+
+@problem warm Two in a d shell
+In how many ways can two electrons be placed in a d shell (5 orbitals)?
+@answer ways | 45 | 0.2 |
+@verify 10*9/2
+@alt 90~The two electrons are the same. Exchanging them gives nothing new.
+@hint
+There are 10 places. Choose 2.
+@solution
+$\dfrac{10\times9}2 = 45$.
+@plain
+With four or five electrons it is over 200. That is why the spectra of iron and its neighbours have thousands of lines.
+
+@problem core The magnet of iron
+Iron has six electrons in its d shell. By the first two rules, what is the total $L$?
+@answer $L =$ | 2 | 0.02 |
+@verify 2+1+0-1-2+2
+@hint
+Five electrons with parallel spins fill all of $m = 2,1,0,-1,-2$. Where does the sixth go?
+@solution
+The first five add up to $m = 0$. The sixth, with opposite spin, takes $m = 2$. So $L = 2$, and $S = 5\times\tfrac12-\tfrac12 = 2$. The shell is more than half full, so $J = L+S = 4$: $^5D_4$.
+@plain
+Four spins are left over in each free iron atom. In solid iron a little more than two electron magnets per atom are still seen.
+
+@problem core Would helium do it?
+Liquid helium has $n = 2.18\times10^{28}$ atoms per m³ with $m = 6.65\times10^{-27}$ kg. What is $T_c$ of a free gas with this density, in kelvin?
+@answer $T_c =$ | 3.13 | 0.02 | K
+@verify 2*PI*hbar**2/6.6465e-27*(2.18e28/2.6124)**(2/3)/kB
+@hint
+Put the numbers into the formula for $k_BT_c$.
+@solution
+$\left(\dfrac n{2.612}\right)^{2/3} = 4.11\times10^{18}$ per m². Then
+
+$$T_c = \frac{2\pi\times(1.0546\times10^{-34})^2\times4.11\times10^{18}}{6.65\times10^{-27}\times1.381\times10^{-23}} = 3.13\ \text{K}$$
+@plain
+Real helium begins to flow without friction at 2.17 K. That is remarkably close, though its atoms push hard against each other and are no free gas at all.
+
+@problem warm Half way down
+What share of a free Bose gas is in the lowest state at half of $T_c$?
+@answer share | 0.646 | 0.003 |
+@verify 1-0.5**1.5
+@alt 0.875~That is the rule for a bowl-shaped trap. In a box the power is 3/2.
+@hint
+$1-(T/T_c)^{3/2}$.
+@solution
+$1-0.354 = 0.646$.
+@plain
+In a bowl it would be 0.875. How fast the crowd gathers depends on how the rooms upstairs are arranged.
+
+@problem core Exchange in helium
+Excited helium has one electron in 1s and one in 2s. With parallel spins it lies 19.82 eV above the ground state, with opposite spins 20.62 eV. How large is $K$, in eV?
+@answer $K =$ | 0.40 | 0.005 | eV
+@verify (20.62-19.82)/2
+@alt 0.80~The distance is 2K.
+@hint
+The two levels are $C\pm K$.
+@solution
+$2K = 0.80$ eV, so $K = 0.40$ eV. (The simple theory assumes that the orbitals are the same in both cases, which is nearly true.)
+@plain
+As a temperature 0.4 eV is over 4,000 degrees. A force between the little magnets themselves would not give a thousandth of this.
+
+@problem stretch How well lined up?
+In the simple theory, what is $m$ at $T = \tfrac12T_c$? Solve $m = \tanh\dfrac{mT_c}T$.
+@answer $m =$ | 0.957 | 0.002 |
+@verify root(m=>m-Math.tanh(2*m),0.5,1)
+@hint
+Start with $m = 1$ and put the result in again and again.
+@solution
+$\tanh2 = 0.964$, $\tanh1.928 = 0.959$, $\tanh1.918 = 0.958$, and so on to $0.957$.
+@plain
+Half way up to the limit almost nothing has been lost. Close to the limit the magnet then fails quickly.
 
 ## Long problems
 
@@ -394,4 +599,4 @@ $$1 - \left(\frac T{T_c}\right)^3 = 1 - \tfrac18 = 0.875$$
 @plain
 Think of a hotel whose upper floors have room for only so many guests. As it gets colder the rooms upstairs close. Everyone else must stay in the lobby, all in the same place, doing the same thing.
 
-@sources M. H. Anderson et al., Science 269, 198 (1995), for the first condensate. It formed near 170 nK, at a density of 2.5 × 10¹² atoms per cm³. S. Chandrasekhar, Astrophys. J. 74, 81 (1931). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987).
+@sources M. H. Anderson et al., Science 269, 198 (1995), for the first condensate. It formed near 170 nK, at a density of 2.5 × 10¹² atoms per cm³. S. Chandrasekhar, Astrophys. J. 74, 81 (1931). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987). NIST Atomic Spectra Database, for the levels of carbon. A. Einstein, Sitzungsber. Preuss. Akad. Wiss. 3 (1925), for the free gas. W. Heisenberg, Z. Phys. 49, 619 (1928), for the exchange force.

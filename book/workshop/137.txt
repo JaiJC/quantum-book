@@ -347,7 +347,7 @@ If one of four people is lying, you do not know whom to believe. If one of them 
 
 @long A code made for leaks | 50
 
-Most codes heal *every* error. But the commonest one is the leak: 1 falls to 0. If one knows this enemy, four qubits are enough, although you have just proved that in general one needs five.
+Most codes heal *every* error. But in many machines one kind is especially common, the leak: 1 falls to 0. If one knows this enemy, four qubits are enough, although you have just proved that in general one needs five.
 
 @part 5 The states
 The code uses

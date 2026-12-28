@@ -322,7 +322,7 @@ It is proved (Aaronson, quoted) that a quantum computer with forced results coul
 @work
 Let a qubit carry the numbers of the votes as amplitudes. A lead of one vote among $2^n$ is a tiny difference between two amplitudes. Forced filters make such a difference as large as you like. So the thinnest majority becomes visible.
 
-Real machines cannot do that. Each filter would swallow the qubit almost always. The rule "chance = squared amplitude" is what keeps quantum computers modest. Change it only a little, and they would become monsters. Many take this as a sign that the rule cannot be changed.
+Real machines cannot do that. Each filter would swallow the qubit almost always. The rule "chance = squared amplitude" is what keeps quantum computers modest. Change it only a little, and they would become monsters. Some take this as a sign that the rule cannot be changed.
 @marks
 - 3 Tiny differences become large
 - 2 The meaning

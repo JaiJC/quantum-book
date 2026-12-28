@@ -99,6 +99,60 @@ Now both particles and antiparticles cost positive energy.
 
 ? Does this prove that spin-0 particles must be bosons? || No, that half needs a different argument. With the fermion rule, measurements of a spin-0 field at places that light cannot connect would disturb each other.
 
+## Derivation 5: why some metals lose all resistance
+
+Electrons repel each other. But in a cold metal a very weak attraction can win and join them into pairs. The strange thing: *any* attraction is enough, however weak. You can show why.
+
+### Where the attraction comes from
+
+An electron flies through the crystal and pulls the heavy ions a little towards its path. The ions are slow. When they have moved, the electron is long gone, and a second one is drawn to the place. So a phonon carries an attraction between two electrons. It acts only for electrons within about $\hbar\omega_D$ of the Fermi energy.
+
+### Put two electrons on a full sea
+
+All states up to the Fermi energy are taken (Chapter 43). Two further electrons with opposite momenta and opposite spins can only use states above. Let $\xi$ be the energy of one electron above the sea, and $a_\xi$ the amplitude of the pair. Let the attraction have the same strength $-V$ between all pairs in the layer $0<\xi<\hbar\omega_D$. For the total energy $E$:
+
+$$(2\xi-E)\,a_\xi = V\sum_{\xi'}a_{\xi'}$$
+
+### Solve it
+
+The right side is the same number for all $\xi$. So $a_\xi = \dfrac{\text{const}}{2\xi-E}$. Put this in again, and the constant drops out:
+
+$$1 = V\sum_\xi\frac1{2\xi-E}$$
+
+For a bound pair write $E = -\Delta_p$. In the thin layer there are $N_0$ states per energy (for one direction of the spin), nearly constant. The sum becomes an integral:
+
+$$1 = N_0V\int_0^{\hbar\omega_D}\frac{d\xi}{2\xi+\Delta_p} = \frac{N_0V}2\ln\frac{2\hbar\omega_D+\Delta_p}{\Delta_p}$$
+
+For a weak attraction:
+
+$$\Delta_p\approx2\hbar\omega_D\,e^{-2/N_0V}$$
+
+### See the wonder
+
+There is *always* a solution, for the smallest $V$. The logarithm grows without limit when $\Delta_p$ goes to zero. Two electrons alone in empty space would not be bound by a weak attraction (Chapter 46), since there the number of states goes to zero at low energy. The full sea below makes the difference: it leaves the pair no deep states, and right at its edge there are very many.
+
+And no perturbation theory could find this. $e^{-2/N_0V}$ has no expansion in powers of $V$. That is one reason why it took 46 years from the discovery to the theory.
+
+### Let all electrons do it
+
+If one pair gains energy, all will form pairs. Bardeen, Cooper and Schrieffer wrote down a state in which each pair of places $(\mathbf k\uparrow,-\mathbf k\downarrow)$ is a mixture of "empty" and "full". For each such pair this is a two-state problem: the energies are $\pm\xi$, and all the others together link the two by a number $\Delta$. As for a spin in a slanted field:
+
+$$E = \sqrt{\xi^2+\Delta^2}$$
+
+So to break something up costs at least $\Delta$, for each of the two electrons. A *gap* has opened. The number $\Delta$ must fit to itself, since it is made by all the pairs:
+
+$$1 = N_0V\int_0^{\hbar\omega_D}\frac{d\xi}{\sqrt{\xi^2+\Delta^2}} \;\Rightarrow\; \Delta\approx2\hbar\omega_D\,e^{-1/N_0V}$$
+
+At the temperature $T_c$ the heat closes the gap. The theory gives $2\Delta = 3.53\,k_BT_c$ (quoted), and for many simple metals that fits well.
+
+### Why there is no resistance
+
+All pairs are in one common state, with one common phase. If the whole moves, no single electron can be slowed down by a small bump: it would have to pay the gap first. So the current runs on.
+
+> A dancing crowd in which all hold hands. You can stop one dancer. But to stop one here, you would have to stop them all.
+
+? Does this explain all superconductors? || No. For simple metals it does. For the copper oxides, which work at much higher temperatures, there are pairs too, but there is no agreement about what binds them.
+
 ## Problems
 
 @problem warm Length of an unfinished state
@@ -187,6 +241,28 @@ $$\left(\tfrac23 - \tfrac13\right)^2 = \tfrac19 = 0.111$$
 The minus sign is required so that the total light is conserved.
 @plain
 With a half-and-half mirror the chance is exactly zero: the photons always leave together. Hong, Ou and Mandel saw this in 1987, and optical quantum computers use it.
+
+@problem core Aluminium's gap
+Aluminium becomes superconducting at 1.18 K. How large is $2\Delta = 3.53\,k_BT_c$, in meV? ($k_B = 0.08617$ meV/K.)
+@answer $2\Delta =$ | 0.359 | 0.003 | meV
+@verify 3.53*kB*1.18/1.602176634e-19*1000
+@hint
+Just multiply.
+@solution
+$3.53\times0.08617\times1.18 = 0.359$ meV. As a frequency that is 87 GHz.
+@plain
+Superconducting qubits are made of aluminium and work at about 5 GHz. That is far below 87, so their signals cannot break the pairs.
+
+@problem stretch Stronger than one thinks
+In a metal $\hbar\omega_D = 30$ meV and $N_0V = 0.30$. How many times larger is the gap $\Delta$ of the whole sea than the binding energy $\Delta_p$ of a single pair?
+@answer factor | 28.0 | 0.3 |
+@verify Math.exp(1/0.3)
+@hint
+Divide $e^{-1/N_0V}$ by $e^{-2/N_0V}$.
+@solution
+$e^{1/0.30} = e^{3.33} = 28$. In numbers: $\Delta = 60\,e^{-3.33} = 2.1$ meV and $\Delta_p = 60\,e^{-6.67} = 0.076$ meV.
+@plain
+Each pair makes it easier for the next one. That is the sign of a true change of state, like freezing, and not of many small molecules.
 
 ## Long problems
 
@@ -378,4 +454,4 @@ With a broken symmetry the zero-point energies no longer cancel: $\tfrac12(5.0 -
 @plain
 It is a beautiful idea, and beauty is not evidence. But the mathematics of paired levels is useful even without new particles. It solves many ordinary problems of quantum mechanics in a few lines.
 
-@sources W. Pauli, Phys. Rev. 58, 716 (1940). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987).
+@sources W. Pauli, Phys. Rev. 58, 716 (1940). C. K. Hong, Z. Y. Ou and L. Mandel, Phys. Rev. Lett. 59, 2044 (1987). L. N. Cooper, Phys. Rev. 104, 1189 (1956). J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev. 108, 1175 (1957).

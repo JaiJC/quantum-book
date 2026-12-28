@@ -70,6 +70,89 @@ The stripes move when the field inside changes, though the electron never enters
 
 ? If the flux inside is exactly h/e, how far do the stripes move? || The phase is 2π, a full turn, so the pattern looks unchanged.
 
+## Derivation 4: a number that cannot change a little
+
+Most properties of a material change a little if you change the material a little. A few do not. They are counted in whole numbers. Here is the simplest example, a chain with something at its end.
+
+### Build the chain
+
+Atoms in a row, joined by hops that are in turn weak and strong. Each cell has two places, A and B. The hop inside a cell is $v$, the hop to the next cell is $w$ (both positive). With Bloch's theorem (Chapter 33) a wave has the phase $e^{iKa}$ from cell to cell. For each $K$ the energy is a matrix
+
+$$H = \begin{pmatrix}0&h^*\\h&0\end{pmatrix}, \qquad h = v+w\,e^{iKa}$$
+
+### Find the bands
+
+The eigenvalues are $E = \pm|h|$. The smallest $|h|$ comes at $Ka = \pi$ and is $|v-w|$. So the gap is
+
+$$E_{\text{gap}} = 2\,|v-w|$$
+
+The gap is the same for $v = 1,\ w = 2$ and for $v = 2,\ w = 1$. From the energies one cannot tell the two apart.
+
+### Look at the arrow h
+
+Draw $h$ as an arrow in the plane. While $Ka$ runs once from 0 to $2\pi$, its tip runs round a circle with the radius $w$ and the centre $v$.
+
+- $w<v$: the circle does not enclose the origin. The arrow swings to and fro, and turns 0 times.
+- $w>v$: the circle encloses the origin. The arrow turns once.
+
+This number of turns is a whole number. It cannot change a little. To change it, the circle must pass through the origin, and there $h = 0$: the gap closes.
+
+> A rubber band lies round a pole or beside it. You may stretch it as you like. To get from one to the other you must lift it over the top.
+
+### Go to the end of the chain
+
+Look for a state with energy zero at the left end. It must not spread to the B places. At each B place the two hops that arrive there must cancel:
+
+$$v\,a_n+w\,a_{n+1} = 0 \;\Rightarrow\; a_{n+1} = -\frac vw\,a_n$$
+
+If $w>v$ this shrinks from cell to cell: a state that sits at the end. If $w<v$ it grows, and there is no such state. So the number of turns, a property of the *inside*, tells what happens at the *end*.
+
+### Carry it over
+
+The same thought explains the quantum Hall effect. There the whole number belongs to a sheet, and at its edge currents run that nothing can stop. In *topological insulators* the pairs of Derivation 4 of Chapter 40 play a part as well. Such a material does not conduct inside. But at its edge electrons with opposite spins run in opposite directions, and only something magnetic can turn them round.
+
+? Is this chain only a toy? || No. The plastic polyacetylene is built like this, with short and long bonds in turn. Its theory of 1979, by Su, Schrieffer and Heeger, is where the model comes from.
+
+## Derivation 5: a third of an electron
+
+In a very strong field and very cold, a sheet of electrons shows a step in its Hall resistance where a level is only *one third* full. No theory of single electrons gives a gap there. Laughlin guessed the state of all electrons together.
+
+### Take the lowest level
+
+With $z = x+iy$ and the magnetic length $\ell_B = \sqrt{\hbar/eB}$, the states of the lowest level are (up to the sign of the field)
+
+$$z^m\,e^{-|z|^2/4\ell_B^2}, \qquad m = 0,1,2,\ldots$$
+
+The state $m$ is a ring, and it encloses the area $2\pi\ell_B^2\,m$ (roughly, for large $m$). Each further ring adds the room of one flux quantum $h/e$.
+
+### Fill it completely
+
+$N$ electrons in the rings $0$ to $N-1$. The state must change its sign if two electrons are exchanged. The only polynomial of this degree that does is the product of all differences:
+
+$$\prod_{i<j}(z_i-z_j)$$
+
+### Keep them further apart
+
+Laughlin's idea: raise each difference to the third power.
+
+$$\Psi = \prod_{i<j}(z_i-z_j)^3\;e^{-\sum|z_i|^2/4\ell_B^2}$$
+
+- 3 is odd, so the sign still changes.
+- If two electrons come close, $|\Psi|^2$ falls like the sixth power of the distance. So they avoid each other very well, and that saves electric energy.
+- The highest power of one $z$ is now $3(N-1)$. So $N$ electrons take three times as many rings: the level is one third full.
+
+### Make a hole
+
+Push one more flux quantum $h/e$ slowly through a point of the sheet. Each ring $m$ moves out to $m+1$. That multiplies $\Psi$ by $\prod_iz_i$. At the point a hole is left with the size of one ring. As only a third of an electron belongs to each ring, a charge of
+
+$$\frac e3$$
+
+is missing. So the liquid has excitations that carry a third of the charge of an electron, although each electron in it is whole.
+
+> In a packed theatre with one person for every three seats, moving everyone up by one seat leaves one empty seat too many. That is a third of a person missing.
+
+? Has anyone seen this charge? || Yes. In 1997 two groups measured the tiny crackle of a current between two edges. The size of the crackle depends on the charge of what jumps across, and it fitted a third of an electron.
+
 ## Problems
 
 @problem warm The spacing in the lab
@@ -158,6 +241,30 @@ $$r^2 = \frac{(2n + 1)\hbar}{m\omega_c} = \frac{(2n+1)\hbar}{eB}$$
 $$\pi r^2B = \frac{(2n+1)\pi\hbar}{e} = \left(n + \tfrac12\right)\frac he$$
 @plain
 Each step up adds exactly one flux quantum, whatever the field and whatever the mass. Metals are mapped with this fact.
+
+@problem core The state at the end
+In the chain $v = 0.5$ and $w = 1.0$. What share of the end state sits on the very first place?
+@answer share | 0.75 | 0.005 |
+@verify 1-0.25
+@alt 0.5~The chances fall like the square of v/w.
+@hint
+The chances are $1, r, r^2, \ldots$ with $r = (v/w)^2$. Divide the first by the sum.
+@solution
+$r = 0.25$ and the sum is $\dfrac1{1-r}$. So the first has the share $1-r = 0.75$.
+@plain
+The closer $v$ and $w$ are, the further the state reaches into the chain. At $v = w$ it is everywhere, and just there the gap closes.
+
+@problem core Where is the third?
+A sheet holds $1.00\times10^{15}$ electrons per square metre. At which field is the lowest level one third full, in tesla? ($h/e = 4.136\times10^{-15}$ T m².)
+@answer $B =$ | 12.4 | 0.1 | T
+@verify 3*1e15*h/e
+@alt 4.14~That is the field for a level that is completely full.
+@hint
+There must be three flux quanta for each electron.
+@solution
+$$B = 3\,n\,\frac he = 3\times10^{15}\times4.136\times10^{-15} = 12.4\ \text{T}$$
+@plain
+Such magnets exist, and the sheet must be very clean and colder than about one kelvin. The effect was found in 1982 at nearly this density.
 
 ## Long problems
 
@@ -393,4 +500,4 @@ By measuring this small difference directly, for one electron held in a trap, $g
 @plain
 The 2 is not a new law. It follows once the spin is built into the motion. The tiny rest, one part in a thousand, comes from the electron's own light field, and theory and experiment agree on it to many digits.
 
-@sources G. E. Hale, Astrophys. J. 28, 315 (1908). Nobel Prize in Physics 1985, press release (quantum Hall effect). Lithium splitting: 10.05 GHz, against 516 GHz for sodium. K. von Klitzing, G. Dorda and M. Pepper, Phys. Rev. Lett. 45, 494 (1980). Currents in metal rings: A. C. Bleszynski-Jayich et al., Science 326, 272 (2009). The electron magnet: X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023).
+@sources G. E. Hale, Astrophys. J. 28, 315 (1908). Nobel Prize in Physics 1985, press release (quantum Hall effect). Lithium splitting: 10.05 GHz, against 516 GHz for sodium. K. von Klitzing, G. Dorda and M. Pepper, Phys. Rev. Lett. 45, 494 (1980). Currents in metal rings: A. C. Bleszynski-Jayich et al., Science 326, 272 (2009). The electron magnet: X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023). W. P. Su, J. R. Schrieffer and A. J. Heeger, Phys. Rev. Lett. 42, 1698 (1979). C. L. Kane and E. J. Mele, Phys. Rev. Lett. 95, 226801 (2005). D. C. Tsui, H. L. Stormer and A. C. Gossard, Phys. Rev. Lett. 48, 1559 (1982). R. B. Laughlin, Phys. Rev. Lett. 50, 1395 (1983). R. de-Picciotto et al., Nature 389, 162 (1997).

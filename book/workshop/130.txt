@@ -261,7 +261,7 @@ Use the last problem: one question moves the state by at most $\tfrac2{\sqrt N}$
 @answer chance for four boxes | 100 | 0.1 | %
 @verify 100*sin(3*Math.asin(0.5))**2
 @work
-After $T$ questions the amplitude at the prize can be larger by at most $\tfrac{2T}{\sqrt N}$ than without questions. Its square is about $\tfrac{4T^2}N$. Grover reaches just this. It has even been proved that *no* method has a larger chance for any number of questions (Zalka, quoted).
+After $T$ questions the amplitude at the prize can be larger by at most $\tfrac{2T}{\sqrt N}$ than without questions. Its square is about $\tfrac{4T^2}N$. Grover reaches just this. It has even been proved that *no* method has a larger chance with the same number of questions, up to the point where Grover is almost certain (Zalka, quoted).
 
 For $N = 4$: $\sin\theta = \tfrac12$, so $\theta = 30^\circ$ and $3\theta = 90^\circ$. One look finds the prize with certainty. An ordinary computer is right in half of the cases.
 @marks
@@ -386,4 +386,4 @@ So look for problems with hidden order: periods, symmetries, waves. "Big and mes
 @plain
 Whoever looks for a needle in a haystack has to turn over the hay. Whoever looks for the pattern in a carpet should step back and look at all of it.
 
-@sources R. Beals et al., J. ACM 48, 778 (2001). A. Ambainis, J. Comput. Syst. Sci. 64, 750 (2002). A. Nayak and F. Wu, Proc. 31st ACM STOC, 384 (1999), for counting. R. de Wolf, Quantum Computing: Lecture Notes, arXiv:1907.09415. C. H. Bennett et al., SIAM J. Comput. 26, 1510 (1997). C. Zalka, Phys. Rev. A 60, 2746 (1999). G. Brassard, P. Høyer and A. Tapp, arXiv:quant-ph/9705002 (1997). P. Høyer, M. Mosca and R. de Wolf, arXiv:quant-ph/0304052 (2003). S. Aaronson and Y. Shi, J. ACM 51, 595 (2004). M. Saks and A. Wigderson, Proc. 27th IEEE FOCS, 29 (1986). S. Aaronson et al., arXiv:2010.12629 (2020).
+@sources R. Beals et al., J. ACM 48, 778 (2001). A. Ambainis, J. Comput. Syst. Sci. 64, 750 (2002). A. Nayak and F. Wu, Proc. 31st ACM STOC, 384 (1999), for counting. R. de Wolf, Quantum Computing: Lecture Notes, arXiv:1907.09415. C. H. Bennett et al., SIAM J. Comput. 26, 1510 (1997). C. Zalka, Phys. Rev. A 60, 2746 (1999). G. Brassard, P. Høyer and A. Tapp, arXiv:quant-ph/9705002 (1997). P. Høyer, M. Mosca and R. de Wolf, arXiv:quant-ph/0304052 (2003). S. Aaronson and Y. Shi, J. ACM 51, 595 (2004). M. Saks and A. Wigderson, Proc. 27th IEEE FOCS, 29 (1986). S. Aaronson et al., arXiv:2010.12629 (2020). E. Farhi, J. Goldstone and S. Gutmann, arXiv:quant-ph/0702144 (2007), and A. M. Childs et al., arXiv:quant-ph/0702160 (2007), for quantum game trees.

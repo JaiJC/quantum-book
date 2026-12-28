@@ -154,6 +154,52 @@ $$e^Ae^B = e^{A + B + \frac12[A,B]}$$
 
 > Swap the order and the sign of the last term flips. So e^A e^B and e^B e^A differ by a factor e^[A,B]. For shifts and pushes, that factor is a pure phase.
 
+## Derivation 6: symmetry has an operator too
+
+If nothing changes when you move the whole experiment, momentum is conserved. If nothing changes in a mirror, something else is conserved. In quantum mechanics both follow from one short line.
+
+### The one short line
+
+Let $U$ be an operation that does not change lengths: a shift, a turn, a mirror. "It changes nothing about the physics" means that it does not matter if you first apply $U$ and then wait, or the other way round. So $U$ commutes with the energy:
+
+$$[H,U] = 0$$
+
+Then the average of $U$ stays the same for all time, since $\dfrac d{dt}\langle U\rangle = \dfrac i\hbar\langle[H,U]\rangle = 0$.
+
+### Shifts
+
+By Derivation 1 a shift by $a$ is $U = e^{-iap/\hbar}$. If it commutes with $H$ for *every* $a$, then so does $p$. Momentum is conserved. If this holds only for a certain $a$ and its multiples, as in a crystal, only the phase $e^{-iap/\hbar}$ is conserved, and that is Bloch's theorem (Chapter 33).
+
+### The mirror
+
+The mirror operator is called parity: $\Pi\,\psi(x) = \psi(-x)$. Do it twice and all is as before:
+
+$$\Pi^2 = 1$$
+
+So its eigenvalues are $+1$ (even states) and $-1$ (odd states). There is nothing else.
+
+For places and momenta:
+
+$$\Pi\,x\,\Pi = -x, \qquad \Pi\,p\,\Pi = -p$$
+
+$p^2$ does not notice the mirror. So if $V(-x) = V(x)$, then $[H,\Pi] = 0$. In one dimension each bound energy belongs to just one state, so each bound state must be even or odd. You saw this in the box, in the well and in the spring.
+
+### What the mirror forbids
+
+Take two states with the parities $\pi_1$ and $\pi_2$. Put $\Pi\,\Pi = 1$ on both sides of $x$:
+
+$$\langle1|x|2\rangle = \langle1|\Pi\,(\Pi x\Pi)\,\Pi|2\rangle = -\pi_1\pi_2\,\langle1|x|2\rangle$$
+
+If both parities are equal, the number equals its own negative: it is zero. So light, which couples to $x$ in the simplest case, links only states of *opposite* parity. No integral was needed.
+
+> Your left and right hands are mirror images. If a rule treats both alike, it cannot make a single hand move to the left.
+
+### And nature?
+
+Gravity, electricity and the strong force do not notice the mirror. The weak force does! In 1957 C.-S. Wu and co-workers saw that cooled cobalt nuclei send out their electrons mostly against the direction of their spin. In the mirror it would be the other way round.
+
+? Is parity conserved in the hydrogen atom? || Yes, very nearly. A state with the number ℓ has parity (−1) to the power ℓ. So light changes ℓ by an odd number, and the rule for arrows (Chapter 41) leaves only ±1.
+
 ## Problems
 
 @problem warm Reading off a momentum
@@ -267,3 +313,28 @@ $$[A,B] = \frac{(-ia)(ip_0)}{\hbar^2}[\hat p,\hat x] = \frac{ap_0}{\hbar^2}\,(-i
 The factor is $e^{-iap_0/\hbar}$, a pure phase of size $0.5\times4 = 2$ radians, or $114.6°$.
 @plain
 One particle on its own cannot reveal this phase. Send a particle down two routes that do the operations in opposite orders, bring the routes together, and the phase shows up as interference.
+
+@problem warm Which doors are open?
+A particle in a box is in the lowest state, $n = 1$. Light couples to $x$. To how many of the levels $n = 2$ to $n = 7$ can it lift the particle?
+@answer levels | 3 | 0.02 |
+@verify [2,3,4,5,6,7].filter(n=>n%2==0).length
+@alt 6~Look at the parity about the middle of the box.
+@hint
+About the middle of the box, $n = 1$ is even, $n = 2$ is odd, and so on in turn.
+@solution
+The state must be odd: $n = 2, 4, 6$. That makes 3.
+@plain
+This is why the spectra of small coloured crystals have fewer lines than one might count from the levels.
+
+@problem core A mixture
+A state in a symmetric well is $\sqrt{0.7}$ times an even state plus $\sqrt{0.3}$ times an odd one. What is the average of $\Pi$, now and at any later time?
+@answer average | 0.40 | 0.005 |
+@verify 0.7-0.3
+@hint
+Weigh $+1$ and $-1$ with their chances.
+@solution
+$0.7\times1+0.3\times(-1) = 0.40$. The place swings to and fro, but this number does not change.
+@plain
+You can watch the particle slosh from side to side and still know that something stands perfectly still.
+
+@sources C. S. Wu et al., Phys. Rev. 105, 1413 (1957), for the mirror.

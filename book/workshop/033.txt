@@ -106,6 +106,74 @@ No formula gives $z$ directly. But a graph gives every answer at once.
 
 A new branch starts every $\pi/2$ along the axis, and the quarter-circle reaches out to $z_0$. So the number of bound states is $z_0$ divided by $\pi/2$, rounded up. There is always at least one.
 
+## Derivation 3: a million wells in a row
+
+A crystal is a long row of equal atoms. For an electron that is a row of equal hills and valleys. From this alone you can show that some energies are forbidden, and why copper conducts and diamond does not.
+
+### Use the symmetry
+
+Every place $x$ looks just like $x+a$. So the chance to find the electron must be the same there, and the wave can only pick up a phase:
+
+$$\psi(x+a) = e^{iKa}\,\psi(x)$$
+
+This is Bloch's theorem. (More carefully: shifting by $a$ does not change the energy, so one can choose states that are eigenstates of both, and a shift keeps lengths, so its eigenvalue is a pure phase.) The number $K$ says how fast the phase turns from cell to cell.
+
+### Count the values of K
+
+Close the row to a ring of $N$ cells. After one round the phase must fit: $e^{iKaN} = 1$. So
+
+$$Ka = \frac{2\pi n}N, \qquad n = 0,1,\ldots,N-1$$
+
+There are exactly $N$ different values, one for each atom.
+
+### Choose the simplest hills
+
+Let each hill be a narrow spike of strength $\alpha$ at $x = 0, a, 2a, \ldots$ In between the electron is free, with $E = \hbar^2k^2/2m$. Let $u$ be the value of the wave at $x = 0$. At $x = a$ it is $e^{iKa}u$. The free wave between these two values is
+
+$$\psi(x) = u\,\frac{\sin k(a-x)+e^{iKa}\sin kx}{\sin ka}$$
+
+Check the two ends: at $x = 0$ it gives $u$, at $x = a$ it gives $e^{iKa}u$.
+
+### Join two cells
+
+At a spike the slope jumps by $\dfrac{2m\alpha}{\hbar^2}\,u$. (Integrate the Schrödinger equation over the spike.) To the right of $x = 0$ the slope is
+
+$$ku\,\frac{e^{iKa}-\cos ka}{\sin ka}$$
+
+To the left it is the slope at the end of the cell before, which is $e^{-iKa}$ times that at $x = a$:
+
+$$ku\,\frac{\cos ka-e^{-iKa}}{\sin ka}$$
+
+Subtract. The two phases join to $2\cos Ka$:
+
+$$\cos Ka = \cos ka+P\,\frac{\sin ka}{ka}, \qquad P = \frac{m\alpha a}{\hbar^2}$$
+
+### Read off the forbidden energies
+
+The left side lies between $-1$ and $1$. The right side can be larger! Just above $ka = 0$ it is about $1+P$. For such $k$ there is no real $K$ and no wave that runs through the crystal. So the allowed energies form *bands*, with *gaps* between them. Each band ends where $ka = \pi, 2\pi, \ldots$
+
+> People on a staircase that never ends. With some step lengths they walk on for ever in rhythm. With others they stumble at every stair and get nowhere.
+
+### Fill the bands
+
+Each band has $N$ values of $K$, and each takes two electrons (spin up and down). So a band holds $2N$ electrons.
+
+- One electron per atom outside the closed shells: the band is half full. A small push finds empty places right above. That is a metal, like sodium.
+- Two bands do not overlap, and the electrons just fill the lower one: the next free place lies beyond the gap. That is an insulator, like diamond (gap 5.5 eV).
+- With a small gap, as in silicon (1.1 eV), heat or light lifts a few electrons across. That is a semiconductor.
+
+(In three dimensions bands may overlap. That is why magnesium conducts, although it has two outer electrons.)
+
+### Meet an electron with another mass
+
+Near the bottom of a band the energy grows like $K^2$, just as for a free particle. So the electron moves as if it had a mass $m^*$:
+
+$$\frac1{m^*} = \frac1{\hbar^2}\,\frac{d^2E}{dK^2}$$
+
+The crystal has vanished from the calculation. All that is left of it is this number.
+
+? If electrons run freely through a perfect crystal, where does resistance come from? || From everything that spoils the regular row: atoms that shake with heat, foreign atoms and gaps. A perfect crystal at rest would have none from this cause.
+
 ## Problems
 
 @problem warm A small box
@@ -227,6 +295,33 @@ $$F = \frac{2E_1}{L} = \frac{2\times0.376\ \text{eV}}{1\ \text{nm}} = 0.752\ \te
 That is 120 pN, more than ten times the force of a typical muscle motor protein.
 @plain
 Part of the reason solid things resist being squashed is this: electrons push back when you give them less room.
+
+@problem core The bottom of the band
+The lowest state has $K = 0$. The rule $\cos ka+P\,\dfrac{\sin ka}{ka} = 1$ can be written as $\dfrac{ka}2\tan\dfrac{ka}2 = \dfrac P2$. For $P = 3$, what is $ka$?
+@answer $ka =$ | 1.976 | 0.01 |
+@verify 2*root(y=>y*Math.tan(y)-1.5,0.1,1.5)
+@alt 0.988~That is ka/2. Double it.
+@hint
+Let $y = \tfrac{ka}2$ and solve $y\tan y = 1.5$ by trying numbers near 1.
+@solution
+$y = 1$ gives $1.557$, too much. $y = 0.98$ gives $1.461$, too little. $y = 0.988$ gives $1.499$. So $ka = 2y = 1.98$.
+
+The band ends at $ka = \pi$. So the first band runs from $(1.98/\pi)^2 = 40\%$ of the energy at its top up to this top.
+@plain
+The spikes push the lowest energy up from zero. The stronger they are, the narrower the band. With infinite spikes each cell is a box of its own.
+
+@problem stretch A light electron
+In a band $E = E_0-2t\cos Ka$ with $t = 0.50$ eV and $a = 0.40$ nm. What is the effective mass at the bottom, as a share of the true mass? Use $\hbar^2/m_e = 0.0762$ eV nm².
+@answer $m^*/m_e =$ | 0.476 | 0.004 |
+@verify 0.0762/(2*0.5*0.16)
+@hint
+Take the second derivative at $K = 0$.
+@solution
+$\dfrac{d^2E}{dK^2} = 2ta^2$ at the bottom, so
+
+$$\frac{m^*}{m_e} = \frac{\hbar^2/m_e}{2ta^2} = \frac{0.0762}{2\times0.50\times0.16} = 0.476$$
+@plain
+The easier it is to hop, the lighter the electron. In the material of fast transistors, gallium arsenide, it seems to weigh only 7% of its true mass.
 
 ## Long problems
 
@@ -512,3 +607,5 @@ They agree.
 - 1 The same number from the average
 @plain
 Two rooms with a thick wall between them have pairs of nearly equal levels. The gap within a pair measures how easily the particle passes the wall. The ammonia molecule has just such a pair, and the first maser ran on its gap. The last part is your first taste of perturbation theory (Chapter 44).
+
+@sources F. Bloch, Z. Phys. 52, 555 (1929). R. de L. Kronig and W. G. Penney, Proc. R. Soc. A 130, 499 (1931).

@@ -74,6 +74,62 @@ $$E(Z) = Z^2 - \tfrac{27}8Z \;\Rightarrow\; Z = \frac{27}{16} = 1.69$$
 
 ? Your friend's guess gives −80.5 eV for helium, below the measured −79.0. What do you conclude? || There is a mistake in the calculation. A correct average can never be below the true ground state.
 
+## Derivation 4: averages for nothing
+
+To get an average you normally need the state. But if you know how the energy depends on some number, you can get averages by a simple derivative. This saves pages of integrals.
+
+### Differentiate the energy
+
+Let $H$ depend on a number $\lambda$: a charge, a length, a field. For the exact state, $E = \langle\psi|H|\psi\rangle$. Differentiate the product:
+
+$$\frac{dE}{d\lambda} = \left\langle\frac{\partial H}{\partial\lambda}\right\rangle+\langle\psi'|H|\psi\rangle+\langle\psi|H|\psi'\rangle$$
+
+where $\psi'$ is the derivative of the state.
+
+### See two terms vanish
+
+$H|\psi\rangle = E|\psi\rangle$, on both sides. So the last two terms are
+
+$$E\left(\langle\psi'|\psi\rangle+\langle\psi|\psi'\rangle\right) = E\,\frac d{d\lambda}\langle\psi|\psi\rangle = 0$$
+
+since the length of the state stays 1. What is left is the Hellmann–Feynman theorem:
+
+$$\frac{dE}{d\lambda} = \left\langle\frac{\partial H}{\partial\lambda}\right\rangle$$
+
+This is the same thought as in the variational method: near the true state, a small change of the state does not change the energy to first order.
+
+### The average of 1/r, for free
+
+For one electron and a nucleus with charge $Z$ the energy is $E = -\dfrac{Z^2\,\text{Ry}}{n^2}$. In $H$ only $-\dfrac{Ze^2}{4\pi\varepsilon_0r}$ contains $Z$. So
+
+$$-\frac{2Z\,\text{Ry}}{n^2} = -\frac{e^2}{4\pi\varepsilon_0}\left\langle\frac1r\right\rangle$$
+
+With $\dfrac{e^2}{4\pi\varepsilon_0a_0} = 2\,\text{Ry}$:
+
+$$\left\langle\frac1r\right\rangle = \frac Z{n^2a_0}$$
+
+No integral, and for all states at once.
+
+### The average of 1/r², with a trick
+
+In the equation for the distance $\ell$ appears in $\dfrac{\hbar^2\ell(\ell+1)}{2mr^2}$. Treat $\ell$ as a number that may change smoothly. For $Z = 1$ the energy is $-\dfrac{\text{Ry}}{(n_r+\ell+1)^2}$ with a fixed number of nodes $n_r$. The derivative with respect to $\ell$ gives
+
+$$\frac{2\,\text{Ry}}{n^3} = \frac{\hbar^2(2\ell+1)}{2m}\left\langle\frac1{r^2}\right\rangle$$
+
+And with $\text{Ry} = \dfrac{\hbar^2}{2ma_0^2}$:
+
+$$\left\langle\frac1{r^2}\right\rangle = \frac1{n^3(\ell+\tfrac12)\,a_0^2}$$
+
+This number is needed for the fine structure (Chapter 44).
+
+### The force on an atom
+
+Let $\lambda$ be the position of a nucleus in a molecule. Then the theorem says: the force on the nucleus is just the electric force of the electron cloud and of the other nuclei, as in a schoolbook. All of quantum mechanics is in the shape of the cloud. Programs that let molecules move use this.
+
+> If you want to know how hard a spring pulls, you need not look inside. Stretch it by a hair and see how much more energy it costs.
+
+? Does the theorem also hold for a guessed state? || In general not. It holds for the exact state, and also for the best guess if the family of guesses does not itself depend on λ.
+
 ## Problems
 
 @problem warm Whose guess is better?
@@ -164,6 +220,30 @@ $$\begin{aligned}(1-E)(3-E) - 1 &= 0\\[4pt] E^2 - 4E + 2 &= 0\end{aligned}$$
 $$E = 2 - \sqrt2 = 0.586\ \text{eV}$$
 @plain
 This is how quantum chemistry works, with thousands of states in place of two. Allowing more shapes can only lower the energy.
+
+@problem warm Push on the wall
+An electron sits in the lowest state of a box of 1.00 nm: $E = \dfrac{0.376\text{ eV nm}^2}{L^2}$. With what force does it push on a wall, in piconewton? (1 eV/nm = 160.2 pN.)
+@answer force | 120 | 1 | pN
+@verify 2*box*160.2177
+@alt 60.2~The derivative of 1/L² brings a factor 2.
+@hint
+The force is $-\dfrac{dE}{dL}$.
+@solution
+$$-\frac{dE}{dL} = \frac{2E}L = 0.752\ \text{eV/nm} = 120\ \text{pN}$$
+@plain
+A single electron pushes as hard as the tiny forces with which one pulls apart large molecules in the laboratory.
+
+@problem core Without an integral
+What is $\left\langle\dfrac1{r^2}\right\rangle$ in the 2p state of hydrogen, in units of $1/a_0^2$?
+@answer average | 0.0833 | 0.0005 |
+@verify 1/(8*1.5)
+@alt 0.0625~That is the square of the average of 1/r. The average of the square is larger.
+@hint
+$n = 2$ and $\ell = 1$.
+@solution
+$\dfrac1{8\times1.5} = \dfrac1{12} = 0.0833$.
+@plain
+The square of the average of $1/r$ is $\tfrac1{16}$. That the other one is larger shows that the distance is spread out.
 
 ## Long problems
 
@@ -390,4 +470,4 @@ No contradiction. A guess with $E<0$ proves that a state is bound. A guess that 
 @plain
 A force needs both strength and reach. If its range $1/\mu$ is much shorter than the natural size of the atom, the particle's unrest wins. This is why two neutrons, whose attraction is almost strong enough, do not stick together.
 
-@sources V. V. Nesvizhevsky et al., Nature 415, 297 (2002).
+@sources V. V. Nesvizhevsky et al., Nature 415, 297 (2002). R. P. Feynman, Phys. Rev. 56, 340 (1939), for forces in molecules.
