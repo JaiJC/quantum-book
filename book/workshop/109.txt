@@ -159,4 +159,208 @@ $4\times\tfrac\pi4 = \pi$. For all other inputs the total is 0. You can check: f
 @plain
 So the sign flips only if all three are 1. With two Hadamards this is the Toffoli gate of Chapter 94, made from seven T-type gates.
 
-@sources B. Coecke and R. Duncan, New J. Phys. 13, 043016 (2011). J. van de Wetering, arXiv:2012.13966. A. Kissinger and J. van de Wetering, Phys. Rev. A 102, 022406 (2020). M. A. Nielsen and I. L. Chuang, §4.3.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Circuits without a single matrix | 45
+Circuits that consist only of CNOTs are nothing but adding bits. You can do them with a small table of zeros and ones. And you can count how many gates one needs at least.
+@part 5 Swap without a third cup
+A CNOT writes $b\to a\oplus b$. Show that three CNOTs swap two qubits. Why does this hold also for superpositions?
+@work
+$$(a, b)\to(a, a\oplus b)\to(b, a\oplus b)\to(b, a)$$
+
+In the second step the CNOT goes the other way: $a\oplus(a\oplus b) = b$. In the third it goes the first way again: $(a\oplus b)\oplus b = a$.
+
+A gate is fixed by what it does to the basis states. If it swaps all of these, it swaps every sum of them too.
+@marks
+- 3 Three steps
+- 2 Superpositions
+@part 5 How many tables are there?
+After any number of CNOTs each qubit holds a sum of some of the input bits. No qubit may be 0 or a sum of others, because nothing may get lost. How many such tables are there for 3 qubits?
+@answer tables | 168 | 0.2 |
+@verify 7*6*4
+@work
+- First row: any but 000: 7
+- Second row: not 0 and not the first: 6
+- Third row: not 0, the first, the second, or their sum: 4
+
+$7\times6\times4 = 168$. For two qubits it is $3\times2 = 6$.
+@marks
+- 3 Row by row
+- 2 The number
+@part 6 A lower bound
+For $n = 100$ qubits there are about $0.289\cdot2^{n^2}$ tables. In each step there are $n(n-1)$ possible CNOTs. How many CNOTs do *some* tables need at least?
+@answer CNOTs | 754 | 1.5 |
+@verify ceil((1e4+log(0.2888)/log(2))/(log(9900)/log(2)))
+@work
+With $m$ gates you reach at most $(n(n-1))^m$ tables:
+
+$$9900^m\ge0.289\cdot2^{10\,000}$$
+
+$$m\ge\frac{10\,000 - 1.8}{13.27} = 753.3$$
+
+So at least 754. (Doing nothing is one more choice in each step, but that does not change much.)
+@marks
+- 3 The count
+- 3 The number
+@part 4 And an upper one
+School algebra clears a table row by row and needs at most about $n^2$ steps. How far apart are the two? What is known?
+@work
+$10\,000$ against 754, a factor of about $\log_2n^2 = 13$.
+
+A clever method treats several columns at a time and needs only about $n^2/\log_2n$ gates, apart from a constant factor. So the lower bound is of the right kind. Such savings matter, because each CNOT is a chance for an error.
+@marks
+- 2 The gap
+- 2 The clever method
+@plain
+Three jugglers can hand round their balls in many ways. Count the ways and you know, without any trial, that some of them cannot be done in a few throws.
+
+@long Compute only by looking | 50
+Can you compute without any gates, just by *measuring* one qubit after another? Yes, if they were entangled beforehand. The angle at which you look decides what is computed.
+@part 6 One link
+A qubit $a|0\rangle + b|1\rangle$ is joined by a CZ to a fresh $|+\rangle$. Then you measure the first in the basis $\dfrac{|0\rangle\pm e^{-i\alpha}|1\rangle}{\sqrt2}$. What does the second qubit hold after the result $+$? Write it with $H$ and $P(\alpha) = \text{diag}(1, e^{i\alpha})$.
+@work
+After the CZ: $a|0\rangle|+\rangle + b|1\rangle|-\rangle$.
+
+The result $+$ takes the overlap with $\dfrac{|0\rangle + e^{-i\alpha}|1\rangle}{\sqrt2}$. For the overlap the phase is reversed:
+
+$$a|+\rangle + e^{i\alpha}b|-\rangle = H\left(a|0\rangle + e^{i\alpha}b|1\rangle\right)$$
+
+So the second qubit holds $HP(\alpha)|\psi\rangle$. The state has moved on by one place and has been turned on the way.
+@marks
+- 2 After the CZ
+- 2 The overlap
+- 2 The result
+@part 5 The other result
+After the result $-$ you get $a|+\rangle - e^{i\alpha}b|-\rangle$. Show that this is $X$ times the good result. How likely are the two?
+@work
+$$H\,Z\,P(\alpha)|\psi\rangle = X\,H\,P(\alpha)|\psi\rangle$$
+
+since $HZ = XH$. Both results have the chance ½, whatever $\psi$ is: the two vectors above have the same length. So the look tells nothing about $\psi$.
+@marks
+- 3 A flip too many
+- 2 Half and half
+@part 5 Do not undo it, take it along
+The next look is to be at the angle $\beta$, but there may be an $X$ too many. Show that you need only look at $-\beta$ in this case. Use $P(\beta)X = e^{i\beta}XP(-\beta)$.
+@work
+With the angle $-\beta$ you get
+
+$$HP(-\beta)X|\phi\rangle = e^{-i\beta}\,HXP(\beta)|\phi\rangle = e^{-i\beta}\,Z\,HP(\beta)|\phi\rangle$$
+
+That is the result you wanted, with a $Z$ too many. It is noted and taken into account in the look after that. At the very end one corrects the *numbers* on paper.
+
+So the later angles depend on the earlier results. That is why the looks have an order, and why the computation takes time.
+@marks
+- 3 The other angle
+- 2 The order
+@part 4 How many looks?
+Any gate on one qubit can be written as $H\,P(\gamma)\,H\,P(\beta)\,H\,P(\alpha)$ with one more $H$ before or after. How many qubits in a row do you need, with the one that carries the input? What must be added for a full computer?
+@answer qubits | 5 | 0.1 |
+@verify 4+1
+@work
+Four factors of the kind $HP$ (one of them with the angle 0): four looks and one qubit that is left with the result. So 5.
+
+For a full computer one takes many such rows and links them here and there by a CZ. A flat net of dots, all made at the start, is enough for every computation. Each qubit is used up by its look. This suits light, which cannot be stored well but can be measured quickly.
+@marks
+- 2 Five
+- 2 The net
+@plain
+A block of marble holds every statue. You make one by knocking pieces away. Where you strike next depends on how the last piece broke.
+
+@long Copy and add change places | 45
+There is one rule in the drawings that joins the two colours. It says: whether you add first and copy then, or copy first and add then, comes to the same. From it you can read how errors spread.
+@part 5 Prove it with bits
+Amber copies a bit. Red adds two bits. Compare: (i) add $a$ and $b$, then copy the sum. (ii) Copy $a$ and $b$, then add one copy of each, twice.
+@work
+- (i) $(a, b)\to a\oplus b\to(a\oplus b, a\oplus b)$
+- (ii) $(a, b)\to(a, a, b, b)$, and one copy of each added, twice: $(a\oplus b, a\oplus b)$
+
+The same for all inputs, so the drawings are equal (up to a number in front). In (ii) every copy is joined with every sum: two amber and two red dots with four wires crossing.
+@marks
+- 3 Both ways
+- 2 The drawing
+@part 5 More legs
+Red adds 3 inputs, and amber copies the sum 4 times. How many wires cross between the colours in the other form? Which form would you rather build?
+@answer wires | 12 | 0.1 |
+@verify 3*4
+@work
+Three inputs, each copied for each of four sums: $3\times4 = 12$ wires. In the first form it is a single wire.
+
+So a computer program that tidies up drawings looks for such crossed bundles and puts a single wire in their place. Fewer wires, fewer gates.
+@marks
+- 3 The number
+- 2 The use
+@part 5 How a flip spreads
+A flip (X) hits the control of a CNOT just before it. Where is it afterwards? And a flip on the target? What about a sign error (Z)?
+@work
+The control $c$ is copied and added to the target.
+
+- Flip on $c$: $(c\oplus1, t\oplus c\oplus1)$. Now *both* are flipped.
+- Flip on $t$: only the target.
+- For Z it is the other way round, since a Hadamard on each side exchanges the colours: a sign error on the target spreads to the control, and one on the control stays.
+@marks
+- 3 Flips
+- 2 Signs
+@part 5 Why this matters
+A helper qubit collects the parity of four data qubits by four CNOTs. How many data qubits can one error on the helper damage? What does one do about it?
+@work
+The helper is the *target* of all four. A flip on it does no harm to the data. But a sign error on it goes back through each later CNOT to the control. If it strikes after the second CNOT, it reaches the last two data qubits. If it strikes at the start it reaches all four, which together are just one of the code's own rules and do no harm.
+
+So one fault can become two. One uses several helpers, tests them, or chooses the order of the CNOTs so that the two hit places are ones the code can stand (Chapter 140).
+@marks
+- 3 Backwards spread
+- 2 The cure
+@plain
+Whether you first mix two colours and then fill two cups, or fill two cups with both and stir each: the drink is the same. But if one bottle was bad, it is now in both cups.
+
+@long One phase for many qubits | 45
+In chemistry and in magnets one needs gates that turn by an angle if the *number of ones* in a group is odd. It takes one turn and a few CNOTs, and in the drawing it is a single little flag.
+@part 5 Build it
+You want $e^{-i\frac\theta2ZZZZ}$. What does it do to a basis state? Build it from CNOTs and one turn $R_z(\theta) = \text{diag}(e^{-i\theta/2}, e^{i\theta/2})$. How many CNOTs?
+@answer CNOTs | 6 | 0.1 |
+@verify 2*3
+@work
+$ZZZZ$ is $+1$ for an even number of ones and $-1$ for an odd one. So the phase is $e^{\mp i\theta/2}$.
+
+Three CNOTs in a row collect the parity in the last qubit. There you do $R_z(\theta)$. Three more CNOTs take the parity out again. Together 6.
+@marks
+- 2 Even and odd
+- 3 The circuit
+@part 5 Other letters
+How do you make $e^{-i\frac\theta2XZYZ}$ from it? Use $HZH = X$ and a similar gate $V$ with $VZV^\dagger = Y$.
+@work
+Turn the axes before and after:
+
+$$W\,e^{-i\frac\theta2ZZZZ}\,W^\dagger = e^{-i\frac\theta2\,WZZZZW^\dagger}$$
+
+with $W = H\otimes1\otimes V\otimes1$. So one puts H on the first and $V^\dagger$ on the third before, and H and $V$ after.
+
+Every term in the energy of a molecule is a string of such letters. So this one recipe is enough for all (Chapter 118).
+@marks
+- 3 Turn the axes
+- 2 All molecules
+@part 6 Two flags with the same group
+In a circuit the same parity $x_1\oplus x_3\oplus x_4$ gets a T phase twice, with many CNOTs and other phases in between. What can you do? How many T gates are left of 30, if 11 pairs of this kind are found and nothing else fits?
+@answer T gates | 8 | 0.1 |
+@verify 30-22
+@work
+All phases of this kind only multiply a basis state by numbers, and numbers can be multiplied in any order. (As long as no Hadamard comes between, for then the bits are no longer the same.) So the two phases can be put together: $\tfrac\pi4 + \tfrac\pi4 = \tfrac\pi2$, an S.
+
+11 pairs use up 22 T gates: $30 - 22 = 8$.
+@marks
+- 3 Put them together
+- 3 The count
+@part 4 The limits of tidying
+Can a program always find the shortest form in this way? Why does one use drawings at all, if computers know nothing but matrices?
+@work
+No. To decide in general whether two circuits are equal is a very hard problem, even for quantum computers. A program finds many savings, but not surely the best.
+
+For 100 qubits the matrix has $2^{200}$ entries. The drawing has some thousand dots. So the computer too works better with drawings: it changes the net step by step and never writes the matrix.
+@marks
+- 2 No best form
+- 2 Why drawings
+@plain
+On your shopping list "milk" stands twice, far apart. It costs nothing to write "two milks" once. But you must know that nobody drank the first in between.
+
+@sources B. Coecke and R. Duncan, New J. Phys. 13, 043016 (2011). J. van de Wetering, arXiv:2012.13966. A. Kissinger and J. van de Wetering, Phys. Rev. A 102, 022406 (2020). M. A. Nielsen and I. L. Chuang, §4.3. R. Raussendorf and H. J. Briegel, Phys. Rev. Lett. 86, 5188 (2001). K. N. Patel, I. L. Markov and J. P. Hayes, arXiv:quant-ph/0302002 (2003). A. Cowtan et al., arXiv:1906.01734 (2019).

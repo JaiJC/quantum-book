@@ -144,4 +144,214 @@ $180^\circ/129 = 1.40^\circ$.
 @plain
 So the shorter runs must first find the angle to about a degree. Then the longest one can refine it.
 
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long From yes-or-no to real numbers | 45
+What does the average ticket cost? That is not a yes-or-no question. But with one extra qubit any average becomes a share, and a share becomes an angle.
+@part 5 Turn a number into a chance
+Each case $x$ has a value $f(x)$ between 0 and 1. You add a qubit and turn it to $\sqrt{1 - f(x)}\,|0\rangle + \sqrt{f(x)}\,|1\rangle$. Show that the chance to read 1 is the average of $f$, if all cases are in an equal mix.
+@work
+Each of the $N$ cases has the weight $\tfrac1N$. In the case $x$ you read 1 with the chance $f(x)$. Together
+
+$$a = \frac1N\sum_xf(x)$$
+
+So the average is a share, and all of Derivation 2 can be used.
+@marks
+- 3 The sum
+- 2 The use
+@part 5 A small example
+$f(x) = x^2$ for $x = 0, \tfrac14, \tfrac12, \tfrac34$. What is $a$? Which angle $\theta$ belongs to it, in degrees?
+@answer $\theta =$ | 27.9 | 0.1 | °
+@verify asin(sqrt((0+1/16+1/4+9/16)/4))*180/PI
+@work
+$$a = \tfrac14\left(0 + \tfrac1{16} + \tfrac14 + \tfrac9{16}\right) = 0.21875$$
+
+$\sin\theta = 0.4677$, so $\theta = 27.9^\circ$.
+
+(The area under $x^2$ from 0 to 1 is $\tfrac13$. With four cases one is still far off. With $2^{20}$ cases, that is 20 qubits, the rough steps no longer matter.)
+@marks
+- 3 The average
+- 2 The angle
+@part 6 Be fair to the classical way
+A classical computer does not throw a coin with the chance $f(x)$. It takes the value $f(x)$ itself. How large is the scatter of one sample in both ways? By how much would the coin be worse?
+@answer variance of the value | 0.0479 | 0.0003 |
+@verify (1/256+1/16+81/256)/4-0.21875**2
+@work
+- Coin: $a(1-a) = 0.171$.
+- Value itself: average of $f^2$ minus $a^2$:
+
+$$\tfrac14\left(\tfrac1{256} + \tfrac1{16} + \tfrac{81}{256}\right) - 0.0479 = 0.0479$$
+
+So the coin needs 3.6 times as many samples. A fair comparison must use the *best* classical way. (There are quantum methods too that use the small scatter of $f$.)
+@marks
+- 2 The coin
+- 3 The value
+- 1 Fairness
+@part 4 Large values
+A payment can be up to 1,000 pounds, but is about 5 pounds on average. You divide by 1,000 to get values up to 1. What happens to the error?
+@work
+You find the *divided* average with some error $\varepsilon$, and then the error in pounds is $1000\,\varepsilon$. For one penny you need $\varepsilon = 10^{-5}$.
+
+If the large payments are rare one cuts them off or treats them apart. Insurance firms have the same problem: the rare large damage decides. No computer takes that away from you.
+@marks
+- 2 The error grows
+- 2 Rare large values
+@plain
+How full are the glasses on the table on average? Throw a drop at a random place in a random glass. The share of drops that fall into water is just the average filling.
+
+@long Better the middle than the average | 45
+Each run of the quantum method is right in 81% of cases. In the others it can be wildly wrong. How do you make one safe answer out of several shaky ones?
+@part 5 Where the 81% come from
+The true angle lies between two marks of the clock. By Chapter 113 the chance for one of them is $\left(\dfrac{\sin\pi\delta}{\pi\delta}\right)^2$. In the worst case both are half a step away. How likely is it to read one of the two?
+@answer chance | 0.811 | 0.002 |
+@verify 8/PI**2
+@work
+$\delta = \tfrac12$: $\left(\dfrac2\pi\right)^2 = 0.405$ for each. Together
+
+$$\frac8{\pi^2} = 0.811$$
+
+For any other place it is more. So this holds always.
+@marks
+- 3 One mark
+- 2 Both
+@part 5 Why not the average?
+You do nine runs and take the average of the nine results. What is wrong with that?
+@work
+About two of the nine are likely to be off, and some of these *far* off. One single result at 0.9 in place of 0.2 shifts the average of nine by 0.08. That is many times the error you want.
+
+More runs do not cure it quickly, since the rare wild ones come back again and again.
+@marks
+- 3 One wild result
+- 2 No quick cure
+@part 6 Take the middle one
+Sort the nine results and take the fifth. When can this be wrong? Compute the chance, in percent.
+@answer risk | 1.56 | 0.02 | %
+@verify (()=>{const q=1-8/PI**2;const c=[1,9,36,84,126,126,84,36,9,1];let s=0;for(let j=5;j<=9;j++)s+=c[j]*q**j*(1-q)**(9-j);return 100*s})()
+@work
+If at least five are good, the good ones lie next to each other, and the middle one lies among them or between two of them. So it is good too. It can fail only if five or more are bad ($q = 0.189$):
+
+$$\sum_{j=5}^9\binom9jq^j(1-q)^{9-j} = 0.0156$$
+
+The first term, $126\times q^5\times(1-q)^4$, already gives 0.0133.
+@marks
+- 3 When it fails
+- 3 The number
+@part 4 Even safer
+With 25 runs the risk is 0.02%. How does it fall with the number of runs? Where is the middle better than the average in daily life?
+@work
+Each further pair of runs multiplies it by about the same factor. So it falls exponentially: a few dozen runs are enough for any safety you like.
+
+Incomes: if a billionaire enters the room, the average income shoots up, and the middle one hardly changes. In skating the highest and the lowest mark are thrown out. If a few values can be wildly wrong, ask for the middle.
+@marks
+- 2 Exponential
+- 2 Daily life
+@plain
+Nine people guess the time. Seven are nearly right, one says midnight and one says noon. Do not take the average. Line them up and ask the one in the middle.
+
+@long The very rare accident | 45
+A nuclear plant, an aeroplane, a new medicine: here the chance of an accident is one in a million, and just this small number is what one wants to know. Nowhere is counting so slow. And nowhere is the quantum gain so large.
+@part 5 Count accidents
+An accident has the chance $a = 10^{-6}$. You want to know $a$ to within 10% of itself. How many simulated flights does that take, in millions?
+@answer flights | 100 | 0.2 | million
+@verify (1-1e-6)/(1e-6*0.01)/1e6
+@work
+The number of accidents scatters by its root. For 10% you need 100 accidents ($\sqrt{100} = 10$). One comes in a million flights, so $10^8$ flights.
+
+In general it takes $\dfrac1{a\,\eta^2}$ for the relative error $\eta$. The rarer, the longer.
+@marks
+- 3 A hundred accidents
+- 2 The number
+@part 6 The quantum way
+Use $\delta a = 2\sqrt a\,\dfrac\pi M$ from Derivation 2. How many rounds are needed for the same accuracy, in thousands?
+@answer rounds | 62.8 | 0.3 | thousand
+@verify 2*PI/(0.1*1e-3)/1000
+@work
+$\delta a = 0.1\,a$:
+
+$$M = \frac{2\pi}{0.1\,\sqrt a} = \frac{6.283}{10^{-4}} = 62{,}800$$
+
+That is 1,600 times fewer. *Both* square roots work here: one for the accuracy and one for the rarity.
+@marks
+- 3 The formula
+- 2 The number
+- 1 Two square roots
+@part 5 No accident so far
+After $n$ flights nothing has happened. Up to which $a$ would this still have a chance of 5%? What does this give for $n = 10^6$, in units of $10^{-6}$?
+@answer at most | 3.0 | 0.01 | ×10⁻⁶
+@verify log(20)
+@work
+$(1 - a)^n\approx e^{-na} = 0.05$ gives $na = \ln20 = 3.0$.
+
+So $a$ is probably below $3\times10^{-6}$: the "rule of three". "Nothing has ever happened" is not zero. It only gives a bound, and it falls as slowly as $\tfrac1n$.
+@marks
+- 3 The rule
+- 2 What it says
+@part 4 Classical tricks
+Does an engineer really simulate $10^8$ flights? What does one do?
+@work
+No. One makes the accident *more frequent* on purpose, for instance with stronger gusts, and corrects each case by a known weight. Or one goes in stages: how often does the first safety system fail, and how often after that the second?
+
+With good tricks a few thousand runs are enough. So the quantum method must be measured against these, and not against simple counting. It can also be combined with them.
+@marks
+- 2 Two tricks
+- 2 The fair comparison
+@plain
+You want to know how often lightning strikes a certain tree. You can wait for a thousand years. Or you count the strikes in the whole forest and think carefully about how this tree differs from the others.
+
+@long What is a single look worth? | 50
+In the vernier method you may choose how many rounds to do before each look. Here you find out what each look teaches, and why it is best to put nearly all your effort into the long ones.
+@part 6 A look at the angle nθ
+After $k$ rounds "yes" has the chance $P = \sin^2n\theta$, with $n = 2k + 1$. You do $m$ looks. Show that you know $\theta$ to $\delta\theta = \dfrac1{2n\sqrt m}$, wherever $\theta$ lies.
+@work
+The share scatters by $\sqrt{\dfrac{P(1-P)}m} = \dfrac{|\sin n\theta\cos n\theta|}{\sqrt m}$.
+
+$P$ changes with $\theta$ by $\dfrac{dP}{d\theta} = 2n\sin n\theta\cos n\theta$.
+
+Divide: the sine and the cosine drop out.
+
+$$\delta\theta = \frac1{2n\sqrt m}$$
+
+(Only just at the top or at the bottom, where both are zero, one needs more care.)
+@marks
+- 2 The scatter
+- 2 The slope
+- 2 The result
+@part 5 Put them together
+Independent looks add up in $\dfrac1{\delta\theta^2}$. You take $k = 0, 1, 2, 4, \ldots, 64$ with 100 looks each. What is $\delta\theta$, in units of $10^{-4}$ rad?
+@answer error | 3.34 | 0.02 | ×10⁻⁴ rad
+@verify (()=>{let s=0;for(const k of [0,1,2,4,8,16,32,64])s+=(2*k+1)**2;return 1e4/(2*sqrt(100*s))})()
+@work
+$n = 1, 3, 5, 9, 17, 33, 65, 129$. The sum of the squares is 22,360, and 16,641 of it comes from the last one alone.
+
+$$\delta\theta = \frac1{2\sqrt{100\times22\,360}} = 3.34\times10^{-4}$$
+@marks
+- 3 The sum
+- 2 The number
+@part 5 What did it cost?
+A look with $k$ rounds uses the sampler $n = 2k + 1$ times. How many uses were that? How exact would you be with the same number of plain looks? By which factor is the vernier better?
+@answer factor | 9.24 | 0.06 |
+@verify (()=>{let s=0,u=0;for(const k of [0,1,2,4,8,16,32,64]){s+=(2*k+1)**2;u+=2*k+1}return sqrt(s/u)})()
+@work
+All $n$ together are 262, times 100: 26,200 uses.
+
+Plain looks: $\dfrac1{2\sqrt{26\,200}} = 3.09\times10^{-3}$.
+
+The factor is $3.09/0.334 = 9.2$. That is the root of $22\,360/262$.
+@marks
+- 2 The uses
+- 3 The comparison
+@part 4 Why not only the longest?
+The look with $n = 129$ gives the most per use. Why not take only this one? And why not a much longer one?
+@work
+$\sin^2(129\,\theta)$ is the same for many different $\theta$, 1.4° apart. Alone it cannot tell which is right. The short ones choose the right hump.
+
+Longer ones are better as long as the machine keeps still. If a round goes wrong with the chance $p$, a run of much more than $\tfrac1p$ rounds is only noise. So today's machines can use only short ones.
+@marks
+- 2 Many humps
+- 2 The noise
+@plain
+To measure a room, first pace it out roughly. Then use the ruler for the last inch. The ruler is far more exact, but without the pacing you would not know how many rulers fit in.
+
 @sources G. Brassard, P. Høyer, M. Mosca and A. Tapp, Contemp. Math. 305, 53 (2002). A. Montanaro, Proc. R. Soc. A 471, 20150301 (2015). Y. Suzuki et al., Quantum Inf. Process. 19, 75 (2020).

@@ -147,4 +147,221 @@ $\tfrac87+\tfrac43+2 = 4.48$.
 @plain
 The last clue is the hardest to get, as with the last picture of a sticker album. But here the wait is only two runs.
 
-@sources D. R. Simon, SIAM J. Comput. 26, 1474 (1997). A. M. Childs and W. van Dam, Rev. Mod. Phys. 82, 1 (2010). R. de Wolf, Quantum Computing: Lecture Notes.
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Break a cipher that is safe for all others | 50
+In 1997 two cryptographers published a beautifully simple cipher that is proved to be safe against ordinary computers. Simon's algorithm, which had long been called useless, opens it. But only under one strange condition.
+@part 5 Find the hidden shift
+$P$ is a public scrambling of $n$-bit words that everyone can compute. The cipher is $E(x) = P(x\oplus k_1)\oplus k_2$ with two secret keys. Show that $f(x) = E(x)\oplus P(x)$ gives the same for $x$ and $x\oplus k_1$.
+@work
+$$f(x) = P(x\oplus k_1)\oplus k_2\oplus P(x)$$
+
+$$f(x\oplus k_1) = P(x)\oplus k_2\oplus P(x\oplus k_1)$$
+
+The same three terms. So $k_1$ is the secret word of Simon's problem.
+@marks
+- 3 Both values
+- 2 Simon's problem
+@part 5 Do it by hand
+For $n = 4$ the machine gave the clues $y = 1000$, $0101$ and $0011$. What is $k_1$, as a decimal number? How do you get $k_2$?
+@answer $k_1 =$ | 7 | 0.05 |
+@verify 0b0111
+@work
+- 1000: the first bit is 0.
+- 0101: bits 2 and 4 are equal.
+- 0011: bits 3 and 4 are equal.
+
+Not all zero, so $0111 = 7$.
+
+Then $k_2 = E(0)\oplus P(k_1)$. One more question.
+@marks
+- 3 The first key
+- 2 The second key
+@part 5 What it means for real sizes
+Classically one must stumble over the shift, which takes about $2^{n/2}$ encryptions and as many computations of $P$. How many years is that for $n = 128$ at $10^9$ per second, both together? How many quantum questions are enough?
+@answer time | 1169 | 5 | years
+@verify 2*2**64/1e9/3.156e7
+@work
+$$\frac{2\times2^{64}}{10^9} = 3.69\times10^{10}\ \text{s} = 1{,}169\ \text{years}$$
+
+Quantum: a little more than 128 questions, and some algebra.
+@marks
+- 3 The years
+- 2 Quantum
+@part 5 The strange condition
+To run Simon's method, whom must you ask, and how? Is your bank in danger?
+@work
+You must ask $E$ with a *superposition* of all inputs. $E$ contains the secret key, so it runs on the owner's device. The owner would have to let you put quantum states into it and hand them back unmeasured. An ordinary bank computer takes only ordinary data, and then this attack does not work. (There are weaker forms that need only ordinary data, but their gain is much smaller.)
+
+The lesson: whoever builds ciphers into quantum devices must prove safety for this case too. A proof is only as good as its assumptions.
+@marks
+- 3 Quantum questions
+- 2 The lesson
+@plain
+A lock is proof against every burglar who tries one key after another. But it opens for one who can put in all keys at the same time. So do not let anybody take the lock home.
+
+@long Not one secret, but a whole family | 45
+What if a function has not only one hidden shift, but many? The method stays the same. You can even find out how many there are. In this form it is the mother of a large family of quantum algorithms.
+@part 5 A closed family
+Suppose $f(x) = f(x\oplus s)$ for $s = 1100$ and for $s = 0011$. Which other shift is there? How many inputs share one answer?
+@answer inputs | 4 | 0.05 |
+@verify 4
+@work
+Do one shift after the other: $1100\oplus0011 = 1111$. And doing nothing is a shift too.
+
+So the family is $\{0000, 1100, 0011, 1111\}$: 4 inputs for each answer. In general a family with $k$ independent shifts has $2^k$ members.
+@marks
+- 3 The other shift
+- 2 The number
+@part 5 Which clues come?
+Do the steps of Derivation 2 with a family $K$. Show that only those $y$ appear that have $s\cdot y = 0$ for *all* $s$ in $K$. How many are there?
+@work
+After the answer is measured, the state is $\sum_{s\in K}|x_0\oplus s\rangle$. The amplitude of $y$ is
+
+$$(-1)^{x_0\cdot y}\sum_{s\in K}(-1)^{s\cdot y}$$
+
+If some $s'$ has $s'\cdot y = 1$, pair each $s$ with $s\oplus s'$: the two signs are opposite, and all cancels. Otherwise all terms are $+1$.
+
+$k$ conditions halve the $2^n$ words $k$ times: $2^{n-k}$ are left.
+@marks
+- 3 All or nothing
+- 2 The number
+@part 5 When do you stop?
+You do not know $k$. After many runs you have $j$ independent clues, and 10 further runs brought nothing new. How likely is it that something is still missing? Give it in units of $10^{-3}$, for the worst case.
+@answer risk | 0.977 | 0.005 | ×10⁻³
+@verify 2**(-10)*1000
+@work
+If at least one independent clue is missing, at most half of all possible words lie in what you already have. So a run brings nothing new with at most ½. Ten in a row: $2^{-10} = 0.98\times10^{-3}$.
+
+Then you know $k = n - j$, and the equations give you all shifts.
+@marks
+- 3 One half
+- 2 The risk
+@part 5 The great family
+Shor's algorithm looks for a hidden rhythm among whole numbers, Simon's for a hidden shift among bit words. What do they have in common? For $n = 60$ and $k = 20$, about how many classical questions are needed until two inputs match, in millions ($2^{(n-k)/2}$)?
+@answer questions | 1.05 | 0.01 | million
+@verify 2**20/1e6
+@work
+Both functions are the same on a hidden family of shifts and different elsewhere. The Fourier transform that fits the way of adding shows the family. For shifts that can be done in any order it always works.
+
+$2^{20} = 1.05$ million. More hidden shifts make it easier for the classical side too: each answer has more partners.
+
+If the order of the shifts matters, as with turns and mirrors of a figure, no fast method is known in general. A fast one for shuffles of $n$ things would tell whether two networks are the same.
+@marks
+- 3 What they share
+- 2 The number
+@plain
+A wallpaper repeats itself in several directions. You need not look at every flower. It is enough to find out which steps bring you to the same picture.
+
+@long When the shift adds with carrying | 50
+Change one little thing in Simon's problem: add as in school, with carrying, and not bit by bit. Suddenly it becomes hard, even for a quantum computer. Some proposed new locks rest on this. But there is a method in between.
+@part 5 The clue is now a tilted qubit
+You have $f(x)$ and $g(x) = f(x + s)$, for numbers modulo $N = 2^n$. After asking both at once and measuring the answer you have $\dfrac{|0\rangle|x_0 + s\rangle + |1\rangle|x_0\rangle}{\sqrt2}$. Do the Fourier transform on the number and measure $k$. Show that the first qubit is left in $\dfrac{|0\rangle + e^{-2\pi iks/N}|1\rangle}{\sqrt2}$.
+@work
+The transform gives $|x\rangle$ the phase $e^{2\pi ixk/N}$ at $k$. So the two branches have
+
+$$e^{2\pi i(x_0 + s)k/N}\quad\text{and}\quad e^{2\pi ix_0k/N}$$
+
+Take the first in front. The second then has $e^{-2\pi isk/N}$ in relation to it. $x_0$ is only in the common phase. $k$ is random, but you know it.
+@marks
+- 3 Two phases
+- 2 What is left
+@part 5 One good number
+Which $k$ would be the best? What would you learn from it? And why is $k = 5$ of little use for $N = 16$? Give the angle for $k = 5$ and $s = 11$, in degrees without whole turns.
+@answer angle | 157.5 | 0.5 | °
+@verify (360*5*11/16)%360
+@work
+For $k = \tfrac N2$ the phase is $e^{-i\pi s}$: $+1$ or $-1$. One Hadamard tells whether $s$ is even or odd.
+
+For $k = 5$: $360^\circ\times\tfrac{55}{16} = 1237.5^\circ$, and without three whole turns $157.5^\circ$ (backwards). One qubit cannot tell this angle from $170^\circ$. And you get each $k$ only once, by luck.
+@marks
+- 2 The good number
+- 3 The bad one
+@part 6 Breed good numbers
+You have two such qubits, with $k_1$ and $k_2$. Do a CNOT from the first to the second and measure the second. What is left? Show it for $k_1 = 13$, $k_2 = 5$.
+@work
+Let $\omega_k = e^{-2\pi iks/N}$. The pair is
+
+$$|00\rangle + \omega_{k_2}|01\rangle + \omega_{k_1}|10\rangle + \omega_{k_1}\omega_{k_2}|11\rangle$$
+
+After the CNOT the second qubit is the sum:
+
+- result 0: $|0\rangle + \omega_{k_1+k_2}|1\rangle$
+- result 1: $\omega_{k_2}|0\rangle + \omega_{k_1}|1\rangle$, that is $|0\rangle + \omega_{k_1-k_2}|1\rangle$
+
+Each with ½. With 13 and 5 the difference is 8, just the good number $\tfrac N2$. In the other case you get $18 - 16 = 2$.
+@marks
+- 3 Sum and difference
+- 3 The example
+@part 4 How many must you start with?
+For $n = 64$ you go in 8 stages. In each you pair numbers with equal lowest 8 bits, so that the difference ends with 8 more zeros. Half of the tries fail and each takes two for one, so you need 4 times as many before each stage, and at least about $2^8$ at the end. How many million at the start?
+@answer start | 16.8 | 0.1 | million
+@verify 4**8*2**8/1e6
+@work
+$$4^8\times2^8 = 2^{24} = 16.8\ \text{million}$$
+
+Trying all $s$ would take $2^{64}$. Simon's problem would take 64. So this lies in between, about $2^{c\sqrt n}$.
+
+Greg Kuperberg found this method. It does not break the locks at once, but it forces one to make the keys much longer.
+@marks
+- 3 The number
+- 1 In between
+@plain
+You have a heap of odd weights and want exactly one kilogram. No single one fits. But if you always take two that nearly balance, the difference becomes a finer weight, and after some rounds you hold what you need.
+
+@long Clues that may be false | 50
+Real machines make mistakes. What if each clue is wrong with a chance of 10%? There is still enough *information* after a few clues. But getting at it suddenly becomes terribly hard.
+@part 5 How many clues hold enough?
+Each clue says "$s\cdot y$ is even", for a random $y$, and is false with $\eta = 0.10$. The secret has $n = 20$ bits. Use Chapter 95: a yes-or-no with errors tells at most $1 - H(\eta)$ bits. How many clues are needed at least?
+@answer clues | 38 | 0.1 |
+@verify ceil(20/(1+(0.1*log(0.1)+0.9*log(0.9))/log(2)))
+@work
+$H(0.10) = 0.469$, so each clue tells at most 0.531 bits:
+
+$$\frac{20}{0.531} = 37.7$$
+
+So at least 38, about twice as many as without errors.
+@marks
+- 3 Bits per clue
+- 2 The number
+@part 5 Test one candidate
+With 100 clues you test a candidate and count how many fit. What do you expect for the true secret, and what for a wrong one? How far apart are they in units of the scatter of the wrong one?
+@answer distance | 8.0 | 0.05 | scatters
+@verify (90-50)/5
+@work
+True: 90 fit. Wrong: each fits with ½, so 50 with a scatter of $\sqrt{100\times\tfrac14} = 5$. The distance is 8 scatters.
+
+So even among $2^{20}$ wrong candidates hardly one gets near 90. The truth stands out clearly. You only have to *try* them all.
+@marks
+- 3 Two counts
+- 2 The distance
+@part 6 Hope for a clean set
+Instead you take 19 independent clues, hope that all are true, solve, and test the result. How many sets do you need on average? How many for $n = 100$, in thousands?
+@answer for $n = 100$ | 33.9 | 0.2 | thousand
+@verify 1/0.9**99/1000
+@work
+All true: $0.9^{19} = 0.135$. So about 7.4 sets.
+
+$$0.9^{99} = 2.95\times10^{-5} \;\Rightarrow\; 33{,}900\ \text{sets}$$
+
+That is still easy. But for $n = 1000$ it is $10^{46}$. It grows exponentially: what was a page of school algebra has become a hopeless search.
+@marks
+- 3 Twenty bits
+- 3 A hundred bits
+@part 4 A curse and a blessing
+Why does ordinary solving of equations fail here? Who makes use of it?
+@work
+In solving one adds equations. The sum of two is false if exactly one of them is: $2\times0.9\times0.1 = 18\%$. After a few additions it is a coin flip, and all is lost.
+
+Cryptographers use it on purpose. A secret hidden behind equations with small errors is the basis of the new locks that shall withstand quantum computers (Chapter 133).
+
+For Simon's algorithm it means: the machine must be good enough for a whole clean set, or have error correction.
+@marks
+- 2 Errors add up
+- 2 The locks
+@plain
+A hundred witnesses, ten of whom lie. If you know the culprit, it is easy to check: ninety agree. But if you chain their statements together to *find* the culprit, a single lie leads you to the wrong door.
+
+@sources D. R. Simon, SIAM J. Comput. 26, 1474 (1997). A. M. Childs and W. van Dam, Rev. Mod. Phys. 82, 1 (2010). R. de Wolf, Quantum Computing: Lecture Notes. S. Even and Y. Mansour, J. Cryptology 10, 151 (1997). M. Kaplan et al., arXiv:1602.05973 (2016). G. Kuperberg, SIAM J. Comput. 35, 170 (2005).
