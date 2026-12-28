@@ -155,4 +155,263 @@ $\dfrac{9.870}{2\times1.002\times10^6} = 4.93\times10^{-6}$, or 4.92 with more d
 @plain
 Small, but only like a power of $T$. If it were exponentially small, the whole construction would prove nothing.
 
-@sources A. Kitaev, A. Shen and M. Vyalyi, Classical and Quantum Computation (AMS, 2002), ch. 14. J. Kempe, A. Kitaev and O. Regev, SIAM J. Comput. 35, 1070 (2006). R. P. Feynman, Found. Phys. 16, 507 (1986).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The wrong ending costs energy | 50
+
+In Derivation 2 you put a whole computation into a crystal. Now the last page is added: if the computation ends with "no", this costs energy. Then the lowest energy tells you the answer of the computation. You find it exactly.
+
+@part 5 If the answer is always "no"
+Seen by someone who computes along, the clock is a chain with free ends: $\cos\left(k(t+\tfrac12)\right)$. Suppose that the computation ends with "no" for every possible hint. Then the last bead, $t = T$, costs one unit more. Show that this demands $c_{T+1} = -c_T$ of the wave, and find the smallest $k$.
+@work
+For a bead inside, the rule is
+
+$$c_t - \tfrac12(c_{t-1}+c_{t+1}) = E\,c_t$$
+
+For the last bead the matrix gives $(\tfrac12+1)\,c_T - \tfrac12c_{T-1}$. This is the same as the rule inside if
+
+$$\tfrac32c_T = c_T - \tfrac12c_{T+1}$$
+
+that is, $c_{T+1} = -c_T$. So the wave must pass through zero half-way between $T$ and $T+1$, at $t+\tfrac12 = T+1$. A cosine has its first zero at 90°:
+
+$$k(T+1) = \frac\pi2 \;\Rightarrow\; k = \frac\pi{2(T+1)}$$
+@marks
+- 3 The condition
+- 2 The smallest $k$
+@part 5 The price of "no"
+The energy is $E = 1 - \cos k$. How large is it for $T = 10$, in units of $10^{-3}$? Compare it with the gap in the first problem of this chapter.
+@answer energy | 10.2 | 0.05 | ×10⁻³
+@verify (1-cos(PI/22))*1000
+@work
+$$1 - \cos\frac\pi{22} = 0.01018$$
+
+The gap was 0.0405. This here is a quarter of it: the wave has only half a hump less, so $k$ is half as large.
+
+A whole unit of energy is charged at the last page, but the state pays only one hundredth. It simply avoids the last page.
+@marks
+- 3 The number
+- 2 The comparison
+@part 5 If the answer is "yes"
+Now there is a hint with which the computation says "yes" with the chance 99%. What energy does its history state have at $T = 10$, in units of $10^{-3}$? Can one tell the two cases apart?
+@answer energy | 0.909 | 0.005 | ×10⁻³
+@verify 0.01/11*1000
+@work
+The history is correct, so all steps cost nothing. The last page is found with the chance $\tfrac1{11}$, and there "no" has the chance 0.01:
+
+$$E = \frac{0.01}{11} = 0.00091$$
+
+Against at least 0.0102 in the other case. That is eleven times less. So the lowest energy gives the answer.
+@marks
+- 3 The history state
+- 2 The comparison
+@part 5 A longer computation
+Repeat the comparison for $T = 1000$. What goes wrong? What must be done before the crystal is built?
+@answer energy for "no" | 1.23 | 0.01 | ×10⁻⁶
+@verify PI**2/8/1001**2*1e6
+@work
+"No": $\dfrac{\pi^2}{8\times1001^2} = 1.23\times10^{-6}$.
+
+"Yes" with 99%: $\dfrac{0.01}{1001} = 1.0\times10^{-5}$. That is *more* than in the case "no"! The energy tells nothing any more.
+
+The one shrinks like $\tfrac1{T^2}$, the other only like $\tfrac1T$. So the computation must first be made much safer, by many repetitions (Derivation 4 of Chapter 128). If "yes" fails only in one case out of a billion, the two energies are far apart again.
+@marks
+- 3 The two numbers
+- 2 Make it safer first
+@plain
+Guests who do not want to pay see to it that they are never there when the bill comes. But if everybody at the table looks at the door all the time, even this costs something.
+
+@long A clock made of qubits | 45
+
+The crystal needs a clock. But a real crystal has only small parts, and each force touches only a few of them. How does one build a clock out of qubits so that no force has to look at the whole clock?
+
+@part 5 A row of dominoes
+Ten qubits show the time by falling dominoes: at the time $t$ the first $t$ are 1 and the rest 0. How many words are good clock words, among 1,024? Find a penalty that touches only two neighbours at a time and is zero only for good words.
+@answer good words | 11 | 0.1 |
+@verify 10+1
+@work
+$t = 0, 1, \ldots, 10$: eleven words.
+
+In a good word no 1 ever stands to the right of a 0. So punish the pattern "01" on each pair of neighbours:
+
+$$H_{\text{clock}} = \sum_{i=1}^{9}|01\rangle\langle01|_{i,i+1}$$
+
+If "01" never appears, then after the first 0 there are only 0s. That is a good word.
+@marks
+- 2 The count
+- 3 The penalty
+@part 4 A broken clock
+How much energy does the word 0101010101 cost? And the word 1110111111?
+@answer energy of the first word | 5 | 0.05 |
+@verify "0101010101".match(/01/g).length
+@work
+The first contains "01" five times: energy 5. The second contains it once: energy 1.
+
+Every broken clock costs at least 1. That is much more than the tiny energies of the last problem. So broken clocks play no role.
+@marks
+- 2 The first
+- 2 The second
+@part 6 Who takes part in one step?
+At step $t$ the time goes from $t-1$ to $t$ and a gate acts on two qubits. Which clock qubits must one look at to know that it is just this moment? How many qubits does the force touch in all?
+@answer qubits | 5 | 0.05 |
+@verify 3+2
+@work
+The domino $t$ falls. Before it falls, its left neighbour must be 1 already, and its right neighbour still 0. So the step is
+
+$$100 \to 110$$
+
+on the clock qubits $t-1,\ t,\ t+1$. Three clock qubits and two of the computation: five.
+
+No force has to look at the whole clock. This is Kitaev's construction. Later others showed that forces between three and even between *two* qubits are enough to make the problem just as hard (Kempe, Kitaev and Regev, quoted).
+@marks
+- 3 Three clock qubits
+- 3 Five in all
+@part 5 Why not count in binary?
+For $T = 1000$ the dominoes need 1,000 qubits. A binary counter needs only 10. How many digits change in the step from 511 to 512? Why is this bad?
+@answer digits | 10 | 0.05 |
+@verify (511^512).toString(2).split("").filter(x=>x=="1").length
+@work
+511 is 0111111111 and 512 is 1000000000. All ten digits change.
+
+So this force would touch all ten clock qubits at once, and two more. For larger $T$ it would be even more. Nature has no such forces.
+
+The dominoes waste qubits, but each step is simple. For a crystal that is the better trade.
+@marks
+- 3 The count
+- 2 Forces must be small
+@plain
+In a relay race nobody needs to know the time of day. It is enough to see that the one before you has arrived and that the one after you has not yet left.
+
+@long A puzzle that nature solves neatly | 50
+
+The three quarrelling spins could not all be content. Here is a row of quarrelling spins where, against all expectation, everybody finds peace. You can prove its lowest energy without solving any equation.
+
+@part 5 Three at a time
+Three spins ½ are combined to the total spin $S$. Show that
+
+$$\mathbf S_1\!\cdot\!\mathbf S_2 + \mathbf S_2\!\cdot\!\mathbf S_3 + \mathbf S_1\!\cdot\!\mathbf S_3 = \tfrac12\left[S(S+1) - \tfrac94\right]$$
+
+What is the lowest value? How much freedom is left at this value?
+@answer lowest value | -0.75 | 0.005 |
+@verify 0.5*(0.75-2.25)
+@work
+Square the sum: $(\mathbf S_1+\mathbf S_2+\mathbf S_3)^2 = S(S+1)$. It contains three squares of $\tfrac34$ each, and twice each product. That gives the formula.
+
+The total spin can be $\tfrac12$ or $\tfrac32$. The lowest value belongs to $S = \tfrac12$: $\tfrac12(\tfrac34-\tfrac94) = -\tfrac34$.
+
+It is enough that the total spin is ½. For example, any two of the three may form a perfect pair, and the third does what it likes.
+@marks
+- 3 The formula
+- 1 The value
+- 1 The freedom
+@part 5 A ring of triples
+$N$ spins sit on a ring. Neighbours are coupled with the strength 1, next neighbours with ½:
+
+$$H = \sum_i\left(\mathbf S_i\!\cdot\!\mathbf S_{i+1} + \tfrac12\,\mathbf S_i\!\cdot\!\mathbf S_{i+2}\right)$$
+
+Write $H$ as a sum over all triples $(i, i+1, i+2)$. How low can the energy per spin be at most?
+@answer energy per spin | -0.375 | 0.002 |
+@verify 0.5*-0.75
+@work
+Add up the expression of the first part for all $N$ triples. Each pair of neighbours lies in two triples, each pair of next neighbours in one. So the sum is
+
+$$2\sum_i\mathbf S_i\!\cdot\!\mathbf S_{i+1} + \sum_i\mathbf S_i\!\cdot\!\mathbf S_{i+2} = 2H$$
+
+Each triple gives at least $-\tfrac34$. So
+
+$$2H\ge-\tfrac34N \;\Rightarrow\; \frac EN\ge-\tfrac38$$
+@marks
+- 3 The sum over triples
+- 2 The bound
+@part 6 A state that reaches it
+Let the spins 1 and 2 form a perfect pair, 3 and 4, and so on. Show that every triple has the total spin ½. What is the energy per spin? What do you conclude?
+@work
+Among any three spins in a row, two always form a perfect pair: either the first two or the last two. A perfect pair has the total spin 0. So the triple has the spin of the third one: ½. Each triple is at its lowest value, so the bound is reached.
+
+Check it directly: each pair gives $-\tfrac34$. Between different pairs the average of $\mathbf S\cdot\mathbf S$ is 0. So $-\tfrac34$ for two spins, $-\tfrac38$ for each one.
+
+So this *is* a ground state, exactly, for a ring of any even length.
+@marks
+- 3 Every triple has a pair
+- 3 It is the ground state
+@part 4 Two answers
+Name a second ground state. Why is it so easy to check a claim here, and why is that not the rule?
+@work
+Shift all pairs by one place: 2 with 3, 4 with 5, and so on. That is just as good. So the ring must choose between two patterns.
+
+Here *every* small part is at its own lowest value at the same time. So you can check a state piece by piece. Usually the parts quarrel. If only neighbours are coupled, a pair alone would reach $-\tfrac34$, but the long row reaches only $-0.443$ per bond (quoted). Then nobody can see from the parts how low the whole can go.
+@marks
+- 2 The second pattern
+- 2 Parts in peace
+@plain
+In a dance each looks for a partner. If the rule says "of any three people in a row, two must dance together", everybody can be satisfied at once, and in two ways.
+
+@long On a line it is easy | 45
+
+Finding the lowest energy is hard in the worst case. But the worst case needs a certain shape. On a simple line you can always find it, with a small trick that you know from finding the way in a city.
+
+@part 6 Remember only two numbers
+Four arrows $s = \pm1$ stand in a row. The energy is
+
+$$E = s_1s_2 - 2s_2s_3 + 1.5\,s_3s_4$$
+
+$$\qquad + s_1 - 0.5\,s_2 + 2s_3 + s_4$$
+
+Go from left to right. For each arrow note the lowest energy of everything up to there, once if this arrow is $+$ and once if it is $-$. What is the lowest energy?
+@answer lowest energy | -5 | 0.02 |
+@verify Math.min(...[...Array(16).keys()].map(i=>{const s=[0,1,2,3].map(k=>(i>>k&1)?1:-1);return s[0]*s[1]-2*s[1]*s[2]+1.5*s[2]*s[3]+s[0]-.5*s[1]+2*s[2]+s[3]}))
+@work
+- Arrow 1: $+$ gives 1, $-$ gives $-1$.
+- Arrow 2 is $+$: $-0.5$ and the better of $1+1$ and $-1-1$. That is $-2.5$.
+- Arrow 2 is $-$: $0.5$ and the better of $1-1$ and $-1+1$. That is $0.5$.
+- Arrow 3 is $+$: $2$ and the better of $-2.5-2$ and $0.5+2$. That is $-2.5$.
+- Arrow 3 is $-$: $-2$ and the better of $-2.5+2$ and $0.5-2$. That is $-3.5$.
+- Arrow 4 is $+$: $1$ and the better of $-2.5+1.5$ and $-3.5-1.5$. That is $-4$.
+- Arrow 4 is $-$: $-1$ and the better of $-2.5-1.5$ and $-3.5+1.5$. That is $-5$.
+
+So $-5$, with the arrows $-++-$.
+
+Look at arrow 3: $-$ seemed better there. Yet in the end $+$ wins. Whoever decides too early misses the best.
+@marks
+- 4 The table
+- 2 The result
+@part 4 Count the work
+How many steps does this take for 100 arrows, if each arrow needs 4 comparisons with what came before? How many cases would trying everything need?
+@answer steps | 400 | 1 |
+@verify 4*100
+@work
+About $4\times100 = 400$, against $2^{100}\approx10^{30}$ cases.
+
+The trick: the right side does not need to know *how* the left side reached its energy. It only needs to know what the last arrow does.
+@marks
+- 2 The steps
+- 2 The reason
+@part 5 Close the ring
+Five arrows sit on a ring without outer fields. The bonds have the strengths 3, 1, 2, 4 and 1.5. The signs are such that not all bonds can be satisfied at once. What is the lowest energy?
+@answer lowest energy | -9.5 | 0.05 |
+@verify -(3+1+2+4+1.5)+2*1
+@work
+If all were satisfied: $-11.5$. On such a ring at least one bond must be broken. Break the weakest: it then gives $+1$ in place of $-1$.
+
+$$-11.5 + 2\times1 = -9.5$$
+
+One can break any single bond one likes, since one can start at this bond and satisfy one after the other around the ring.
+@marks
+- 3 One broken bond
+- 2 The weakest
+@part 5 And a sheet?
+Do the same for a sheet that is 20 arrows wide and very long. How many numbers must you remember now? What about lines of *quantum* spins?
+@answer numbers | 1.05 | 0.005 | million
+@verify 2**20/1e6
+@work
+You go row by row and must remember the best energy for each pattern of the last row: $2^{20} = 1.05$ million. If the width grows as well, it becomes hopeless. For general sheets with outer fields the problem is as hard as the hardest puzzles (NP-hard, Barahona, quoted).
+
+With quantum spins even a line can be as hard as anything in QMA, if each place has enough states (Aharonov and others, quoted). But if there is a clear gap above the ground state, lines are easy again (Landau, Vazirani and Vidick, quoted). That is why the tables of Chapter 126 work so well.
+@marks
+- 3 The number
+- 2 The quantum lines
+@plain
+To find the quickest way along a single road with side streets, you only need to know for each corner how fast you can get there. In a whole city with a thousand crossings that all influence each other this no longer works.
+
+@sources A. Kitaev, A. Shen and M. Vyalyi, Classical and Quantum Computation (AMS, 2002), ch. 14. J. Kempe, A. Kitaev and O. Regev, SIAM J. Comput. 35, 1070 (2006). R. P. Feynman, Found. Phys. 16, 507 (1986). C. K. Majumdar and D. K. Ghosh, J. Math. Phys. 10, 1388 (1969). F. Barahona, J. Phys. A 15, 3241 (1982). D. Aharonov et al., Commun. Math. Phys. 287, 41 (2009). Z. Landau, U. Vazirani and T. Vidick, Nat. Phys. 11, 566 (2015).

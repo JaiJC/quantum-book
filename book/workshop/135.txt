@@ -153,4 +153,243 @@ $\dfrac{40\text{ ns}}{2\times100\ \mu\text{s}} = 2.0\times10^{-4}$.
 @plain
 Better control cannot beat this. Only a faster gate or a longer life can.
 
-@sources E. Magesan, J. M. Gambetta and J. Emerson, Phys. Rev. Lett. 106, 180504 (2011). J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016), for randomising errors. P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long The trick with the turn | 50
+
+A qubit whose frequency is slightly wrong loses its phase. The echo repairs this. But what if the error itself changes slowly? You see how far one echo reaches, and why two reach further.
+
+@part 5 Wrong in a different way each time
+The frequency error is constant during one run, but different from run to run, scattered like a bell curve with $\delta = 10$ kHz. The average coherence is then $e^{-(2\pi\delta t)^2/2}$. After what time has it dropped to $\tfrac1e$, in microseconds?
+@answer time | 22.5 | 0.1 | µs
+@verify sqrt(2)/(2*PI*1e4)*1e6
+@work
+$$\frac{(2\pi\delta t)^2}2 = 1 \;\Rightarrow\; t = \frac{\sqrt2}{2\pi\delta} = 22.5\ \mu\text{s}$$
+
+The curve is a bell and not $e^{-t/T}$: at first almost nothing happens, then it drops quickly. From the shape one can see that slow errors are at work.
+@marks
+- 3 The equation
+- 2 The number
+@part 5 One turn
+Let the frequency error at the time $t'$ be $f(t')$. The phase is $2\pi$ times the area under this curve. A turn by 180° at half-time changes the sign for the rest. What remains if $f$ is constant? What remains if $f$ grows evenly, $f = at'$?
+@work
+Constant: the first half gives $+f\tfrac t2$, the second $-f\tfrac t2$. Nothing remains.
+
+Growing: the first half gives $\tfrac12a\left(\tfrac t2\right)^2 = \tfrac18at^2$. The second half has the area $\tfrac12at^2-\tfrac18at^2 = \tfrac38at^2$. The difference is
+
+$$-\tfrac14at^2$$
+
+So the echo is not perfect if the error changes during the run.
+@marks
+- 2 Constant
+- 3 Growing
+@part 5 A number for it
+The error drifts by 100 Hz each microsecond. How many degrees is the phase wrong after 50 µs, with one echo?
+@answer angle | 22.5 | 0.1 | °
+@verify 360*0.25*(100/1e-6)*(50e-6)**2
+@work
+$a = 10^8$ Hz per second. The area is
+
+$$\tfrac14\times10^8\times(5\times10^{-5})^2 = 0.0625\text{ turns}$$
+
+That is 22.5°. Without an echo it would be twice as much, 45°, and in addition everything that comes from the constant part.
+@marks
+- 3 The area
+- 2 The angle
+@part 5 Two turns
+Now turn at $\tfrac14t$ and at $\tfrac34t$. Show that even the evenly growing error disappears. What happens with more and more turns?
+@work
+The signs are $+$ for the first quarter, $-$ for the middle half and $+$ for the last quarter. The areas under $at'$, in units of $\tfrac{at^2}{32}$:
+
+- first quarter: 1,
+- middle half: $9-1 = 8$,
+- last quarter: $16-9 = 7$.
+
+$$1-8+7 = 0$$
+
+With many turns, only errors that change as fast as the turns follow each other do harm. So the row of turns is a filter. One can even use it the other way round and measure how much noise there is at each frequency (Chapter 154).
+
+But each turn is itself a gate with an error. So more is not always better.
+@marks
+- 3 The areas
+- 2 Many turns
+@plain
+If a clock is always slow, set it so that it is ahead at the start. If it becomes slower and slower, you must correct it more than once. And if you touch it every minute, your fingers do more harm than the clock.
+
+@long One gate among many | 50
+
+Random gates give the average error. But you want to know how good *one* certain gate is, and what the number tells about the worst case. Two measurements and one careful thought.
+
+@part 5 Get rid of the unknown
+After $m$ random gates one finds the right result with $P(m) = A\,p^m+\tfrac12$. You measure $P(100) = 0.90$ and $P(500) = 0.70$. How large is $r = \tfrac{1-p}2$, in units of $10^{-4}$?
+@answer $r =$ | 8.66 | 0.03 | ×10⁻⁴
+@verify (1-0.5**(1/400))/2*1e4
+@work
+Subtract $\tfrac12$ and divide. Then $A$ drops out:
+
+$$p^{400} = \frac{0.20}{0.40} = \frac12$$
+
+$$p = 2^{-1/400} = 0.998269$$
+
+So $r = 8.7\times10^{-4}$. You never needed to know how good the preparation and the reading are.
+@marks
+- 3 The ratio
+- 2 The number
+@part 5 Slip in the gate
+Now you put the gate you are interested in between any two random ones. The decay becomes faster: $p' = 0.99650$ in place of $p = 0.99827$. How large is the error of this gate alone, in units of $10^{-4}$?
+@answer error | 8.87 | 0.05 | ×10⁻⁴
+@verify (1-0.9965/0.99827)/2*1e4
+@work
+If the errors are mixed well, the shrinkings multiply: $p' = p\cdot p_g$.
+
+$$p_g = \frac{0.99650}{0.99827} = 0.998227$$
+
+$$r_g = \frac{1-0.998227}2 = 8.9\times10^{-4}$$
+
+But be careful: if the errors of the gate march in step with those of the random gates, the true value can be larger or smaller. This number is an estimate with a range.
+@marks
+- 3 The ratio
+- 2 The number and the warning
+@part 6 Average and worst case
+A gate turns too far by the angle $\varepsilon$. Averaged over all states its error is $r = \tfrac23\sin^2\tfrac\varepsilon2$. But the worst possible harm in a large computation is $\sin\tfrac\varepsilon2$ (quoted). How large is it for $r = 10^{-3}$, in percent? Compare it with random errors of the same $r$, where it is $\tfrac32r$.
+@answer worst case | 3.87 | 0.02 | %
+@verify 100*sqrt(1.5e-3)
+@work
+$$\sin\frac\varepsilon2 = \sqrt{\tfrac32r} = \sqrt{0.0015} = 0.0387$$
+
+Random errors: $\tfrac32r = 0.0015$, that is 0.15%.
+
+The same number on the data sheet, but 26 times more harm in the worst case. The average error is a *square* of an amplitude. If the errors march in step, the amplitude itself counts.
+@marks
+- 3 The number
+- 2 The comparison
+- 1 The reason
+@part 4 What would you ask a maker?
+A maker offers a chip with "99.9% on average". Which two or three questions do you ask?
+@work
+- Measured one gate at a time, or with all gates at once? (Neighbours may disturb each other, see the next problem.)
+- Is it the average gate or the worst gate on the chip? One bad place can spoil a whole algorithm.
+- Do the errors march in step? One can test this by repeating the same gate many times: errors in step grow with the square of the number.
+- And how good are preparation and reading? This method leaves them out on purpose.
+@marks
+- 4 Any two good questions, 2 marks each
+@plain
+A river is on average one metre deep. Whether you can wade through it is told not by the average, but by the deepest place.
+
+@long The neighbour talks too | 50
+
+Two qubits side by side: even when nobody does anything, the one feels a little whether the other is 0 or 1. You calculate the harm and find a cure that costs nothing but good timing.
+
+@part 5 A small push
+If the neighbour is 1, the frequency of your qubit is 50 kHz higher. One layer of gates takes 40 ns. By how many degrees does the phase go wrong in one layer? And after 100 layers?
+@answer one layer | 0.72 | 0.005 | °
+@verify 360*5e4*40e-9
+@answer 100 layers | 72 | 0.5 | °
+@verify 360*5e4*40e-9*100
+@work
+$$50{,}000\times40\times10^{-9} = 0.002\text{ turns} = 0.72^\circ$$
+
+In 100 layers 72°, since it always goes in the same direction. This is an error in step, of the bad kind.
+@marks
+- 3 One layer
+- 2 In step
+@part 6 A neighbour in two states
+Now the neighbour is in $|+\rangle$. Correct the mean phase, so that $+36^\circ$ or $-36^\circ$ remains. Your qubit was in $|+\rangle$. How long is its arrow now? What has happened?
+@answer length | 0.809 | 0.002 |
+@verify cos(PI/5)
+@work
+The arrow is the mean of two arrows, turned by $+36^\circ$ and by $-36^\circ$:
+
+$$\cos36^\circ = 0.809$$
+
+It has become shorter! No turn makes an arrow shorter. Your qubit has become *entangled* with its neighbour. Nothing was lost to the outside: the state of both together is still perfect. But whoever looks at your qubit alone sees noise.
+@marks
+- 3 The length
+- 3 Entangled
+@part 5 Turn at the right time
+Turn your qubit by 180° at half-time. Show that the effect disappears. What if one turns *both* at half-time?
+@work
+The effect has the form $Z\otimes Z$: its sign depends on whether both are equal. If only yours is flipped, equal becomes different, and the second half undoes the first.
+
+If both are flipped, equal stays equal. The effect goes on as if nothing had happened! So the obvious idea, to do an echo on all qubits at the same time, does not help here at all.
+@marks
+- 2 One turn
+- 3 Two turns
+@part 4 A plan for a whole row
+Find times for the turns so that each qubit in a row is protected against its own slow errors *and* against its neighbours.
+@work
+Every second qubit turns at $\tfrac12t$ (and once more at the end). The others turn at $\tfrac14t$ and $\tfrac34t$.
+
+The signs in the four quarters are $++--$ and $+--+$. Each row has the sum 0, so its own error disappears. The product is $+-+-$, also with the sum 0. So the neighbours are separated as well.
+
+This costs only turns while one waits anyway. It is done in this way on real chips.
+@marks
+- 2 The times
+- 2 The check
+@plain
+Two children on neighbouring swings pull each other out of rhythm. If both turn round at the same moment, nothing changes. If only one does, the pulling cancels.
+
+@long A scale that reads wrong | 45
+
+At the end every quantum computer must read its qubits, and the reading makes mistakes. One can correct them by calculation. You see how well that works, and where it fails.
+
+@part 5 Correct an average
+A 0 is read as 1 in 1% of cases, a 1 is read as 0 in 4% of cases. You read "1" in 30.0% of cases. How often was the qubit truly 1, in percent?
+@answer truly 1 | 30.53 | 0.1 | %
+@verify 100*(0.30-0.01)/0.95
+@work
+With the true chance $p$ one reads
+
+$$0.96\,p+0.01\,(1-p) = 0.01+0.95\,p$$
+
+Set this equal to 0.30: $p = \tfrac{0.29}{0.95} = 0.3053$.
+
+No single reading is repaired. Only the average becomes right.
+@marks
+- 3 The equation
+- 2 The number
+@part 5 Many qubits at once
+Twenty qubits are in the state $\tfrac{1}{\sqrt2}\left(|0\ldots0\rangle+|1\ldots1\rangle\right)$. How often are *all* read correctly?
+@answer chance | 0.630 | 0.002 |
+@verify 0.5*(0.99**20+0.96**20)
+@work
+In half of the cases all are 0: $0.99^{20} = 0.818$. In the other half all are 1: $0.96^{20} = 0.442$.
+
+$$\tfrac12(0.818+0.442) = 0.63$$
+
+The state may have been perfect. Yet more than a third of the results look wrong. Here one can help oneself: whoever sees nineteen 1s and one 0 knows what was meant.
+@marks
+- 3 The two cases
+- 2 The mean
+@part 6 The price of correcting
+You want the average of the product of 50 signs, $\langle Z_1Z_2\cdots Z_{50}\rangle$. The errors shrink each sign by 0.95. By which factor must you enlarge the measured value? How many times more shots do you need for the same accuracy?
+@answer factor | 13.0 | 0.1 |
+@verify 0.95**-50
+@answer more shots | 169 | 1 | times
+@verify 0.95**-100
+@work
+$$0.95^{-50} = 13.0$$
+
+With the value one also enlarges its scatter, 13 times. To make that good one needs $13^2 = 169$ times as many shots.
+
+(The small shift from the unequal errors can be removed by exchanging 0 and 1 in half of all shots.)
+
+For 100 qubits it would be 28,000 times. So this correction does not carry far: its price grows exponentially.
+@marks
+- 3 The factor
+- 3 The shots
+@part 4 Compare the two ways
+Why does error *correction* (Chapter 137) not have this problem? What is the calculation at the end good for all the same?
+@work
+Correcting an average needs more and more shots, since the information in each shot becomes weaker. Error correction repairs each run while it goes on, before the damage grows. Its price is more qubits, and that grows only slowly.
+
+But it needs many good qubits. As long as one does not have them, calculating at the end is the best one can do, for small machines and short circuits.
+@marks
+- 2 The difference
+- 2 The use
+@plain
+If you know that your scale always shows 5% too little, you can calculate the right weight. If you weigh fifty things one after the other through fifty such scales, almost nothing arrives that you could still correct.
+
+@sources E. Magesan, J. M. Gambetta and J. Emerson, Phys. Rev. Lett. 106, 180504 (2011). J. J. Wallman and J. Emerson, Phys. Rev. A 94, 052325 (2016), for randomising errors. P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). E. Magesan et al., Phys. Rev. Lett. 109, 080505 (2012). J. J. Wallman and S. T. Flammia, New J. Phys. 16, 103032 (2014). S. Bravyi et al., Phys. Rev. A 103, 042605 (2021), for errors of reading.

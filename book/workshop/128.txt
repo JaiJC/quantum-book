@@ -143,4 +143,249 @@ $2.414^2+0.414^2 = 5.828+0.172 = 6$, and $\tfrac68 = 0.75$.
 @plain
 Four paths, four arrows, one of them turned around. This is all that a quantum computer does, only with more arrows than you can count.
 
-@sources E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). L. M. Adleman, J. DeMarrais and M.-D. A. Huang, SIAM J. Comput. 26, 1524 (1997). J. Watrous, arXiv:0804.3401 (2008).
+## Long problems
+
+These are like exam questions. Each takes a page of your own writing and is worth 20 marks. Work on paper first. Then open the working, one part at a time, and give yourself marks. The method earns most of them, so a slip in the numbers costs little. With 15 or more you know the topic. Below 10, read the derivations again and try once more in a few days.
+
+@long Cut the machine in half | 45
+
+An ordinary computer can imitate a quantum computer in two ways: with much memory, or with much time. The best imitators mix the two. Here you cut a circuit into two halves and see what each cut costs.
+
+@part 4 Write down everything
+A computer keeps all $2^n$ amplitudes, with 16 bytes for each. How much memory does it need for 50 qubits, in millions of gigabytes ($10^{15}$ bytes)?
+@answer memory | 18.0 | 0.1 | ×10¹⁵ bytes
+@verify 16*2**50/1e15
+@work
+$$2^{50}\times16 = 1.80\times10^{16}\text{ bytes}$$
+
+The largest computers have a few times $10^{15}$ to $10^{16}$ bytes of fast memory. So 50 qubits are about the end of this way.
+@marks
+- 2 The count
+- 2 The number
+@part 5 Split one gate
+Cut the 50 qubits into two groups of 25. A CZ gate joins one qubit on the left with one on the right. Write this gate as a sum of *two* terms, each of which treats the two sides separately. Why is one term not enough?
+@work
+If the left qubit is 0, nothing happens on the right. If it is 1, a $Z$ happens on the right:
+
+$$CZ = |0\rangle\langle0|\otimes1 + |1\rangle\langle1|\otimes Z$$
+
+One term alone would be one deed on the left and one on the right, with no link between them. Such a deed can never entangle. But CZ does entangle, so at least two terms are needed.
+@marks
+- 3 The two terms
+- 2 One cannot entangle
+@part 6 Pay for the cut
+Ten CZ gates cross the cut. You want one single amplitude at the end. Do for each choice of terms two small imitations with 25 qubits. How much memory do you need, in gigabytes ($10^9$ bytes)? How many times less work is it than with the whole table?
+@answer memory | 1.07 | 0.01 | GB
+@verify 2*16*2**25/1e9
+@answer work saved by the factor | 16384 | 5 |
+@verify 2**50/(2**10*2*2**25)
+@work
+Memory: two tables with $2^{25}$ numbers each,
+
+$$2\times2^{25}\times16 = 1.07\times10^9\text{ bytes}$$
+
+This fits into a telephone.
+
+Work: each crossing gate has two terms, so there are $2^{10}$ choices, and each needs two tables of $2^{25}$. That is $2^{36}$ numbers for each layer of gates, in place of $2^{50}$. The factor is $2^{14} = 16{,}384$.
+
+For each choice you multiply one number from the left by one from the right, and add up all choices: a sum over paths, but with only $2^{10}$ paths.
+@marks
+- 2 The memory
+- 2 The choices
+- 2 The factor
+@part 5 When does the cut no longer pay?
+From how many crossing gates on is the work as large as with the whole table? What does this tell a person who builds quantum computers and wants to be hard to imitate?
+@answer gates | 24 | 0.1 |
+@verify 50-26
+@work
+$$2^g\times2^{26} = 2^{50} \;\Rightarrow\; g = 24$$
+
+Beyond that only the memory is still a reason to cut.
+
+So many qubits alone are not enough. If the two halves hardly talk to each other, they are two small machines. One needs many gates across *every* possible cut. That is why the circuits of Chapter 127 are sheets of qubits with many layers.
+@marks
+- 3 The equation
+- 2 The lesson
+@plain
+Two people in two rooms solve a puzzle together and may exchange only a few notes. You can replace the notes by trying all possible notes. With three notes that is easy, with a hundred it is hopeless.
+
+@long Only the hard gates count | 50
+
+Circuits of H, S and CNOT gates are easy to imitate, however large they are (Chapter 108). Only the T gate makes them hard. So the price should depend on the number of T gates, and not on the number of qubits. You find out what *one* T gate costs.
+
+@part 5 A T gate as a sum
+Let $\omega = e^{i\pi/4}$, so $T = \begin{pmatrix}1&0\\0&\omega\end{pmatrix}$. Write $T$ as $a\,1 + b\,Z$. How large is $|a| + |b|$?
+@answer sum of the two sizes | 1.307 | 0.002 |
+@verify cos(PI/8)+sin(PI/8)
+@work
+$a + b = 1$ and $a - b = \omega$. So
+
+$$a = \frac{1+\omega}2, \qquad b = \frac{1-\omega}2$$
+
+The arrows 1 and $\omega$ are 45° apart. Half their sum has the length $\cos22.5^\circ = 0.924$, half their difference $\sin22.5^\circ = 0.383$. Together 1.307.
+
+Both parts are easy gates! A circuit with $t$ T gates is therefore a sum of $2^t$ easy circuits.
+@marks
+- 3 The two numbers
+- 2 The lengths
+@part 5 A better sum
+Now use $1$ and the easy gate $S = \begin{pmatrix}1&0\\0&i\end{pmatrix}$: $T = a\,1 + b\,S$. How large is $|a| + |b|$ now?
+@answer sum of the two sizes | 1.082 | 0.002 |
+@verify 1/cos(PI/8)
+@work
+$a + b = 1$ and $a + ib = \omega$. Subtract:
+
+$$b = \frac{1-\omega}{1-i}, \qquad |b| = \frac{2\sin22.5^\circ}{\sqrt2} = 0.541$$
+
+And $a = \dfrac{\omega-i}{1-i}$ has the same length, since $\omega$ lies half-way between 1 and $i$. Together 1.082.
+
+This is no surprise: T is "half of S". It is nearer to $1$ and $S$ than to $1$ and $Z$.
+@marks
+- 3 The two numbers
+- 2 The lengths
+@part 6 Take a sample of the sum
+With $W = |a| + |b|$ for one gate, the whole sum has the weight $W^t$. You need not take all $2^t$ terms. If you pick $k$ terms at random, with chances in proportion to their weights, the mean squared error of the state is at most $W^{2t}/k$ (quoted). How many terms do you need for 50 T gates and a squared error of 0.01, in thousands?
+@answer terms | 274 | 2 | thousand
+@verify (1/cos(PI/8)**2)**50*100/1000
+@work
+$W^2 = 1.1716$ for each gate.
+
+$$1.1716^{50} = 2{,}745, \qquad k = \frac{2{,}745}{0.01} = 274{,}500$$
+
+All terms would be $2^{50} = 10^{15}$. With the first sum ($W^2 = 1.707$) it would still be $4\times10^{13}$.
+
+So 50 T gates are no obstacle, even on a thousand qubits.
+@marks
+- 3 The weight
+- 3 The number of terms
+@part 4 What does this say about quantum computers?
+How does the cost grow with the number of T gates? A useful calculation needs, say, a billion T gates (Chapter 143). Can cleverer sums save the imitator?
+@work
+The cost doubles with every $\ln2/\ln1.1716 = 4.4$ T gates. That is much slower than doubling with each one, but it is still exponential. With a billion T gates it is hopeless.
+
+So the T gates are the fuel. This is also why a machine with error correction pays most for them (Chapter 140): what is hard to imitate is, in the usual codes, also hard to protect.
+@marks
+- 2 Still exponential
+- 2 The meaning
+@plain
+A recipe has a thousand steps that every child can do, and ten that need a cook. What the meal costs depends on the ten.
+
+@long If you could choose the result | 45
+
+In quantum mechanics nobody can choose what a measurement shows. Suppose for a moment that someone could. How powerful would a computer be? The answer shows how much of the difficulty lies in chance itself.
+
+@part 5 The prize at once
+Among $2^{30}$ boxes one holds a prize. A quantum computer looks into all of them together and writes "prize" or "no prize" on an extra qubit. Then it measures this qubit. With what chance does it show "prize"? What could you do if you could force this result?
+@answer chance | 9.31 | 0.03 | ×10⁻¹⁰
+@verify 2**-30*1e10
+@work
+$$\frac1{\sqrt{2^{30}}}\sum_x|x\rangle|f(x)\rangle$$
+
+Only one of the $2^{30}$ terms has "prize". The chance is $2^{-30} = 9.3\times10^{-10}$.
+
+If you could force "prize", only this term would be left. Then you read the number of the box. *One* look for any number of boxes!
+@marks
+- 3 The chance
+- 2 The forced result
+@part 5 Force softly
+A qubit is in the state $|0\rangle + 2^{-20}|1\rangle$ (not scaled). You want to notice the tiny part. A filter lets $|1\rangle$ pass unharmed and shortens the amplitude of $|0\rangle$ to one half, otherwise it swallows the qubit. With what chance does the qubit pass 20 filters one after the other? What state has it then?
+@answer chance | 1.82 | 0.01 | ×10⁻¹²
+@verify 2*2**-40/(1+2**-40)*1e12
+@work
+After 20 filters
+
+$$2^{-20}|0\rangle + 2^{-20}|1\rangle$$
+
+Now both parts are equal! The chance is the squared length, compared with the start:
+
+$$\frac{2\times2^{-40}}{1+2^{-40}} = 2^{-39} = 1.8\times10^{-12}$$
+
+So whoever could force the passing could make any difference visible, however small.
+@marks
+- 2 The state
+- 3 The chance
+@part 5 What nature allows
+Without force you must repeat until "prize" comes. How often is that on average for the first task? How many rounds does Grover's search need, in thousands?
+@answer Grover's rounds | 25.7 | 0.1 | thousand
+@verify PI/4*2**15/1000
+@work
+Repeating: about $2^{30}$, a billion times. That is no better than opening boxes.
+
+Grover (Chapter 115) turns the state step by step towards the prize: $\tfrac\pi4\sqrt{2^{30}} = 25{,}700$ rounds.
+
+This is the most that honest quantum mechanics gives. Between 1 and 25,700 lies the difference between forcing and persuading.
+@marks
+- 2 Repeating
+- 3 Grover
+@part 5 How strong would it be?
+It is proved (Aaronson, quoted) that a quantum computer with forced results could solve exactly the problems of the class PP, the votes with a hopelessly thin majority (Derivation 3). Explain with the second part why it can count such a vote. What do you learn from this about real quantum computers?
+@work
+Let a qubit carry the numbers of the votes as amplitudes. A lead of one vote among $2^n$ is a tiny difference between two amplitudes. Forced filters make such a difference as large as you like. So the thinnest majority becomes visible.
+
+Real machines cannot do that. Each filter would swallow the qubit almost always. The rule "chance = squared amplitude" is what keeps quantum computers modest. Change it only a little, and they would become monsters. Many take this as a sign that the rule cannot be changed.
+@marks
+- 3 Tiny differences become large
+- 2 The meaning
+@plain
+If you could decide how dice fall, you would win every lottery with one ticket. The whole art of quantum computing is to come as near to this as honest dice allow.
+
+@long Errors deep inside | 45
+
+A machine that is right in two cases out of three is good enough: you ask it several times and take the majority. But what if this machine is only a small wheel inside a larger one? You calculate how careful one must be.
+
+@part 5 One question, very sure
+Each run is right with $\tfrac23$. The majority of $n$ runs is wrong with at most $e^{-n/18}$ (quoted). How many runs are enough for one error in a million?
+@answer runs | 249 | 0.5 |
+@verify Math.ceil(18*log(1e6))
+@work
+$$n\ge18\ln10^6 = 248.7$$
+
+So 249 runs. The bound is generous: the true chance of an error is then only about $3\times10^{-8}$.
+@marks
+- 3 The equation
+- 2 The number
+@part 5 A thousand calls
+A large program calls this machine 1,000 times. It should go wrong in at most 1% of cases. How many runs per call are enough?
+@answer runs | 208 | 0.5 |
+@verify Math.ceil(18*log(1e5))
+@work
+The chances of failing add up at worst. So each call may fail with $0.01/1000 = 10^{-5}$:
+
+$$n\ge18\ln10^5 = 207.2$$
+
+So 208. For a million calls it would be 332. The price grows only with the logarithm. That is why the number $\tfrac23$ does not matter: 0.51 or 0.99 would lead to the same class of problems.
+@marks
+- 3 The share per call
+- 2 The number
+@part 6 In a superposition
+Now the program calls the machine *in a superposition* and must not leave traces. So it computes, copies the answer, and computes backwards. If the answer is wrong with the chance $\varepsilon$, the state afterwards has the distance $\sqrt{2\varepsilon}$ from the right one. Show this. How many runs per call are needed so that 1,000 calls together give a distance of at most 0.01?
+@answer runs | 427 | 0.5 |
+@verify Math.ceil(18*log(2e10))
+@work
+Before the copy the state is
+
+$$\sqrt{1-\varepsilon}\,|\text{right}\rangle + \sqrt\varepsilon\,|\text{wrong}\rangle$$
+
+After the copy the second part carries the wrong answer. Its overlap with what it should be is 0, that of the first part is 1. So the whole overlap is $(1-\varepsilon) + 0$. Computing backwards changes no overlap. Two states with the overlap $1-\varepsilon$ have the distance $\sqrt{2-2(1-\varepsilon)} = \sqrt{2\varepsilon}$.
+
+Distances add up. So each may be $10^{-5}$:
+
+$$\varepsilon = \tfrac12\times10^{-10}, \qquad n\ge18\ln(2\times10^{10}) = 426.9$$
+
+So 427, about twice as many as before.
+@marks
+- 3 The distance
+- 3 The number
+@part 4 Why is this important?
+Why must the machine compute backwards at all? What follows for programs that are built from programs?
+@work
+The working notes of the machine are different for different questions. If they stay, they act like a spy who knows the question. Then the branches of the superposition cannot interfere any more (Chapter 110).
+
+With copying and computing backwards each quantum program can be used as a part of another one, and the price is a factor 2 and a logarithm. So one can build in layers, as in ordinary programming.
+@marks
+- 2 The notes as a spy
+- 2 Programs in programs
+@plain
+If one cook in a big kitchen salts wrongly now and then, let several taste. And whoever leaves dirty pots on the table disturbs the next one, even if the soup was good.
+
+@sources E. Bernstein and U. Vazirani, SIAM J. Comput. 26, 1411 (1997). L. M. Adleman, J. DeMarrais and M.-D. A. Huang, SIAM J. Comput. 26, 1524 (1997). J. Watrous, arXiv:0804.3401 (2008). S. Bravyi et al., Quantum 3, 181 (2019). S. Aaronson, Proc. R. Soc. A 461, 3473 (2005). S. Aaronson and L. Chen, arXiv:1612.05903 (2016).
