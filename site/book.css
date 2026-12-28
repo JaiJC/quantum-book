@@ -127,6 +127,7 @@ body.library .lib { max-width: 46rem; margin: 0 auto; padding: calc(var(--head) 
 .part li.read .n::after { content: " ✓"; color: var(--amber); }
 pre.code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem; line-height: 1.5; color: #ece6da; background: #12100d; border-left: 2px solid #ffb547; padding: 0.7rem 0.9rem; margin: 1rem 0; overflow-x: auto; max-width: 100%; white-space: pre; border-radius: 2px; }
 pre.code .cm { color: #7c766b; }
+p code { overflow-wrap: anywhere; }
 .katex .text { width: auto; max-width: none; min-width: 0; margin: 0; padding: 0; box-sizing: content-box; }
 
 /* predict-first prompts */
